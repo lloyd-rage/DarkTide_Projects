@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --sv-bg: #080b10;
+    --sv-panel: #0d121a;
+    --sv-panel-elevated: #121925;
+    --sv-border: #1e2838;
+    --sv-gold: #d4aa50;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    background-color: var(--sv-bg);
+    color: #e6ecf5;
+    font-family:
+      "Inter",
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+  }
+
+  /* Subtle dark scrollbar for left vault panel & docked tooltip */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgba(10, 14, 21, 0.7);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.24);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(212, 170, 80, 0.5);
+  }
+}
+
+/* =========================================================================
+   SANCTUARY VAULT — 4 QUADRANTS × 4 DISTINCT MATERIAL FINISHES (UX_UI_SSOT §3)
+   Driven per-pill via inline CSS custom properties from src/design/taxonomy.ts:
+     --kw-hex        Base hex token
+     --kw-light      Specular / high-lightness tint
+     --kw-mid        Saturated body tone
+     --kw-dark       Deep bevel / shadow tone
+     --kw-text       Accessible foreground label color
+     --kw-glow       RGBA outer bloom color
+   ========================================================================= */
+
+.sv-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+  white-space: nowrap;
+  user-select: none;
+  transition:
+    transform 120ms ease,
+    box-shadow 140ms ease,
+    filter 140ms ease,
+    border-color 140ms ease;
+}
+
+.sv-pill-xs {
+  padding: 0.16rem 0.5rem;
+  font-size: 0.6875rem;
+}
+
+.sv-pill-sm {
+  padding: 0.24rem 0.625rem;
+  font-size: 0.75rem;
+}
+
+.sv-pill-md {
+  padding: 0.32rem 0.78rem;
+  font-size: 0.8125rem;
+}
+
+.sv-pill-interactive {
+  cursor: pointer;
+}
+
+.sv-pill-interactive:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+
+.sv-pill-interactive:active {
+  transform: translateY(0);
+}
+
+/* 1. ACTIVE TRIGGERS — METALLIC FINISH
+   Brushed multi-stop specular sheen + crisp beveled top/bottom metallic rim. */
+.sv-finish-metallic {
+  color: var(--kw-text);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.18) 0%,
+      rgba(255, 255, 255, 0.02) 44%,
+      rgba(0, 0, 0, 0.34) 100%
+    ),
+    repeating-linear-gradient(
+      105deg,
+      rgba(255, 255, 255, 0.055) 0px,
+      rgba(255, 255, 255, 0.055) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(
+      135deg,
+      var(--kw-dark) 0%,
+      var(--kw-mid) 36%,
+      var(--kw-light) 52%,
+      var(--kw-mid) 68%,
+      var(--kw-dark) 100%
+    );
+  border: 1px solid var(--kw-light);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.65),
+    0 1px 3px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+/* 2. REACTIVE TRIGGERS — PASTEL GLOSS FINISH
+   Smooth high-lightness translucent glass dome highlight over soft pastel tint. */
+.sv-finish-pastel_gloss {
+  color: var(--kw-text);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.48) 0%,
+      rgba(255, 255, 255, 0.16) 46%,
+      rgba(255, 255, 255, 0.02) 49%,
+      rgba(12, 16, 26, 0.18) 100%
+    ),
+    linear-gradient(135deg, var(--kw-light) 0%, var(--kw-mid) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.72),
+    inset 0 -1px 2px rgba(15, 23, 42, 0.25),
+    0 2px 6px rgba(0, 0, 0, 0.35);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* 3. ACTIVE EFFECTS — NEON / GLOW FINISH
+   Dark electric core with bright neon tube border and crisp outer bloom. */
+.sv-finish-neon_glow {
+  color: var(--kw-text);
+  background:
+    radial-gradient(
+      120% 100% at 50% 0%,
+      var(--kw-glow) 0%,
+      rgba(8, 12, 20, 0.88) 78%
+    ),
+    linear-gradient(180deg, rgba(14, 19, 30, 0.92), rgba(8, 11, 18, 0.96));
+  border: 1.25px solid var(--kw-hex);
+  box-shadow:
+    inset 0 0 8px var(--kw-glow),
+    0 0 9px var(--kw-glow),
+    0 0 2px var(--kw-hex);
+  text-shadow: 0 0 8px var(--kw-glow);
+}
+
+/* 4. REACTIVE EFFECTS — SPARKLY / CANDY PAINT FINISH
+   Deep saturated candy-coat clearcoat over metallic sparkle glints. */
+.sv-finish-candy_sparkle {
+  color: var(--kw-text);
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.32) 0%,
+      rgba(255, 255, 255, 0.06) 38%,
+      rgba(0, 0, 0, 0.05) 42%,
+      rgba(0, 0, 0, 0.38) 100%
+    ),
+    radial-gradient(circle at 16% 32%, rgba(255, 255, 255, 0.85) 0 0.8px, transparent 1.4px),
+    radial-gradient(circle at 38% 72%, rgba(255, 255, 255, 0.7) 0 0.7px, transparent 1.3px),
+    radial-gradient(circle at 62% 26%, rgba(255, 255, 255, 0.9) 0 0.9px, transparent 1.5px),
+    radial-gradient(circle at 83% 64%, rgba(255, 255, 255, 0.75) 0 0.8px, transparent 1.4px),
+    radial-gradient(circle at 51% 48%, rgba(255, 245, 200, 0.65) 0 0.7px, transparent 1.3px),
+    linear-gradient(135deg, var(--kw-light) 0%, var(--kw-mid) 48%, var(--kw-dark) 100%);
+  background-size:
+    100% 100%,
+    26px 18px,
+    30px 20px,
+    28px 18px,
+    32px 22px,
+    24px 16px,
+    100% 100%;
+  border: 1px solid var(--kw-light);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.55),
+    0 2px 7px var(--kw-glow);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+/* Active / pinned filter state ring */
+.sv-pill-active {
+  outline: 2px solid #f8fafc;
+  outline-offset: 1px;
+}

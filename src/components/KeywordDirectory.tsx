@@ -1,0 +1,276 @@
+import { useState } from 'react'
+import {
+  FINISH_BADGE_LABELS,
+  KEYWORDS_BY_QUADRANT,
+  KEYWORD_BY_ID,
+  NODE_BY_ID,
+  QUADRANT_ORDER,
+  getNodeAccentColor,
+} from '../design/taxonomy'
+import { VAULT, type KeywordDefinition } from '../types/vault'
+import { KeywordPill } from './KeywordPill'
+
+export interface KeywordDirectoryProps {
+  searchQuery: string
+  pickedSet: ReadonlySet<number>
+  activeFilters: readonly string[]
+  selectedNodeId: number | null
+  onToggleFilter: (keywordId: string) => void
+  onHoverKeyword: (keywordId: string | null) => void
+  onHoverNode: (nodeId: number | null) => void
+  onSelectNode: (nodeId: number) => void
+}
+
+function BidirectionalKeywordInspector({
+  kw,
+  pickedSet,
+  activeFilters,
+  selectedNodeId,
+  onToggleFilter,
+  onHoverKeyword,
+  onHoverNode,
+  onSelectNode,
+  onClose,
+}: {
+  kw: KeywordDefinition
+  pickedSet: ReadonlySet<number>
+  activeFilters: readonly string[]
+  selectedNodeId: number | null
+  onToggleFilter: (keywordId: string) => void
+  onHoverKeyword: (keywordId: string | null) => void
+  onHoverNode: (nodeId: number | null) => void
+  onSelectNode: (nodeId: number) => void
+  onClose: () => void
+}) {
+  const partnerMap =
+    kw.side === 'trigger' ? kw.linkedEffects ?? {} : kw.linkedTriggers ?? {}
+  const partnerIds = Object.keys(partnerMap)
+
+  return (
+    <div className="mt-2.5 space-y-2 rounded-lg border border-amber-500/35 bg-[#090D15] p-3">
+      <div className="flex items-start justify-between gap-2">
+        <div className="space-y-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <KeywordPill
+              keywordId={kw.id}
+              size="xs"
+              active={activeFilters.includes(kw.id)}
+              onClick={onToggleFilter}
+              onHoverChange={onHoverKeyword}
+            />
+            <span className="text-[11px] font-medium text-slate-400">
+              {kw.material} · {kw.nodes.length} Nodes
+            </span>
+          </div>
+          <p className="text-xs text-slate-300">{kw.definition}</p>
+        </div>
+
+        <button
+          type="button"
+          onClick={onClose}
+          className="rounded px-1.5 py-0.5 text-xs text-slate-400 hover:bg-slate-800 hover:text-white"
+          title="Close keyword details"
+        >
+          ×
+        </button>
+      </div>
+
+      {/* Bidirectional Trigger <-> Effect Completeness */}
+      <div className="space-y-1">
+        <div className="text-[10px] font-bold tracking-wider text-slate-400 uppercase">
+          {kw.side === 'trigger'
+            ? `Effects Produced By "${kw.label}" (${partnerIds.length}):`
+            : `Triggers That Fire "${kw.label}" (${partnerIds.length}):`}
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          {partnerIds.map((pid) => {
+            const pkw = KEYWORD_BY_ID[pid]
+            if (!pkw) return null
+            const nodeIds = partnerMap[pid] ?? []
+            return (
+              <KeywordPill
+                key={pid}
+                keywordId={pid}
+                size="xs"
+                countText={`${nodeIds.length}`}
+                active={activeFilters.includes(pid)}
+                onClick={onToggleFilter}
+                onHoverChange={onHoverKeyword}
+              />
+            )
+          })}
+        </div>
+      </div>
+
+      {/* All Tree Nodes Carrying This Keyword (Click to pin Tooltip, Hover to light tree) */}
+      <div className="space-y-1">
+        <div className="text-[10px] font-bold tracking-wider text-slate-400 uppercase">
+          All Talents With &ldquo;{kw.label}&rdquo; ({kw.nodes.length}):
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          {kw.nodes.map((nid) => {
+            const node = NODE_BY_ID[nid]
+            const inBuild = pickedSet.has(nid)
+            const isSelected = selectedNodeId === nid
+            return (
+              <button
+                key={nid}
+                type="button"
+                onMouseEnter={() => onHoverNode(nid)}
+                onMouseLeave={() => onHoverNode(null)}
+                onClick={() => onSelectNode(nid)}
+                style={{ color: getNodeAccentColor(node) }}
+                className={[
+                  'rounded border px-2 py-0.5 text-[11px] font-semibold transition',
+                  isSelected
+                    ? 'border-amber-400 bg-amber-500/15'
+                    : inBuild
+                      ? 'border-emerald-400/50 bg-emerald-950/25'
+                      : 'border-slate-700/80 bg-[#0D131E] hover:border-amber-400/50',
+                ].join(' ')}
+              >
+                {inBuild ? '✓ ' : ''}
+                {node.name}
+              </button>
+            )
+          })}
+        </div>
+      </div>
+
+      {/* Patch 1.14.1 Lua Caveats */}
+      {kw.caveats.length > 0 && (
+        <div className="space-y-1 rounded border border-amber-500/30 bg-amber-950/25 px-2.5 py-1.5 text-[11px] text-amber-200">
+          {kw.caveats.map((c, idx) => (
+            <div key={idx}>⚠ {c}</div>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+export function KeywordDirectory({
+  searchQuery,
+  pickedSet,
+  activeFilters,
+  selectedNodeId,
+  onToggleFilter,
+  onHoverKeyword,
+  onHoverNode,
+  onSelectNode,
+}: KeywordDirectoryProps) {
+  const [inspectedKeywordId, setInspectedKeywordId] = useState<string | null>(null)
+
+  return (
+    <div className="space-y-3.5">
+      <div className="flex items-center justify-between px-0.5">
+        <div>
+          <h2 className="text-xs font-bold tracking-wider text-slate-100 uppercase">
+            Keyword Directory ({VAULT.keywords.length})
+          </h2>
+          <p className="text-[11px] text-slate-400">
+            Click pill to filter tree · Click <strong>ⓘ</strong> to inspect
+            bidirectional Trigger ↔ Effect links
+          </p>
+        </div>
+      </div>
+
+      {QUADRANT_ORDER.map((qid) => {
+        const qMeta = VAULT.quadrants[qid]
+        const list = KEYWORDS_BY_QUADRANT[qid].filter((kw) => {
+          if (!searchQuery.trim()) return true
+          const q = searchQuery.toLowerCase()
+          return (
+            kw.label.toLowerCase().includes(q) ||
+            kw.material.toLowerCase().includes(q) ||
+            kw.definition.toLowerCase().includes(q)
+          )
+        })
+
+        const inspectedInThisQuadrant = list.find(
+          (kw) => kw.id === inspectedKeywordId,
+        )
+
+        return (
+          <section
+            key={qid}
+            className="rounded-xl border border-slate-800/90 bg-[#101622]/90 p-3.5"
+          >
+            <div className="mb-2.5 flex items-baseline justify-between gap-2">
+              <div>
+                <h3 className="text-xs font-bold tracking-wider text-slate-200 uppercase">
+                  {qMeta.label}
+                </h3>
+                <p className="text-[11px] text-slate-400">{qMeta.desc}</p>
+              </div>
+              <span className="shrink-0 rounded bg-slate-800/90 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-amber-300/90 uppercase">
+                {FINISH_BADGE_LABELS[qMeta.finish]}
+              </span>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5">
+              {list.map((kw) => {
+                const selectedCount = kw.nodes.reduce(
+                  (acc, nid) => acc + (pickedSet.has(nid) ? 1 : 0),
+                  0,
+                )
+                const isInspected = inspectedKeywordId === kw.id
+                return (
+                  <div key={kw.id} className="inline-flex items-center gap-0.5">
+                    <KeywordPill
+                      keywordId={kw.id}
+                      size="sm"
+                      countText={`${selectedCount}/${kw.nodes.length}`}
+                      active={activeFilters.includes(kw.id)}
+                      onClick={onToggleFilter}
+                      onHoverChange={onHoverKeyword}
+                    />
+                    <button
+                      type="button"
+                      title={`Inspect bidirectional links & Lua truth for ${kw.label}`}
+                      onMouseEnter={() => onHoverKeyword(kw.id)}
+                      onMouseLeave={() => onHoverKeyword(null)}
+                      onClick={() =>
+                        setInspectedKeywordId((prev) =>
+                          prev === kw.id ? null : kw.id,
+                        )
+                      }
+                      className={[
+                        'inline-flex h-5 w-5 items-center justify-center rounded-full text-[11px] transition',
+                        isInspected
+                          ? 'bg-amber-500/30 text-amber-200'
+                          : 'text-slate-500 hover:bg-slate-800 hover:text-slate-200',
+                      ].join(' ')}
+                    >
+                      ⓘ
+                    </button>
+                  </div>
+                )
+              })}
+
+              {list.length === 0 && (
+                <span className="text-xs text-slate-500">
+                  No matching keywords in this quadrant.
+                </span>
+              )}
+            </div>
+
+            {inspectedInThisQuadrant && (
+              <BidirectionalKeywordInspector
+                kw={inspectedInThisQuadrant}
+                pickedSet={pickedSet}
+                activeFilters={activeFilters}
+                selectedNodeId={selectedNodeId}
+                onToggleFilter={onToggleFilter}
+                onHoverKeyword={onHoverKeyword}
+                onHoverNode={onHoverNode}
+                onSelectNode={onSelectNode}
+                onClose={() => setInspectedKeywordId(null)}
+              />
+            )}
+          </section>
+        )
+      })}
+    </div>
+  )
+}
