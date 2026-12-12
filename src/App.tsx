@@ -163,7 +163,7 @@ export function App() {
               </button>
 
               {presetsOpen && (
-                <div className="absolute right-0 mt-1.5 w-80 rounded-xl border border-slate-700/95 bg-[#0B1019] p-2 shadow-2xl">
+                <div className="absolute left-0 z-50 mt-1.5 max-h-[75vh] w-80 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-xl border border-slate-700/95 bg-[#0B1019] p-2 shadow-2xl">
                   <div className="mb-1.5 px-1 text-[10px] font-bold tracking-wider text-amber-300/90 uppercase">
                     Verified Patch {VAULT.meta.patch} 30/30 Builds
                   </div>
