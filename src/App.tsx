@@ -147,13 +147,13 @@ export function App() {
   const effectiveHoveredNodeId = hoveredNodeId ?? selectedNodeId
 
   return (
-    <div className="flex h-screen w-screen flex-col overflow-hidden bg-[#080B10] text-slate-100 lg:flex-row">
+    <div className="flex h-dvh w-full flex-col overflow-hidden bg-[#080B10] text-slate-100 lg:flex-row">
       {/* Mobile Pane Switcher (Hidden on Desktop) */}
-      <div className="flex shrink-0 items-center justify-between border-b border-slate-800 bg-[#0A0E15] px-3 py-2 lg:hidden">
-        <span className="text-xs font-bold tracking-wide text-amber-100">
+      <div className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-800 bg-[#0A0E15] px-3 py-2 lg:hidden">
+        <span className="truncate text-xs font-bold tracking-wide text-amber-100">
           ✦ Sanctuary Vault ({pointsSpent}/{VAULT.meta.pointBudget})
         </span>
-        <div className="flex items-center gap-1 rounded-lg border border-slate-800 bg-[#070A0F] p-0.5">
+        <div className="flex shrink-0 items-center gap-1 rounded-lg border border-slate-800 bg-[#070A0F] p-0.5">
           <button
             type="button"
             onClick={() => setMobilePane('tree')}
@@ -184,8 +184,8 @@ export function App() {
       {/* LEFT PANEL (~44% on desktop, full screen on mobile when 'vault' is active) */}
       <aside
         className={[
-          'h-full w-full flex-col border-slate-800/90 bg-[#0C1018] lg:flex lg:w-[44%] lg:min-w-[460px] lg:border-r',
-          mobilePane === 'vault' ? 'flex min-h-0 flex-1' : 'hidden',
+          'min-h-0 w-full min-w-0 flex-col overflow-hidden border-slate-800/90 bg-[#0C1018] lg:flex lg:h-full lg:w-[44%] lg:min-w-[460px] lg:border-r',
+          mobilePane === 'vault' ? 'flex flex-1' : 'hidden',
         ].join(' ')}
       >
         {/* Header Bar with Presets Loader, Share URL, Reset, & 0–30 Point Counter */}
@@ -216,7 +216,7 @@ export function App() {
               </button>
 
               {presetsOpen && (
-                <div className="absolute right-0 z-50 mt-1.5 max-h-[75vh] w-80 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-xl border border-slate-700/95 bg-[#0B1019] p-2.5 shadow-2xl">
+                <div className="fixed inset-x-3 top-24 z-50 max-h-[70vh] overflow-y-auto rounded-xl border border-slate-700/95 bg-[#0B1019] p-2.5 shadow-2xl sm:absolute sm:inset-x-auto sm:top-auto sm:right-0 sm:mt-1.5 sm:w-80">
                   <div className="mb-2 px-1 text-[11px] font-bold tracking-wider text-amber-300/90 uppercase">
                     Verified Patch {VAULT.meta.patch} Builds (30/30)
                   </div>
@@ -351,7 +351,7 @@ export function App() {
         </div>
 
         {/* Scrollable Lower Vault Slot: Selected Build Summary & 4-Quadrant Keyword Directory */}
-        <div className="flex-1 space-y-3 overflow-y-auto p-3.5">
+        <div className="min-w-0 flex-1 space-y-3 overflow-x-hidden overflow-y-auto p-3 sm:p-3.5">
           {(activeTab === 'all' || activeTab === 'build') && (
             <BuildSummaryPanel
               pickedIds={build.pickedIds}
