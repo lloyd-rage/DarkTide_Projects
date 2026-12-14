@@ -110,8 +110,11 @@ function buildVisualTokens(kw: KeywordDefinition): KeywordVisualTokens {
   const listText =
     relativeLuminance(hex) < 0.18 ? mix(hex, '#ffffff', 0.48) : mix(hex, '#ffffff', 0.2)
 
+  const [r, g, b] = parseHex(hex)
+
   const pillVars = {
     '--kw-hex': hex,
+    '--kw-rgb': `${r}, ${g}, ${b}`,
     '--kw-light': light,
     '--kw-mid': mid,
     '--kw-dark': dark,
@@ -144,10 +147,10 @@ export const QUADRANT_ORDER: QuadrantId[] = [
 ]
 
 export const FINISH_BADGE_LABELS: Record<MaterialFinish, string> = {
-  metallic: 'Metallic · Left Arc',
-  pastel_gloss: 'Pastel Gloss · Left Arc',
-  neon_glow: 'Neon Glow · Right Arc',
-  candy_sparkle: 'Sparkly Candy Paint · Right Arc',
+  metallic: 'CRT Rails · Left Arc',
+  pastel_gloss: 'Plasma Caps · Left Arc',
+  neon_glow: 'Auspex Reticle · Right Arc',
+  candy_sparkle: 'Radar Lock · Right Arc',
 }
 
 export const KEYWORD_BY_ID: Record<string, KeywordDefinition> = Object.fromEntries(

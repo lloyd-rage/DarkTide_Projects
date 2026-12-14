@@ -44,7 +44,6 @@ export function KeywordPill({
   const interactive = Boolean(onClick || onHoverChange || removable)
   const finishClass = `sv-finish-${tokens.finish}`
   const sizeClass = `sv-pill-${size}`
-  const isPastel = tokens.finish === 'pastel_gloss'
 
   return (
     <button
@@ -72,39 +71,27 @@ export function KeywordPill({
         .filter(Boolean)
         .join(' ')}
     >
-      {/* Quadrant indicator pip: Left-arc trigger vs Right-arc effect */}
+      {/* Quadrant indicator pip */}
       <span
         aria-hidden="true"
         className="inline-block h-1.5 w-1.5 shrink-0 rounded-full"
         style={{
-          backgroundColor: isPastel ? '#0f172a' : tokens.light,
+          backgroundColor: tokens.light,
           boxShadow:
-            tokens.finish === 'neon_glow' ? `0 0 6px ${tokens.hex}` : undefined,
+            kw.side === 'trigger' ? `0 0 6px ${tokens.hex}` : undefined,
         }}
       />
 
       <span className="truncate">{kw.label}</span>
 
       {statText && (
-        <span
-          className={[
-            'rounded px-1.5 py-0.2 text-[0.7rem] font-bold tracking-tight',
-            isPastel
-              ? 'bg-slate-950/15 text-slate-950'
-              : 'bg-black/35 text-white/95',
-          ].join(' ')}
-        >
+        <span className="rounded bg-black/45 px-1.5 py-0.2 text-[0.7rem] font-bold tracking-tight text-white/95">
           {statText}
         </span>
       )}
 
       {countText && (
-        <span
-          className={[
-            'font-mono text-[0.68rem] font-bold opacity-90',
-            isPastel ? 'text-slate-900/80' : 'text-white/85',
-          ].join(' ')}
-        >
+        <span className="font-mono text-[0.68rem] font-bold text-white/85 opacity-90">
           {countText}
         </span>
       )}
@@ -112,12 +99,7 @@ export function KeywordPill({
       {removable && (
         <span
           aria-hidden="true"
-          className={[
-            'ml-0.5 inline-flex h-3.5 w-3.5 items-center justify-center rounded-full text-[0.72rem] leading-none',
-            isPastel
-              ? 'bg-slate-900/15 text-slate-900 hover:bg-slate-900/25'
-              : 'bg-black/35 text-white/90 hover:bg-black/55',
-          ].join(' ')}
+          className="ml-0.5 inline-flex h-3.5 w-3.5 items-center justify-center rounded-full bg-black/40 text-[0.72rem] leading-none text-white/90 hover:bg-black/60"
         >
           ×
         </span>
