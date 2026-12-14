@@ -1,0 +1,3570 @@
+{
+ "tree_meta": {
+  "archetype_name": "ogryn",
+  "name": "ogryn_tree",
+  "node_points": 30,
+  "version": 25,
+  "background_height": 2800,
+  "bounds": {
+   "minX": 545.0,
+   "maxX": 1685.0,
+   "minY": 285.0,
+   "maxY": 2405.0
+  },
+  "edge_count": 117
+ },
+ "base_stats_raw": {
+  "health": 300,
+  "critChance": 0.025,
+  "toughnessTemplate": "ArchetypeToughnessTemplates.ogryn",
+  "staminaTemplate": "ArchetypeStaminaTemplates.ogryn",
+  "numCompanions": 0
+ },
+ "abilities": {
+  "ogryn_charge": {
+   "ability_group": "\"ogryn_charge\"",
+   "max_charges": 1,
+   "resource_cost_per_charge": 25
+  },
+  "ogryn_charge_cooldown_reduction": {
+   "ability_group": "\"ogryn_charge\"",
+   "max_charges": 1,
+   "resource_cost_per_charge": 30
+  },
+  "ogryn_charge_damage": {
+   "ability_group": "\"ogryn_charge\"",
+   "max_charges": 1,
+   "resource_cost_per_charge": 30
+  },
+  "ogryn_charge_increased_distance": {
+   "ability_group": "\"ogryn_charge\"",
+   "max_charges": 1,
+   "resource_cost_per_charge": 25
+  },
+  "ogryn_charge_bleed": {
+   "ability_group": "\"ogryn_charge\"",
+   "max_charges": 1,
+   "resource_cost_per_charge": 30
+  },
+  "ogryn_ranged_stance": {
+   "ability_group": "\"ogryn_gunlugger_stance\"",
+   "max_charges": 1,
+   "resource_cost_per_charge": 60
+  },
+  "ogryn_taunt_shout": {
+   "ability_group": "\"ogryn_taunt_shout\"",
+   "max_charges": 1,
+   "resource_cost_per_charge": 50
+  },
+  "ogryn_grenade_frag": {
+   "max_charges": 1,
+   "stat_buff": "\"extra_max_amount_of_grenades\""
+  },
+  "ogryn_grenade_box": {
+   "max_charges": 3,
+   "stat_buff": "\"extra_max_amount_of_grenades\""
+  },
+  "ogryn_grenade_box_cluster": {
+   "max_charges": 3,
+   "stat_buff": "\"extra_max_amount_of_grenades\""
+  },
+  "ogryn_grenade_friend_rock": {
+   "max_charges": 4,
+   "resource_cost_per_charge": 45,
+   "stat_buff": "\"extra_max_amount_of_grenades\""
+  }
+ },
+ "coverage": {
+  "archetype": "ogryn",
+  "nodes": 87,
+  "edges": 117,
+  "root_id_0_verified": true,
+  "localized_names": "85/87",
+  "localized_descs": "85/87",
+  "buff_templates_matched": "77/86",
+  "auto_tagged_stat_nodes": 1
+ },
+ "nodes": [
+  {
+   "id": 0,
+   "talent": null,
+   "type": "start",
+   "x": 1035.0,
+   "y": 285.0,
+   "cost": 0,
+   "max_points": 1,
+   "icon": "content/ui/materials/frames/talents/starting_points/starting_point_ogryn",
+   "parents": [],
+   "children": [
+    5,
+    11,
+    39,
+    71
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 0,
+    "all_parents_chosen": false
+   },
+   "en_name": "Node 0",
+   "name_source": "fallback",
+   "en_desc": "",
+   "display_name_key": null,
+   "description_key": null,
+   "format_values": {},
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 1,
+   "talent": "ogryn_multi_heavy_toughness",
+   "type": "default",
+   "x": 965.0,
+   "y": 575.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_multi_heavy_toughness",
+   "parents": [
+    5,
+    11
+   ],
+   "children": [
+    6
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "The Best Defence",
+   "name_source": "loc",
+   "en_desc": "• 5% Toughness replenished after hitting multiple Enemies with a single Melee Attack.\n\n• 15% Toughness if it is a Heavy Attack.\n\n• The Melee Special actions of Grenadier Gauntlet (Melee part), Rumbler, Twin-Linked Stubbers, and Kickback are considered Heavy attacks.\n• The Melee Special action of Ripper Guns is a Light attack.",
+   "display_name_key": "loc_talent_ogryn_toughness_on_multiple",
+   "description_key": "loc_talent_ogryn_toughness_on_multiple_new_desc",
+   "format_values": {
+    "toughness": "5%",
+    "heavy_toughness": "15%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_multiple_enemy_heavy_hits_restore_toughness"
+   ],
+   "lua_snippet": "templates.ogryn_multiple_enemy_heavy_hits_restore_toughness = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_sweep_finish] = talent_settings_2.toughness_3.on_sweep_finish_proc_chance,\n\t},\n\tproc_func = function (params, template_data, template_context)\n\t\tif params.num_hit_units <= 1 then\n\t\t\treturn\n\t\tend\n\n\t\tlocal heavy = params.is_heavy or params.melee_attack_strength == \"heavy\"\n\t\tlocal toughness = heavy and talent_settings_2.toughness_3.heavy_toughness or talent_settings_2.toughness_3.toughness\n\n\t\tToughness.replenish_percentage(template_context.unit, toughness, false, \"talent_toughness_3\")\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 2,
+   "talent": "ogryn_single_heavy_toughness",
+   "type": "default",
+   "x": 815.0,
+   "y": 575.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_single_heavy_toughness",
+   "parents": [
+    11
+   ],
+   "children": [
+    6
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Smash 'Em!",
+   "name_source": "loc",
+   "en_desc": "• 5% Toughness replenished after hitting a single Enemy with a Melee Attack.\n\n• 15% Toughness if it is a Heavy Attack.\n\n• The Melee Special actions of Grenadier Gauntlet (Melee part), Rumbler, Twin-Linked Stubbers, and Kickback are considered Heavy attacks.\n• The Melee Special action of Ripper Guns is a Light attack.",
+   "display_name_key": "loc_talent_ogryn_toughness_on_single_heavy",
+   "description_key": "loc_talent_ogryn_toughness_on_single_heavy_new_desc",
+   "format_values": {
+    "toughness": "5%",
+    "heavy_toughness": "15%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_heavy_hits_toughness"
+   ],
+   "lua_snippet": "templates.ogryn_heavy_hits_toughness = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_sweep_finish] = talent_settings_2.toughness_2.on_sweep_finish_proc_chance,\n\t},\n\tproc_func = function (params, template_data, template_context)\n\t\tif params.num_hit_units ~= 1 then\n\t\t\treturn\n\t\tend\n\n\t\tlocal heavy = params.is_heavy or params.melee_attack_strength == \"heavy\"\n\t\tlocal amount = heavy and talent_settings_2.toughness_2.toughness or talent_settings_2.toughness_2.reduced_toughness\n\n\t\tToughness.replenish_percentage(template_context.unit, amount, false, \"talent_toughness_2\")\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 3,
+   "talent": "ogryn_increased_coherency_toughness",
+   "type": "default",
+   "x": 1295.0,
+   "y": 575.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_increased_coherency_toughness",
+   "parents": [
+    39
+   ],
+   "children": [
+    6
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Lynchpin",
+   "name_source": "loc",
+   "en_desc": "• +100% Coherency Toughness Regeneration.",
+   "display_name_key": "loc_talent_ogryn_coherency_toughness_increase",
+   "description_key": "loc_talent_ogryn_coherency_toughness_increase_desc",
+   "format_values": {
+    "toughness_multiplier": "+100%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_increased_coherency_regen"
+   ],
+   "lua_snippet": "templates.ogryn_increased_coherency_regen = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.toughness_regen_rate_modifier] = talent_settings_2.toughness_1.toughness_bonus,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 4,
+   "talent": "ogryn_reload_speed_on_empty",
+   "type": "default",
+   "x": 1145.0,
+   "y": 575.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_reload_speed_on_empty",
+   "parents": [
+    39,
+    71
+   ],
+   "children": [
+    6
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Keep Shooting",
+   "name_source": "loc",
+   "en_desc": "• +20% Reload Speed when reloading an Empty Clip.",
+   "display_name_key": "loc_talent_ogryn_reload_speed_on_empty_name",
+   "description_key": "loc_talent_ogryn_reload_speed_on_empty_desc",
+   "format_values": {
+    "reload_speed": "+20%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_reload_speed_on_empty"
+   ],
+   "lua_snippet": "templates.ogryn_reload_speed_on_empty = {\n\tclass_name = \"buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/ogryn/ogryn_reload_speed_on_empty\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 4,\n\tpredicted = false,\n\tconditional_stat_buffs = {\n\t\t[stat_buffs.reload_speed] = talent_settings_shared.ogryn_reload_speed_on_empty.reload_speed,\n\t},\n\tconditional_stat_buffs_func = function (template_data, template_context)\n\t\treturn template_data.is_active\n\tend,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\t\tlocal inventory_component = unit_data_extension:read_component(\"inventory\")\n\n\t\ttemplate_data.inventory_component = inventory_component\n\tend,\n\tupdate_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal inventory_component = template_data.inventory_component\n\t\tlocal wielded_slot = inventory_component.wielded_slot\n\t\tlocal ammo_percentage = Ammo.current_slot_clip_percentage(unit, wielded_slot)\n\t\tlocal is_reloading = ConditionalFunctions.is_reloading(template_data, template_context)\n\t\tlocal active = ammo_percentage == 0\n\n\t\tif not is_reloading then\n\t\t\ttemplate_data.is_active = active\n\t\tend\n\tend,\n\tcheck_active_func = ConditionalFunctions.is_reloading,\n\trelated_talents = {\n\t\t\"ogryn_reload_speed_on_empty\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 5,
+   "talent": "ogryn_more_hits_more_damage",
+   "type": "default",
+   "x": 995.0,
+   "y": 455.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_more_hits_more_damage",
+   "parents": [
+    0
+   ],
+   "children": [
+    1
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Furious",
+   "name_source": "loc",
+   "en_desc": "Hitting enemies with a Melee attack grants Stacks, up to 10.\n\nOn next Melee attack you gain, per Stack:\n• +3% Damage, up to +30%.\n\n• Melee special actions of Ripper Guns, Grenadier Gauntlet (Melee part), Rumbler, Twin-Linked Stubbers, and Kickback can also proc this Talent.",
+   "display_name_key": "loc_talent_ogryn_damage_per_enemy_hit_previous",
+   "description_key": "loc_talent_ogryn_damage_per_enemy_hit_previous_new_desc",
+   "format_values": {
+    "damage": "+3%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_hitting_multiple_with_melee_grants_melee_damage_bonus"
+   ],
+   "lua_snippet": "templates.ogryn_hitting_multiple_with_melee_grants_melee_damage_bonus = {\n\tclass_name = \"proc_buff\",\n\tforce_predicted_proc = true,\n\thud_always_show_stacks = true,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/ogryn/ogryn_more_hits_more_damage\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_sweep_finish] = talent_settings_2.offensive_2_3.on_sweep_finish_proc_chance,\n\t},\n\tlerped_stat_buffs = {\n\t\t[stat_buffs.melee_damage] = {\n\t\t\tmin = 0,\n\t\t\tmax = talent_settings_2.offensive_2_3.melee_damage * talent_settings_2.offensive_2_3.max_targets,\n\t\t},\n\t},\n\tspecific_proc_func = {\n\t\ton_sweep_finish = function (params, template_data, template_context)\n\t\t\tlocal hits = params.num_hit_units\n\n\t\t\ttemplate_data.hits = hits\n\t\tend,\n\t},\n\tlerp_t_func = function (t, start_time, duration, template_data, template_context)\n\t\tlocal hits = template_data.hits or 0\n\t\tlocal max_hits = talent_settings_2.offensive_2_3.max_targets\n\n\t\treturn math.clamp(hits / max_hits, 0, 1)\n\tend,\n\tvisual_stack_count = function (template_data, template_context)\n\t\tlocal hits = template_data.hits or 0\n\t\tlocal number_of_stacks = math.clamp(hits, 0, talent_settings_2.offensive_2_3.max_targets)\n\n\t\treturn number_of_stacks\n\tend,\n\tcheck_active_func = function (template_data, template_context)\n\t\tlocal hits = template_data.hits or 0\n\t\tlocal show = hits > 0\n\n\t\treturn show\n\tend,\n\trelated_talents = {\n\t\t\"ogryn_more_hits_more_damage\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 6,
+   "talent": "ogryn_ogryn_killer",
+   "type": "default",
+   "x": 1055.0,
+   "y": 695.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_ogryn_killer",
+   "parents": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "children": [
+    12,
+    13,
+    54
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Heavyweight",
+   "name_source": "loc",
+   "en_desc": "• +30% Damage against Bulwarks, Crushers, Pack Master, Plague Ogryns and Reapers.\n\n• +30% Damage Reduction against the same.",
+   "display_name_key": "loc_talent_ogryn_ogryn_fighter",
+   "description_key": "loc_talent_ogryn_ogryn_fighter_desc",
+   "format_values": {
+    "damage": "+30%",
+    "damage_reduction": "+30%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_better_ogryn_fighting"
+   ],
+   "lua_snippet": "templates.ogryn_better_ogryn_fighting = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.damage_vs_ogryn] = talent_settings_2.offensive_1.damage_vs_ogryn,\n\t\t[stat_buffs.damage_vs_chaos_plague_ogryn] = talent_settings_2.offensive_1.damage_vs_ogryn,\n\t\t[stat_buffs.damage_taken_by_chaos_plague_ogryn_multiplier] = talent_settings_2.offensive_1.ogryn_damage_taken_multiplier,\n\t\t[stat_buffs.ogryn_damage_taken_multiplier] = talent_settings_2.offensive_1.ogryn_damage_taken_multiplier,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 7,
+   "talent": "ogryn_melee_damage_coherency_improved",
+   "type": "aura",
+   "x": 680.0,
+   "y": 1700.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_aura_intimidating_presence",
+   "parents": [
+    85
+   ],
+   "children": [
+    67
+   ],
+   "exclusiveGroup": "aura",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Bonebreaker's Aura",
+   "name_source": "loc",
+   "en_desc": "• +10% Melee Attack Damage for you and Allies in Coherency.\n• This is an augmented version of \"loc_talent_ogryn_2_base_4\".\n\n• This also buffs the Melee Special actions of Ripper Guns, Grenadier Gauntlet (melee part), Rumbler, Twin-Linked Stubbers, and Kickback.\n\n• Does not stack with the same Aura from another Ogryn.",
+   "display_name_key": "loc_talent_damage_aura",
+   "description_key": "loc_talent_damage_aura_improved_new",
+   "format_values": {
+    "damage": "+10%",
+    "talent_name": "\"loc_talent_ogryn_2_base_4\""
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_melee_damage_coherency_improved"
+   ],
+   "lua_snippet": "templates.ogryn_melee_damage_coherency_improved = {\n\tclass_name = \"buff\",\n\tcoherency_id = \"ogryn_coherency_aura_improved\",\n\tcoherency_priority = 2,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/ogryn/ogryn_aura_bonebreakers_aura\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_aura\",\n\thud_priority = 5,\n\tpredicted = false,\n\tbuff_category = buff_categories.aura,\n\tmax_stacks = talent_settings_2.coherency.max_stacks,\n\tkeywords = {},\n\tstat_buffs = {\n\t\t[stat_buffs.melee_damage] = talent_settings_2.coherency.melee_damage_improved,\n\t},\n\tstart_func = _penance_start_func(\"ogryn_heavy_kills_in_coherency_tracking_buff\"),\n\trelated_talents = {\n\t\t\"ogryn_melee_damage_coherency_improved\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 8,
+   "talent": "ogryn_damage_vs_suppressed_coherency",
+   "type": "aura",
+   "x": 1400.0,
+   "y": 1700.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_aura_bringing_big_guns",
+   "parents": [
+    18
+   ],
+   "children": [
+    41
+   ],
+   "exclusiveGroup": "aura",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Coward Culling",
+   "name_source": "loc",
+   "en_desc": "• +20% Damage against Suppressed Enemies for you and Allies in Coherency.\n\n• +25% Suppression dealt.\n• Breeds that can be Suppressed: Armored Groaner, Groaner, Dreg Gunner, Dreg Stalker, Radio Operator, Reaper, Scab Gunner, Scab Shooter, Scab Stalker.\n\n• Does not stack with the same Aura from another Ogryn.",
+   "display_name_key": "loc_talent_ogryn_damage_vs_suppressed",
+   "description_key": "loc_talent_ogryn_damage_vs_suppressed_new_desc",
+   "format_values": {
+    "suppression": "+25%",
+    "damage": "+20%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_suppression_increase",
+    "ogryn_aura_increased_damage_vs_suppressed"
+   ],
+   "lua_snippet": "templates.ogryn_suppression_increase = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.suppression_dealt] = talent_settings_shared.ogryn_suppression_increase.suppression,\n\t},\n}\n\ntemplates.ogryn_aura_increased_damage_vs_suppressed = {\n\tclass_name = \"buff\",\n\tcoherency_id = \"ogryn_aura_increased_damage_vs_suppressed\",\n\tcoherency_priority = 2,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/ogryn/ogryn_aura_bringing_big_guns\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_aura\",\n\thud_priority = 5,\n\tmax_stacks = 1,\n\tpredicted = false,\n\tbuff_category = buff_categories.aura,\n\tstat_buffs = {\n\t\t[stat_buffs.damage_vs_suppressed] = 0.2,\n\t},\n\tstart_func = _penance_start_func(\"ogryn_suppressed_kills_aura_tracking_buff\"),\n\trelated_talents = {\n\t\t\"ogryn_damage_vs_suppressed_coherency\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 9,
+   "talent": "ogryn_toughness_regen_aura",
+   "type": "aura",
+   "x": 1040.0,
+   "y": 1700.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_aura_stay_close",
+   "parents": [
+    10
+   ],
+   "children": [
+    84
+   ],
+   "exclusiveGroup": "aura",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Stay Close!",
+   "name_source": "loc",
+   "en_desc": "• +20% Toughness Replenishment for you and Allies in Coherency.\n\n• Does not stack with the same Aura from another Ogryn.",
+   "display_name_key": "loc_talent_ogryn_toughness_regen_aura",
+   "description_key": "loc_talent_ogryn_toughness_regen_aura_desc",
+   "format_values": {
+    "toughness_regen_rate_modifier": "+20%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_toughness_regen_aura"
+   ],
+   "lua_snippet": "templates.ogryn_toughness_regen_aura = {\n\tclass_name = \"buff\",\n\tcoherency_id = \"ogryn_toughness_regen_coherency_aura\",\n\tcoherency_priority = 2,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/ogryn/ogryn_aura_stay_close\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_aura\",\n\thud_priority = 5,\n\tmax_stacks = 1,\n\tpredicted = false,\n\tbuff_category = buff_categories.aura,\n\tstat_buffs = {\n\t\t[stat_buffs.toughness_replenish_modifier] = talent_settings_shared.toughness_coherency_aura.toughness_replenish_modifier,\n\t},\n\tstart_func = _penance_start_func(\"ogryn_toughness_restored_aura_tracking_buff\"),\n\trelated_talents = {\n\t\t\"ogryn_toughness_regen_aura\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 10,
+   "talent": "ogryn_melee_stagger",
+   "type": "default",
+   "x": 1055.0,
+   "y": 1595.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_melee_stagger",
+   "parents": [
+    18,
+    56,
+    85
+   ],
+   "children": [
+    9,
+    18,
+    59,
+    62,
+    85
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Slam",
+   "name_source": "loc",
+   "en_desc": "• +25% Impact bonus on Melee Attacks.\n\n• 5% Stamina replenished on Staggering an enemy with a Melee Attack.\n\n• Cooldown: 0.75 second.",
+   "display_name_key": "loc_talent_ogryn_melee_stagger",
+   "description_key": "loc_talent_ogryn_melee_stagger_new_desc",
+   "format_values": {
+    "stamina": "5%",
+    "cooldown": "0.75",
+    "stagger": "+25%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_passive_stagger"
+   ],
+   "lua_snippet": "templates.ogryn_passive_stagger = {\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/ogryn/ogryn_melee_stagger\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 3,\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.melee_impact_modifier] = talent_settings_2.passive_1.impact_modifier,\n\t},\n\trelated_talents = {\n\t\t\"ogryn_melee_stagger\",\n\t},\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t\t[proc_events.on_push_hit] = 1,\n\t},\n\tcooldown_duration = talent_settings_2.passive_1.cooldown,\n\tcheck_proc_func = function (params, template_data, template_context)\n\t\tlocal stagger_result = params.stagger_result\n\n\t\tif stagger_result ~= stagger_results.stagger then\n\t\t\treturn false\n\t\tend\n\n\t\tif not params.attack_type or params.attack_type == attack_types.melee then\n\t\t\treturn true\n\t\tend\n\n\t\treturn false\n\tend,\n\tspecific_proc_func = {\n\t\ton_hit = function (params, template_data, template_context, t)\n\t\t\t_stagger_add_stamina(params, template_data, template_context)\n\t\tend,\n\t\ton_push_hit = function (params, template_data, template_context, t)\n\t\t\t_stagger_add_stamina(params, template_data, template_context)\n\t\tend,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 11,
+   "talent": "ogryn_targets_recieve_damage_taken_increase_debuff",
+   "type": "default",
+   "x": 875.0,
+   "y": 455.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_targets_recieve_damage_taken_increase_debuff",
+   "parents": [
+    0
+   ],
+   "children": [
+    1,
+    2
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Soften Them Up",
+   "name_source": "loc",
+   "en_desc": "Enemies hit by your Melee Attacks gain for 5 seconds:\n• +15% Damage Taken.\n\n• Can also be applied with Melee Special actions of Ripper Guns, Grenadier Gauntlet (Melee part), Rumbler, Twin-Linked Stubbers, and Kickback.",
+   "display_name_key": "loc_talent_ogryn_targets_recieve_damage_increase_debuff",
+   "description_key": "loc_talent_ogryn_targets_recieve_damage_increase_debuff_new_desc",
+   "format_values": {
+    "damage": "+15%",
+    "stacks": "1",
+    "duration": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_targets_recieve_damage_taken_increase_debuff",
+    "ogryn_recieve_damage_taken_increase_debuff"
+   ],
+   "lua_snippet": "templates.ogryn_targets_recieve_damage_taken_increase_debuff = {\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/ogryn/ogryn_targets_recieve_damage_taken_increase_debuff\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 3,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.all(CheckProcFunctions.on_melee_hit, CheckProcFunctions.on_damaging_hit, CheckProcFunctions.on_non_kill),\n\tproc_func = function (params, template_data, template_context, t)\n\t\tif CheckProcFunctions.on_kill(params) then\n\t\t\treturn\n\t\tend\n\n\t\tlocal victim_unit = params.attacked_unit\n\t\tlocal buff_extension = ScriptUnit.has_extension(victim_unit, \"buff_system\")\n\n\t\tif HEALTH_ALIVE[victim_unit] and buff_extension then\n\t\t\tlocal num_stacks = 1\n\n\t\t\tbuff_extension:add_internally_controlled_buff_with_stacks(\"ogryn_recieve_damage_taken_increase_debuff\", num_stacks, t, \"owner_unit\", template_context.unit)\n\t\tend\n\tend,\n\trelated_talents = {\n\t\t\"ogryn_targets_recieve_damage_taken_increase_debuff\",\n\t},\n}\n\ntemplates.ogryn_recieve_damage_taken_increase_debuff = {\n\tclass_name = \"buff\",\n\tduration = 5,\n\tmax_stacks = 1,\n\tpredicted = false,\n\trefresh_duration_on_stack = true,\n\tstat_buffs = {\n\t\t[stat_buffs.damage_taken_modifier] = 0.15,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 12,
+   "talent": "ogryn_box_explodes",
+   "type": "tactical",
+   "x": 1340.0,
+   "y": 800.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_box_explodes",
+   "parents": [
+    6
+   ],
+   "children": [
+    33,
+    81
+   ],
+   "exclusiveGroup": "blitz",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Bombs Away!",
+   "name_source": "loc",
+   "en_desc": "Throw a box of Grenades with great strength and enthusiasm to deal High Damage to a Single Enemy.\nHitting an Enemy causes the box to break open, releasing ogryn_grenade_box_cluster.damage.impact.cluster.number grenades around the target.\n• This is an augmented version of \"loc_ability_ogryn_grenade_box\".\n\n• Impact base Damage: 1850.\n• Instakill: Gunners, Shotgunners, Dreg Rager, Scab Mauler, Mutants, Pox Hounds, Poxburster, Corruptor.\n\n• High Stagger against all enemies, including Monstrosities and Captains/Twins (only without Void shield).\n\n• Replenishes all boxes per Grenade pickup.",
+   "display_name_key": "loc_talent_bonebreaker_grenade_super_armor_explosion",
+   "description_key": "loc_talent_bonebreaker_grenade_super_armor_explosion_desc",
+   "format_values": {
+    "talent_name": "\"loc_ability_ogryn_grenade_box\"",
+    "num_grenades": "ogryn_grenade_box_cluster.damage.impact.cluster.number"
+   },
+   "special_rule": null,
+   "player_ability": "ogryn_grenade_box_cluster",
+   "ability_info": {
+    "max_charges": 3,
+    "stat_buff": "\"extra_max_amount_of_grenades\""
+   },
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 13,
+   "talent": "ogryn_grenade_frag",
+   "type": "tactical",
+   "x": 1040.0,
+   "y": 800.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_blitz_big_nade",
+   "parents": [
+    6
+   ],
+   "children": [
+    33
+   ],
+   "exclusiveGroup": "blitz",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Frag Bomb",
+   "name_source": "loc",
+   "en_desc": "Throw an Ogryn-sized (the only proper kind!) Frag Grenade.\n• Fuse time: 2 seconds.\n• Explosion radius: ogryn_grenade_frag_explosion_template.radius meters.\n\n• Base Damage: [1500-1250].\n\n• High Stagger against all enemies including Monstrosities, Captains/Twins (only without Void shield).\n\n• Instakill all enemies with an explosion except: Maulers, Crushers, Bulwarks, Pack Masters, Captains/Twins and Monstrosities.",
+   "display_name_key": "loc_ability_ogryn_grenade_demolition",
+   "description_key": "loc_ability_ogryn_grenade_demolition_instakill_desc",
+   "format_values": {
+    "talent_name": "\"loc_ability_ogryn_grenade_demolition\"",
+    "radius": "ogryn_grenade_frag_explosion_template.radius",
+    "max_charges": "ogryn_grenade_frag_ability.max_charges"
+   },
+   "special_rule": null,
+   "player_ability": "ogryn_grenade_frag",
+   "ability_info": {
+    "max_charges": 1,
+    "stat_buff": "\"extra_max_amount_of_grenades\""
+   },
+   "buff_templates": [
+    "ogryn_frag_grenade_thrown"
+   ],
+   "lua_snippet": "templates.ogryn_frag_grenade_thrown = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_grenade_thrown] = 1,\n\t},\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\t\tlocal buff_extension = ScriptUnit.extension(unit, \"buff_system\")\n\t\tlocal buff_name = \"ogryn_kills_during_frag_grenade\"\n\n\t\tbuff_extension:add_internally_controlled_buff(buff_name, t, \"owner_unit\", template_context.unit)\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 14,
+   "talent": "ogryn_toughness_on_low_health",
+   "type": "default",
+   "x": 815.0,
+   "y": 1925.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_toughness_on_low_health",
+   "parents": [
+    67
+   ],
+   "children": [
+    40
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Too Stubborn to Die",
+   "name_source": "loc",
+   "en_desc": "While below 50% Health:\n• +100% Toughness Replenishment.",
+   "display_name_key": "loc_talent_ogryn_toughness_gain_increase_on_low_health",
+   "description_key": "loc_talent_ogryn_toughness_gain_increase_on_low_health_desc",
+   "format_values": {
+    "toughness_multiplier": "+100%",
+    "health": "50%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_increased_toughness_at_low_health"
+   ],
+   "lua_snippet": "templates.ogryn_increased_toughness_at_low_health = {\n\tclass_name = \"buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/ogryn/ogryn_toughness_on_low_health\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 3,\n\tpredicted = false,\n\tconditional_stat_buffs = {\n\t\t[stat_buffs.toughness_replenish_modifier] = talent_settings_2.defensive_3.toughness_replenish_modifier,\n\t},\n\tconditional_stat_buffs_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal health_extension = ScriptUnit.has_extension(unit, \"health_system\")\n\n\t\tif health_extension then\n\t\t\tlocal current_health_percent = health_extension:current_health_percent()\n\n\t\t\treturn current_health_percent < increased_toughness_health_threshold\n\t\tend\n\tend,\n\trelated_talents = {\n\t\t\"ogryn_toughness_on_low_health\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 15,
+   "talent": "ogryn_heavy_bleeds",
+   "type": "default",
+   "x": 815.0,
+   "y": 1715.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_heavy_bleeds",
+   "parents": [
+    85
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Batter",
+   "name_source": "loc",
+   "en_desc": "On Light Melee Hit:\n• +1 Stacks of Bleed.\n\nOn Heavy Melee Hit:\n• +4 Stacks of Bleed.\n\n• Up to 16 Max Bleed Stacks on a target.",
+   "display_name_key": "loc_talent_ogryn_bleed_on_multiple_hit",
+   "description_key": "loc_talent_ogryn_heavy_bleeds_new_desc",
+   "format_values": {
+    "stacks": "+1",
+    "heavy_stacks": "+4"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_heavy_attacks_bleed"
+   ],
+   "lua_snippet": "templates.ogryn_heavy_attacks_bleed = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.all(CheckProcFunctions.on_damaging_hit, CheckProcFunctions.on_melee_hit, CheckProcFunctions.on_non_kill),\n\tproc_func = function (params, template_data, template_context, t)\n\t\tif CheckProcFunctions.on_kill(params) then\n\t\t\treturn\n\t\tend\n\n\t\tlocal victim_unit = params.attacked_unit\n\t\tlocal buff_extension = ScriptUnit.has_extension(victim_unit, \"buff_system\")\n\n\t\tif HEALTH_ALIVE[victim_unit] and buff_extension then\n\t\t\tlocal is_heavy_hit = CheckProcFunctions.on_heavy_hit(params)\n\t\t\tlocal num_stacks = is_heavy_hit and talent_settings_2.offensive_3.stacks or talent_settings_2.offensive_3.light_stacks\n\n\t\t\tbuff_extension:add_internally_controlled_buff_with_stacks(\"bleed\", num_stacks, t, \"owner_unit\", template_context.unit)\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 16,
+   "talent": "ogryn_staggering_increases_damage",
+   "type": "default",
+   "x": 935.0,
+   "y": 2165.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_staggering_increases_damage",
+   "parents": [
+    52
+   ],
+   "children": [
+    23
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Hard Knocks",
+   "name_source": "loc",
+   "en_desc": "Enemies Staggered by your Melee Attacks receive for 5 seconds:\n• +15% Melee Damage.",
+   "display_name_key": "loc_talent_ogryn_big_bully_heavy_hits",
+   "description_key": "loc_talent_ogryn_big_bully_heavy_hits_new_desc",
+   "format_values": {
+    "damage": "+15%",
+    "duration": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_staggering_increases_damage_taken"
+   ],
+   "lua_snippet": "templates.ogryn_staggering_increases_damage_taken = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t\t[proc_events.on_push_hit] = 1,\n\t},\n\tspecific_proc_func = {\n\t\ton_hit = function (params, template_data, template_context, t)\n\t\t\tif CheckProcFunctions.on_kill(params) then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tif not CheckProcFunctions.on_melee_stagger_hit(params) then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tlocal victim_unit = params.attacked_unit\n\t\t\tlocal buff_extension = ScriptUnit.has_extension(victim_unit, \"buff_system\")\n\n\t\t\tif HEALTH_ALIVE[victim_unit] and buff_extension then\n\t\t\t\tlocal num_stacks = 1\n\n\t\t\t\tbuff_extension:add_internally_controlled_buff_with_stacks(\"ogryn_staggering_damage_taken_increase\", num_stacks, t, \"owner_unit\", template_context.unit)\n\t\t\tend\n\t\tend,\n\t\ton_push_hit = function (params, template_data, template_context, t)\n\t\t\tlocal victim_unit = params.pushed_unit\n\n\t\t\tif not MinionState.is_minion(victim_unit) or not MinionState.is_staggered(victim_unit) then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tlocal buff_extension = ScriptUnit.has_extension(victim_unit, \"buff_system\")\n\n\t\t\tif HEALTH_ALIVE[victim_unit] and buff_extension then\n\t\t\t\tlocal num_stacks = 1\n\n\t\t\t\tbuff_extension:add_internally_controlled_buff_with_stacks(\"ogryn_staggering_damage_taken_increase\", num_stacks, t, \"owner_unit\", template_context.unit)\n\t\t\tend\n\t\tend,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 17,
+   "talent": "ogryn_movement_speed_after_ranged_kills",
+   "type": "default",
+   "x": 1295.0,
+   "y": 2045.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_movement_speed_after_ranged_kills",
+   "parents": [
+    19,
+    20
+   ],
+   "children": [
+    21,
+    83
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Unstoppable Momentum",
+   "name_source": "loc",
+   "en_desc": "On Ranged Kill you gain for 3 seconds:\n• +20% Movement Speed.",
+   "display_name_key": "loc_talent_ogryn_ranged_kill_grant_movement_speed",
+   "description_key": "loc_talent_ogryn_ranged_kill_grant_movement_speed_desc",
+   "format_values": {
+    "movement_speed": "+20%",
+    "duration": "3"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_movement_speed_on_ranged_kill"
+   ],
+   "lua_snippet": "templates.ogryn_movement_speed_on_ranged_kill = {\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/ogryn/ogryn_movement_speed_after_ranged_kills\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 4,\n\tpredicted = true,\n\tactive_duration = talent_settings_1.defensive_2.duration,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tproc_stat_buffs = {\n\t\t[stat_buffs.movement_speed] = talent_settings_1.defensive_2.move_speed_on_ranged_kill,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_ranged_kill,\n\trelated_talents = {\n\t\t\"ogryn_movement_speed_after_ranged_kills\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 18,
+   "talent": "ogryn_increased_ammo_reserve",
+   "type": "default",
+   "x": 1415.0,
+   "y": 1595.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_increased_ammo_reserve",
+   "parents": [
+    10,
+    45
+   ],
+   "children": [
+    8,
+    10,
+    63,
+    69
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Ammo Stash",
+   "name_source": "loc",
+   "en_desc": "• +25% to your Maximum Ammo reserve. Rounds down.",
+   "display_name_key": "loc_talent_ogryn_increased_ammo",
+   "description_key": "loc_talent_ogryn_increased_ammo_desc",
+   "format_values": {
+    "max_ammo": "+25%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_increased_ammo_reserve_passive"
+   ],
+   "lua_snippet": "templates.ogryn_increased_ammo_reserve_passive = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.ammo_reserve_capacity] = talent_settings_1.passive_3.increased_max_ammo,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 19,
+   "talent": "ogryn_multi_hits_grant_reload_speed",
+   "type": "default",
+   "x": 1295.0,
+   "y": 1925.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_multi_hits_grant_reload_speed",
+   "parents": [
+    41
+   ],
+   "children": [
+    17
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Pacemaker",
+   "name_source": "loc",
+   "en_desc": "Hitting 3 or more Enemies with a single Attack grants:\n• +15% Reload Speed on your next Reload.\n\n• Can proc on Melee and Ranged attacks, Pushes, explosions, and Staggering Abilities.",
+   "display_name_key": "loc_talent_ogryn_reload_speed_on_multiple_hits",
+   "description_key": "loc_talent_ogryn_reload_speed_on_multiple_hits_new_desc",
+   "format_values": {
+    "multi_hit": "3",
+    "reload_speed": "+15%",
+    "duration": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_increased_reload_speed_on_multiple_hits"
+   ],
+   "lua_snippet": "templates.ogryn_increased_reload_speed_on_multiple_hits = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\ttemplate_data.hit_units = {}\n\t\ttemplate_data.num_hit_units = 0\n\t\ttemplate_data.num_hits_required = talent_settings_1.offensive_3.num_multi_hit\n\t\ttemplate_data.multi_hit_window = talent_settings_1.offensive_3.multi_hit_window\n\tend,\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\t\tlocal hit_units = template_data.hit_units\n\t\tlocal unit = params.attacked_unit\n\t\tlocal num_hit_units = template_data.num_hit_units\n\n\t\tif not hit_units[unit] then\n\t\t\tnum_hit_units = num_hit_units + 1\n\t\t\ttemplate_data.num_hit_units = num_hit_units\n\t\tend\n\n\t\thit_units[unit] = t + template_data.multi_hit_window\n\n\t\tif num_hit_units > 0 then\n\t\t\tfor hit_unit, unit_t in pairs(hit_units) do\n\t\t\t\tif unit_t < t then\n\t\t\t\t\ttemplate_data.num_hit_units = template_data.num_hit_units - 1\n\t\t\t\t\thit_units[hit_unit] = nil\n\t\t\t\tend\n\t\t\tend\n\t\tend\n\n\t\tlocal add_buff = template_data.num_hit_units >= template_data.num_hits_required\n\n\t\tif add_buff then\n\t\t\tlocal player_unit = template_context.unit\n\t\t\tlocal buff_extension = ScriptUnit.extension(player_unit, \"buff_system\")\n\t\t\tlocal reload_buff = \"ogryn_increased_reload_speed_on_multiple_hits_effect\"\n\n\t\t\tbuff_extension:add_internally_controlled_buff(reload_buff, t)\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 20,
+   "talent": "ogryn_free_reload_after_ability",
+   "type": "default",
+   "x": 1415.0,
+   "y": 1955.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_found_some_more",
+   "parents": [
+    41
+   ],
+   "children": [
+    17,
+    21,
+    38
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "After using your Combat Ability, your next Reload is free",
+   "name_source": "dev_name",
+   "en_desc": "",
+   "display_name_key": "loc_talent_ogryn_free_reload_after_ability",
+   "description_key": "loc_talent_cryptic_passive_ammo_replenishment_desc",
+   "format_values": {
+    "interval": "15",
+    "percent": "1%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_passive_ammo_replenishment"
+   ],
+   "lua_snippet": "templates.ogryn_passive_ammo_replenishment = {\n\tclass_name = \"interval_buff\",\n\tpredicted = false,\n\tinterval = talent_settings_shared.ogryn_passive_ammo_replenishment.interval,\n\tpercent_ammo_replenish_per_tick = talent_settings_shared.ogryn_passive_ammo_replenishment.percent_ammo_replenish_per_tick,\n\tinterval_func = function (template_data, template_context, template, time_since_start, t, dt)\n\t\tif not template_context.is_server then\n\t\t\treturn\n\t\tend\n\n\t\tlocal unit = template_context.unit\n\n\t\tAmmo.add_to_all_slots(unit, template.percent_ammo_replenish_per_tick)\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 21,
+   "talent": "ogryn_leadbelcher_no_ammo_chance",
+   "type": "keystone",
+   "x": 1400.0,
+   "y": 2120.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_keystone_leadbelcher",
+   "parents": [
+    17,
+    20,
+    38
+   ],
+   "children": [
+    30,
+    31,
+    74
+   ],
+   "exclusiveGroup": "keystone",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Burst Limiter Override",
+   "name_source": "loc",
+   "en_desc": "• 15% chance of triggering Lucky Bullet and not consuming Ammo on Ranged Attacks.\n\nIn addition, gain:\n• +2% Ranged Damage on Ranged Kills.\n• Maximum 10 Stacks.\n• Lasts 10 seconds.\n\n• Can generate multiple Stacks when Cleaving or on explosions.",
+   "display_name_key": "loc_talent_ogryn_chance_to_not_consume_ammo",
+   "description_key": "loc_talent_ogryn_blo_new_alt_desc",
+   "format_values": {
+    "proc_chance": "15%",
+    "ranged_damage": "+2%",
+    "fire_rate": "+1.5%",
+    "stacks": "10",
+    "duration": "10"
+   },
+   "special_rule": "ogryn_no_ammo_consumption_passive",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_leadbelcher_aura_tracking_buff",
+    "ogryn_blo_new_passive"
+   ],
+   "lua_snippet": "templates.ogryn_leadbelcher_aura_tracking_buff = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_ammo_consumed] = 1,\n\t},\n\tproc_func = function (params, template_data, template_context)\n\t\tif params.is_leadbelcher_shot then\n\t\t\tManagers.stats:record_private(\"hook_ogryn_leadbelcher_free_shot\", template_context.player)\n\t\tend\n\tend,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\n\t\ttemplate_data.talent_extension = ScriptUnit.extension(unit, \"talent_system\")\n\t\ttemplate_data.buff_extension = ScriptUnit.has_extension(unit, \"buff_system\")\n\tend,\n}\n\ntemplates.ogryn_blo_new_passive = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_ranged_kill,\n\tproc_func = function (params, template_data, template_context, t)\n\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"ogryn_blo_stacking_buff\", t)\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 22,
+   "talent": "ogryn_knocked_allies_grant_damage_reduction",
+   "type": "default",
+   "x": 1175.0,
+   "y": 2165.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_knocked_allies_grant_damage_reduction",
+   "parents": [
+    35
+   ],
+   "children": [
+    23
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Won't Give In",
+   "name_source": "loc",
+   "en_desc": "• +20% Damage Reduction for each Knocked Down or Incapacitated Ally within 20 meters.",
+   "display_name_key": "loc_talent_ogryn_tanky_with_downed_allies",
+   "description_key": "loc_talent_ogryn_tanky_with_downed_allies_desc",
+   "format_values": {
+    "damage_taken": "+20%",
+    "range": "20"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_reduce_damage_taken_on_disabled_allies"
+   ],
+   "lua_snippet": "templates.ogryn_reduce_damage_taken_on_disabled_allies = {\n\tclass_name = \"buff\",\n\thud_always_show_stacks = true,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/ogryn/ogryn_knocked_allies_grant_damage_reduction\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 4,\n\tpredicted = false,\n\tlerped_stat_buffs = {\n\t\t[stat_buffs.damage_taken_multiplier] = {\n\t\t\tmin = talent_settings_2.defensive_2.min,\n\t\t\tmax = talent_settings_2.defensive_2.max,\n\t\t},\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal side_system = Managers.state.extension:system(\"side_system\")\n\t\tlocal side = side_system.side_by_unit[unit]\n\n\t\ttemplate_data.side = side\n\t\ttemplate_data.lerp_t = 0\n\n\t\tlocal t = Managers.time:time(\"gameplay\")\n\n\t\ttemplate_data.update_t = t + 0.1\n\tend,\n\tlerp_t_func = function (t, start_time, duration, template_data, template_context)\n\t\tif t > template_data.update_t then\n\t\t\tlocal max_players = 3\n\t\t\tlocal player_units = template_data.side.valid_player_units\n\t\t\tlocal valid_units = 0\n\t\t\tlocal unit = template_context.unit\n\t\t\tlocal pos = POSITION_LOOKUP[unit]\n\n\t\t\tfor i = 1, #player_units do\n\t\t\t\tlocal player_unit = player_units[i]\n\n\t\t\t\tif player_unit ~= unit then\n\t\t\t\t\tlocal player_pos = POSITION_LOOKUP[player_unit]\n\t\t\t\t\tlocal distance = Vector3.distance_squared(pos, player_pos)\n\n\t\t\t\t\tif distance < reduced_damage_distance then\n\t\t\t\t\t\tlocal unit_data_extension = ScriptUnit.extension(player_unit, \"unit_data_system\")\n\t\t\t\t\t\tlocal character_state_component = unit_data_extension:read_component(\"character_state\")\n\t\t\t\t\t\tlocal requires_help = PlayerUnitStatus.requires_help(character_state_component)\n\n\t\t\t\t\t\tif requires_help then\n\t\t\t\t\t\t\tvalid_units = valid_units + 1\n\t\t\t\t\t\tend\n\t\t\t\t\tend\n\t\t\t\tend\n\t\t\tend\n\n\t\t\ttemplate_data.lerp_t = valid_units / max_players\n\t\t\ttemplate_data.update_t = t + 0.1\n\t\tend\n\n\t\treturn template_data.lerp_t\n\tend,\n\tcheck_active_func = function (template_data, template_context)\n\t\treturn template_data.lerp_t > 0\n-- ... (10 more lines)",
+   "suggested_pairs": []
+  },
+  {
+   "id": 23,
+   "talent": "ogryn_carapace_armor",
+   "type": "keystone",
+   "x": 1040.0,
+   "y": 2240.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_keystone_carapace_armor",
+   "parents": [
+    16,
+    22,
+    34
+   ],
+   "children": [
+    27,
+    28,
+    29
+   ],
+   "exclusiveGroup": "keystone",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Feel No Pain",
+   "name_source": "loc",
+   "en_desc": "You are blessed with 10 Stacks of Feel No Pain.\n\nEach Stack grants:\n• +3% Toughness Replenishment and\n• +3% Damage Reduction.\n\n• Regenerates 1 Stack every 2 seconds.\n• Taking Damage removes 1 Stack.",
+   "display_name_key": "loc_talent_ogryn_carapace_armor",
+   "description_key": "loc_talent_ogryn_carapace_armor_any_damage_desc",
+   "format_values": {
+    "toughness_regen": "+3%",
+    "damage_reduction": "+3%",
+    "stacks": "10",
+    "duration": "2"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_carapace_armor_parent",
+    "ogryn_carapace_armor_child"
+   ],
+   "lua_snippet": "templates.ogryn_carapace_armor_parent = {\n\talways_show_in_hud = true,\n\tchild_buff_template = \"ogryn_carapace_armor_child\",\n\tclass_name = \"parent_proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/ogryn/ogryn_keystone_carapace_armor\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_keystone\",\n\tpredicted = false,\n\trestore_child_duration = 2,\n\tstart_at_max = true,\n\tproc_events = {\n\t\t[proc_events.on_player_hit_received] = 1,\n\t\t[proc_events.on_push_finish] = 1,\n\t\t[proc_events.on_kill] = 1,\n\t},\n\tadd_child_proc_events = {\n\t\t[proc_events.on_push_finish] = 1,\n\t},\n\tremove_child_proc_events = {\n\t\t[proc_events.on_player_hit_received] = 1,\n\t},\n\tspecific_check_proc_funcs = {\n\t\t[proc_events.on_player_hit_received] = function (params, template_data, template_context, t)\n\t\t\tif t < template_data.internal_cd_t then\n\t\t\t\treturn false\n\t\t\tend\n\n\t\t\tif params.damage <= 0 and params.damage_absorbed <= 0 then\n\t\t\t\treturn false\n\t\t\tend\n\n\t\t\tif not params.attack_result or params.attack_result == \"blocked\" then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tlocal attacking_unit = params.attacking_unit\n\n\t\t\tif attacking_unit then\n\t\t\t\tlocal unit_data_extension = ScriptUnit.has_extension(attacking_unit, \"unit_data_system\")\n\t\t\t\tlocal breed_name = unit_data_extension and unit_data_extension:breed_name()\n\t\t\t\tlocal breed = breed_name and Breeds[breed_name]\n\t\t\t\tlocal faction_name = breed and breed.faction_name\n\n\t\t\t\tif faction_name and faction_name == \"imperium\" then\n\t\t\t\t\treturn\n\t\t\t\tend\n\t\t\tend\n\n\t\t\ttemplate_data.internal_cd_t = t + 1\n\n\t\t\treturn true\n\t\tend,\n\t\t[proc_events.on_push_finish] = function (params, template_data, template_context)\n\t\t\tlocal talent_extension = template_data.talent_extension\n\t\t\tlocal refresh_on_push = talent_extension:has_special_rule(special_rules.ogryn_carapace_armor_add_stack_on_push)\n\n\t\t\treturn refresh_on_push and params.num_hit_units > 0\n\t\tend,\n\t\t[proc_events.on_kill] = function (params, template_data, template_context)\n\t\t\tlocal max_stacks = template_data.max_stacks - 3\n\t\t\tlocal child_stacks = template_data.num_child_stacks\n-- ... (34 more lines)\n\ntemplates.ogryn_carapace_armor_child = {\n\tclass_name = \"buff\",\n\tmax_stacks = 10,\n\tpredicted = false,\n\trefresh_start_time_on_stack = true,\n\tstack_offset = -1,\n\tstat_buffs = {\n\t\t[stat_buffs.toughness_replenish_modifier] = 0.03,\n\t\t[stat_buffs.toughness_damage_taken_multiplier] = 0.97,\n\t},\n\tconditional_stat_buffs = {\n\t\t[stat_buffs.toughness_replenish_modifier] = 0.025,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal talent_extension = ScriptUnit.extension(unit, \"talent_system\")\n\n\t\ttemplate_data.talent_extension = talent_extension\n\tend,\n\tconditional_stat_buffs_func = function (template_data, template_context)\n\t\tlocal talent_extension = template_data.talent_extension\n\t\tlocal ogryn_carapace_armor_more_toughness_special_rule = talent_extension:has_special_rule(special_rules.ogryn_carapace_armor_more_toughness)\n\n\t\treturn ogryn_carapace_armor_more_toughness_special_rule\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 24,
+   "talent": "ogryn_fully_charged_attacks_gain_damage_and_stagger",
+   "type": "default",
+   "x": 575.0,
+   "y": 1925.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_fully_charged_attacks_gain_damage_and_stagger",
+   "parents": [
+    67
+   ],
+   "children": [
+    36
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Crunch!",
+   "name_source": "loc",
+   "en_desc": "Charging your Heavy Melee attack builds Stacks, up to 4.\n\nYou gain per Stack:\n• +7.5% Damage and\n• +7.5% Impact.\n\nAt 4 Stacks:\n• +30% Damage and\n• +30% Impact.\n\n• Stacks are unaffected by Attack Speed buffs.",
+   "display_name_key": "loc_talent_ogryn_fully_charged_attacks_gain_damage_and_stagger",
+   "description_key": "loc_talent_ogryn_fully_charged_attacks_gain_damage_and_stagger_new_desc",
+   "format_values": {
+    "damage": "+30%",
+    "stagger": "+30%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_windup_increases_power_parent"
+   ],
+   "lua_snippet": "templates.ogryn_windup_increases_power_parent = {\n\tallow_proc_while_active = true,\n\tclass_name = \"proc_buff\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_windup_trigger] = 1,\n\t\t[proc_events.on_sweep_start] = 1,\n\t},\n\tspecific_proc_func = {\n\t\t[proc_events.on_sweep_start] = function (params, template_data, template_context, t)\n\t\t\tif not params.is_auto_completed then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tlocal current_stacks = template_context.buff_extension:current_stacks(\"ogryn_windup_increases_power_child\")\n\t\t\tlocal max_stacks = talent_settings_shared.ogryn_thrust.max_stacks\n\n\t\t\tif current_stacks < max_stacks then\n\t\t\t\tlocal stacks = max_stacks - current_stacks\n\n\t\t\t\ttemplate_context.buff_extension:add_internally_controlled_buff_with_stacks(\"ogryn_windup_increases_power_child\", stacks, t)\n\t\t\tend\n\t\tend,\n\t\t[proc_events.on_windup_trigger] = function (params, template_data, template_context, t)\n\t\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"ogryn_windup_increases_power_child\", t)\n\t\tend,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 25,
+   "talent": "ogryn_nearby_bleeds_reduce_damage_taken",
+   "type": "default",
+   "x": 695.0,
+   "y": 1955.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_nearby_bleeds_reduce_damage_taken",
+   "parents": [
+    67
+   ],
+   "children": [
+    26,
+    36,
+    40
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Delight in Destruction",
+   "name_source": "loc",
+   "en_desc": "• +5% Damage Resistance per Bleeding Enemy in Melee range.\n\n• Stacks 6 times. Up to 30%.",
+   "display_name_key": "loc_talent_ogryn_damage_reduction_per_bleed",
+   "description_key": "loc_talent_ogryn_damage_reduction_per_bleed_desc",
+   "format_values": {
+    "damage_reduction": "+5%",
+    "max_stacks": "6"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_reduce_damage_taken_per_bleed"
+   ],
+   "lua_snippet": "templates.ogryn_reduce_damage_taken_per_bleed = {\n\talways_show_in_hud = true,\n\tclass_name = \"buff\",\n\thud_always_show_stacks = true,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/ogryn/ogryn_nearby_bleeds_reduce_damage_taken\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 3,\n\tpredicted = false,\n\tlerped_stat_buffs = {\n\t\t[stat_buffs.damage_taken_multiplier] = {\n\t\t\tmin = talent_settings_2.defensive_1.min,\n\t\t\tmax = talent_settings_2.defensive_1.max,\n\t\t},\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal broadphase_system = Managers.state.extension:system(\"broadphase_system\")\n\t\tlocal broadphase = broadphase_system.broadphase\n\n\t\ttemplate_data.broadphase = broadphase\n\t\ttemplate_data.broadphase_results = {}\n\t\ttemplate_data.num_stacks = 0\n\n\t\tlocal unit = template_context.unit\n\t\tlocal side_system = Managers.state.extension:system(\"side_system\")\n\t\tlocal side = side_system.side_by_unit[unit]\n\t\tlocal enemy_side_names = side:relation_side_names(\"enemy\")\n\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\n\t\ttemplate_data.next_bleed_check_t = t + talent_settings_2.defensive_1.time\n\t\ttemplate_data.enemy_side_names = enemy_side_names\n\tend,\n\tlerp_t_func = function (t, start_time, duration, template_data, template_context)\n\t\tlocal next_bleed_check_t = template_data.next_bleed_check_t\n\n\t\tif next_bleed_check_t < t then\n\t\t\tlocal player_unit = template_context.unit\n\t\t\tlocal player_position = POSITION_LOOKUP[player_unit]\n\t\t\tlocal broadphase = template_data.broadphase\n\t\t\tlocal enemy_side_names = template_data.enemy_side_names\n\t\t\tlocal broadphase_results = template_data.broadphase_results\n\n\t\t\ttable.clear(broadphase_results)\n\n\t\t\tlocal num_stacks = 0\n\t\t\tlocal num_hits = broadphase.query(broadphase, player_position, bleed_range, broadphase_results, enemy_side_names)\n\n\t\t\tfor i = 1, num_hits do\n\t\t\t\tlocal enemy_unit = broadphase_results[i]\n\t\t\t\tlocal buff_extension = ScriptUnit.has_extension(enemy_unit, \"buff_system\")\n\n\t\t\t\tif buff_extension then\n\t\t\t\t\tlocal target_is_bleeding = buff_extension:has_keyword(buff_keywords.bleeding)\n\n\t\t\t\t\tif target_is_bleeding then\n\t\t\t\t\t\tnum_stacks = num_stacks + 1\n\t\t\t\t\tend\n\t\t\t\tend\n\t\t\tend\n\n\t\t\ttemplate_data.num_stacks = num_stacks\n-- ... (12 more lines)",
+   "suggested_pairs": []
+  },
+  {
+   "id": 26,
+   "talent": "ogryn_passive_heavy_hitter",
+   "type": "keystone",
+   "x": 680.0,
+   "y": 2120.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_keystone_heavy_hitter",
+   "parents": [
+    25,
+    36,
+    40
+   ],
+   "children": [
+    75,
+    77,
+    79
+   ],
+   "exclusiveGroup": "keystone",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Heavy Hitter",
+   "name_source": "loc",
+   "en_desc": "Hitting enemies with Melee attacks grants:\n• Light attacks: 1 Stack,\n• Heavy attacks: 2 Stacks.\n• Up to heavy_hitter_max_stacks Stacks.\n\nEach Stacks lasts 7.5 seconds and grants:\n• +3% Melee Damage.\n\n• Generates 1 or 2 Stacks per swing, not per enemy hit.",
+   "display_name_key": "loc_talent_ogryn_passive_heavy_hitter",
+   "description_key": "loc_talent_ogryn_passive_heavy_hitter_new_desc",
+   "format_values": {
+    "damage": "+3%",
+    "stacks": "heavy_hitter_max_stacks",
+    "heavy_stacks": "2",
+    "duration": "7.5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_passive_heavy_hitter",
+    "ogryn_heavy_hitter_damage_effect"
+   ],
+   "lua_snippet": "templates.ogryn_passive_heavy_hitter = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_melee_hit,\n\tstart_func = function (template_data, template_context)\n\t\tlocal player_unit = template_context.unit\n\t\tlocal buff_extension = ScriptUnit.extension(player_unit, \"buff_system\")\n\n\t\ttemplate_data.buff_extension = buff_extension\n\t\ttemplate_data.max_stacks = heavy_hitter_max_stacks\n\t\ttemplate_data.evaluate_max_stacks_stat = false\n\n\t\tlocal talent_extension = ScriptUnit.extension(player_unit, \"talent_system\")\n\n\t\ttemplate_data.light_attacks_refreshes_duration = talent_extension:has_special_rule(special_rules.ogryn_heavy_hitter_light_attacks_refresh_duration)\n\t\ttemplate_data.max_stacks_improves_attack_speed = talent_extension:has_special_rule(special_rules.ogryn_heavy_hitter_max_stacks_improves_attack_speed)\n\t\ttemplate_data.max_stacks_improves_toughness = talent_extension:has_special_rule(special_rules.ogryn_heavy_hitter_max_stacks_improves_toughness)\n\n\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\n\t\tif template_data.max_stacks_improves_toughness then\n\t\t\tbuff_extension:add_internally_controlled_buff(\"ogryn_heavy_hitter_max_stacks_improves_toughness\", t)\n\t\tend\n\tend,\n\tupdate_func = function (template_data, template_context, dt, t, template)\n\t\tlocal max_stacks = template_data.max_stacks\n\t\tlocal buff_extension = template_data.buff_extension\n\t\tlocal damage_buff_name = \"ogryn_heavy_hitter_damage_effect\"\n\t\tlocal current_stacks = buff_extension:current_stacks(damage_buff_name)\n\t\tlocal at_max_stacks = max_stacks <= current_stacks\n\n\t\theavy_hitter_lerp_value = math.clamp(current_stacks / max_stacks, 0, 1)\n\n\t\tif template_data.evaluate_max_stacks_stat and not at_max_stacks then\n\t\t\tManagers.stats:record_private(\"hook_ogryn_heavy_hitter_at_max_lost\", template_context.player)\n\n\t\t\ttemplate_data.evaluate_max_stacks_stat = false\n\t\tend\n\tend,\n\tproc_func = function (params, template_data, template_context, t)\n\t\tif not template_context.is_server then\n\t\t\treturn\n\t\tend\n\n\t\tif params.target_number and params.target_number > 1 then\n\t\t\treturn\n\t\tend\n\n\t\tif params.attack_type ~= attack_types.melee then\n\t\t\treturn\n\t\tend\n\n\t\tif not params.damage_efficiency or params.damage_efficiency == \"push\" then\n\t\t\treturn\n\t\tend\n\n\t\tlocal is_heavy_hit = CheckProcFunctions.on_heavy_hit(params)\n-- ... (25 more lines)\n\ntemplates.ogryn_heavy_hitter_damage_effect = {\n\tclass_name = \"buff\",\n\tduration = 7.5,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/ogryn/ogryn_keystone_heavy_hitter\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_keystone\",\n\thud_priority = 1,\n\tpredicted = false,\n\trefresh_duration_on_stack = true,\n\tmax_stacks = heavy_hitter_max_stacks,\n\tstat_buffs = {\n\t\t[stat_buffs.melee_damage] = talent_settings_shared.ogryn_heavy_hitter.melee_damage,\n\t},\n\trelated_talents = {\n\t\t\"ogryn_passive_heavy_hitter\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 27,
+   "talent": "ogryn_carapace_armor_trigger_on_zero_stacks",
+   "type": "keystone_modifier",
+   "x": 965.0,
+   "y": 2345.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_carapace_armor_trigger_on_zero_stacks",
+   "parents": [
+    23
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "1 - Pained Outburst",
+   "name_source": "loc",
+   "en_desc": "If not on Cooldown and if when \"loc_talent_ogryn_carapace_armor\" reaches 5 Stacks or below, you push back Enemies and replenish:\n• +50% Toughness.\n\n• This effect can occur once every 30 seconds.\n\n• Also creates an explosion that deals no Damage but Staggers surrounding enemies.\n\nThe explosion:\n• Radius: 2.5 meters.\n• Staggers all enemies except for Mutants, Monstrosities, and Captains/Twins.",
+   "display_name_key": "loc_talent_ogryn_carapace_armor_trigger_on_zero_stacks",
+   "description_key": "loc_talent_ogryn_carapace_armor_trigger_on_zero_stacks_new_desc",
+   "format_values": {
+    "toughness_replenish": "+50%",
+    "talent_name": "\"loc_talent_ogryn_carapace_armor\"",
+    "cooldown": "30",
+    "stacks": "5"
+   },
+   "special_rule": "ogryn_carapace_armor_explosion_on_zero_stacks",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_carapace_armor_explosion_on_zero_stacks_effect"
+   ],
+   "lua_snippet": "templates.ogryn_carapace_armor_explosion_on_zero_stacks_effect = {\n\tclass_name = \"buff\",\n\tduration = 30,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/ogryn/ogryn_carapace_armor_trigger_on_zero_stacks\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_keystone\",\n\tinverse_duration_progress = true,\n\tpredicted = false,\n\tunique_buff_id = \"ogryn_carapace_armor_explosion_on_zero_stacks_effect\",\n\tstart_func = function (template_data, template_context)\n\t\tif not template_context.is_server then\n\t\t\treturn\n\t\tend\n\n\t\tlocal unit = template_context.unit\n\t\tlocal world = template_context.world\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\t\tlocal character_state_component = unit_data_extension:read_component(\"character_state\")\n\t\tlocal knocked_down_state_input = unit_data_extension:read_component(\"knocked_down_state_input\")\n\t\tlocal should_knock_down = knocked_down_state_input.knock_down\n\t\tlocal should_or_is_knocked_down = should_knock_down or PlayerUnitStatus.is_knocked_down(character_state_component)\n\t\tlocal is_health_alive = HEALTH_ALIVE[unit]\n\n\t\tif is_health_alive and not should_or_is_knocked_down then\n\t\t\tToughness.replenish_percentage(unit, _toughness_amount, false, \"talent_toughness_2\")\n\t\tend\n\n\t\tlocal physics_world = World.physics_world(world)\n\t\tlocal explosion_template = ExplosionTemplates.ogryn_carapace_armor_explosion\n\t\tlocal power_level = DEFAULT_POWER_LEVEL\n\t\tlocal position = Unit.local_position(unit, 1)\n\t\tlocal attack_type = AttackSettings.attack_types.explosion\n\n\t\tExplosion.create_explosion(world, physics_world, position + Vector3.up(), Quaternion.identity(), unit, explosion_template, power_level, 1, attack_type)\n\tend,\n\trelated_talents = {\n\t\t\"ogryn_carapace_armor_trigger_on_zero_stacks\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 28,
+   "talent": "ogryn_carapace_armor_add_stack_on_push",
+   "type": "keystone_modifier",
+   "x": 1145.0,
+   "y": 2345.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_carapace_armor_add_stack_on_push",
+   "parents": [
+    23
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "2 - Strongest!",
+   "name_source": "loc",
+   "en_desc": "Pushing enemies restores:\n• 1 Stack of \"loc_talent_ogryn_carapace_armor\".\n\n• Restores 1 Stack per Push, regardless of enemies hit.",
+   "display_name_key": "loc_talent_ogryn_carapace_armor_add_stack_on_push",
+   "description_key": "loc_talent_ogryn_carapace_armor_add_stack_on_push_desc",
+   "format_values": {
+    "talent_name": "\"loc_talent_ogryn_carapace_armor\""
+   },
+   "special_rule": "ogryn_carapace_armor_add_stack_on_push",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 29,
+   "talent": "ogryn_carapace_armor_more_toughness",
+   "type": "keystone_modifier",
+   "x": 1055.0,
+   "y": 2405.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_carapace_armor_more_toughness",
+   "parents": [
+    23
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "3 - Toughest!",
+   "name_source": "loc",
+   "en_desc": "\"loc_talent_ogryn_carapace_armor\" grants, per Stack:\n• +2.5% Toughness Replenishment.",
+   "display_name_key": "loc_talent_ogryn_carapace_armor_more_toughness",
+   "description_key": "loc_talent_ogryn_carapace_armor_more_toughness_desc",
+   "format_values": {
+    "toughness_regen": "+2.5%",
+    "talent_name": "\"loc_talent_ogryn_carapace_armor\""
+   },
+   "special_rule": "ogryn_carapace_armor_more_toughness",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_carapace_armor_child"
+   ],
+   "lua_snippet": "templates.ogryn_carapace_armor_child = {\n\tclass_name = \"buff\",\n\tmax_stacks = 10,\n\tpredicted = false,\n\trefresh_start_time_on_stack = true,\n\tstack_offset = -1,\n\tstat_buffs = {\n\t\t[stat_buffs.toughness_replenish_modifier] = 0.03,\n\t\t[stat_buffs.toughness_damage_taken_multiplier] = 0.97,\n\t},\n\tconditional_stat_buffs = {\n\t\t[stat_buffs.toughness_replenish_modifier] = 0.025,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal talent_extension = ScriptUnit.extension(unit, \"talent_system\")\n\n\t\ttemplate_data.talent_extension = talent_extension\n\tend,\n\tconditional_stat_buffs_func = function (template_data, template_context)\n\t\tlocal talent_extension = template_data.talent_extension\n\t\tlocal ogryn_carapace_armor_more_toughness_special_rule = talent_extension:has_special_rule(special_rules.ogryn_carapace_armor_more_toughness)\n\n\t\treturn ogryn_carapace_armor_more_toughness_special_rule\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 30,
+   "talent": "ogryn_leadbelcher_cooldown_reduction",
+   "type": "keystone_modifier",
+   "x": 1415.0,
+   "y": 2255.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_leadbelcher_cooldown_reduction",
+   "parents": [
+    21
+   ],
+   "children": [
+    32,
+    73
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "2 - Maximum Firepower",
+   "name_source": "loc",
+   "en_desc": "When Lucky Bullet triggers, gain for 2.5 seconds:\n• +100% Ability Cooldown Reduction.",
+   "display_name_key": "loc_talent_ogryn_leadbelcher_grant_cooldown_reduction",
+   "description_key": "loc_talent_ogryn_leadbelcher_grant_cooldown_reduction_desc",
+   "format_values": {
+    "cooldown_reduction": "+100%",
+    "duration": "2.5",
+    "talent_name": "\"loc_talent_ogryn_chance_to_not_consume_ammo\""
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_passive_proc_combat_ability_cooldown_reduction"
+   ],
+   "lua_snippet": "templates.ogryn_passive_proc_combat_ability_cooldown_reduction = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_ammo_consumed] = 1,\n\t},\n\tproc_func = function (params, template_data, template_context)\n\t\tif params.is_leadbelcher_shot then\n\t\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\n\t\t\ttemplate_data.buff_extension:add_internally_controlled_buff(\"ogryn_no_ammo_consumption_passive_cooldown_buff\", t)\n\t\tend\n\tend,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\n\t\ttemplate_data.talent_extension = ScriptUnit.extension(unit, \"talent_system\")\n\t\ttemplate_data.buff_extension = ScriptUnit.has_extension(unit, \"buff_system\")\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 31,
+   "talent": "ogryn_leadbelcher_crits",
+   "type": "keystone_modifier",
+   "x": 1505.0,
+   "y": 2255.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_leadbelcher_crits",
+   "parents": [
+    21
+   ],
+   "children": [],
+   "exclusiveGroup": "blo_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "3 - Good Shootin'",
+   "name_source": "loc",
+   "en_desc": "The shot that triggers Lucky Bullet is a guaranteed Critical (if it Hits).",
+   "display_name_key": "loc_talent_ogryn_critical_leadbelcher",
+   "description_key": "loc_talent_ogryn_critical_leadbelcher_desc",
+   "format_values": {
+    "talent_name": "\"loc_talent_ogryn_chance_to_not_consume_ammo\""
+   },
+   "special_rule": "ogryn_leadbelcher_auto_crit",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 32,
+   "talent": "ogryn_blo_ally_ranged_buffs",
+   "type": "keystone_modifier",
+   "x": 1475.0,
+   "y": 2345.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_blo_ally_ranged_buffs",
+   "parents": [
+    30
+   ],
+   "children": [],
+   "exclusiveGroup": "blo_2",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "5 - Bulletstorm",
+   "name_source": "loc",
+   "en_desc": "+15% Ranged Damage to you and Allies in Coherency on Lucky Bullet.\n• Lasts 8 seconds.",
+   "display_name_key": "loc_talent_ogryn_blo_ally_ranged_buffs",
+   "description_key": "loc_talent_ogryn_blo_ally_ranged_buffs_desc",
+   "format_values": {
+    "ranged_damage": "+15%",
+    "duration": "8"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_blo_ally_ranged_buffs"
+   ],
+   "lua_snippet": "templates.ogryn_blo_ally_ranged_buffs = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_ammo_consumed] = 1,\n\t},\n\tcheck_proc_func = function (params, template_data, template_context)\n\t\treturn params.is_leadbelcher_shot\n\tend,\n\tproc_func = function (params, template_data, template_context, t)\n\t\tlocal unit = template_context.unit\n\t\tlocal coherency_extension = ScriptUnit.has_extension(unit, \"coherency_system\")\n\n\t\tif coherency_extension then\n\t\t\tlocal units_in_coherence = coherency_extension:in_coherence_units()\n\n\t\t\tfor coherency_unit, _ in pairs(units_in_coherence) do\n\t\t\t\tlocal coherency_buff_extension = ScriptUnit.extension(coherency_unit, \"buff_system\")\n\n\t\t\t\tcoherency_buff_extension:add_internally_controlled_buff(\"ogryn_blo_ally_ranged_buff\", t, \"owner_unit\", unit)\n\t\t\tend\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 33,
+   "talent": "base_toughness_damage_reduction_node_buff_medium_1",
+   "type": "stat",
+   "x": 1054.0,
+   "y": 934.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/frames/talents/nodes/circular_small_frame",
+   "parents": [
+    12,
+    13,
+    54
+   ],
+   "children": [
+    60,
+    61,
+    65,
+    86
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Toughness Damage Reduction Medium",
+   "name_source": "loc",
+   "en_desc": "• {toughness:%s} Toughness Damage Reduction.",
+   "display_name_key": "loc_talent_toughness_damage_reduction_medium",
+   "description_key": "loc_talent_toughness_damage_reduction_medium_desc",
+   "format_values": {},
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "player_toughness_damage_reduction_node_buff_medium_1"
+   ],
+   "lua_snippet": null,
+   "suggested_pairs": [
+    [
+     "always_on",
+     "tdr",
+     "• {toughness:%s} Toughness Damage Reduction.",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": 34,
+   "talent": "ogryn_damage_taken_by_all_increases_strength_tdr",
+   "type": "default",
+   "x": 1055.0,
+   "y": 2135.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_stamina_restores_toughness",
+   "parents": [
+    35,
+    52,
+    80
+   ],
+   "children": [
+    23
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "No Hurting Friends!",
+   "name_source": "loc",
+   "en_desc": "On Damage Taken by you or Allies in Coherency, you gain 1 Stack.\n•\u0012 Maximum 5 Stacks.\n•\u0012 Each stack lasts 10 seconds.\n\nYou gain per Stack:\n• +2% Strength.\n\nAt Maximum Stacks:\n•\u0012 +15% Toughness Damage Reduction.",
+   "display_name_key": "loc_talent_ogryn_damage_taken_by_all_increases_strength_tdr",
+   "description_key": "loc_talent_ogryn_damage_taken_by_all_increases_strength_tdr_desc",
+   "format_values": {
+    "strength": "+2%",
+    "stacks": "5",
+    "duration": "10",
+    "tdr": "+15%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_damage_taken_by_all_increases_strength_tdr"
+   ],
+   "lua_snippet": "templates.ogryn_damage_taken_by_all_increases_strength_tdr = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_damage_taken] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\n\t\ttemplate_data.coherency_extension = ScriptUnit.extension(unit, \"coherency_system\")\n\tend,\n\tcheck_proc_func = function (params, template_data, template_context)\n\t\tlocal attacked_unit = params.attacked_unit\n\n\t\tif params.attacked_unit == template_context.unit then\n\t\t\treturn true\n\t\tend\n\n\t\tlocal coherency_extension = template_data.coherency_extension\n\t\tlocal is_unit_in_coherency = coherency_extension:is_unit_in_coherency(attacked_unit)\n\n\t\treturn is_unit_in_coherency\n\tend,\n\tproc_func = function (params, template_data, template_context, t)\n\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"ogryn_damage_taken_by_all_increases_strength_tdr_buff\", t)\n\n\t\tlocal num_stacks = template_context.buff_extension:current_stacks(\"ogryn_damage_taken_by_all_increases_strength_tdr_buff\")\n\n\t\tif num_stacks == ally_defense_max_stacks then\n\t\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"ogryn_damage_taken_by_all_increases_strength_tdr_max_buff\", t)\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 35,
+   "talent": "ogryn_ally_movement_boost_on_ability",
+   "type": "default",
+   "x": 1175.0,
+   "y": 2045.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_ally_movement_boost_on_ability",
+   "parents": [
+    64,
+    80
+   ],
+   "children": [
+    22,
+    34
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Get Stuck In",
+   "name_source": "loc",
+   "en_desc": "On activating your Combat Ability grants you and Allies in Coherency for 6 seconds:\n• +20% Movement Speed,\n• Stun Immunity and\n• Suppression Immunity.",
+   "display_name_key": "loc_talent_ogryn_bull_rush_movement_speed",
+   "description_key": "loc_talent_ogryn_ability_movement_speed_desc",
+   "format_values": {
+    "movement_speed": "+20%",
+    "time": "6"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_charge_grants_allied_movement_speed"
+   ],
+   "lua_snippet": "templates.ogryn_charge_grants_allied_movement_speed = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_combat_ability] = talent_settings_2.coop_2.on_lunge_start_proc_chance,\n\t},\n\tproc_func = function (params, template_data, template_context)\n\t\tif not template_context.is_server then\n\t\t\treturn\n\t\tend\n\n\t\tlocal unit = template_context.unit\n\t\tlocal coherency_extension = ScriptUnit.has_extension(unit, \"coherency_system\")\n\n\t\tif coherency_extension then\n\t\t\tlocal units_in_coherence = coherency_extension:in_coherence_units()\n\t\t\tlocal movement_speed_buff = \"ogryn_allied_movement_speed_buff\"\n\t\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\n\t\t\tfor coherency_unit, _ in pairs(units_in_coherence) do\n\t\t\t\tlocal coherency_buff_extension = ScriptUnit.extension(coherency_unit, \"buff_system\")\n\n\t\t\t\tcoherency_buff_extension:add_internally_controlled_buff(movement_speed_buff, t, \"owner_unit\", unit)\n\t\t\tend\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 36,
+   "talent": "ogryn_windup_reduces_damage_taken",
+   "type": "default",
+   "x": 575.0,
+   "y": 2045.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_windup_reduces_damage_taken",
+   "parents": [
+    24,
+    25
+   ],
+   "children": [
+    26,
+    37
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Implacable",
+   "name_source": "loc",
+   "en_desc": "While charging Melee Attacks:\n• +15% Damage Reduction.",
+   "display_name_key": "loc_talent_ogryn_windup_reduces_damage_taken",
+   "description_key": "loc_talent_ogryn_windup_reduces_damage_taken_desc",
+   "format_values": {
+    "damage_taken_multiplier": "+15%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_windup_reduces_damage_taken"
+   ],
+   "lua_snippet": "templates.ogryn_windup_reduces_damage_taken = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tconditional_stat_buffs = {\n\t\t[stat_buffs.damage_taken_multiplier] = 0.85,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal player_unit = template_context.unit\n\t\tlocal unit_data_extension = ScriptUnit.extension(player_unit, \"unit_data_system\")\n\n\t\ttemplate_data.weapon_action_component = unit_data_extension:read_component(\"weapon_action\")\n\tend,\n\tconditional_stat_buffs_func = function (template_data, template_context)\n\t\tlocal weapon_action_component = template_data.weapon_action_component\n\t\tlocal weapon_template = WeaponTemplate.current_weapon_template(weapon_action_component)\n\t\tlocal is_windup = Action.is_current_action_windup(weapon_action_component, weapon_template)\n\n\t\treturn is_windup\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 37,
+   "talent": "ogryn_windup_is_uninterruptible",
+   "type": "default",
+   "x": 575.0,
+   "y": 2165.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_windup_is_uninterruptible",
+   "parents": [
+    36
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "No Stopping Me!",
+   "name_source": "loc",
+   "en_desc": "While winding up a Melee Attack:\n• No Movement Speed Penalty,\n• Uninterruptible.",
+   "display_name_key": "loc_talent_ogryn_windup_is_uninterruptible",
+   "description_key": "loc_talent_ogryn_windup_is_uninterruptible_unslowed_desc",
+   "format_values": {
+    "reduced_move_penalty": "100%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_windup_is_uninterruptible"
+   ],
+   "lua_snippet": "templates.ogryn_windup_is_uninterruptible = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tconditional_keywords = {\n\t\tbuff_keywords.uninterruptible,\n\t},\n\tconditional_stat_buffs = {\n\t\t[stat_buffs.weapon_action_movespeed_reduction_multiplier] = 0,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal player_unit = template_context.unit\n\t\tlocal unit_data_extension = ScriptUnit.extension(player_unit, \"unit_data_system\")\n\n\t\ttemplate_data.weapon_action_component = unit_data_extension:read_component(\"weapon_action\")\n\tend,\n\tconditional_stat_buffs_func = function (template_data, template_context)\n\t\tlocal weapon_action_component = template_data.weapon_action_component\n\t\tlocal weapon_template = WeaponTemplate.current_weapon_template(weapon_action_component)\n\t\tlocal is_windup = Action.is_current_action_windup(weapon_action_component, weapon_template)\n\n\t\treturn is_windup\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 38,
+   "talent": "ogryn_kills_grant_crit_chance",
+   "type": "default",
+   "x": 1535.0,
+   "y": 2045.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_kills_grant_crit_chance",
+   "parents": [
+    20,
+    42
+   ],
+   "children": [
+    21,
+    66
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Massacre",
+   "name_source": "loc",
+   "en_desc": "Killing an Enemy grants for 12 seconds:\n• +2% Critical Chance.\n• Stacks 8 times.",
+   "display_name_key": "loc_talent_ogryn_crit_chance_on_kill",
+   "description_key": "loc_talent_ogryn_crit_chance_on_kill_desc",
+   "format_values": {
+    "crit_chance": "+2%",
+    "duration": "12",
+    "max_stacks": "8"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_crit_chance_on_kill"
+   ],
+   "lua_snippet": "templates.ogryn_crit_chance_on_kill = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal buff_extension = ScriptUnit.has_extension(unit, \"buff_system\")\n\n\t\tif buff_extension then\n\t\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\n\t\t\tbuff_extension:add_internally_controlled_buff(\"ogryn_crit_chance_on_kill_effect\", t)\n\t\tend\n\tend,\n\tcheck_proc_func = CheckProcFunctions.on_kill,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 39,
+   "talent": "ogryn_revenge_damage",
+   "type": "default",
+   "x": 1235.0,
+   "y": 455.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_revenge_damage",
+   "parents": [
+    0
+   ],
+   "children": [
+    3,
+    4
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Payback Time",
+   "name_source": "loc",
+   "en_desc": "On Successful Dodge, or being Hit by an Attack, you gain for 5 seconds:\n• +15% Damage.\n\nProcs on:\n• Taking or Blocking a Melee hit,\n• Successfully Dodging enemy Melee or Ranged attacks (except Gunners, Reaper, Sniper),\n• Disabler attacks (Pox Hound jump, Trapper net, Mutant grab).",
+   "display_name_key": "loc_talent_ogryn_revenge_damage",
+   "description_key": "loc_talent_ogryn_revenge_damage_new_desc",
+   "format_values": {
+    "damage": "+15%",
+    "duration": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_melee_revenge_damage"
+   ],
+   "lua_snippet": "templates.ogryn_melee_revenge_damage = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_player_hit_received] = 1,\n\t\t[proc_events.on_successful_dodge] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_melee_hit,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\n\t\ttemplate_data.buff_extension = ScriptUnit.extension(unit, \"buff_system\")\n\tend,\n\tproc_func = function (params, template_data, template_context)\n\t\tif not template_context.is_server then\n\t\t\treturn\n\t\tend\n\n\t\tlocal dodge = not params.damage\n\t\tlocal damage = params.damage or 0\n\t\tlocal damage_absorbed = params.damage_absorbed or 0\n\t\tlocal add_buff = damage > 0 or damage_absorbed > 0\n\n\t\tadd_buff = add_buff or dodge\n\n\t\tif add_buff then\n\t\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\n\t\t\ttemplate_data.buff_extension:add_internally_controlled_buff(\"ogryn_melee_revenge_damage_buff\", t)\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 40,
+   "talent": "ogryn_rending_on_elite_kills",
+   "type": "default",
+   "x": 815.0,
+   "y": 2045.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_rending_on_elite_kills",
+   "parents": [
+    14,
+    25
+   ],
+   "children": [
+    26,
+    82
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Dominate",
+   "name_source": "loc",
+   "en_desc": "• +15% Rending for 10 seconds on Elite kill.",
+   "display_name_key": "loc_talent_ogryn_rending_on_elite_kills",
+   "description_key": "loc_talent_ogryn_rending_on_elite_kills_desc",
+   "format_values": {
+    "duration": "10",
+    "rending_multiplier": "+15%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_rending_on_elite_kills"
+   ],
+   "lua_snippet": "templates.ogryn_rending_on_elite_kills = {\n\tactive_duration = 10,\n\tallow_proc_while_active = true,\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/ogryn/ogryn_rending_on_elite_kills\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 3,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tproc_stat_buffs = {\n\t\t[stat_buffs.rending_multiplier] = 0.15,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_elite_kill,\n\trelated_talents = {\n\t\t\"ogryn_rending_on_elite_kills\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 41,
+   "talent": "ogryn_reloading_grants_damage",
+   "type": "default",
+   "x": 1415.0,
+   "y": 1835.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_reloading_grants_damage",
+   "parents": [
+    8,
+    84
+   ],
+   "children": [
+    19,
+    20,
+    42,
+    84
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Reloaded and Ready",
+   "name_source": "loc",
+   "en_desc": "• +15% Ranged Damage for 8 seconds on Reload.",
+   "display_name_key": "loc_talent_ogryn_ranged_damage_on_reload",
+   "description_key": "loc_talent_ogryn_ranged_damage_on_reload_desc",
+   "format_values": {
+    "damage": "+15%",
+    "duration": "8"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_increased_damage_after_reload"
+   ],
+   "lua_snippet": "templates.ogryn_increased_damage_after_reload = {\n\tallow_proc_while_active = true,\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/ogryn/ogryn_reloading_grants_damage\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 4,\n\tpredicted = false,\n\tactive_duration = talent_settings_1.mixed_1.duration,\n\tproc_events = {\n\t\t[proc_events.on_reload] = 1,\n\t},\n\tproc_stat_buffs = {\n\t\t[stat_buffs.ranged_damage] = talent_settings_1.mixed_1.damage_after_reload,\n\t},\n\trelated_talents = {\n\t\t\"ogryn_reloading_grants_damage\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 42,
+   "talent": "ogryn_increase_explosion_radius",
+   "type": "default",
+   "x": 1535.0,
+   "y": 1925.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_increase_explosion_radius",
+   "parents": [
+    41
+   ],
+   "children": [
+    38
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Big Boom",
+   "name_source": "loc",
+   "en_desc": "• +27.5% radius to your explosions.",
+   "display_name_key": "loc_talent_ogryn_increase_explosion_radius",
+   "description_key": "loc_talent_ogryn_increase_explosion_radius_desc",
+   "format_values": {
+    "explosion_radius": "+27.5%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_increase_explosion_radius"
+   ],
+   "lua_snippet": "templates.ogryn_increase_explosion_radius = {\n\tclass_name = \"buff\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.explosion_radius_modifier] = 0.275,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 43,
+   "talent": "ogryn_taunt_shout",
+   "type": "ability",
+   "x": 1029.0,
+   "y": 1329.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_ability_taunt",
+   "parents": [
+    70,
+    72
+   ],
+   "children": [
+    56
+   ],
+   "exclusiveGroup": "combat",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Loyal Protector",
+   "name_source": "loc",
+   "en_desc": "Taunt Enemies within ogryn_taunt_shout.actions.action_shout.radius meters, making them Attack only you for {duration:%s} seconds.\nThe effect Repeats after 3 seconds, and after 6 seconds.\n\nBase Cooldown: PlayerAbilities.ogryn_taunt_shout.resource_cost_per_charge seconds.",
+   "display_name_key": "loc_ability_ogryn_taunt_shout",
+   "description_key": "loc_ability_ogryn_taunt_shout_new_desc",
+   "format_values": {
+    "talent_name": "\"loc_ability_ogryn_taunt_shout\"",
+    "radius": "ogryn_taunt_shout.actions.action_shout.radius",
+    "first_pulse": "3",
+    "second_pulse": "6",
+    "cooldown": "PlayerAbilities.ogryn_taunt_shout.resource_cost_per_charge"
+   },
+   "special_rule": null,
+   "player_ability": "ogryn_taunt_shout",
+   "ability_info": {
+    "ability_group": "\"ogryn_taunt_shout\"",
+    "max_charges": 1,
+    "resource_cost_per_charge": 50
+   },
+   "buff_templates": [
+    "taunted"
+   ],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 44,
+   "talent": "ogryn_longer_charge",
+   "type": "ability",
+   "x": 669.0,
+   "y": 1389.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_longer_charge",
+   "parents": [
+    70
+   ],
+   "children": [
+    46,
+    47,
+    57,
+    85
+   ],
+   "exclusiveGroup": "combat",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Indomitable",
+   "name_source": "loc",
+   "en_desc": "Charge forward with great force, knocking back Enemies, Staggering them and gain for 5 seconds:\n• +25% Attack Speed and\n• +25% Movement Speed.\n\n• Base Cooldown: PlayerAbilities.ogryn_charge_increased_distance.resource_cost_per_charge seconds.\n• This is an augmented version of \"loc_ability_ogryn_charge\".\n\nCharge:\n• Range: 24 meters.\n• Can be canceled by backwards movement input.\n• Can slightly change direction while charging.\n• Charges through Captains/Twins Void shield but applies Stagger  only without Void shield.\n• Cannot be activated while jumping or falling.\n• Stops only at Monstrosities.",
+   "display_name_key": "loc_talent_ogryn_bull_rush_distance",
+   "description_key": "loc_talent_ogryn_bull_rush_distance_desc",
+   "format_values": {
+    "distance": "100%",
+    "ability": "\"loc_ability_ogryn_charge\"",
+    "duration": "5",
+    "attack_speed": "+25%",
+    "move_speed": "+25%",
+    "cooldown": "PlayerAbilities.ogryn_charge_increased_distance.resource_cost_per_charge",
+    "talent_name": "\"loc_ability_ogryn_charge\""
+   },
+   "special_rule": null,
+   "player_ability": "ogryn_charge_increased_distance",
+   "ability_info": {
+    "ability_group": "\"ogryn_charge\"",
+    "max_charges": 1,
+    "resource_cost_per_charge": 25
+   },
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 45,
+   "talent": "ogryn_special_ammo",
+   "type": "ability",
+   "x": 1389.0,
+   "y": 1389.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_ability_speshul_ammo",
+   "parents": [
+    72
+   ],
+   "children": [
+    18,
+    53
+   ],
+   "exclusiveGroup": "combat",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Point-Blank Barrage",
+   "name_source": "loc",
+   "en_desc": "Swaps to your Ranged Weapon, reloads it, and grants for {duration:%s} seconds:\n• +15% Close Range Damage,\n• {ranged_attack_speed:%s} Rate of Fire,\n• {reload_speed:%s} Reload Speed and\n• -50% Braced Movement Speed penalty.\n\n• 50% of Ammo consumed while active is returned to your Reserve once finished.\n\n• Base Cooldown: PlayerAbilities.ogryn_ranged_stance.resource_cost_per_charge seconds.\n\nClose Range Damage buff is maximum within 12.5 meters, then decreases linearly until it loses its effect at 30 meters:\n_______________________________\nDistance (m):   1| 12.5|   15|  20|   25| 30+\nDamage (%):  15|    15| ~13|   ~9|   ~4|   0\n_______________________________",
+   "display_name_key": "loc_talent_ogryn_combat_ability_special_ammo",
+   "description_key": "loc_talent_ogryn_combat_ability_special_ammo_replenish_desc",
+   "format_values": {
+    "cooldown": "PlayerAbilities.ogryn_ranged_stance.resource_cost_per_charge",
+    "damage": "+15%",
+    "reduced_move_penalty": "50%",
+    "ammo_return_percent": "50%"
+   },
+   "special_rule": "ogryn_combat_no_movement_penalty",
+   "player_ability": "ogryn_ranged_stance",
+   "ability_info": {
+    "ability_group": "\"ogryn_gunlugger_stance\"",
+    "max_charges": 1,
+    "resource_cost_per_charge": 60
+   },
+   "buff_templates": [
+    "ogryn_ranged_stance.ability_template_tweak_data.buff_to_add"
+   ],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 46,
+   "talent": "ogryn_charge_toughness",
+   "type": "ability_modifier",
+   "x": 545.0,
+   "y": 1415.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_charge_toughness",
+   "parents": [
+    44
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "2 - Stomping Boots",
+   "name_source": "loc",
+   "en_desc": "• +10% Toughness replenished per Enemy Hit with \"loc_talent_ogryn_bull_rush_distance\".",
+   "display_name_key": "loc_talent_ogryn_toughness_on_bull_rush",
+   "description_key": "loc_talent_ogryn_toughness_on_bull_rush_desc",
+   "format_values": {
+    "toughness": "+10%",
+    "ability": "\"loc_talent_ogryn_bull_rush_distance\""
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_bull_rush_hits_replenish_toughness"
+   ],
+   "lua_snippet": "templates.ogryn_bull_rush_hits_replenish_toughness = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\n\t\ttemplate_data.lunge_character_state_component = unit_data_extension:read_component(\"lunge_character_state\")\n\tend,\n\tcheck_proc_func = function (params)\n\t\tif not params.damage_type or params.damage_type ~= damage_types.ogryn_lunge then\n\t\t\treturn false\n\t\tend\n\n\t\treturn true\n\tend,\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal is_lunging = template_data.lunge_character_state_component.is_lunging\n\n\t\tif not is_lunging then\n\t\t\treturn\n\t\tend\n\n\t\tToughness.replenish_percentage(template_context.unit, talent_settings_2.combat_ability_3.toughness, false, \"bull_rush_toughness_talent\")\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 47,
+   "talent": "ogryn_charge_applies_bleed",
+   "type": "ability_modifier",
+   "x": 605.0,
+   "y": 1505.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_charge_applies_bleed",
+   "parents": [
+    44
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "3 - Pulverise",
+   "name_source": "loc",
+   "en_desc": "• 5 Stacks of Bleed are applied to enemies hit by \"loc_talent_ogryn_bull_rush_distance\".\n\n• Can apply Bleed through Bulwark shield and Captains/Twins Void shield.\n\n• Above average armor Damage.\n• Low armor Damage vs Carapace.",
+   "display_name_key": "loc_talent_ogryn_bleed_on_bull_rush",
+   "description_key": "loc_talent_ogryn_bleed_on_bull_rush_desc",
+   "format_values": {
+    "stacks": "5",
+    "ability": "\"loc_talent_ogryn_bull_rush_distance\""
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_charge_bleed"
+   ],
+   "lua_snippet": "templates.ogryn_charge_bleed = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_lunge_start] = 1,\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\n\t\ttemplate_data.lunge_character_state_component = unit_data_extension:read_component(\"lunge_character_state\")\n\t\ttemplate_data.hit_units = {}\n\tend,\n\tspecific_check_proc_funcs = {\n\t\t[proc_events.on_hit] = function (params, template_data)\n\t\t\tif not params.damage_type or params.damage_type ~= damage_types.ogryn_lunge or template_data.hit_units[params.attacked_unit] then\n\t\t\t\treturn false\n\t\t\tend\n\n\t\t\treturn true\n\t\tend,\n\t},\n\tspecific_proc_func = {\n\t\t[proc_events.on_lunge_start] = function (params, template_data, template_context, t)\n\t\t\ttable.clear(template_data.hit_units)\n\t\tend,\n\t\t[proc_events.on_hit] = function (params, template_data, template_context, t)\n\t\t\tlocal stacks = talent_settings_2.combat_ability_1.stacks\n\t\t\tlocal hit_unit = params.attacked_unit\n\t\t\tlocal hit_units = template_data.hit_units\n\n\t\t\tif HEALTH_ALIVE[hit_unit] and not hit_units[hit_unit] then\n\t\t\t\tlocal buff_extension = ScriptUnit.has_extension(hit_unit, \"buff_system\")\n\n\t\t\t\tif buff_extension then\n\t\t\t\t\tbuff_extension:add_internally_controlled_buff_with_stacks(\"bleed\", stacks, t, \"owner_unit\", template_context.unit)\n\t\t\t\tend\n\n\t\t\t\thit_units[hit_unit] = true\n\t\t\tend\n\t\tend,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 48,
+   "talent": "ogryn_taunt_staggers_reduce_cooldown",
+   "type": "ability_modifier",
+   "x": 1145.0,
+   "y": 1505.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_taunt_staggers_reduce_cooldown",
+   "parents": [
+    56
+   ],
+   "children": [],
+   "exclusiveGroup": "taunt_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "3 - Go again!",
+   "name_source": "loc",
+   "en_desc": "Staggering an Enemy replenishes:\n• 1.5% Cooldown of your \"loc_ability_ogryn_taunt_shout\".",
+   "display_name_key": "loc_talent_ogryn_taunt_stagger_cd",
+   "description_key": "loc_talent_ogryn_taunt_stagger_cd_description",
+   "format_values": {
+    "cooldown_reduction": "1.5%",
+    "talent_name": "\"loc_ability_ogryn_taunt_shout\""
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_taunt_staggers_reduce_cooldown"
+   ],
+   "lua_snippet": "templates.ogryn_taunt_staggers_reduce_cooldown = {\n\tclass_name = \"proc_buff\",\n\tcooldown_reduction_percentage = 0.015,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_stagger_hit,\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal ability_extension = ScriptUnit.has_extension(template_context.unit, \"ability_system\")\n\t\tlocal ability_type = \"combat_ability\"\n\n\t\tif not ability_extension or not ability_extension:has_ability_type(ability_type) then\n\t\t\treturn\n\t\tend\n\n\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\n\t\tif template_data.next_proc_t and t < template_data.next_proc_t then\n\t\t\treturn\n\t\tend\n\n\t\tif not params.attack_type or params.attack_type ~= attack_types.melee and params.attack_type ~= attack_types.push then\n\t\t\treturn\n\t\tend\n\n\t\tlocal cd_reduction = template_context.template.cooldown_reduction_percentage\n\n\t\tability_extension:restore_ability_charge_percentage(ability_type, cd_reduction)\n\n\t\ttemplate_data.next_proc_t = t + 0.1\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 49,
+   "talent": "ogryn_special_ammo_armor_pen",
+   "type": "ability_modifier",
+   "x": 1685.0,
+   "y": 1415.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_special_ammo_armor_pen",
+   "parents": [
+    53
+   ],
+   "children": [],
+   "exclusiveGroup": "speshul_modifiers",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "2 - Hail of Fire",
+   "name_source": "loc",
+   "en_desc": "While \"loc_talent_ogryn_combat_ability_special_ammo\" is active your Ranged attacks gain:\n• +15% Damage and\n• +15% Rending.",
+   "display_name_key": "loc_talent_ogryn_special_ammo_armor_pen",
+   "description_key": "loc_talent_ogryn_special_ammo_armor_pen_new_desc",
+   "format_values": {
+    "rending_multiplier": "+15%",
+    "damage": "+15%",
+    "ability": "\"loc_talent_ogryn_combat_ability_special_ammo\""
+   },
+   "special_rule": "ogryn_combat_armor_pierce",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_ranged_stance_armor_pierce"
+   ],
+   "lua_snippet": "templates.ogryn_ranged_stance_armor_pierce = {\n\tclass_name = \"proc_buff\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tduration = stance_duration,\n\tproc_events = {\n\t\t[proc_events.on_wield_ranged] = 1,\n\t\t[proc_events.on_wield_melee] = 1,\n\t},\n\tconditional_stat_buffs = {\n\t\t[stat_buffs.ranged_rending_multiplier] = talent_settings_shared.special_ammo_armor_pen.rending_multiplier,\n\t\t[stat_buffs.ranged_damage] = talent_settings_shared.special_ammo_armor_pen.damage,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\ttemplate_data.wielding_ranged = true\n\tend,\n\tspecific_proc_func = {\n\t\ton_wield_ranged = function (params, template_data, template_context)\n\t\t\ttemplate_data.wielding_ranged = true\n\t\tend,\n\t\ton_wield_melee = function (params, template_data, template_context)\n\t\t\ttemplate_data.wielding_ranged = false\n\t\tend,\n\t},\n\tconditional_stat_buffs_func = function (template_data, template_context)\n\t\treturn true\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 50,
+   "talent": "ogryn_special_ammo_fire_shots",
+   "type": "ability_modifier",
+   "x": 1655.0,
+   "y": 1505.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_special_ammo_fire_shots",
+   "parents": [
+    53
+   ],
+   "children": [],
+   "exclusiveGroup": "speshul_modifiers",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "3 - Light 'em Up",
+   "name_source": "loc",
+   "en_desc": "While \"loc_talent_ogryn_combat_ability_special_ammo\" is active, Ranged Attacks applied:\n• 4 Stacks of Burn.\n• Maximum 16 Stacks.",
+   "display_name_key": "loc_talent_ogryn_special_ammo_fire_shots",
+   "description_key": "loc_talent_ogryn_special_ammo_fire_shots_new_desc",
+   "format_values": {
+    "stacks": "4",
+    "max_stacks": "16",
+    "ability": "\"loc_talent_ogryn_combat_ability_special_ammo\""
+   },
+   "special_rule": "ogryn_ranged_stance_fire_shots",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 51,
+   "talent": "ogryn_taunt_damage_taken_increase",
+   "type": "ability_modifier",
+   "x": 965.0,
+   "y": 1505.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_taunt_damage_taken_increase",
+   "parents": [
+    56
+   ],
+   "children": [],
+   "exclusiveGroup": "taunt_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "1 - Valuable Distraction",
+   "name_source": "loc",
+   "en_desc": "Enemies affected by \"loc_ability_ogryn_taunt_shout\" are debuffed for 15 seconds:\n• +120% Base Damage Taken from all sources.\n\n• Enemies Taunted by the means of Attention Seeker do not get this debuff.",
+   "display_name_key": "loc_talent_ogryn_taunt_damage_taken_increase",
+   "description_key": "loc_talent_ogryn_taunt_damage_taken_increase_description",
+   "format_values": {
+    "talent_name": "\"loc_ability_ogryn_taunt_shout\"",
+    "base_damage": "+120%"
+   },
+   "special_rule": "shout_applies_buff_to_enemies",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_taunt_increased_damage_taken_buff"
+   ],
+   "lua_snippet": "templates.ogryn_taunt_increased_damage_taken_buff = {\n\tclass_name = \"buff\",\n\tduration = 15,\n\tmax_stacks = 1,\n\tpredicted = false,\n\trefresh_duration_on_stack = true,\n\tstat_buffs = {\n\t\t[stat_buffs.damage_taken_multiplier] = 1.2,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 52,
+   "talent": "ogryn_blocking_reduces_push_cost",
+   "type": "default",
+   "x": 935.0,
+   "y": 2045.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_blocking_reduces_push_cost",
+   "parents": [
+    55,
+    80
+   ],
+   "children": [
+    16,
+    34
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "No Pushover",
+   "name_source": "loc",
+   "en_desc": "• +2.5% Stagger for your Pushes.\n• Can only trigger once every 8 seconds.",
+   "display_name_key": "loc_talent_ogryn_blocking_reduces_push_cost",
+   "description_key": "loc_talent_ogryn_empowered_pushes_desc",
+   "format_values": {
+    "push_impact_modifier": "+2.5%",
+    "cooldown": "8"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_empowered_push"
+   ],
+   "lua_snippet": "templates.ogryn_empowered_push = {\n\tclass_name = \"proc_buff\",\n\tcooldown_duration = 8,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/ogryn/ogryn_blocking_reduces_push_cost\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_push_finish] = 1,\n\t},\n\tconditional_stat_buffs = {\n\t\t[stat_buffs.push_impact_modifier] = 2.5,\n\t},\n\tconditional_stat_buffs_func = function (template_data, template_context)\n\t\treturn template_context.active\n\tend,\n\tproc_func = function (params, template_data, template_context, t)\n\t\treturn\n\tend,\n\trelated_talents = {\n\t\t\"ogryn_blocking_reduces_push_cost\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 53,
+   "talent": "ogryn_ranged_stance_toughness_regen",
+   "type": "ability_modifier",
+   "x": 1565.0,
+   "y": 1415.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_ranged_stance_toughness_regen",
+   "parents": [
+    45
+   ],
+   "children": [
+    49,
+    50
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "1 - Bullet Bravado",
+   "name_source": "loc",
+   "en_desc": "While \"loc_talent_ogryn_combat_ability_special_ammo\" is active, replenish:\n• +2.5% Toughness per Shot fired and\n• +15% Toughness per Reload.",
+   "display_name_key": "loc_talent_ogryn_special_ammo_toughness",
+   "description_key": "loc_talent_ogryn_special_ammo_toughness_on_shot_and_reload_desc",
+   "format_values": {
+    "toughness": "+2.5%",
+    "toughness_reload": "+15%",
+    "ability": "\"loc_talent_ogryn_combat_ability_special_ammo\""
+   },
+   "special_rule": "ogryn_ranged_stance_toughness_regen",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 54,
+   "talent": "ogryn_grenade_friend_rock",
+   "type": "tactical",
+   "x": 740.0,
+   "y": 800.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_blitz_big_friendly_rock",
+   "parents": [
+    6
+   ],
+   "children": [
+    33,
+    58
+   ],
+   "exclusiveGroup": "blitz",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Big Friendly Rock",
+   "name_source": "loc",
+   "en_desc": "Toss a Big rock or hunk of junk at a Single Enemy.\n• You pick up a new rock every ogryn_grenade_friend_rock.resource_cost_per_charge seconds.\n• Сan hold up to ogryn_grenade_friend_rock.max_charges rocks at a time.\n\n• Impact base Damage: 1200.\n• Instakill: Gunners, Shotgunners, Dreg Rager, Mutants, Pox Hounds, Poxburster, Corruptor.\n\nInflicts high Stagger with varying effectiveness:\n• Standard enemies: Always.\n• Monstrosities: Only on Weakspot Hits.\n• Captains/Twins: Only with no Void shield.\n\n• Ogryn cannot pick up Grenade ammo.",
+   "display_name_key": "loc_ability_ogryn_friend_rock",
+   "description_key": "loc_ability_ogryn_friend_rock_desc",
+   "format_values": {
+    "talent_name": "\"loc_ability_ogryn_friend_rock\"",
+    "recharge": "ogryn_grenade_friend_rock.resource_cost_per_charge",
+    "max_charges": "ogryn_grenade_friend_rock.max_charges"
+   },
+   "special_rule": "disable_grenade_pickups",
+   "player_ability": "ogryn_grenade_friend_rock",
+   "ability_info": {
+    "max_charges": 4,
+    "resource_cost_per_charge": 45,
+    "stat_buff": "\"extra_max_amount_of_grenades\""
+   },
+   "buff_templates": [
+    "ogryn_friend_grenade_replenishment"
+   ],
+   "lua_snippet": "templates.ogryn_friend_grenade_replenishment = {\n\tclass_name = \"buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/ogryn/ogryn_blitz_big_friendly_rock_replenish\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_blitz\",\n\thud_priority = 4,\n\tpredicted = false,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\n\t\ttemplate_data.ability_extension = ScriptUnit.has_extension(unit, \"ability_system\")\n\t\ttemplate_data.fx_extension = ScriptUnit.extension(unit, \"fx_system\")\n\t\ttemplate_data.first_person_extension = ScriptUnit.extension(unit, \"first_person_system\")\n\t\ttemplate_data.missing_charges = 0\n\tend,\n\tupdate_func = function (template_data, template_context, dt, t, template)\n\t\tif not template_data.ability_extension then\n\t\t\tlocal unit = template_context.unit\n\t\t\tlocal ability_extension = ScriptUnit.has_extension(unit, \"ability_system\")\n\n\t\t\tif not ability_extension then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\ttemplate_data.ability_extension = ability_extension\n\t\tend\n\n\t\tlocal ability_extension = template_data.ability_extension\n\n\t\tif not ability_extension or not ability_extension:has_ability_type(\"grenade_ability\") then\n\t\t\ttemplate_data.next_grenade_t = nil\n\t\t\ttemplate_data.missing_charges = 0\n\n\t\t\treturn\n\t\tend\n\n\t\tlocal missing_charges = ability_extension and ability_extension:missing_ability_charges(\"grenade_ability\")\n\n\t\tif missing_charges == 0 then\n\t\t\ttemplate_data.next_grenade_t = nil\n\t\t\ttemplate_data.missing_charges = 0\n\n\t\t\treturn\n\t\tend\n\n\t\ttemplate_data.missing_charges = missing_charges\n\n\t\tlocal next_grenade_t = template_data.next_grenade_t\n\n\t\tif not next_grenade_t then\n\t\t\tlocal ability_charge_regen_time = ability_extension:max_regen_time_for_ability_charge(\"grenade_ability\")\n\n\t\t\ttemplate_data.next_grenade_t = t + ability_charge_regen_time\n\t\t\ttemplate_data.ability_charge_regen_time = ability_charge_regen_time\n\n\t\t\treturn\n\t\tend\n\n\t\tif next_grenade_t < t then\n\t\t\ttemplate_data.next_grenade_t = nil\n\n-- ... (31 more lines)",
+   "suggested_pairs": []
+  },
+  {
+   "id": 55,
+   "talent": "ogryn_blocking_ranged_taunts",
+   "type": "default",
+   "x": 935.0,
+   "y": 1925.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_blocking_ranged_taunts",
+   "parents": [
+    84
+   ],
+   "children": [
+    52
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Attention Seeker",
+   "name_source": "loc",
+   "en_desc": "You Taunt enemies, forcing them to attack you by:\n• Pushing,\n• Blocking Melee attacks,\n• Blocking Ranged attacks with your shield.\n\nTaunting Ranged enemies forces them into Melee combat.\n• Does not affect: Gunners, Reapers, or Monstrosities.\n• Does affect: Captains and Twins.\n\n• Lasts {duration:%s} seconds.",
+   "display_name_key": "loc_talent_ranged_enemies_taunt",
+   "description_key": "loc_talent_ranged_enemies_taunt_description",
+   "format_values": {},
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_blocking_ranged_taunts",
+    "taunted_short"
+   ],
+   "lua_snippet": "templates.ogryn_blocking_ranged_taunts = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_block] = 1,\n\t\t[proc_events.on_push_hit] = 1,\n\t},\n\tproc_func = function (params, template_data, template_context, t)\n\t\tlocal affected_unit = params.attacking_unit or params.pushed_unit\n\n\t\tif not HEALTH_ALIVE[affected_unit] then\n\t\t\treturn\n\t\tend\n\n\t\tlocal unit_data_extension = ScriptUnit.has_extension(affected_unit, \"unit_data_system\")\n\n\t\tif not unit_data_extension then\n\t\t\treturn\n\t\tend\n\n\t\tlocal breed = unit_data_extension:breed()\n\t\tlocal is_monster = breed.tags.monster\n\n\t\tif is_monster then\n\t\t\treturn\n\t\tend\n\n\t\tlocal buff_extension = ScriptUnit.has_extension(affected_unit, \"buff_system\")\n\n\t\tif buff_extension then\n\t\t\tlocal is_already_taunted = buff_extension:has_keyword(buff_keywords.taunted)\n\n\t\t\tif not is_already_taunted then\n\t\t\t\tbuff_extension:add_internally_controlled_buff(\"taunted_short\", t, \"owner_unit\", template_context.unit)\n\t\t\tend\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 56,
+   "talent": "ogryn_taunt_restore_toughness",
+   "type": "ability_modifier",
+   "x": 1055.0,
+   "y": 1475.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_taunt_restore_toughness",
+   "parents": [
+    43
+   ],
+   "children": [
+    10,
+    48,
+    51
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "2 - No Pain!",
+   "name_source": "loc",
+   "en_desc": "\"loc_ability_ogryn_taunt_shout\" and its Repeats, replenish:\n• 10% Toughness instantly.\n\nAdditionally, any enemy hit by \"loc_ability_ogryn_taunt_shout\"'s shouts grants Stacks.\n• Up to 20 Stacks.\n• Stacks last for 3.25 seconds.\n\nPer stack, replenishes:\n• 0.5% Toughness per second.\n• Up to 10% total over 3 seconds.",
+   "display_name_key": "loc_talent_ogryn_taunt_restore_toughness",
+   "description_key": "loc_talent_ogryn_taunt_restore_toughness_new_desc",
+   "format_values": {
+    "talent_name": "\"loc_ability_ogryn_taunt_shout\"",
+    "tougness": "10%",
+    "toughness_per_hit": "0.5%",
+    "duration": "3",
+    "max": "10%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_taunt_restore_toughness"
+   ],
+   "lua_snippet": "templates.ogryn_taunt_restore_toughness = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_ogryn_shout] = 1,\n\t},\n\tproc_func = function (params, template_data, template_context, t)\n\t\tlocal unit = template_context.unit\n\t\tlocal settings = talent_settings_shared.ogryn_taunt_restore_toughness\n\t\tlocal percentage = settings.instant_toughness\n\n\t\tToughness.replenish_percentage(unit, percentage, false, \"ogryn_taunt_restore_toughness\")\n\n\t\tlocal num_hits = math.min(params.num_hits, settings.max_stacks)\n\n\t\ttemplate_context.buff_extension:add_internally_controlled_buff_with_stacks(\"ogryn_taunt_restore_toughness_over_time\", num_hits, t)\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 57,
+   "talent": "ogryn_charge_trample",
+   "type": "ability_modifier",
+   "x": 785.0,
+   "y": 1505.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_ability_charge_trample",
+   "parents": [
+    44
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "1 - Trample",
+   "name_source": "loc",
+   "en_desc": "For each Enemy hit by \"loc_ability_ogryn_charge\" you gain a Stack of Trample.\n\nEach Stack provides for 10 seconds:\n• +2.5% Base Damage.\n• Maximum 20 Stacks.",
+   "display_name_key": "loc_talent_ogryn_ability_charge_trample",
+   "description_key": "loc_talent_ogryn_ability_charge_trample_desc",
+   "format_values": {
+    "damage": "+2.5%",
+    "talent_name": "\"loc_ability_ogryn_charge\"",
+    "duration": "10",
+    "stack": "20"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_charge_trample",
+    "ogryn_charge_trample_buff"
+   ],
+   "lua_snippet": "templates.ogryn_charge_trample = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tcheck_proc_func = function (params)\n\t\tif not params.damage_type or params.damage_type ~= damage_types.ogryn_lunge then\n\t\t\treturn false\n\t\tend\n\n\t\treturn true\n\tend,\n\tproc_func = function (params, template_data, template_context, t)\n\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"ogryn_charge_trample_buff\", t)\n\tend,\n}\n\ntemplates.ogryn_charge_trample_buff = {\n\tclass_name = \"buff\",\n\tduration = 10,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/ogryn/ogryn_ability_charge_trample\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_ability\",\n\tmax_stacks = 20,\n\tmax_stacks_cap = 20,\n\tpredicted = false,\n\trefresh_duration_on_stack = true,\n\tstat_buffs = {\n\t\t[stat_buffs.damage] = 0.025,\n\t},\n\trelated_talents = {\n\t\t\"ogryn_charge_trample\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 58,
+   "talent": "ogryn_replenish_rock_on_miss",
+   "type": "tactical_modifier",
+   "x": 757.5,
+   "y": 937.5,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_replenish_rock_on_miss",
+   "parents": [
+    54
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "1 - That One Didn't Count",
+   "name_source": "loc",
+   "en_desc": "\"loc_ability_ogryn_friend_rock\" Replenishes a Charge if you hit a Weak Spot or hit no enemies.\n• Cooldown: 5 seconds.",
+   "display_name_key": "loc_talent_ogryn_replenish_rock_on_miss_name",
+   "description_key": "loc_talent_ogryn_replenish_rock_on_miss_desc",
+   "format_values": {
+    "talent_name": "\"loc_ability_ogryn_friend_rock\"",
+    "cooldown_duration": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_replenish_rock_on_miss"
+   ],
+   "lua_snippet": "templates.ogryn_replenish_rock_on_miss = {\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/ogryn/ogryn_replenish_rock_on_miss\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_blitz\",\n\thud_priority = 3,\n\tpredicted = false,\n\tcooldown_duration = talent_settings_shared.ogryn_replenish_rock_on_miss.cooldown_duration,\n\tproc_events = {\n\t\t[proc_events.on_player_projectile_finished] = 1,\n\t},\n\tcheck_proc_func = function (params, template_data, template_context)\n\t\tlocal projectile_name = params.projectile_name\n\n\t\tif projectile_name ~= \"ogryn_grenade_friend_rock\" then\n\t\t\treturn false\n\t\tend\n\n\t\tlocal hit = params.impact_hit\n\t\tlocal weakspot_hits = params.num_impact_hit_weakspot\n\n\t\tif hit and weakspot_hits == 0 then\n\t\t\treturn false\n\t\tend\n\n\t\treturn true\n\tend,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal ability_extension = ScriptUnit.has_extension(unit, \"ability_system\")\n\n\t\ttemplate_data.ability_extension = ability_extension\n\tend,\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal ability_extension = template_data.ability_extension\n\t\tlocal ability_type = \"grenade_ability\"\n\n\t\tif not ability_extension or not ability_extension:has_ability_type(ability_type) then\n\t\t\treturn\n\t\tend\n\n\t\tif ability_extension then\n\t\t\tlocal num_charges_restored = 1\n\n\t\t\tability_extension:restore_ability_charge(\"grenade_ability\", num_charges_restored)\n\t\tend\n\tend,\n\trelated_talents = {\n\t\t\"ogryn_replenish_rock_on_miss\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 59,
+   "talent": "ogryn_protect_allies",
+   "type": "default",
+   "x": 1175.0,
+   "y": 1715.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_protect_allies",
+   "parents": [
+    10
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "For the Lil'Uns",
+   "name_source": "loc",
+   "en_desc": "On Ally getting Toughness Broken, gain for 10 seconds:\n• +10% Strength and\n• +25% Toughness Damage Reduction.\n• Cooldown 20 seconds.\n\nOn Ally getting Knocked Down, gain for 10 seconds:\n• +25% Revive Speed and\n• Stun Immunity.",
+   "display_name_key": "loc_talent_ogryn_protect_allies_name",
+   "description_key": "loc_talent_ogryn_protect_allies_desc",
+   "format_values": {
+    "power": "+10%",
+    "toughness_damage_reduction": "+25%",
+    "revive_speed": "+25%",
+    "duration": "10",
+    "cooldown": "20"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_protect_allies",
+    "ogryn_protect_allies_toughness_broken"
+   ],
+   "lua_snippet": "templates.ogryn_protect_allies = {\n\tallow_proc_while_active = true,\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/ogryn/ogryn_protect_allies\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 3,\n\tpredicted = false,\n\tactive_duration = talent_settings_shared.ogryn_protect_allies.duration,\n\tproc_events = {\n\t\t[proc_events.on_ally_knocked_down] = 1,\n\t},\n\tcheck_proc_func = function (params, template_data, template_context)\n\t\treturn params.downed_unit ~= template_context.unit\n\tend,\n\tproc_stat_buffs = {\n\t\t[stat_buffs.revive_speed_modifier] = talent_settings_shared.ogryn_protect_allies.revive_speed_modifier,\n\t},\n\tproc_keywords = {\n\t\tbuff_keywords.stun_immune,\n\t},\n\trelated_talents = {\n\t\t\"ogryn_protect_allies\",\n\t},\n}\n\ntemplates.ogryn_protect_allies_toughness_broken = {\n\tallow_proc_while_active = true,\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/ogryn/ogryn_protect_allies\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 3,\n\tpredicted = false,\n\tactive_duration = talent_settings_shared.ogryn_protect_allies.duration,\n\tcooldown_duration = talent_settings_shared.ogryn_protect_allies.cooldown_duration,\n\tproc_events = {\n\t\t[proc_events.on_player_toughness_broken] = 1,\n\t},\n\tcheck_proc_func = function (params, template_data, template_context)\n\t\treturn params.unit ~= template_context.unit\n\tend,\n\tproc_stat_buffs = {\n\t\t[stat_buffs.toughness_damage_taken_multiplier] = talent_settings_shared.ogryn_protect_allies.toughness_damage_reduction,\n\t\t[stat_buffs.power_level_modifier] = talent_settings_shared.ogryn_protect_allies.power_level_modifier,\n\t},\n\trelated_talents = {\n\t\t\"ogryn_protect_allies\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 60,
+   "talent": "ogryn_corruption_resistance",
+   "type": "default",
+   "x": 1145.0,
+   "y": 1085.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_corruption_resistance",
+   "parents": [
+    33,
+    86
+   ],
+   "children": [
+    72,
+    86
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Simple Minded",
+   "name_source": "loc",
+   "en_desc": "• +40% Corruption Resistance.\n\nReduces Corruption Damage taken by any enemy source, including:\n• Poxburster explosion,\n• Toxic gas,\n• Poxwalker Melee attacks,\n• Pox Hound pounce,\n• Beast of Nurgle vomit/slime/consumed,\n• Daemonhost,\n• Grimoires, etc.",
+   "display_name_key": "loc_talent_ogryn_corruption_resistance_name",
+   "description_key": "loc_talent_ogryn_corruption_resistance_desc",
+   "format_values": {
+    "resistance": "+40%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_corruption_resistance"
+   ],
+   "lua_snippet": "templates.ogryn_corruption_resistance = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.corruption_taken_multiplier] = talent_settings_shared.ogryn_corruption_resistance.corruption_taken_multiplier,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 61,
+   "talent": "ogryn_melee_attacks_give_mtdr",
+   "type": "default",
+   "x": 815.0,
+   "y": 1085.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_melee_attacks_give_mtdr",
+   "parents": [
+    33,
+    65
+   ],
+   "children": [
+    65,
+    70
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Focused Fighter",
+   "name_source": "loc",
+   "en_desc": "On Successful Melee Attack, you gain 1 Stack per swing:\n• +4% Damage Resistance from Melee Attacks.\n• Stacks 5 times.\n\n• Stacks are only removed by Melee Damage.",
+   "display_name_key": "loc_talent_ogryn_melee_attacks_give_mtdr_name",
+   "description_key": "loc_talent_ogryn_melee_attacks_give_mtdr_desc",
+   "format_values": {
+    "stacks": "5",
+    "reduction": "+4%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_melee_attacks_give_mtdr"
+   ],
+   "lua_snippet": "templates.ogryn_melee_attacks_give_mtdr = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_sweep_finish] = 1,\n\t},\n\tcheck_proc_func = function (params, template_data, template_context)\n\t\tlocal num_hit_units = params.num_hit_units\n\n\t\treturn num_hit_units > 0\n\tend,\n\tproc_func = function (params, template_data, template_context, t)\n\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"ogryn_melee_attacks_give_mtdr_stacking_buff\", t)\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 62,
+   "talent": "ogryn_pushing_applies_brittleness",
+   "type": "default",
+   "x": 935.0,
+   "y": 1715.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_pushing_applies_brittlenes",
+   "parents": [
+    10
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Brutish Strength",
+   "name_source": "loc",
+   "en_desc": "• 4 Stacks of 2.5% Brittleness applied to enemies on Push.\n\n• Lasts 5 seconds.\n• Up to 40% Brittleness at 16 Stacks.\n• The push action does not need to Stagger the enemy.",
+   "display_name_key": "loc_talent_ogryn_pushing_applies_brittlenes",
+   "description_key": "loc_talent_ogryn_pushing_applies_brittlenes_desc",
+   "format_values": {
+    "stacks": "4"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_pushing_applies_brittleness"
+   ],
+   "lua_snippet": "templates.ogryn_pushing_applies_brittleness = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_push_hit] = 1,\n\t},\n\tproc_func = function (params, template_data, template_context, t)\n\t\tlocal pushed_unit = params.pushed_unit\n\n\t\tif not HEALTH_ALIVE[pushed_unit] then\n\t\t\treturn\n\t\tend\n\n\t\tlocal buff_extension = ScriptUnit.has_extension(pushed_unit, \"buff_system\")\n\n\t\tif buff_extension then\n\t\t\tlocal stacks = talent_settings_shared.ogryn_pushing_applies_brittleness.stacks\n\n\t\t\tbuff_extension:add_internally_controlled_buff_with_stacks(\"rending_debuff\", stacks, t)\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 63,
+   "talent": "ogryn_explosions_burn",
+   "type": "default",
+   "x": 1535.0,
+   "y": 1715.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_explosions_burn",
+   "parents": [
+    18
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Fire Away",
+   "name_source": "loc",
+   "en_desc": "• 1 Stack of Burn applied by your explosions.\n\n• 2 Stacks if targets are inside the explosion epicenter.\n\n• Up to 8 Max Burn Stacks on a target.",
+   "display_name_key": "loc_talent_ogryn_explosions_burn_name",
+   "description_key": "loc_talent_ogryn_explosions_burn_close_desc",
+   "format_values": {
+    "stacks": "1",
+    "more_stacks": "2",
+    "max_stacks": "8"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_explosions_burn"
+   ],
+   "lua_snippet": "templates.ogryn_explosions_burn = {\n\tclass_name = \"proc_buff\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.all(CheckProcFunctions.on_damaging_hit, CheckProcFunctions.on_non_kill, CheckProcFunctions.on_explosion_hit),\n\tproc_func = function (params, template_data, template_context, t)\n\t\tlocal attacked_unit = params.attacked_unit\n\n\t\tif HEALTH_ALIVE[attacked_unit] and params.damage_profile then\n\t\t\tlocal damage_profile_name = params.damage_profile.name\n\n\t\t\tif not ogryn_explosions_burn_blacklist[damage_profile_name] then\n\t\t\t\tlocal buff_extension = ScriptUnit.has_extension(attacked_unit, \"buff_system\")\n\n\t\t\t\tif buff_extension then\n\t\t\t\t\tlocal current_stacks = buff_extension:current_stacks(burning_buff)\n\n\t\t\t\t\tif current_stacks < max_burn_stacks_explosions then\n\t\t\t\t\t\tlocal close_hit = params.close_explosion_hit\n\t\t\t\t\t\tlocal num_stacks = close_hit and talent_settings_shared.explosions_burn.close_stacks or talent_settings_shared.explosions_burn.stacks\n\n\t\t\t\t\t\tnum_stacks = num_stacks > max_burn_stacks_explosions - current_stacks and max_burn_stacks_explosions - current_stacks or num_stacks\n\n\t\t\t\t\t\tbuff_extension:add_internally_controlled_buff_with_stacks(burning_buff, num_stacks, t, \"owner_unit\", template_context.unit)\n\t\t\t\t\telse\n\t\t\t\t\t\tbuff_extension:refresh_duration_of_stacking_buff(burning_buff, t)\n\t\t\t\t\tend\n\t\t\t\tend\n\t\t\tend\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 64,
+   "talent": "ogryn_block_all_attacks",
+   "type": "default",
+   "x": 1175.0,
+   "y": 1925.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_block_all_attacks",
+   "parents": [
+    84
+   ],
+   "children": [
+    35
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Unbreakable",
+   "name_source": "loc",
+   "en_desc": "Your Perfect Blocks can block all Melee Attacks, including overheads.\n\nOn Perfect Block gain for 5 seconds:\n• +20% Melee Damage.",
+   "display_name_key": "loc_talent_ogryn_block_all_attacks",
+   "description_key": "loc_talent_ogryn_block_all_attacks_variant_desc",
+   "format_values": {
+    "damage": "+20%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_block_all_attacks_perfect"
+   ],
+   "lua_snippet": "templates.ogryn_block_all_attacks_perfect = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_perfect_block] = 1,\n\t},\n\tconditional_keywords = {\n\t\tbuff_keywords.block_unblockable,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit_data = ScriptUnit.extension(template_context.unit, \"unit_data_system\")\n\t\tlocal block_component = unit_data:write_component(\"block\")\n\n\t\ttemplate_data.block_component = block_component\n\tend,\n\tconditional_keywords_func = function (template_data, template_context)\n\t\treturn template_data.block_component.is_perfect_blocking\n\tend,\n\tproc_func = function (params, template_data, template_context, t)\n\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"ogryn_block_all_attacks_perfect_damage_boost\", t)\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 65,
+   "talent": "ogryn_damage_reduction_on_high_stamina",
+   "type": "default",
+   "x": 965.0,
+   "y": 1085.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_damage_reduction_on_high_stamina",
+   "parents": [
+    33,
+    61
+   ],
+   "children": [
+    61,
+    70
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Pumped Up",
+   "name_source": "loc",
+   "en_desc": "While above 75% Stamina:\n• +12.5% Damage Resistance.",
+   "display_name_key": "loc_talent_ogryn_damage_reduction_on_high_stamina_name",
+   "description_key": "loc_talent_ogryn_damage_reduction_on_high_stamina_desc",
+   "format_values": {
+    "damage_taken": "+12.5%",
+    "stamina": "75%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_damage_reduction_on_high_stamina"
+   ],
+   "lua_snippet": "templates.ogryn_damage_reduction_on_high_stamina = {\n\tclass_name = \"buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/ogryn/ogryn_damage_reduction_on_high_stamina\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 4,\n\tpredicted = false,\n\tconditional_stat_buffs = {\n\t\t[stat_buffs.damage_taken_multiplier] = talent_settings_shared.ogryn_damage_reduction_on_high_stamina.damage_taken_multiplier,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit_data_extension = ScriptUnit.has_extension(template_context.unit, \"unit_data_system\")\n\t\tlocal stamina_component = unit_data_extension:read_component(\"stamina\")\n\n\t\ttemplate_data.stamina_component = stamina_component\n\tend,\n\tconditional_stat_buffs_func = function (template_data, template_context)\n\t\tlocal current_stamina = template_data.stamina_component.current_fraction\n\t\tlocal above_threshold = current_stamina > talent_settings_shared.ogryn_damage_reduction_on_high_stamina.stamina_threshold\n\n\t\treturn above_threshold\n\tend,\n\trelated_talents = {\n\t\t\"ogryn_damage_reduction_on_high_stamina\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 66,
+   "talent": "ogryn_crit_damage_increase",
+   "type": "default",
+   "x": 1535.0,
+   "y": 2165.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_special_ammo_movement",
+   "parents": [
+    38
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Lucky Streak",
+   "name_source": "loc",
+   "en_desc": "• +75% Critical Strike Damage.",
+   "display_name_key": "loc_talent_ogryn_crit_damage_increase",
+   "description_key": "loc_talent_ogryn_crit_damage_increase_desc",
+   "format_values": {
+    "crit_damage": "+75%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_crit_damage_increase"
+   ],
+   "lua_snippet": "templates.ogryn_crit_damage_increase = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.critical_strike_damage] = talent_settings_shared.ogryn_crit_damage_increase.critical_strike_damage,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 67,
+   "talent": "ogryn_stacking_attack_speed",
+   "type": "default",
+   "x": 695.0,
+   "y": 1835.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_stacking_attack_speed",
+   "parents": [
+    7,
+    84
+   ],
+   "children": [
+    14,
+    24,
+    25,
+    84
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Frenzied Blows",
+   "name_source": "loc",
+   "en_desc": "On Chained Hit you gain for 5 seconds:\n• +2.5% Melee Attack Speed.\n• Stacks 5 times.\n\n• Generates 1 Stack per swing.",
+   "display_name_key": "loc_talent_ogryn_stacking_attack_speed_name",
+   "description_key": "loc_talent_ogryn_stacking_attack_speed_desc",
+   "format_values": {
+    "stacks": "5",
+    "duration": "5",
+    "attack_speed": "+2.5%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_stacking_attack_speed"
+   ],
+   "lua_snippet": "templates.ogryn_stacking_attack_speed = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_sweep_finish] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\ttemplate_data.chained = 0\n\tend,\n\tproc_func = function (params, template_data, template_context, t)\n\t\tif params.num_hit_units == 0 then\n\t\t\ttemplate_data.chained = 0\n\t\telse\n\t\t\ttemplate_data.chained = template_data.chained + 1\n\t\tend\n\n\t\tif template_data.chained > 1 then\n\t\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"ogryn_stacking_attack_speed_active_buff\", t)\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 68,
+   "talent": "ogryn_melee_damage_after_heavy",
+   "type": "default",
+   "x": 575.0,
+   "y": 1715.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_melee_damage_after_heavy",
+   "parents": [
+    85
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Beat Them Back",
+   "name_source": "loc",
+   "en_desc": "On Successful Heavy Melee Attack, you gain:\n• +15% Melee Damage.\n• Lasts 5 seconds.",
+   "display_name_key": "loc_talent_ogryn_melee_damage_after_heavy_name",
+   "description_key": "loc_talent_ogryn_melee_damage_after_heavy_desc",
+   "format_values": {
+    "melee_damage": "+15%",
+    "duration": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_melee_damage_after_heavy"
+   ],
+   "lua_snippet": "templates.ogryn_melee_damage_after_heavy = {\n\tallow_proc_while_active = true,\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/ogryn/ogryn_melee_damage_after_heavy\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 3,\n\tpredicted = false,\n\tactive_duration = talent_settings_shared.ogryn_melee_damage_after_heavy.duration,\n\tproc_events = {\n\t\t[proc_events.on_sweep_finish] = 1,\n\t},\n\tproc_stat_buffs = {\n\t\t[stat_buffs.melee_damage] = talent_settings_shared.ogryn_melee_damage_after_heavy.melee_damage_modifier,\n\t},\n\tcheck_proc_func = function (params, template_data, template_context)\n\t\tlocal num_hit_units = params.num_hit_units\n\n\t\tif num_hit_units == 0 then\n\t\t\treturn false\n\t\tend\n\n\t\tlocal is_heavy = params.is_heavy\n\n\t\tif not is_heavy then\n\t\t\treturn false\n\t\tend\n\n\t\treturn true\n\tend,\n\trelated_talents = {\n\t\t\"ogryn_melee_damage_after_heavy\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 69,
+   "talent": "ogryn_drain_stamina_for_handling",
+   "type": "default",
+   "x": 1295.0,
+   "y": 1715.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_drain_stamina_for_handling",
+   "parents": [
+    18
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Concentrate",
+   "name_source": "loc",
+   "en_desc": "While bracing your Ranged Weapon you gain:\n• -+60% Weapon Sway,\n• -+20% Spread and\n• -+15% Recoil,\nbut lose:\n• 0.5 Stamina per second.",
+   "display_name_key": "loc_talent_ogryn_drain_stamina_for_handling",
+   "description_key": "loc_talent_ogryn_drain_stamina_for_handling_desc",
+   "format_values": {
+    "sway_reduction": "+60%",
+    "recoil_reduction": "+15%",
+    "spread_reduction": "+20%",
+    "stamina": "0.5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_drain_stamina_for_handling"
+   ],
+   "lua_snippet": "templates.ogryn_drain_stamina_for_handling = {\n\tclass_name = \"buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/ogryn/ogryn_drain_stamina_for_handling\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 4,\n\tpredicted = true,\n\tconditional_stat_buffs = {\n\t\t[stat_buffs.critical_strike_chance] = talent_settings_shared.ogryn_drain_stamina_for_handling.critical_strike_chance,\n\t\t[stat_buffs.spread_modifier] = talent_settings_shared.ogryn_drain_stamina_for_handling.spread_modifier,\n\t\t[stat_buffs.recoil_modifier] = talent_settings_shared.ogryn_drain_stamina_for_handling.recoil_modifier,\n\t\t[stat_buffs.sway_modifier] = talent_settings_shared.ogryn_drain_stamina_for_handling.sway_modifier,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit_data_extension = ScriptUnit.extension(template_context.unit, \"unit_data_system\")\n\n\t\ttemplate_data.alternate_fire_component = unit_data_extension:read_component(\"alternate_fire\")\n\t\ttemplate_data.stamina_component = unit_data_extension:read_component(\"stamina\")\n\t\ttemplate_data.sway_component = unit_data_extension:write_component(\"sway_control\")\n\t\ttemplate_data.inventory_component = unit_data_extension:read_component(\"inventory\")\n\t\ttemplate_data.stamina_per_second = talent_settings_shared.ogryn_drain_stamina_for_handling.stamina_per_second\n\tend,\n\tconditional_stat_buffs_func = function (template_data, template_context)\n\t\treturn template_data.is_active\n\tend,\n\tupdate_func = function (template_data, template_context, dt, t)\n\t\tlocal is_active, is_alternate_fire_active = _is_in_weapon_alternate_fire_with_stamina(template_data, template_context)\n\n\t\ttemplate_data.is_active = is_active\n\n\t\tlocal is_reloading = ConditionalFunctions.is_reloading(template_data, template_context)\n\n\t\tif not is_alternate_fire_active or is_reloading then\n\t\t\treturn\n\t\tend\n\n\t\tlocal cost_per_second = template_data.stamina_per_second\n\t\tlocal remaining_stamina = Stamina.drain(template_context.unit, cost_per_second * dt, t)\n\n\t\ttemplate_data.remaining_stamina = remaining_stamina\n\tend,\n\tcheck_active_func = function (template_data, template_context)\n\t\tlocal is_alternate_fire_active = template_data.alternate_fire_component.is_active\n\t\tlocal is_reloading = ConditionalFunctions.is_reloading(template_data, template_context)\n\n\t\treturn is_alternate_fire_active and not is_reloading\n\tend,\n\tduration_func = function (template_data, template_context)\n\t\tlocal stamina_component = template_data.stamina_component\n\n\t\tif stamina_component then\n\t\t\treturn stamina_component.current_fraction\n\t\tend\n\n\t\treturn 0.01\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 70,
+   "talent": "ogryn_damage_reduction_after_elite_kill",
+   "type": "default",
+   "x": 965.0,
+   "y": 1205.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_damage_reduction_after_elite_kill",
+   "parents": [
+    61,
+    65,
+    72
+   ],
+   "children": [
+    43,
+    44,
+    72
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Strongman",
+   "name_source": "loc",
+   "en_desc": "Killing an Elite or Specialist grants for 5 seconds:\n• +10% Damage Resistance.",
+   "display_name_key": "loc_talent_ogryn_damage_reduction_after_elite_kill_name",
+   "description_key": "loc_talent_ogryn_damage_reduction_after_elite_kill_desc",
+   "format_values": {
+    "damage_reduction": "+10%",
+    "duration": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_damage_reduction_after_elite_kill"
+   ],
+   "lua_snippet": "templates.ogryn_damage_reduction_after_elite_kill = {\n\tallow_proc_while_active = true,\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/ogryn/ogryn_damage_reduction_after_elite_kill\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 3,\n\tpredicted = false,\n\tactive_duration = talent_settings_shared.ogryn_damage_reduction_after_elite_kill.duration,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tproc_stat_buffs = {\n\t\t[stat_buffs.damage_taken_multiplier] = talent_settings_shared.ogryn_damage_reduction_after_elite_kill.damage_taken_multiplier,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_elite_or_special_kill,\n\trelated_talents = {\n\t\t\"ogryn_damage_reduction_after_elite_kill\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 71,
+   "talent": "ogryn_toughness_while_bracing",
+   "type": "default",
+   "x": 1115.0,
+   "y": 455.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_toughness_while_bracing",
+   "parents": [
+    0
+   ],
+   "children": [
+    4
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Steady Grip",
+   "name_source": "loc",
+   "en_desc": "While shooting or bracing your Ranged weapon, you gain:\n• +12.5% Toughness Regeneration.",
+   "display_name_key": "loc_talent_ogryn_toughness_regen_while_bracing",
+   "description_key": "loc_talent_ogryn_toughness_regen_while_bracing_or_shooting_desc",
+   "format_values": {
+    "toughness_regen": "+12.5%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_regen_toughness_on_braced"
+   ],
+   "lua_snippet": "templates.ogryn_regen_toughness_on_braced = {\n\tclass_name = \"buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/ogryn/ogryn_toughness_while_bracing\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 4,\n\tpredicted = false,\n\ttarget_slot_name = \"slot_secondary\",\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit_data_extension = ScriptUnit.extension(template_context.unit, \"unit_data_system\")\n\n\t\ttemplate_data.inventory_component = unit_data_extension:read_component(\"inventory\")\n\t\ttemplate_data.alternate_fire_component = unit_data_extension:read_component(\"alternate_fire\")\n\t\ttemplate_data.shooting_status_component = unit_data_extension:read_component(\"shooting_status\")\n\t\ttemplate_data.is_active = false\n\tend,\n\tupdate_func = function (template_data, template_context, dt, t)\n\t\tlocal unit = template_context.unit\n\t\tlocal wielded_slot = template_data.inventory_component.wielded_slot\n\t\tlocal is_wielded = template_context.template.target_slot_name == wielded_slot\n\t\tlocal alternate_fire_component = template_data.alternate_fire_component\n\t\tlocal braced = alternate_fire_component.is_active\n\t\tlocal shooting_status_component = template_data.shooting_status_component\n\t\tlocal is_shooting = shooting_status_component.shooting or not shooting_status_component.shooting and t <= shooting_status_component.shooting_end_time + 0.5\n\n\t\ttemplate_data.is_active = is_wielded and (braced or is_shooting)\n\n\t\tif template_context.is_server and (braced or is_shooting) then\n\t\t\tToughness.replenish_percentage(unit, talent_settings_1.defensive_3.braced_toughness_regen * dt)\n\t\tend\n\tend,\n\tcheck_active_func = function (template_data, template_context)\n\t\treturn template_data.is_active\n\tend,\n\trelated_talents = {\n\t\t\"ogryn_toughness_while_bracing\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 72,
+   "talent": "ogryn_ranged_damage_immunity",
+   "type": "default",
+   "x": 1145.0,
+   "y": 1205.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_movement_boost_on_ranged_damage",
+   "parents": [
+    60,
+    70,
+    86
+   ],
+   "children": [
+    43,
+    45,
+    70
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Can't Hit Me...Again",
+   "name_source": "loc",
+   "en_desc": "On taking Ranged Hit, gain for 2.5 seconds:\n• +20% Damage Resistance vs Ranged.\n• Cooldown: 4 seconds.",
+   "display_name_key": "loc_talent_ogryn_ranged_damage_immunity",
+   "description_key": "loc_talent_ogryn_ranged_damage_immunity_desc",
+   "format_values": {
+    "resistance": "+20%",
+    "duration": "2.5",
+    "cooldown": "4"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_ranged_damage_immunity"
+   ],
+   "lua_snippet": "templates.ogryn_ranged_damage_immunity = {\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/ogryn/ogryn_movement_boost_on_ranged_damage\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 3,\n\tpredicted = false,\n\tactive_duration = talent_settings_shared.ogryn_ranged_damage_immunity.duration,\n\tcooldown_duration = talent_settings_shared.ogryn_ranged_damage_immunity.cooldown,\n\tproc_events = {\n\t\t[proc_events.on_damage_taken] = 1,\n\t},\n\tproc_stat_buffs = {\n\t\t[stat_buffs.ranged_damage_taken_multiplier] = talent_settings_shared.ogryn_ranged_damage_immunity.ranged_damage_taken_multiplier,\n\t},\n\tcheck_proc_func = function (params, template_data, template_context)\n\t\tif params.attack_type ~= attack_types.ranged then\n\t\t\treturn\n\t\tend\n\n\t\tif params.attacked_unit ~= template_context.unit then\n\t\t\treturn\n\t\tend\n\n\t\treturn true\n\tend,\n\trelated_talents = {\n\t\t\"ogryn_ranged_damage_immunity\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 73,
+   "talent": "ogryn_blo_wield_speed",
+   "type": "keystone_modifier",
+   "x": 1355.0,
+   "y": 2345.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_blo_wield_speed",
+   "parents": [
+    30
+   ],
+   "children": [],
+   "exclusiveGroup": "blo_2",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "4 - Heat of Battle",
+   "name_source": "loc",
+   "en_desc": "\"loc_talent_ogryn_chance_to_not_consume_ammo\" also grants, per Stack:\n• +1.5% Fire Rate.",
+   "display_name_key": "loc_talent_ogryn_blo_wield_speed",
+   "description_key": "loc_talent_ogryn_blo_fire_rate_desc",
+   "format_values": {
+    "fire_rate": "+1.5%",
+    "talent_name": "\"loc_talent_ogryn_chance_to_not_consume_ammo\""
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_blo_fire_rate"
+   ],
+   "lua_snippet": "templates.ogryn_blo_fire_rate = {\n\tclass_name = \"buff\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tlerped_stat_buffs = {\n\t\t[stat_buffs.ranged_attack_speed] = {\n\t\t\tmin = 0,\n\t\t\tmax = talent_settings_1.passive_1.fire_rate * blo_passive_max_stacks,\n\t\t},\n\t},\n\tlerp_t_func = function (t, start_time, duration, template_data, template_context)\n\t\treturn blo_passive_lerp_value\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 74,
+   "talent": "ogryn_blo_melee",
+   "type": "keystone_modifier",
+   "x": 1325.0,
+   "y": 2255.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_blo_melee",
+   "parents": [
+    21
+   ],
+   "children": [],
+   "exclusiveGroup": "blo_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "1 - Back Off!",
+   "name_source": "loc",
+   "en_desc": "On Killing Melee Attack gain:\n• +10% chance to trigger Lucky Bullet on next Shot.\n• Stacks 10 times.\n\n• Gain 1 Stack per Swing, regardless of enemies killed.",
+   "display_name_key": "loc_talent_ogryn_blo_melee",
+   "description_key": "loc_talent_ogryn_blo_melee_desc",
+   "format_values": {
+    "chance": "+10%",
+    "stacks": "10"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_blo_melee"
+   ],
+   "lua_snippet": "templates.ogryn_blo_melee = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t\t[proc_events.on_sweep_start] = 1,\n\t},\n\tspecific_proc_func = {\n\t\ton_hit = function (params, template_data, template_context, t)\n\t\t\tif not template_data.allowed then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tif not CheckProcFunctions.on_melee_kill(params, template_data, template_context) then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"ogryn_blo_melee_active_buff\", t)\n\n\t\t\ttemplate_data.allowed = false\n\t\tend,\n\t\ton_sweep_start = function (params, template_data, template_context, t)\n\t\t\ttemplate_data.allowed = true\n\t\tend,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 75,
+   "talent": "ogryn_heavy_hitter_tdr",
+   "type": "keystone_modifier",
+   "x": 605.0,
+   "y": 2255.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_heavy_hitter_tdr",
+   "parents": [
+    26
+   ],
+   "children": [],
+   "exclusiveGroup": "hh_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "1 - Don't Feel a Thing",
+   "name_source": "loc",
+   "en_desc": "\"loc_talent_ogryn_passive_heavy_hitter\" also grants, per Stack:\n• +1.25% Toughness Damage Reduction. Up to +10%.",
+   "display_name_key": "loc_talent_ogryn_passive_heavy_hitter_tdr",
+   "description_key": "loc_talent_ogryn_passive_heavy_hitter_tdr_desc",
+   "format_values": {
+    "talent_name": "\"loc_talent_ogryn_passive_heavy_hitter\"",
+    "toughness_damage_reduction": "+1.25%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_heavy_hitter_tdr"
+   ],
+   "lua_snippet": "templates.ogryn_heavy_hitter_tdr = {\n\tclass_name = \"buff\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tlerped_stat_buffs = {\n\t\t[stat_buffs.toughness_damage_taken_multiplier] = {\n\t\t\tmin = 1,\n\t\t\tmax = 1 - talent_settings_shared.ogryn_heavy_hitter.tdr * heavy_hitter_max_stacks,\n\t\t},\n\t},\n\tlerp_t_func = function (t, start_time, duration, template_data, template_context)\n\t\treturn heavy_hitter_lerp_value\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 76,
+   "talent": "ogryn_heavy_hitter_cleave",
+   "type": "keystone_modifier",
+   "x": 635.0,
+   "y": 2345.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_heavy_hitter_cleave",
+   "parents": [
+    79
+   ],
+   "children": [],
+   "exclusiveGroup": "hh_2",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "4 - Great Cleaver",
+   "name_source": "loc",
+   "en_desc": "\"loc_talent_ogryn_passive_heavy_hitter\" also grants, per Stack:\n• +12.5% Cleave.",
+   "display_name_key": "loc_talent_ogryn_passive_heavy_hitter_cleave",
+   "description_key": "loc_talent_ogryn_passive_heavy_hitter_cleave_desc",
+   "format_values": {
+    "talent_name": "\"loc_talent_ogryn_passive_heavy_hitter\"",
+    "cleave": "+12.5%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_heavy_hitter_cleave"
+   ],
+   "lua_snippet": "templates.ogryn_heavy_hitter_cleave = {\n\tclass_name = \"buff\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tlerped_stat_buffs = {\n\t\t[stat_buffs.max_melee_hit_mass_attack_modifier] = {\n\t\t\tmin = 0,\n\t\t\tmax = talent_settings_shared.ogryn_heavy_hitter.cleave * heavy_hitter_max_stacks,\n\t\t},\n\t},\n\tlerp_t_func = function (t, start_time, duration, template_data, template_context)\n\t\treturn heavy_hitter_lerp_value\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 77,
+   "talent": "ogryn_heavy_hitter_max_stacks_improves_toughness",
+   "type": "keystone_modifier",
+   "x": 785.0,
+   "y": 2255.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_heavy_hitter_max_stacks_improves_toughness",
+   "parents": [
+    26
+   ],
+   "children": [],
+   "exclusiveGroup": "hh_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "3 - Unstoppable",
+   "name_source": "loc",
+   "en_desc": "\"loc_talent_ogryn_passive_heavy_hitter\" also grants, per Stack:\n• +15% Toughness Replenishment from Melee Kills.\n\nIncreases Ogryn's base 5% of Maximum Toughness gained on Melee kill by +15% per Stack:\n_______________________________\nStacks: 0|     1|    2|    3|  4|    5|    6|     7| 8\nTGHN:  5| 5.8| 6.5| 7.3| 8| 8.8| 9.5|10.3|11\n_______________________________\n* rounded for brevity.",
+   "display_name_key": "loc_talent_ogryn_heavy_hitter_max_stacks_improves_toughness",
+   "description_key": "loc_talent_ogryn_heavy_hitter_max_stacks_improves_toughness_new_description",
+   "format_values": {
+    "melee_toughness": "+15%",
+    "stacks": "heavy_hitter_max_stacks",
+    "talent_name": "\"loc_talent_ogryn_passive_heavy_hitter\""
+   },
+   "special_rule": "ogryn_heavy_hitter_max_stacks_improves_toughness",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_heavy_hitter_damage_effect"
+   ],
+   "lua_snippet": "templates.ogryn_heavy_hitter_damage_effect = {\n\tclass_name = \"buff\",\n\tduration = 7.5,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/ogryn/ogryn_keystone_heavy_hitter\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_keystone\",\n\thud_priority = 1,\n\tpredicted = false,\n\trefresh_duration_on_stack = true,\n\tmax_stacks = heavy_hitter_max_stacks,\n\tstat_buffs = {\n\t\t[stat_buffs.melee_damage] = talent_settings_shared.ogryn_heavy_hitter.melee_damage,\n\t},\n\trelated_talents = {\n\t\t\"ogryn_passive_heavy_hitter\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 78,
+   "talent": "ogryn_heavy_hitter_stagger",
+   "type": "keystone_modifier",
+   "x": 755.0,
+   "y": 2345.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_heavy_hitter_light_attacks_refresh",
+   "parents": [
+    79
+   ],
+   "children": [],
+   "exclusiveGroup": "hh_2",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "5 - Impactful",
+   "name_source": "loc",
+   "en_desc": "\"loc_talent_ogryn_passive_heavy_hitter\" also grants, per Stack:\n• +7.5% Impact. Up to +60%.",
+   "display_name_key": "loc_talent_ogryn_passive_heavy_hitter_stagger",
+   "description_key": "loc_talent_ogryn_passive_heavy_hitter_stagger_desc",
+   "format_values": {
+    "talent_name": "\"loc_talent_ogryn_passive_heavy_hitter\"",
+    "impact": "+7.5%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_heavy_hitter_stagger"
+   ],
+   "lua_snippet": "templates.ogryn_heavy_hitter_stagger = {\n\tclass_name = \"buff\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tlerped_stat_buffs = {\n\t\t[stat_buffs.melee_impact_modifier] = {\n\t\t\tmin = 0,\n\t\t\tmax = talent_settings_shared.ogryn_heavy_hitter.stagger * heavy_hitter_max_stacks,\n\t\t},\n\t},\n\tlerp_t_func = function (t, start_time, duration, template_data, template_context)\n\t\treturn heavy_hitter_lerp_value\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 79,
+   "talent": "ogryn_heavy_hitter_max_stacks_improves_attack_speed",
+   "type": "keystone_modifier",
+   "x": 695.0,
+   "y": 2255.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_heavy_hitter_max_stacks_improves_attack_speed",
+   "parents": [
+    26
+   ],
+   "children": [
+    76,
+    78
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "2 - Just Getting Started",
+   "name_source": "loc",
+   "en_desc": "While \"loc_talent_ogryn_passive_heavy_hitter\" is at heavy_hitter_max_stacks Stacks, gain for 7.5 seconds:\n• +10% Attack Speed.",
+   "display_name_key": "loc_talent_ogryn_heavy_hitter_max_stacks_improves_attack_speed",
+   "description_key": "loc_talent_ogryn_heavy_hitter_max_stacks_improves_attack_speed_description",
+   "format_values": {
+    "attack_speed": "+10%",
+    "stacks": "heavy_hitter_max_stacks",
+    "talent_name": "\"loc_talent_ogryn_passive_heavy_hitter\""
+   },
+   "special_rule": "ogryn_heavy_hitter_max_stacks_improves_attack_speed",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_heavy_hitter_attack_speed_effect",
+    "ogryn_heavy_hitter_damage_effect"
+   ],
+   "lua_snippet": "templates.ogryn_heavy_hitter_attack_speed_effect = {\n\tclass_name = \"buff\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.attack_speed] = 0.1,\n\t},\n\tconditional_exit_func = function (template_data, template_context)\n\t\treturn heavy_hitter_lerp_value < 1\n\tend,\n}\n\ntemplates.ogryn_heavy_hitter_damage_effect = {\n\tclass_name = \"buff\",\n\tduration = 7.5,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/ogryn/ogryn_keystone_heavy_hitter\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_keystone\",\n\thud_priority = 1,\n\tpredicted = false,\n\trefresh_duration_on_stack = true,\n\tmax_stacks = heavy_hitter_max_stacks,\n\tstat_buffs = {\n\t\t[stat_buffs.melee_damage] = talent_settings_shared.ogryn_heavy_hitter.melee_damage,\n\t},\n\trelated_talents = {\n\t\t\"ogryn_passive_heavy_hitter\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 80,
+   "talent": "ogryn_wield_speed_increase",
+   "type": "default",
+   "x": 1055.0,
+   "y": 1955.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_wield_speed_increase",
+   "parents": [
+    84
+   ],
+   "children": [
+    34,
+    35,
+    52
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Dedicated Practice",
+   "name_source": "loc",
+   "en_desc": "• +35% Swap Speed.\n\n• This reduces the time of wielding actions when Swapping item slots (Weapons, Grenades, Stimms, Medpacks, Ammo crates, Books, etc).",
+   "display_name_key": "loc_talent_ogryn_wield_speed_increase",
+   "description_key": "loc_talent_ogryn_wield_speed_increase_desc",
+   "format_values": {
+    "wield_speed": "+35%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_wield_speed_increase"
+   ],
+   "lua_snippet": "templates.ogryn_wield_speed_increase = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.wield_speed] = talent_settings_shared.ogryn_wield_speed_increase.wield_speed,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 81,
+   "talent": "ogryn_big_box_of_hurt_more_bombs",
+   "type": "tactical_modifier",
+   "x": 1357.5,
+   "y": 937.5,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_big_box_of_hurt_more_bombs",
+   "parents": [
+    12
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "1 - Bigger Box of Hurt",
+   "name_source": "loc",
+   "en_desc": "• +3 grenades released, up to 9.",
+   "display_name_key": "loc_talent_ogryn_big_box_of_hurt_more_bombs",
+   "description_key": "loc_talent_ogryn_big_box_of_hurt_more_bombs_desc",
+   "format_values": {
+    "amount": "+3"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_big_box_of_hurt_more_bombs"
+   ],
+   "lua_snippet": "templates.ogryn_big_box_of_hurt_more_bombs = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.ogryn_grenade_box_cluster_amount] = talent_settings_shared.ogryn_big_box_of_hurt_more_bombs.amount,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 82,
+   "talent": "ogryn_ranged_improves_melee",
+   "type": "default",
+   "x": 815.0,
+   "y": 2165.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_ranged_improves_melee",
+   "parents": [
+    40
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Spray and Slay",
+   "name_source": "loc",
+   "en_desc": "Emptying your Clip grants for 6 seconds:\n• +15% Melee Damage and\n• +7.5% Melee Attack Speed.",
+   "display_name_key": "loc_talent_ogryn_ranged_improves_melee",
+   "description_key": "loc_talent_ogryn_ranged_improves_melee_desc",
+   "format_values": {
+    "damage": "+15%",
+    "attack_speed": "+7.5%",
+    "duration": "6"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_ranged_improves_melee"
+   ],
+   "lua_snippet": "templates.ogryn_ranged_improves_melee = {\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/ogryn/ogryn_ranged_improves_melee\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 3,\n\tpredicted = false,\n\tactive_duration = talent_settings_shared.ogryn_ranged_improves_melee.duration,\n\tproc_events = {\n\t\t[proc_events.on_ammo_consumed] = 1,\n\t},\n\tproc_stat_buffs = {\n\t\t[stat_buffs.melee_damage] = talent_settings_shared.ogryn_ranged_improves_melee.melee_damage,\n\t\t[stat_buffs.melee_attack_speed] = talent_settings_shared.ogryn_ranged_improves_melee.melee_attack_speed,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\t\tlocal inventory_component = unit_data_extension:read_component(\"inventory\")\n\n\t\ttemplate_data.inventory_component = inventory_component\n\tend,\n\tcheck_proc_func = function (params, template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal inventory_component = template_data.inventory_component\n\t\tlocal wielded_slot = inventory_component.wielded_slot\n\t\tlocal ammo_percentage = Ammo.current_slot_clip_percentage(unit, wielded_slot)\n\n\t\treturn ammo_percentage == 0\n\tend,\n\trelated_talents = {\n\t\t\"ogryn_ranged_improves_melee\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 83,
+   "talent": "ogryn_melee_improves_ranged",
+   "type": "default",
+   "x": 1295.0,
+   "y": 2165.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_melee_improves_ranged",
+   "parents": [
+    17
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Bash and Blast",
+   "name_source": "loc",
+   "en_desc": "• +3% Ranged Damage on Melee Kill.\n• Lasts 10 seconds.\n•\u0012 Maximum 5 Stacks.",
+   "display_name_key": "loc_talent_ogryn_melee_improves_ranged",
+   "description_key": "loc_talent_ogryn_melee_improves_ranged_desc",
+   "format_values": {
+    "damage": "+3%",
+    "duration": "10",
+    "max_stacks": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_melee_improves_ranged"
+   ],
+   "lua_snippet": "templates.ogryn_melee_improves_ranged = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_melee_kill,\n\tproc_func = function (params, template_data, template_context, t)\n\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"ogryn_melee_improves_ranged_stacking_buff\", t)\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 84,
+   "talent": "ogryn_ally_elite_kills_grant_cooldown",
+   "type": "default",
+   "x": 1055.0,
+   "y": 1835.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_ally_elite_kills_grant_cooldown",
+   "parents": [
+    9,
+    41,
+    67
+   ],
+   "children": [
+    41,
+    55,
+    64,
+    67,
+    80
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Bruiser",
+   "name_source": "loc",
+   "en_desc": "When you or an Ally in Coherency kills an Elite enemy, you gain for 4 seconds:\n• +50% Ability Cooldown Regeneration.",
+   "display_name_key": "loc_talent_ogryn_cooldown_on_elite_kills",
+   "description_key": "loc_talent_ogryn_cooldown_on_elite_kills_new_desc",
+   "format_values": {
+    "cooldown_regen": "+50%",
+    "duration": "4"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_cooldown_on_elite_kills_by_coherence"
+   ],
+   "lua_snippet": "templates.ogryn_cooldown_on_elite_kills_by_coherence = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_minion_death] = 1,\n\t},\n\tproc_func = function (params, template_data, template_context, t)\n\t\tlocal breed_name = params.breed_name\n\t\tlocal breed = breed_name and Breeds[breed_name]\n\n\t\tif not breed or not breed.tags or not breed.tags.elite then\n\t\t\treturn\n\t\tend\n\n\t\tlocal attacker_unit = params.attacking_unit\n\t\tlocal unit = template_context.unit\n\t\tlocal coherency_extension = ScriptUnit.extension(unit, \"coherency_system\")\n\t\tlocal units_in_coherence = coherency_extension:in_coherence_units()\n\n\t\tif not units_in_coherence[attacker_unit] then\n\t\t\treturn\n\t\tend\n\n\t\tlocal ability_extension = ScriptUnit.has_extension(unit, \"ability_system\")\n\t\tlocal ability_type = \"combat_ability\"\n\n\t\tif not ability_extension or not ability_extension:has_ability_type(ability_type) then\n\t\t\treturn\n\t\tend\n\n\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"ogryn_cooldown_on_elite_kills_buff\", t)\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 85,
+   "talent": "ogryn_weakspot_damage",
+   "type": "default",
+   "x": 695.0,
+   "y": 1595.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_weakspot_damage",
+   "parents": [
+    10,
+    44
+   ],
+   "children": [
+    7,
+    10,
+    15,
+    68
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Strike True",
+   "name_source": "loc",
+   "en_desc": "• +10% Melee Weakspot Strength.",
+   "display_name_key": "loc_talent_ogryn_weakspot_damage",
+   "description_key": "loc_talent_ogryn_weakspot_damage_desc",
+   "format_values": {
+    "damage": "+10%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_weakspot_damage"
+   ],
+   "lua_snippet": "templates.ogryn_weakspot_damage = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.melee_weakspot_power_modifier] = talent_settings_shared.ogryn_weakspot_damage.power,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 86,
+   "talent": "ogryn_bracing_reduces_damage_taken",
+   "type": "default",
+   "x": 1295.0,
+   "y": 1085.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_bracing_reduces_damage_taken",
+   "parents": [
+    33,
+    60
+   ],
+   "children": [
+    60,
+    72
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Mobile Emplacement",
+   "name_source": "loc",
+   "en_desc": "While shooting or bracing a Ranged Weapon:\n• +25% Damage Reduction.",
+   "display_name_key": "loc_talent_ogryn_bracing_reduces_damage_taken",
+   "description_key": "loc_talent_ogryn_bracing_or_shooting_reduces_damage_taken_desc",
+   "format_values": {
+    "damage_taken_multiplier": "25%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "ogryn_bracing_reduces_damage_taken"
+   ],
+   "lua_snippet": "templates.ogryn_bracing_reduces_damage_taken = {\n\tclass_name = \"buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/ogryn/ogryn_bracing_reduces_damage_taken\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 4,\n\tpredicted = false,\n\tconditional_stat_buffs = {\n\t\t[stat_buffs.damage_taken_multiplier] = 0.75,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal player_unit = template_context.unit\n\t\tlocal unit_data_extension = ScriptUnit.extension(player_unit, \"unit_data_system\")\n\n\t\ttemplate_data.alternate_fire_component = unit_data_extension:read_component(\"alternate_fire\")\n\t\ttemplate_data.shooting_status_component = unit_data_extension:read_component(\"shooting_status\")\n\tend,\n\tconditional_stat_buffs_func = function (template_data, template_context)\n\t\tlocal fixed_t = FixedFrame.get_latest_fixed_time()\n\t\tlocal shooting_status_component = template_data.shooting_status_component\n\t\tlocal braced = template_data.alternate_fire_component.is_active\n\t\tlocal is_shooting = shooting_status_component.shooting or not shooting_status_component.shooting and fixed_t <= shooting_status_component.shooting_end_time + 0.5\n\n\t\treturn braced or is_shooting\n\tend,\n\trealted_talents = {\n\t\t\"ogryn_bracing_reduces_damage_taken\",\n\t},\n}",
+   "suggested_pairs": []
+  }
+ ]
+}

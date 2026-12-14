@@ -1,0 +1,3450 @@
+{
+ "tree_meta": {
+  "archetype_name": "zealot",
+  "name": "zealot_tree",
+  "node_points": 30,
+  "version": 29,
+  "background_height": 2800,
+  "bounds": {
+   "minX": 545.0,
+   "maxX": 1685.0,
+   "minY": 285.0,
+   "maxY": 2495.0
+  },
+  "edge_count": 119
+ },
+ "base_stats_raw": {
+  "health": 200,
+  "critChance": 0.05,
+  "toughnessTemplate": "ArchetypeToughnessTemplates.zealot",
+  "staminaTemplate": "ArchetypeStaminaTemplates.zealot",
+  "numCompanions": 0
+ },
+ "abilities": {
+  "zealot_relic": {
+   "ability_group": "\"bolstering_prayer\"",
+   "max_charges": 1,
+   "resource_cost_per_charge": 60
+  },
+  "zealot_invisibility": {
+   "ability_group": "\"zealot_invisibility\"",
+   "max_charges": 1,
+   "resource_cost_per_charge": 30
+  },
+  "zealot_invisibility_improved": {
+   "ability_group": "\"zealot_invisibility\"",
+   "max_charges": 1,
+   "resource_cost_per_charge": 30
+  },
+  "zealot_shock_grenade": {
+   "stat_buff": "\"extra_max_amount_of_grenades\"",
+   "max_charges": 3
+  },
+  "zealot_fire_grenade": {
+   "stat_buff": "\"extra_max_amount_of_grenades\"",
+   "max_charges": 3
+  },
+  "zealot_throwing_knives": {
+   "max_charges": 12,
+   "stat_buff": "\"extra_max_amount_of_grenades\""
+  }
+ },
+ "coverage": {
+  "archetype": "zealot",
+  "nodes": 83,
+  "edges": 119,
+  "root_id_0_verified": true,
+  "localized_names": "73/83",
+  "localized_descs": "73/83",
+  "buff_templates_matched": "69/82",
+  "auto_tagged_stat_nodes": 3
+ },
+ "nodes": [
+  {
+   "id": 0,
+   "talent": null,
+   "type": "start",
+   "x": 1035.0,
+   "y": 285.0,
+   "cost": 0,
+   "max_points": 1,
+   "icon": "content/ui/materials/frames/talents/starting_points/starting_point_zealot",
+   "parents": [],
+   "children": [
+    2,
+    4,
+    40
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 0,
+    "all_parents_chosen": false
+   },
+   "en_name": "Node 0",
+   "name_source": "fallback",
+   "en_desc": "",
+   "display_name_key": null,
+   "description_key": null,
+   "format_values": {},
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 1,
+   "talent": "zealot_crits_apply_bleed",
+   "type": "default",
+   "x": 575.0,
+   "y": 2105.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_crits_apply_bleed",
+   "parents": [
+    11
+   ],
+   "children": [
+    47,
+    61
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Scourge",
+   "name_source": "loc",
+   "en_desc": "Melee Critical Hits apply Bleed, causing Damage over time. Up to 16 Max Bleed Stacks on a target.\n\nMelee Hits on Bleeding Enemies grant for 3 seconds:\n• +10% Critical Chance.\n• Stacks 3 times.",
+   "display_name_key": "loc_talent_zealot_bleed_melee_crit_chance",
+   "description_key": "loc_talent_zealot_bleed_melee_crit_chance_desc",
+   "format_values": {
+    "crit_chance": "+10%",
+    "duration": "3",
+    "max_stacks": "3"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_bleeding_crits",
+    "zealot_bleeding_crits_effect"
+   ],
+   "lua_snippet": "templates.zealot_bleeding_crits = {\n\tclass_name = \"server_only_proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t\t[proc_events.on_bleeding_minion_death] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_melee_hit,\n\tspecific_check_proc_funcs = {\n\t\t[proc_events.on_bleeding_minion_death] = function (params, template_data, template_context)\n\t\t\tlocal player_unit = template_context.unit\n\t\t\tlocal attacking_unit = params.attacking_unit\n\t\t\tlocal was_melee_hit = CheckProcFunctions.on_melee_hit(params, template_data, template_context)\n\n\t\t\treturn was_melee_hit and attacking_unit and attacking_unit == player_unit\n\t\tend,\n\t},\n\tspecific_proc_func = {\n\t\t[proc_events.on_hit] = function (params, template_data, template_context)\n\t\t\tlocal victim_unit = params.attacked_unit\n\t\t\tlocal victim_buff_extension = ScriptUnit.has_extension(victim_unit, \"buff_system\")\n\t\t\tlocal target_is_bleeding = victim_buff_extension and victim_buff_extension:has_keyword(keywords.bleeding)\n\n\t\t\tif target_is_bleeding then\n\t\t\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\n\t\t\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"zealot_bleeding_crits_effect\", t)\n\t\t\tend\n\n\t\t\tlocal damage = params.damage or 0\n\t\t\tlocal is_damaging_crit = params.is_critical_strike and damage > 0\n\n\t\t\tif is_damaging_crit and HEALTH_ALIVE[victim_unit] and victim_buff_extension then\n\t\t\t\tlocal bleeding_dot_buff_name = \"bleed\"\n\t\t\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\t\t\t\tlocal unit = template_context.unit\n\t\t\t\tlocal num_stacks = talent_settings_2.offensive_1.stacks\n\n\t\t\t\tfor ii = 1, num_stacks do\n\t\t\t\t\tvictim_buff_extension:add_internally_controlled_buff(bleeding_dot_buff_name, t, \"owner_unit\", unit)\n\t\t\t\tend\n\t\t\tend\n\t\tend,\n\t\t[proc_events.on_bleeding_minion_death] = function (params, template_data, template_context)\n\t\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\n\t\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"zealot_bleeding_crits_effect\", t)\n\t\tend,\n\t},\n}\n\ntemplates.zealot_bleeding_crits_effect = {\n\tclass_name = \"buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/zealot/zealot_crits_apply_bleed\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 4,\n\tmax_stacks = 3,\n\tpredicted = false,\n\trefresh_duration_on_stack = true,\n\tduration = talent_settings_2.offensive_1.duration,\n\tstat_buffs = {\n\t\t[stat_buffs.melee_critical_strike_chance] = talent_settings_2.offensive_1.melee_critical_strike_chance,\n\t},\n\trelated_talents = {\n\t\t\"zealot_crits_apply_bleed\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 2,
+   "talent": "zealot_backstab_damage",
+   "type": "default",
+   "x": 1295.0,
+   "y": 455.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_backstab_damage",
+   "parents": [
+    0
+   ],
+   "children": [
+    10,
+    15
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Backstabber",
+   "name_source": "loc",
+   "en_desc": "• +25% Damage on Backstab and Flanking Hits.",
+   "display_name_key": "loc_talent_zealot_increased_backstab_damage",
+   "description_key": "loc_talent_zealot_backstab_flanking_damage_all_desc",
+   "format_values": {
+    "damage": "+25%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_backstab_damage"
+   ],
+   "lua_snippet": "templates.zealot_backstab_damage = {\n\tclass_name = \"buff\",\n\tcoherency_id = \"stab_guy_backstab_coherency_aura\",\n\tcoherency_priority = 1,\n\tpredicted = false,\n\tkeywords = {\n\t\tkeywords.allow_backstabbing,\n\t\tkeywords.allow_flanking,\n\t},\n\tstat_buffs = {\n\t\t[stat_buffs.backstab_damage] = 0.25,\n\t\t[stat_buffs.flanking_damage] = 0.25,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 3,
+   "talent": "zealot_resist_death",
+   "type": "keystone",
+   "x": 1040.0,
+   "y": 1040.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_resist_death",
+   "parents": [
+    7,
+    8,
+    51
+   ],
+   "children": [
+    6,
+    21,
+    27,
+    46,
+    74,
+    75,
+    82
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Until Death",
+   "name_source": "loc",
+   "en_desc": "Fatal Damage instead grants you Invulnerability for 8 seconds.\n• Occurs every 120 seconds.",
+   "display_name_key": "loc_talent_zealot_resist_death",
+   "description_key": "loc_talent_zealot_resist_death_base_desc",
+   "format_values": {
+    "cooldown_duration": "120",
+    "active_duration": "8"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_resist_death"
+   ],
+   "lua_snippet": "templates.zealot_resist_death = {\n\talways_show_in_hud = true,\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/zealot/zealot_resist_death\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_keystone\",\n\thud_priority = 2,\n\tpredicted = false,\n\tactive_duration = talent_settings_2.passive_2.active_duration,\n\tcooldown_duration = talent_settings_2.passive_2.cooldown_duration,\n\tproc_events = {\n\t\t[proc_events.on_damage_taken] = talent_settings_2.passive_2.on_damage_taken_proc_chance,\n\t},\n\toff_cooldown_keywords = {\n\t\tBuffSettings.keywords.resist_death,\n\t},\n\tproc_keywords = {\n\t\tkeywords.unkillable,\n\t},\n\tcheck_proc_func = function (params, template_data, template_context)\n\t\tlocal unkillable = template_context.buff_extension:has_keyword(keywords.unkillable)\n\n\t\tif unkillable then\n\t\t\treturn\n\t\tend\n\n\t\tlocal would_die = CheckProcFunctions.would_die(params, template_data, template_context)\n\n\t\treturn would_die\n\tend,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\n\t\ttemplate_data.coherency_extension = ScriptUnit.extension(unit, \"coherency_system\")\n\n\t\tlocal talent_extension = ScriptUnit.extension(unit, \"talent_system\")\n\n\t\ttemplate_data.ally_toughness_special_rule = talent_extension:has_special_rule(special_rules.zealot_toughness_on_resist_death)\n\t\ttemplate_data.instant_ability = talent_extension:has_special_rule(special_rules.zealot_resist_death_instant_ability)\n\t\ttemplate_data.stagger_enemies = talent_extension:has_special_rule(special_rules.zealot_resist_death_staggers)\n\tend,\n\tproc_func = function (params, template_data, template_context)\n\t\tif template_data.instant_ability then\n\t\t\tlocal unit = template_context.unit\n\t\t\tlocal ability_extension = ScriptUnit.has_extension(unit, \"ability_system\")\n\n\t\t\tif ability_extension then\n\t\t\t\tlocal missing_ability_charges = ability_extension:missing_ability_charges(\"combat_ability\", 1)\n\n\t\t\t\tif missing_ability_charges > 1 then\n\t\t\t\t\tability_extension:restore_ability_charge(\"combat_ability\", 1)\n\t\t\t\telse\n\t\t\t\t\tability_extension:restore_ability_charge_percentage(\"combat_ability\", 1)\n\t\t\t\tend\n\t\t\tend\n\t\tend\n\n\t\tif template_data.stagger_enemies then\n\t\t\tlocal world = template_context.world\n\t\t\tlocal physics_world = World.physics_world(world)\n\t\t\tlocal explosion_template = ExplosionTemplates.zealot_resist_death_stagger\n-- ... (35 more lines)",
+   "suggested_pairs": []
+  },
+  {
+   "id": 4,
+   "talent": "zealot_multi_hits_increase_damage",
+   "type": "default",
+   "x": 1055.0,
+   "y": 455.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_multi_hits_increase_damage",
+   "parents": [
+    0
+   ],
+   "children": [
+    10,
+    32
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Disdain",
+   "name_source": "loc",
+   "en_desc": "• +5% Damage for every Second Melee Attack you make for each enemy Hit by your previous Melee Attack.\n• Stacks 5 times.",
+   "display_name_key": "loc_talent_zealot_3_tier_2_ability_1",
+   "description_key": "loc_talent_zealot_3_tier_2_ability_1_description",
+   "format_values": {
+    "damage": "+5%",
+    "max_stacks": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_preacher_melee_increase_next_melee_proc"
+   ],
+   "lua_snippet": "templates.zealot_preacher_melee_increase_next_melee_proc = {\n\tclass_name = \"proc_buff\",\n\tforce_predicted_proc = true,\n\thud_always_show_stacks = true,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/zealot/zealot_multi_hits_increase_damage\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_sweep_finish] = 1,\n\t},\n\tlerped_stat_buffs = {\n\t\t[stat_buffs.melee_damage] = {\n\t\t\tmin = 0,\n\t\t\tmax = talent_settings_3.offensive_1.melee_damage * talent_settings_3.offensive_1.max_stacks,\n\t\t},\n\t},\n\tspecific_proc_func = {\n\t\ton_sweep_finish = function (params, template_data, template_context)\n\t\t\tlocal hits = params.num_hit_units\n\n\t\t\ttemplate_data.hits = hits\n\t\tend,\n\t},\n\tlerp_t_func = function (t, start_time, duration, template_data, template_context)\n\t\tlocal hits = template_data.hits or 0\n\t\tlocal max_hits = talent_settings_3.offensive_1.max_stacks\n\n\t\treturn math.clamp(hits / max_hits, 0, 1)\n\tend,\n\tvisual_stack_count = function (template_data, template_context)\n\t\tlocal hits = template_data.hits or 0\n\t\tlocal number_of_stacks = math.clamp(hits, 0, talent_settings_3.offensive_1.max_stacks)\n\n\t\treturn number_of_stacks\n\tend,\n\tcheck_active_func = function (template_data, template_context)\n\t\tlocal hits = template_data.hits or 0\n\t\tlocal show = hits > 0\n\n\t\treturn show\n\tend,\n\trelated_talents = {\n\t\t\"zealot_multi_hits_increase_damage\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 5,
+   "talent": "zealot_increased_damage_vs_resilient",
+   "type": "default",
+   "x": 1055.0,
+   "y": 695.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_increased_damage_vs_resilient",
+   "parents": [
+    10,
+    18,
+    32,
+    77
+   ],
+   "children": [
+    18,
+    65,
+    77
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Purge the Unclean",
+   "name_source": "loc",
+   "en_desc": "• +20% Damage against Infested and Unyielding Enemies.",
+   "display_name_key": "loc_talent_zealot_3_passive_2",
+   "description_key": "loc_talent_zealot_3_passive_2_description",
+   "format_values": {
+    "damage": "+20%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_preacher_damage_vs_disgusting"
+   ],
+   "lua_snippet": "templates.zealot_preacher_damage_vs_disgusting = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.disgustingly_resilient_damage] = talent_settings_3.passive_2.damage_vs_disgusting,\n\t\t[stat_buffs.resistant_damage] = talent_settings_3.passive_2.damage_vs_resistant,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 6,
+   "talent": "zealot_hits_grant_stacking_damage",
+   "type": "default",
+   "x": 785.0,
+   "y": 1205.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_hits_grant_stacking_damage",
+   "parents": [
+    3
+   ],
+   "children": [
+    25,
+    68,
+    78
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Sustained Assault",
+   "name_source": "loc",
+   "en_desc": "• +4% Melee Damage for 5 seconds on Hitting an Enemy with a Melee Attack.\n• Stacks 5 times.",
+   "display_name_key": "loc_talent_zealot_increased_damage_stacks_on_hit",
+   "description_key": "loc_talent_zealot_increased_damage_stacks_on_hit_desc",
+   "format_values": {
+    "damage": "+4%",
+    "time": "5",
+    "amount": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_stacking_melee_damage"
+   ],
+   "lua_snippet": "templates.zealot_stacking_melee_damage = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = talent_settings_2.offensive_2_2.on_hit_proc_chance,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_melee_hit,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal buff_extension = ScriptUnit.has_extension(unit, \"buff_system\")\n\n\t\ttemplate_data.buff_extension = buff_extension\n\tend,\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal buff_extension = template_data.buff_extension\n\n\t\tif buff_extension then\n\t\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\n\t\t\tbuff_extension:add_internally_controlled_buff(\"zealot_stacking_melee_damage_effect\", t)\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 7,
+   "talent": "zealot_flame_grenade",
+   "type": "tactical",
+   "x": 1040.0,
+   "y": 920.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_blitz_fire_grenade",
+   "parents": [
+    65
+   ],
+   "children": [
+    3
+   ],
+   "exclusiveGroup": "blitz",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Immolation Grenade",
+   "name_source": "loc",
+   "en_desc": "Throw a grenade that explodes after 1.7 seconds. It leaves a layer of flaming liquid that Burning and Staggering enemies, and barring their path.\n• Lasts 15 seconds.\n• Replenishes all grenades per grenade pickup.",
+   "display_name_key": "loc_talent_ability_fire_grenade",
+   "description_key": "loc_talent_ability_fire_grenade_desc",
+   "format_values": {
+    "talent_name": "\"loc_talent_ability_fire_grenade\""
+   },
+   "special_rule": null,
+   "player_ability": "zealot_fire_grenade",
+   "ability_info": {
+    "stat_buff": "\"extra_max_amount_of_grenades\"",
+    "max_charges": 3
+   },
+   "buff_templates": [
+    "zealot_flame_grenade_thrown"
+   ],
+   "lua_snippet": "templates.zealot_flame_grenade_thrown = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_grenade_thrown] = 1,\n\t},\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\t\tlocal buff_extension = ScriptUnit.extension(unit, \"buff_system\")\n\t\tlocal buff_name = \"zealot_enemies_engulfed_by_flames\"\n\n\t\tbuff_extension:add_internally_controlled_buff(buff_name, t, \"owner_unit\", template_context.unit)\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 8,
+   "talent": "zealot_throwing_knives",
+   "type": "tactical",
+   "x": 1280.0,
+   "y": 920.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_blitz_throwing_knife",
+   "parents": [
+    65
+   ],
+   "children": [
+    3
+   ],
+   "exclusiveGroup": "blitz",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Blades of Faith",
+   "name_source": "loc",
+   "en_desc": "Quickly throw a consecrated knife to deal High Damage to a Single Enemy.\n\n• Base Damage: 585.\n• Can Cleave 1 Groaner, Poxwalker, Scab/Dreg Stalker or Scab Shooter.\n• Deals no Damage vs Carapace except on Weakspots.\n\n• Knives replenish:\n    • +1 - Elite or Specialist Melee kill.\n    • +2 - Small ammo pickup.\n    • +6 - Large ammo pickup.\n    • Full refill - Ammo crate.",
+   "display_name_key": "loc_ability_zealot_throwing_knifes",
+   "description_key": "loc_ability_zealot_throwing_knifes_desc",
+   "format_values": {
+    "talent_name": "\"loc_ability_zealot_throwing_knifes\"",
+    "refill_amount": "1"
+   },
+   "special_rule": [
+    "no_grenades",
+    "ammo_gives_grenades",
+    "zealot_throwing_knives"
+   ],
+   "player_ability": "zealot_throwing_knives",
+   "ability_info": {
+    "max_charges": 12,
+    "stat_buff": "\"extra_max_amount_of_grenades\""
+   },
+   "buff_templates": [
+    "zealot_passive_replenish_throwing_knives_from_melee_kills"
+   ],
+   "lua_snippet": "templates.zealot_passive_replenish_throwing_knives_from_melee_kills = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_kill] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_elite_or_special_melee_kill,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal ability_extension = ScriptUnit.has_extension(unit, \"ability_system\")\n\t\tlocal first_person_extension = ScriptUnit.has_extension(unit, \"first_person_system\")\n\n\t\ttemplate_data.ability_extension = ability_extension\n\t\ttemplate_data.first_person_extension = first_person_extension\n\t\ttemplate_data.fx_extension = ScriptUnit.extension(unit, \"fx_system\")\n\tend,\n\tproc_func = function (params, template_data, template_context)\n\t\tif not template_data.ability_extension then\n\t\t\tlocal unit = template_context.unit\n\t\t\tlocal ability_extension = ScriptUnit.has_extension(unit, \"ability_system\")\n\n\t\t\tif not ability_extension then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\ttemplate_data.ability_extension = ability_extension\n\t\tend\n\n\t\tlocal ability_extension = template_data.ability_extension\n\t\tlocal ability_type = \"grenade_ability\"\n\n\t\tif not ability_extension or not ability_extension:has_ability_type(ability_type) then\n\t\t\treturn\n\t\tend\n\n\t\tif ability_extension then\n\t\t\tlocal num_charges_restored = talent_settings_2.throwing_knives.melee_kill_refill_amount\n\n\t\t\tability_extension:restore_ability_charge(\"grenade_ability\", num_charges_restored)\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 9,
+   "talent": "zealot_crits_reduce_toughness_damage",
+   "type": "default",
+   "x": 815.0,
+   "y": 2105.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_crits_reduce_toughness_damage",
+   "parents": [
+    11
+   ],
+   "children": [
+    47,
+    63
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Enduring Faith",
+   "name_source": "loc",
+   "en_desc": "• +40% Toughness Damage Reduction for 4 seconds on Critical Hit.",
+   "display_name_key": "loc_talent_zealot_toughness_melee_effectiveness",
+   "description_key": "loc_talent_zealot_toughness_melee_effectiveness_desc",
+   "format_values": {
+    "toughness_damage_reduction": "+40%",
+    "time": "4"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_reduced_toughness_damage_taken_on_critical_strike_hits"
+   ],
+   "lua_snippet": "templates.zealot_reduced_toughness_damage_taken_on_critical_strike_hits = {\n\tclass_name = \"proc_buff\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_crit,\n\tstart_func = function (template_data, template_context)\n\t\ttemplate_data.buff_extension = ScriptUnit.extension(template_context.unit, \"buff_system\")\n\tend,\n\tproc_func = function (params, template_data, template_context, t)\n\t\ttemplate_data.buff_extension:add_internally_controlled_buff(\"zealot_reduced_toughness_damage_taken_on_critical_strike_hits_effect\", t)\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 10,
+   "talent": "zealot_toughness_on_dodge",
+   "type": "default",
+   "x": 1145.0,
+   "y": 575.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_toughness_on_dodge",
+   "parents": [
+    2,
+    4,
+    15,
+    32
+   ],
+   "children": [
+    5,
+    15,
+    18,
+    32
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Second Wind",
+   "name_source": "loc",
+   "en_desc": "• 15% Toughness replenished on a Successful Dodge.",
+   "display_name_key": "loc_talent_zealot_toughness_on_dodge",
+   "description_key": "loc_talent_zealot_toughness_on_dodge_desc",
+   "format_values": {
+    "toughness": "15%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_toughness_on_dodge"
+   ],
+   "lua_snippet": "templates.zealot_toughness_on_dodge = {\n\tclass_name = \"proc_buff\",\n\tcooldown_duration = 0.5,\n\tpredicted = false,\n\ttoughness_percentage = 0.15,\n\tproc_events = {\n\t\t[proc_events.on_successful_dodge] = 1,\n\t},\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal toughness_percentage = template_context.template.toughness_percentage\n\n\t\tToughness.replenish_percentage(template_context.unit, toughness_percentage, false, \"zealot_dodge\")\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 11,
+   "talent": "base_melee_damage_node_buff_medium_1",
+   "type": "stat",
+   "x": 694.0,
+   "y": 1984.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/frames/talents/nodes/circular_small_frame",
+   "parents": [
+    16,
+    22
+   ],
+   "children": [
+    1,
+    9,
+    16,
+    45
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Medium",
+   "name_source": "loc",
+   "en_desc": "• {melee_damage:%s} Melee Damage.",
+   "display_name_key": "loc_talent_melee_damage_boost_medium",
+   "description_key": "loc_talent_melee_damage_boost_medium_desc",
+   "format_values": {},
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "player_melee_damage_node_buff_medium_1"
+   ],
+   "lua_snippet": null,
+   "suggested_pairs": [
+    [
+     "always_on",
+     "damage_bonus",
+     "• {melee_damage:%s} Melee Damage.",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": 12,
+   "talent": "zealot_toughness_while_shooting",
+   "type": "default",
+   "x": 815.0,
+   "y": 575.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_toughness_on_ranged_kill",
+   "parents": [
+    32,
+    40
+   ],
+   "children": [
+    32,
+    77
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "The Voice of Terra",
+   "name_source": "loc",
+   "en_desc": "• 10% Toughness replenished on Ranged Kill.",
+   "display_name_key": "loc_talent_zealot_toughness_on_ranged_kill",
+   "description_key": "loc_talent_zealot_toughness_while_shooting_desc",
+   "format_values": {
+    "toughness": "10%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_toughness_while_shooting"
+   ],
+   "lua_snippet": "templates.zealot_toughness_while_shooting = {\n\tclass_name = \"buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/zealot/zealot_toughness_on_ranged_kill\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 4,\n\tpredicted = false,\n\ttarget_slot_name = \"slot_secondary\",\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit_data_extension = ScriptUnit.extension(template_context.unit, \"unit_data_system\")\n\n\t\ttemplate_data.inventory_component = unit_data_extension:read_component(\"inventory\")\n\t\ttemplate_data.shooting_status_component = unit_data_extension:read_component(\"shooting_status\")\n\t\ttemplate_data.is_active = false\n\tend,\n\tupdate_func = function (template_data, template_context, dt, t)\n\t\tlocal unit = template_context.unit\n\t\tlocal wielded_slot = template_data.inventory_component.wielded_slot\n\t\tlocal is_wielded = template_context.template.target_slot_name == wielded_slot\n\t\tlocal shooting_status_component = template_data.shooting_status_component\n\t\tlocal is_shooting = shooting_status_component.shooting or not shooting_status_component.shooting and t <= shooting_status_component.shooting_end_time + 0.5\n\n\t\ttemplate_data.is_active = is_wielded and is_shooting\n\n\t\tif template_context.is_server and is_shooting then\n\t\t\tToughness.replenish_percentage(unit, talent_settings.zealot_toughness_while_shooting.toughness * dt)\n\t\tend\n\tend,\n\tcheck_active_func = function (template_data, template_context)\n\t\treturn template_data.is_active\n\tend,\n\trelated_talents = {\n\t\t\"zealot_toughness_while_shooting\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 13,
+   "talent": "zealot_heal_part_of_damage_taken",
+   "type": "default",
+   "x": 935.0,
+   "y": 2105.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_heal_part_of_damage_taken",
+   "parents": [
+    16
+   ],
+   "children": [
+    37,
+    62
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Restoring Faith",
+   "name_source": "loc",
+   "en_desc": "On taking Health Damage, heal 20% of that Damage.\n• Occurs over 4 seconds.",
+   "display_name_key": "loc_talent_zealot_heal_damage_taken",
+   "description_key": "loc_talent_zealot_heal_damage_taken_desc",
+   "format_values": {
+    "damage_reduction": "20%",
+    "time": "4"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_recuperate_a_portion_of_damage_taken"
+   ],
+   "lua_snippet": "templates.zealot_recuperate_a_portion_of_damage_taken = {\n\tallow_proc_while_active = true,\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/zealot/zealot_heal_part_of_damage_taken\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\tpredicted = false,\n\tactive_duration = talent_settings_2.defensive_3.duration,\n\tproc_events = {\n\t\t[proc_events.on_damage_taken] = talent_settings_2.defensive_3.on_damage_taken_proc_chance,\n\t},\n\tcheck_proc_func = function (params, template_data, template_context)\n\t\tlocal victim_unit = params.attacked_unit\n\t\tlocal health_damage_amount = params.damage_amount\n\n\t\treturn victim_unit == template_context.unit and health_damage_amount > 0\n\tend,\n\tstart_func = function (template_data, template_context)\n\t\tlocal duration = talent_settings_2.defensive_3.duration\n\n\t\ttemplate_data.update_frequency = 0.041666\n\t\ttemplate_data.ticks = math.floor(duration / template_data.update_frequency + 0.5)\n\t\ttemplate_data.last_update_t = 0\n\t\ttemplate_data.damage_pool = {}\n\n\t\tfor i = 1, num_slices do\n\t\t\tlocal damage_pool_slice = {\n\t\t\t\tcurrent_damage = 0,\n\t\t\t\tticks = 0,\n\t\t\t}\n\n\t\t\ttemplate_data.damage_pool[i] = damage_pool_slice\n\t\tend\n\tend,\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal damage_amount = params.damage_amount\n\t\tlocal found_empty = false\n\t\tlocal damage_pool = template_data.damage_pool\n\t\tlocal recuperate_percentage = talent_settings_2.defensive_3.recuperate_percentage\n\n\t\tdamage_amount = damage_amount * recuperate_percentage\n\n\t\tfor i = 1, num_slices do\n\t\t\tlocal slice = damage_pool[i]\n\n\t\t\tif slice.ticks == 0 then\n\t\t\t\tslice.ticks = template_data.ticks\n\t\t\t\tslice.current_damage = damage_amount\n\t\t\t\ttemplate_data.last_slice = i\n\t\t\t\tfound_empty = true\n\n\t\t\t\tbreak\n\t\t\tend\n\t\tend\n\n\t\tif not found_empty then\n\t\t\tlocal last_slice = template_data.last_slice\n\n\t\t\tdamage_pool[last_slice].current_damage = damage_pool[last_slice].current_damage + damage_amount\n\t\tend\n\n-- ... (48 more lines)",
+   "suggested_pairs": []
+  },
+  {
+   "id": 14,
+   "talent": "zealot_reduced_damage_on_wound",
+   "type": "default",
+   "x": 1175.0,
+   "y": 2255.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_reduced_damage_on_wound",
+   "parents": [
+    36,
+    37
+   ],
+   "children": [
+    37
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Bleed for the Emperor",
+   "name_source": "loc",
+   "en_desc": "• -40% Damage that would take your Health to the next Wound.",
+   "display_name_key": "loc_talent_zealot_3_tier_3_ability_2",
+   "description_key": "loc_talent_zealot_3_tier_3_ability_2_description",
+   "format_values": {
+    "damage_reduction": "40%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_preacher_segment_breaking_half_damage"
+   ],
+   "lua_snippet": "templates.zealot_preacher_segment_breaking_half_damage = {\n\tclass_name = \"buff\",\n\tmax_stacks = 1,\n\tmax_stacks_cap = 1,\n\tpredicted = false,\n\tkeywords = {\n\t\tkeywords.health_segment_breaking_reduce_damage_taken,\n\t},\n\tstat_buffs = {\n\t\t[stat_buffs.health_segment_damage_taken_multiplier] = talent_settings_3.defensive_2.health_segment_damage_taken_multiplier,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 15,
+   "talent": "zealot_toughness_on_heavy_kills",
+   "type": "default",
+   "x": 1295.0,
+   "y": 575.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_toughness_on_heavy_kills",
+   "parents": [
+    2,
+    10
+   ],
+   "children": [
+    10,
+    18
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Vicious Offering",
+   "name_source": "loc",
+   "en_desc": "• 10% Toughness replenished on Heavy Attack Kill.",
+   "display_name_key": "loc_talent_zealot_toughness_on_heavy_kills",
+   "description_key": "loc_talent_zealot_toughness_on_heavy_kills_desc",
+   "format_values": {
+    "toughness": "10%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_toughness_on_heavy_kills"
+   ],
+   "lua_snippet": "templates.zealot_toughness_on_heavy_kills = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\ttoughness_percentage = 0.1,\n\tproc_events = {\n\t\t[proc_events.on_kill] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_heavy_hit,\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal template = template_context.template\n\n\t\tToughness.replenish_percentage(template_context.unit, template.toughness_percentage, false, \"zealot_heavy_kill\")\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 16,
+   "talent": "base_toughness_damage_reduction_node_buff_medium_1",
+   "type": "stat",
+   "x": 1054.0,
+   "y": 1984.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/frames/talents/nodes/circular_small_frame",
+   "parents": [
+    11,
+    20,
+    22,
+    28,
+    67
+   ],
+   "children": [
+    11,
+    13,
+    35,
+    36,
+    67
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Toughness Damage Reduction Medium",
+   "name_source": "loc",
+   "en_desc": "• {toughness:%s} Toughness Damage Reduction.",
+   "display_name_key": "loc_talent_toughness_damage_reduction_medium",
+   "description_key": "loc_talent_toughness_damage_reduction_medium_desc",
+   "format_values": {},
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "player_toughness_damage_reduction_node_buff_medium_1"
+   ],
+   "lua_snippet": null,
+   "suggested_pairs": [
+    [
+     "always_on",
+     "tdr",
+     "• {toughness:%s} Toughness Damage Reduction.",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": 17,
+   "talent": "zealot_toughness_damage_reduction_coherency_improved",
+   "type": "aura",
+   "x": 770.0,
+   "y": 1580.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_aura_the_emperor_demand",
+   "parents": [
+    68
+   ],
+   "children": [
+    34
+   ],
+   "exclusiveGroup": "aura",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Benediction",
+   "name_source": "loc",
+   "en_desc": "• +15% Toughness Damage Reduction for you and Allies in Coherency.\n• This is an augmented version of the base Aura, \"loc_talent_zealot_2_base_3\".\n\n• Does not stack with the same Aura from another Zealot.",
+   "display_name_key": "loc_talent_zealot_aura_efficiency",
+   "description_key": "loc_talent_zealot_toughness_aura_efficiency_desc",
+   "format_values": {
+    "damage_reduction": "+15%",
+    "talent_name": "\"loc_talent_zealot_2_base_3\""
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_improved_toughness_on_aura_tracking_buff",
+    "zealot_coherency_toughness_damage_resistance_improved"
+   ],
+   "lua_snippet": "templates.zealot_improved_toughness_on_aura_tracking_buff = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_player_hit_received] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\n\t\ttemplate_data.coherency_extension = ScriptUnit.extension(unit, \"coherency_system\")\n\t\ttemplate_data.health_extension = ScriptUnit.extension(unit, \"health_system\")\n\t\ttemplate_data.last_num_in_coherency = 0\n\t\ttemplate_data.last_damage_recived = 0\n\t\ttemplate_data.damage_to_take = 0\n\t\ttemplate_data.damage_reduction = talent_settings_2.coop_2.toughness_damage_taken_multiplier\n\t\ttemplate_data.toughness_damage_reduced_percentage = (template_data.damage_reduction - 1) * -1\n\tend,\n\tproc_func = function (params, template_data, template_context)\n\t\tif not template_context.is_server then\n\t\t\treturn\n\t\tend\n\n\t\tlocal unit = template_context.unit\n\t\tlocal toughness_extension = ScriptUnit.has_extension(unit, \"toughness_system\")\n\t\tlocal toughness_damage = toughness_extension:toughness_damage()\n\n\t\ttemplate_data.damage_to_take = toughness_damage - template_data.last_damage_recived\n\t\ttemplate_data.damage_to_take = template_data.damage_to_take * template_data.toughness_damage_reduced_percentage\n\n\t\tif template_data.damage_to_take >= 0 then\n\t\t\tlocal parent_buff_name = \"zealot_toughness_damage_reduction_coherency_improved\"\n\t\t\tlocal hook_name = \"hook_toughness_reduced_aura\"\n\n\t\t\ttemplate_data.last_num_in_coherency = template_data.coherency_extension:evaluate_and_send_achievement_data(parent_buff_name, hook_name, template_data.damage_to_take)\n\t\t\ttemplate_data.last_damage_recived = toughness_damage\n\t\telse\n\t\t\ttemplate_data.last_damage_recived = 0\n\t\tend\n\tend,\n}\n\ntemplates.zealot_coherency_toughness_damage_resistance_improved = {\n\tclass_name = \"buff\",\n\tcoherency_id = \"zelot_maniac_coherency_aura\",\n\tcoherency_priority = 1,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/zealot/zealot_aura_the_emperor_demand\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_aura\",\n\thud_priority = 5,\n\tpredicted = false,\n\tbuff_category = buff_categories.aura,\n\tmax_stacks = talent_settings_2.coop_2.max_stacks,\n\tstat_buffs = {\n\t\t[stat_buffs.toughness_damage_taken_multiplier] = talent_settings_2.coop_2.toughness_damage_taken_multiplier,\n\t},\n\trelated_talents = {\n\t\t\"zealot_toughness_damage_reduction_coherency_improved\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 18,
+   "talent": "zealot_increased_crit_and_weakspot_damage_after_dodge",
+   "type": "default",
+   "x": 1205.0,
+   "y": 695.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_increased_crit_and_weakspot_damage_after_dodge",
+   "parents": [
+    5,
+    10,
+    15
+   ],
+   "children": [
+    5,
+    65
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Duellist",
+   "name_source": "loc",
+   "en_desc": "• +50% Finesse Damage for 3 seconds on successful Dodge.",
+   "display_name_key": "loc_talent_zealot_increased_finesse_post_dodge",
+   "description_key": "loc_talent_zealot_duelist_new_desc",
+   "format_values": {
+    "damage": "+50%",
+    "duration": "3"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_critstrike_damage_on_dodge"
+   ],
+   "lua_snippet": "templates.zealot_critstrike_damage_on_dodge = {\n\tactive_duration = 3,\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/zealot/zealot_increased_crit_and_weakspot_damage_after_dodge\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_successful_dodge] = 1,\n\t},\n\tproc_stat_buffs = {\n\t\t[stat_buffs.finesse_modifier_bonus] = 0.5,\n\t},\n\tproc_effects = {\n\t\tplayer_effects = {\n\t\t\twwise_proc_event = \"wwise/events/player/play_player_buff_damage_increase\",\n\t\t},\n\t},\n\trelated_talents = {\n\t\t\"zealot_increased_crit_and_weakspot_damage_after_dodge\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 19,
+   "talent": "zealot_corruption_healing_coherency_improved",
+   "type": "aura",
+   "x": 1040.0,
+   "y": 1580.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_aura_cleansing_prayer",
+   "parents": [
+    64
+   ],
+   "children": [
+    34
+   ],
+   "exclusiveGroup": "aura",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Beacon of Purity",
+   "name_source": "loc",
+   "en_desc": "• 1.5 Corruption Heal from the current Wound per second for you and Allies in Coherency.\n\n• Negates Grimoire's passive Corruption, but not the initial 40 Corruption from it.\n\n• Does not stack with the same Aura from another Zealot.",
+   "display_name_key": "loc_talent_zealot_corruption_healing_coherency_improved",
+   "description_key": "loc_talent_zealot_corruption_healing_coherency_improved_desc",
+   "format_values": {
+    "corruption": "1.5",
+    "interval": "1"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_preacher_coherency_corruption_healing_improved"
+   ],
+   "lua_snippet": "templates.zealot_preacher_coherency_corruption_healing_improved = {\n\tclass_name = \"interval_buff\",\n\tcoherency_id = \"zealot_preacher_coherency_corruption_healing\",\n\tcoherency_priority = 1,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/zealot/zealot_aura_cleansing_prayer\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_aura\",\n\thud_priority = 5,\n\tpredicted = false,\n\tbuff_category = buff_categories.aura,\n\tinterval = talent_settings_3.coop_2.interval,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\n\t\ttemplate_data.health_extension = ScriptUnit.extension(unit, \"health_system\")\n\t\ttemplate_data.coherency_extension = ScriptUnit.extension(unit, \"coherency_system\")\n\t\ttemplate_data.last_num_in_coherency = 0\n\tend,\n\tinterval_func = function (template_data, template_context, template)\n\t\tif not template_context.is_server then\n\t\t\treturn\n\t\tend\n\n\t\ttemplate_data.health_extension:reduce_permanent_damage(corruption_heal_amount_increased)\n\n\t\tlocal permanent_damage_taken = template_data.health_extension:permanent_damage_taken()\n\n\t\tif permanent_damage_taken ~= 0 then\n\t\t\tlocal hook_name = \"hook_zealot_corruption_healed_aura\"\n\t\t\tlocal parent_buff_name = \"zealot_corruption_healing_coherency_improved\"\n\n\t\t\ttemplate_data.last_num_in_coherency = template_data.coherency_extension:evaluate_and_send_achievement_data(parent_buff_name, hook_name, corruption_heal_amount_increased)\n\t\tend\n\tend,\n\trelated_talents = {\n\t\t\"zealot_corruption_healing_coherency_improved\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 20,
+   "talent": "zealot_bolstering_prayer",
+   "type": "ability",
+   "x": 1029.0,
+   "y": 1839.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_ability_bolstering_prayer",
+   "parents": [
+    34
+   ],
+   "children": [
+    16,
+    23,
+    24
+   ],
+   "exclusiveGroup": "combat",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Bolstering Prayer",
+   "name_source": "dev_name",
+   "en_desc": "",
+   "display_name_key": "loc_talent_zealot_bolstering_prayer",
+   "description_key": "loc_talent_zealot_bolstering_prayer_expanded_description",
+   "format_values": {
+    "toughness": "45%",
+    "team_toughness": "25%",
+    "self_toughness": "50%",
+    "flat_toughness": "+15",
+    "max_toughness": "+15",
+    "interval": "0.8",
+    "duration": "10",
+    "stacks": "PlayerAbilities.zealot_relic.max_charges",
+    "cooldown": "PlayerAbilities.zealot_relic.resource_cost_per_charge"
+   },
+   "special_rule": [
+    "zealot_channel_staggers",
+    "zealot_combat_ability_book"
+   ],
+   "player_ability": "zealot_relic",
+   "ability_info": {
+    "ability_group": "\"bolstering_prayer\"",
+    "max_charges": 1,
+    "resource_cost_per_charge": 60
+   },
+   "buff_templates": [
+    "zealot_channel_toughness_bonus"
+   ],
+   "lua_snippet": "templates.zealot_channel_toughness_bonus = {\n\tclass_name = \"buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/zealot/zealot_ability_bolstering_prayer\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_ability\",\n\tpredicted = false,\n\trefresh_duration_on_stack = true,\n\tbuff_category = buff_categories.talents_secondary,\n\tduration = talent_settings_3.bolstering_prayer.toughness_duration,\n\tmax_stacks = talent_settings_3.bolstering_prayer.toughness_stacks,\n\tstat_buffs = {\n\t\t[stat_buffs.toughness_bonus_flat] = talent_settings_3.bolstering_prayer.toughness_bonus,\n\t},\n\trelated_talents = {\n\t\t\"zealot_bolstering_prayer\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 21,
+   "talent": "zealot_ally_damage_taken_reduced",
+   "type": "default",
+   "x": 1055.0,
+   "y": 1205.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_ally_damage_taken_reduced",
+   "parents": [
+    3
+   ],
+   "children": [
+    58,
+    64,
+    79
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Shield of Contempt",
+   "name_source": "loc",
+   "en_desc": "When you or an Ally in Coherency takes Health Damage, they gain for 4 seconds:\n• +60% Damage Reduction.\n\n• Triggers every 8 seconds.",
+   "display_name_key": "loc_talent_zealot_3_tier_4_ability_3",
+   "description_key": "loc_talent_zealot_3_tier_4_ability_3_description",
+   "format_values": {
+    "damage_reduction": "+60%",
+    "duration": "4",
+    "cooldown": "8"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_preacher_ally_defensive"
+   ],
+   "lua_snippet": "templates.zealot_preacher_ally_defensive = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_damage_taken] = 1,\n\t},\n\tcooldown_duration = talent_settings_3.coop_3.cooldown_duration,\n\tcheck_proc_func = function (params, template_data, template_context)\n\t\treturn params.damage_amount > 0\n\tend,\n\tproc_func = function (params, template_data, template_context)\n\t\tif not template_context.is_server then\n\t\t\treturn\n\t\tend\n\n\t\tlocal buff_extension = ScriptUnit.has_extension(params.attacked_unit, \"buff_system\")\n\n\t\tif buff_extension then\n\t\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\n\t\t\tbuff_extension:add_internally_controlled_buff(\"zealot_preacher_ally_defensive_buff\", t)\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 22,
+   "talent": "zealot_attack_speed_post_ability",
+   "type": "ability",
+   "x": 669.0,
+   "y": 1839.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_attack_speed_post_ability",
+   "parents": [
+    34
+   ],
+   "children": [
+    11,
+    16,
+    26,
+    52
+   ],
+   "exclusiveGroup": "combat",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Fury of the Faithful",
+   "name_source": "loc",
+   "en_desc": "Dash forward and replenish:\n• 50% Toughness.\nAlso gain:\n• +20% Attack Speed for 10 seconds.\n\nYour next Melee Hit is a guaranteed Critical Hit and gains:\n• +25% Damage,\n• 100% Rending.\n\n• Base Cooldown: PlayerAbilities.zealot_targeted_dash_improved.resource_cost_per_charge seconds.\n• This is an augmented version of \"loc_talent_zealot_2_combat\".\n\n• Grants immunity to Toughness Damage and you Dodge all attacks while dashing.\n\n• Dash Range:\n    • Base: 7 meters.\n    • Aimed: up to 21 meters.\n• You can't change direction, but you can cancel the dash with Block or Back buttons.\n• Cannot be activated while jumping or falling.\n• You can be stopped by Unyielding, Carapace, Monstrosities, as well as the Void shields.",
+   "display_name_key": "loc_talent_maniac_attack_speed_after_dash",
+   "description_key": "loc_talent_zealot_attack_speed_after_dash_new_desc",
+   "format_values": {
+    "damage": "+25%",
+    "rending": "+100%",
+    "toughness": "50%",
+    "attack_speed": "+20%",
+    "time": "10",
+    "talent_name": "\"loc_talent_zealot_2_combat\"",
+    "cooldown": "PlayerAbilities.zealot_targeted_dash_improved.resource_cost_per_charge"
+   },
+   "special_rule": "zealot_combat_ability_dash",
+   "player_ability": "zealot_targeted_dash_improved",
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 23,
+   "talent": "zealot_channel_grants_toughness_damage_reduction",
+   "type": "ability_modifier",
+   "x": 905.0,
+   "y": 1865.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_channel_grants_toughness_damage_reduction",
+   "parents": [
+    20
+   ],
+   "children": [],
+   "exclusiveGroup": "prayer_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "1 - Holy Cause",
+   "name_source": "loc",
+   "en_desc": "After channeling 5 pulses, grants to you and Allies in Coherency:\n• +8% Toughness Damage Reduction.\n• Lasts 10 seconds.",
+   "display_name_key": "loc_talent_zealot_zealot_channel_grants_defensive_buff",
+   "description_key": "loc_talent_zealot_zealot_channel_defensive_desc",
+   "format_values": {
+    "talent_name": "\"loc_talent_zealot_bolstering_prayer\"",
+    "toughness": "+8%",
+    "max_stacks": "5",
+    "stacks": "5",
+    "duration": "10"
+   },
+   "special_rule": "zealot_channel_grants_defensive_buff",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_channel_toughness_damage_reduction"
+   ],
+   "lua_snippet": "templates.zealot_channel_toughness_damage_reduction = {\n\tclass_name = \"stepped_stat_buff\",\n\tduration = 10,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/zealot/zealot_channel_grants_toughness_damage_reduction\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_ability\",\n\thud_priority = 1,\n\tpredicted = false,\n\trefresh_duration_on_stack = true,\n\tbuff_category = buff_categories.talents_secondary,\n\tmax_stacks = talent_settings.zealot_bolstering_prayer.max_stacks,\n\ttoughness = talent_settings.zealot_bolstering_prayer.toughness,\n\tstepped_stat_buffs = {\n\t\t{\n\t\t\t[stat_buffs.toughness_damage_taken_multiplier] = 1 - talent_settings.zealot_bolstering_prayer.toughness,\n\t\t},\n\t\t{\n\t\t\t[stat_buffs.toughness_damage_taken_multiplier] = 1 - talent_settings.zealot_bolstering_prayer.toughness * 2,\n\t\t},\n\t\t{\n\t\t\t[stat_buffs.toughness_damage_taken_multiplier] = 1 - talent_settings.zealot_bolstering_prayer.toughness * 3,\n\t\t},\n\t\t{\n\t\t\t[stat_buffs.toughness_damage_taken_multiplier] = 1 - talent_settings.zealot_bolstering_prayer.toughness * 4,\n\t\t},\n\t\t{\n\t\t\t[stat_buffs.toughness_damage_taken_multiplier] = 1 - talent_settings.zealot_bolstering_prayer.toughness * 5,\n\t\t},\n\t},\n\tplayer_effects = {\n\t\teffect_template = EffectTemplates.zealot_relic_blessed,\n\t},\n\trelated_talents = {\n\t\t\"zealot_channel_grants_toughness_damage_reduction\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 24,
+   "talent": "zealot_channel_grants_damage",
+   "type": "ability_modifier",
+   "x": 1205.0,
+   "y": 1865.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_channel_grants_damage",
+   "parents": [
+    20
+   ],
+   "children": [],
+   "exclusiveGroup": "prayer_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "2 - Ecclesiarch's Call",
+   "name_source": "loc",
+   "en_desc": "After channeling 5 pulses, grants to you and Allies in Coherency:\n• +6% Damage.\n• Lasts 10 seconds.",
+   "display_name_key": "loc_talent_zealot_zealot_channel_grants_offensive_buff",
+   "description_key": "loc_talent_zealot_zealot_channel_offensive_desc",
+   "format_values": {
+    "talent_name": "\"loc_talent_zealot_bolstering_prayer\"",
+    "damage": "+6%",
+    "max_stacks": "5",
+    "stacks": "5",
+    "duration": "10"
+   },
+   "special_rule": "zealot_channel_grants_offensive_buff",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_channel_damage"
+   ],
+   "lua_snippet": "templates.zealot_channel_damage = {\n\tclass_name = \"buff\",\n\tduration = 10,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/zealot/zealot_channel_grants_damage\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_ability\",\n\thud_priority = 1,\n\tpredicted = false,\n\trefresh_duration_on_stack = true,\n\tbuff_category = buff_categories.talents_secondary,\n\tmax_stacks = talent_settings.zealot_bolstering_prayer.max_stacks,\n\tstat_buffs = {\n\t\t[stat_buffs.damage] = talent_settings.zealot_bolstering_prayer.damage,\n\t},\n\trelated_talents = {\n\t\t\"zealot_channel_grants_damage\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 25,
+   "talent": "zealot_push_attacks_attack_speed",
+   "type": "default",
+   "x": 695.0,
+   "y": 1295.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_cleave_impact_post_push",
+   "parents": [
+    6
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Punish Impiety",
+   "name_source": "loc",
+   "en_desc": "• +10% Melee Attack Speed for 5 seconds on push followup attacks.",
+   "display_name_key": "loc_talent_zealot_damage_after_heavy_attack",
+   "description_key": "loc_talent_zealot_push_attacks_attack_speed_desc",
+   "format_values": {
+    "attack_speed": "+10%",
+    "duration": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_push_attacks_attack_speed"
+   ],
+   "lua_snippet": "templates.zealot_push_attacks_attack_speed = {\n\tallow_proc_while_active = true,\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/zealot/zealot_cleave_impact_post_push\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 4,\n\tpredicted = true,\n\tactive_duration = talent_settings.zealot_push_attacks_attack_speed.duration,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t\t[proc_events.on_sweep_start] = 1,\n\t\t[proc_events.on_sweep_finish] = 1,\n\t\t[proc_events.on_push_finish] = 1,\n\t\t[proc_events.on_action_finish] = 1,\n\t},\n\tspecific_check_proc_funcs = {\n\t\ton_hit = function (params, template_data, template_context, t)\n\t\t\tif template_data.valid then\n\t\t\t\ttemplate_data.valid = false\n\n\t\t\t\treturn true\n\t\t\tend\n\t\tend,\n\t\ton_sweep_start = function (params, template_data, template_context, t)\n\t\t\tif not template_data.action_complete then\n\t\t\t\treturn false\n\t\t\tend\n\n\t\t\ttemplate_data.action_complete = false\n\t\t\ttemplate_data.valid = true\n\n\t\t\treturn false\n\t\tend,\n\t\ton_sweep_finish = function (params, template_data, template_context, t)\n\t\t\ttemplate_data.valid = false\n\t\tend,\n\t\ton_push_finish = function (params, template_data, template_context, t)\n\t\t\ttemplate_data.push = true\n\n\t\t\treturn false\n\t\tend,\n\t\ton_action_finish = function (params, template_data, template_context, t)\n\t\t\tif template_data.push then\n\t\t\t\ttemplate_data.action_complete = params.reason == \"new_interrupting_action\"\n\t\t\telse\n\t\t\t\ttemplate_data.action_complete = false\n\t\t\tend\n\n\t\t\ttemplate_data.push = false\n\n\t\t\treturn false\n\t\tend,\n\t},\n\tproc_stat_buffs = {\n\t\t[stat_buffs.melee_attack_speed] = talent_settings.zealot_push_attacks_attack_speed.melee_attack_speed,\n\t},\n\trelated_talents = {\n\t\t\"zealot_push_attacks_attack_speed\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 26,
+   "talent": "zealot_additional_charge_of_ability",
+   "type": "ability_modifier",
+   "x": 575.0,
+   "y": 1955.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_additional_charge_of_ability",
+   "parents": [
+    22
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "2 - Redoubled Zeal",
+   "name_source": "loc",
+   "en_desc": "• \"loc_talent_maniac_attack_speed_after_dash\" now has 2 charges.",
+   "display_name_key": "loc_talent_zealot_dash_has_more_charges",
+   "description_key": "loc_talent_zealot_dash_has_more_charges_desc",
+   "format_values": {
+    "talent_name": "\"loc_talent_maniac_attack_speed_after_dash\"",
+    "charges": "2"
+   },
+   "special_rule": "zealot_combat_ability_dash",
+   "player_ability": "zealot_targeted_dash_improved_double",
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 27,
+   "talent": "zealot_damage_boosts_movement",
+   "type": "default",
+   "x": 1325.0,
+   "y": 1205.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_damage_boosts_movement",
+   "parents": [
+    3
+   ],
+   "children": [
+    31,
+    57,
+    76
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Thy Wrath be Swift",
+   "name_source": "loc",
+   "en_desc": "• +15% Movement Speed for 2 seconds on taking Damage.\n• Enemy Melee Attacks cannot Stun you.",
+   "display_name_key": "loc_talent_zealot_movement_speed_on_damaged",
+   "description_key": "loc_talent_zealot_movement_speed_on_damaged_desc",
+   "format_values": {
+    "movement_speed": "+15%",
+    "time": "2"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_movement_enhanced"
+   ],
+   "lua_snippet": "templates.zealot_movement_enhanced = {\n\tallow_proc_while_active = true,\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/zealot/zealot_damage_boosts_movement\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 4,\n\tpredicted = true,\n\tactive_duration = talent_settings_2.defensive_2.active_duration,\n\tproc_events = {\n\t\t[proc_events.on_damage_taken] = talent_settings_2.defensive_2.on_damage_taken_proc_chance,\n\t},\n\tcheck_proc_func = function (params, template_data, template_context)\n\t\tlocal attacked_unit = params.attacked_unit\n\t\tlocal unit = template_context.unit\n\n\t\treturn attacked_unit == unit\n\tend,\n\tproc_stat_buffs = {\n\t\t[stat_buffs.movement_speed] = talent_settings_2.defensive_2.movement_speed,\n\t},\n\tkeywords = {\n\t\tkeywords.slowdown_immune,\n\t\tkeywords.stun_immune,\n\t},\n\trelated_talents = {\n\t\t\"zealot_damage_boosts_movement\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 28,
+   "talent": "zealot_stealth",
+   "type": "ability",
+   "x": 1389.0,
+   "y": 1839.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_ability_stealth",
+   "parents": [
+    34
+   ],
+   "children": [
+    16,
+    29,
+    33,
+    67
+   ],
+   "exclusiveGroup": "combat",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Shroudfield",
+   "name_source": "loc",
+   "en_desc": "You enter Stealth for 3 seconds and gain:\n• +20% Movement Speed,\n• +150% Backstab Damage,\n• +150% Finesse Damage,\n• +100% Critical Chance and\n• +100% Melee Rending.\n• Base Cooldown: PlayerAbilities.zealot_invisibility.resource_cost_per_charge seconds.\n\nAttacking makes you leave Stealth.",
+   "display_name_key": "loc_ability_zealot_stealth",
+   "description_key": "loc_ability_zealot_stealth_rending_description",
+   "format_values": {
+    "duration": "3",
+    "talent_name": "\"loc_ability_zealot_stealth\"",
+    "movement_speed": "+20%",
+    "backstab_damage": "+150%",
+    "finesse_damage": "+150%",
+    "crit_chance": "+100%",
+    "rending": "+100%",
+    "cooldown": "PlayerAbilities.zealot_invisibility.resource_cost_per_charge"
+   },
+   "special_rule": "zealot_combat_ability_stealth",
+   "player_ability": "zealot_invisibility",
+   "ability_info": {
+    "ability_group": "\"zealot_invisibility\"",
+    "max_charges": 1,
+    "resource_cost_per_charge": 30
+   },
+   "buff_templates": [
+    "zealot_invisibility"
+   ],
+   "lua_snippet": "templates.zealot_invisibility = {\n\tallow_proc_while_active = true,\n\tclass_name = \"proc_buff\",\n\tduration = 3,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/zealot/zealot_ability_stealth\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_ability\",\n\thud_priority = 4,\n\tpredicted = true,\n\tunique_buff_id = \"zealot_invisibility\",\n\tkeywords = {\n\t\tkeywords.invisible,\n\t\tkeywords.allow_backstabbing,\n\t\tkeywords.allow_flanking,\n\t},\n\tstat_buffs = {\n\t\t[stat_buffs.movement_speed] = 0.2,\n\t\t[stat_buffs.critical_strike_chance] = 1,\n\t\t[stat_buffs.finesse_modifier_bonus] = 1.5,\n\t\t[stat_buffs.backstab_damage] = 1.5,\n\t\t[stat_buffs.flanking_damage] = 1.5,\n\t\t[stat_buffs.melee_rending_multiplier] = 1,\n\t},\n\tproc_events = {\n\t\t[proc_events.on_shoot] = 1,\n\t\t[proc_events.on_hit] = 1,\n\t\t[proc_events.on_revive] = 1,\n\t\t[proc_events.on_rescue] = 1,\n\t\t[proc_events.on_pull_up] = 1,\n\t\t[proc_events.on_remove_net] = 1,\n\t\t[proc_events.on_action_start] = 1,\n\t},\n\tplayer_effects = {\n\t\twwise_state = {\n\t\t\tgroup = \"player_ability\",\n\t\t\toff_state = \"none\",\n\t\t\ton_state = \"zealot_invisible\",\n\t\t},\n\t\twwise_parameters = {\n\t\t\tplayer_zealot_invisible_effect = 1,\n\t\t},\n\t},\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\t\tlocal damage = params.damage\n\n\t\tif template_data.exit_grace and t < template_data.exit_grace and (not damage or damage <= 0) then\n\t\t\treturn\n\t\tend\n\n\t\tlocal buff_extension = template_context.buff_extension\n\t\tlocal can_attack_during_invisibility = not not buff_extension:has_keyword(keywords.can_attack_during_invisibility)\n\t\tlocal unit = template_context.unit\n\t\tlocal attack_instigator_unit = params.attack_instigator_unit\n\n\t\tif attack_instigator_unit and attack_instigator_unit ~= unit then\n\t\t\treturn\n\t\tend\n\n\t\tlocal damage_type = params.damage_type\n\n-- ... (109 more lines)",
+   "suggested_pairs": []
+  },
+  {
+   "id": 29,
+   "talent": "zealot_increased_duration",
+   "type": "ability_modifier",
+   "x": 1595.0,
+   "y": 1865.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_increased_duration",
+   "parents": [
+    28
+   ],
+   "children": [
+    69
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "1 - Master-Crafted Shroudfield",
+   "name_source": "loc",
+   "en_desc": "• \"loc_ability_zealot_stealth\" duration increased by 2 seconds.\n\nUpon leaving Stealth, gain for 5 seconds:\n• +50% Backstab Damage and\n• -75% Threat.",
+   "display_name_key": "loc_talent_zealot_increased_stealth_duration",
+   "description_key": "loc_talent_zealot_stealth_duration_threat_damage_desc",
+   "format_values": {
+    "talent_name": "\"loc_ability_zealot_stealth\"",
+    "duration": "2",
+    "buff_duration": "5",
+    "threat": "-75%",
+    "damage": "50%"
+   },
+   "special_rule": [
+    "zealot_increased_duration",
+    "zealot_combat_ability_stealth"
+   ],
+   "player_ability": "zealot_invisibility_improved",
+   "ability_info": {
+    "ability_group": "\"zealot_invisibility\"",
+    "max_charges": 1,
+    "resource_cost_per_charge": 30
+   },
+   "buff_templates": [
+    "zealot_decrease_threat_increase_backstab_damage"
+   ],
+   "lua_snippet": "templates.zealot_decrease_threat_increase_backstab_damage = {\n\tclass_name = \"buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/zealot/zealot_multi_hits_grant_impact_and_uninterruptible\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 4,\n\tmax_stacks = 1,\n\tpredicted = false,\n\trefresh_duration_on_stack = true,\n\tduration = talent_settings.zealot_increased_duration.duration,\n\tstat_buffs = {\n\t\t[stat_buffs.threat_weight_multiplier] = talent_settings.zealot_increased_duration.threat_weight_multiplier,\n\t\t[stat_buffs.backstab_damage] = talent_settings.zealot_increased_duration.backstab_damage,\n\t},\n\trelated_talents = {\n\t\t\"zealot_increased_duration\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 30,
+   "talent": "zealot_stamina_on_block_break",
+   "type": "default",
+   "x": 1415.0,
+   "y": 1475.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_multihits_restore_stamina",
+   "parents": [
+    31
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Retaliatory Defence",
+   "name_source": "loc",
+   "en_desc": "On Block Break, you are no longer Stunned and instead restore 50% Stamina.\n• Cooldown: 12 seconds.",
+   "display_name_key": "loc_talent_zealot_stamina_on_block_break",
+   "description_key": "loc_talent_zealot_stamina_on_block_break_alt_desc",
+   "format_values": {
+    "stamina": "50%",
+    "cooldown": "12"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_stamina_on_block_break"
+   ],
+   "lua_snippet": "templates.zealot_stamina_on_block_break = {\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/zealot/zealot_multihits_restore_stamina\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 4,\n\tmax_stacks = 1,\n\tmax_stacks_cap = 1,\n\tpredicted = false,\n\tcooldown_duration = talent_settings.zealot_stamina_on_block_break.cooldown_duration,\n\tconditional_keywords = {\n\t\tkeywords.stun_immune_block_broken,\n\t},\n\tconditional_keywords_func = function (template_data, template_context)\n\t\treturn template_context.active\n\tend,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal buff_extension = ScriptUnit.extension(unit, \"buff_system\")\n\n\t\ttemplate_data.buff_extension = buff_extension\n\tend,\n\tproc_events = {\n\t\t[proc_events.on_block] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_block_broken,\n\tproc_func = function (params, template_data, template_context)\n\t\tStamina.add_stamina_percent(template_context.unit, talent_settings.zealot_stamina_on_block_break.stamina)\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 31,
+   "talent": "zealot_reduced_damage_after_dodge",
+   "type": "default",
+   "x": 1325.0,
+   "y": 1385.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_reduced_damage_after_dodge",
+   "parents": [
+    27,
+    64
+   ],
+   "children": [
+    30,
+    53,
+    64,
+    66
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Good Balance",
+   "name_source": "loc",
+   "en_desc": "• +25% Damage Reduction for -150 seconds after a successful Dodge.",
+   "display_name_key": "loc_talent_reduced_damage_after_dodge",
+   "description_key": "loc_talent_reduced_damage_after_dodge_description",
+   "format_values": {
+    "damage": "+25%",
+    "duration": "-150"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_damage_reduction_after_dodge"
+   ],
+   "lua_snippet": "templates.zealot_damage_reduction_after_dodge = {\n\tactive_duration = 2.5,\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/zealot/zealot_reduced_damage_after_dodge\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 4,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_successful_dodge] = 1,\n\t},\n\tproc_stat_buffs = {\n\t\t[stat_buffs.damage_taken_multiplier] = 0.75,\n\t},\n\trelated_talents = {\n\t\t\"zealot_reduced_damage_after_dodge\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 32,
+   "talent": "zealot_toughness_in_melee",
+   "type": "default",
+   "x": 965.0,
+   "y": 575.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_toughness_in_melee",
+   "parents": [
+    4,
+    10,
+    12,
+    40
+   ],
+   "children": [
+    5,
+    10,
+    12,
+    77
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Enemies Within, Enemies Without",
+   "name_source": "loc",
+   "en_desc": "• +2.5% Toughness replenished per second while within 5 meters range of an Enemy.\n• +1% per addition Enemy. Monstrosities count as 5. Up to +7.5%.\n_______________________________\nEnemies:              1|     2|    3|     4|    5|  >5\nToughness(%): 2.5| 3.5| 4.5| 5.5| 6.5| 7.5\n_______________________________",
+   "display_name_key": "loc_talent_zealot_toughness_regen_in_melee",
+   "description_key": "loc_talent_zealot_toughness_near_enemies_desc",
+   "format_values": {
+    "toughness": "+2.5%",
+    "more_toughness": "+1%",
+    "max": "+7.5%",
+    "range": "5",
+    "num_enemies": "3",
+    "monster_count": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_toughness_regen_in_melee"
+   ],
+   "lua_snippet": "templates.zealot_toughness_regen_in_melee = {\n\tclass_name = \"buff\",\n\thud_always_show_stacks = true,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/zealot/zealot_toughness_in_melee\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 4,\n\tpredicted = false,\n\tmax_num_extra_enemies = math.ceil((talent_settings.zealot_toughness_in_melee.max_percentage_toughness - talent_settings.zealot_toughness_in_melee.initial_percentage_toughness) / talent_settings.zealot_toughness_in_melee.percentage_toughness_per_enemy),\n\tstart_func = function (template_data, template_context)\n\t\tlocal broadphase_system = Managers.state.extension:system(\"broadphase_system\")\n\t\tlocal broadphase = broadphase_system.broadphase\n\n\t\ttemplate_data.broadphase = broadphase\n\t\ttemplate_data.broadphase_results = {}\n\n\t\tlocal unit = template_context.unit\n\t\tlocal side_system = Managers.state.extension:system(\"side_system\")\n\t\tlocal side = side_system.side_by_unit[unit]\n\t\tlocal enemy_side_names = side:relation_side_names(\"enemy\")\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\t\tlocal character_state_component = unit_data_extension:read_component(\"character_state\")\n\n\t\ttemplate_data.toughness_percent = 0\n\t\ttemplate_data.enemy_side_names = enemy_side_names\n\t\ttemplate_data.current_tick = 0\n\t\ttemplate_data.character_state_component = character_state_component\n\t\ttemplate_data.dt_since_last_check = 0\n\t\ttemplate_data.check_enemy_proximity_t = 0\n\t\ttemplate_data.current_stacks = 0\n\t\ttemplate_data.enemies_in_range = 0\n\tend,\n\tcheck_active_func = function (template_data, template_context)\n\t\treturn template_data.toughness_percent > 0\n\tend,\n\tvisual_stack_count = function (template_data, template_context)\n\t\treturn template_data.enemies_in_range > 1 and template_data.current_stacks or template_data.enemies_in_range\n\tend,\n\tupdate_func = function (template_data, template_context, dt, t, template)\n\t\tlocal is_disabled = PlayerUnitStatus.is_disabled(template_data.character_state_component)\n\n\t\tif is_disabled then\n\t\t\ttemplate_data.check_enemy_proximity_t = t + 0.1\n\t\t\ttemplate_data.dt_since_last_check = 0\n\n\t\t\treturn\n\t\tend\n\n\t\tif template_data.toughness_percent > 0 then\n\t\t\tToughness.replenish_percentage(template_context.unit, template_data.toughness_percent * dt, false, \"talent_toughness_3\")\n\t\tend\n\n\t\ttemplate_data.dt_since_last_check = template_data.dt_since_last_check + dt\n\n\t\tlocal check_enemy_proximity_t = template_data.check_enemy_proximity_t\n\n\t\tif t < check_enemy_proximity_t then\n\t\t\treturn\n\t\tend\n\n\t\ttemplate_data.check_enemy_proximity_t = t + 0.1\n-- ... (51 more lines)",
+   "suggested_pairs": []
+  },
+  {
+   "id": 33,
+   "talent": "zealot_leaving_stealth_restores_toughness",
+   "type": "ability_modifier",
+   "x": 1535.0,
+   "y": 1985.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_leaving_stealth_restores_toughness",
+   "parents": [
+    28
+   ],
+   "children": [
+    69
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "2 - Invigorating Revelation",
+   "name_source": "loc",
+   "en_desc": "\"loc_ability_zealot_stealth\" replenishes:\n• 50% Toughness.\n\nUpon leaving Stealth, gain for 8 seconds:\n• +30% Damage Resistance.",
+   "display_name_key": "loc_talent_zealot_leaving_stealth_restores_toughness",
+   "description_key": "loc_talent_zealot_stealth_toughness_dr_desc",
+   "format_values": {
+    "toughness": "50%",
+    "dr": "+30%",
+    "duration": "8",
+    "talent_name": "\"loc_ability_zealot_stealth\""
+   },
+   "special_rule": "zealot_leaving_stealth_restores_toughness",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 34,
+   "talent": "zealot_attack_speed",
+   "type": "default",
+   "x": 1055.0,
+   "y": 1715.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_attack_speed",
+   "parents": [
+    17,
+    19,
+    53
+   ],
+   "children": [
+    20,
+    22,
+    28
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Faithful Frenzy",
+   "name_source": "loc",
+   "en_desc": "• +10% Melee Attack Speed.",
+   "display_name_key": "loc_talent_zealot_attack_speed",
+   "description_key": "loc_talent_zealot_speed_desc",
+   "format_values": {
+    "attack_speed": "+10%",
+    "movement_speed": "+5%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_increased_melee_attack_speed"
+   ],
+   "lua_snippet": "templates.zealot_increased_melee_attack_speed = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.melee_attack_speed] = talent_settings_2.passive_3.melee_attack_speed,\n\t\t[stat_buffs.movement_speed] = talent_settings_2.passive_3.movement_speed,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 35,
+   "talent": "zealot_restore_stealth_cd_on_damage",
+   "type": "ability_modifier",
+   "x": 1055.0,
+   "y": 2105.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_restore_stealth_cd_on_damage",
+   "parents": [
+    16
+   ],
+   "children": [
+    37
+   ],
+   "exclusiveGroup": "cdr_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "5 - Martyr's Purpose",
+   "name_source": "loc",
+   "en_desc": "Up to +50% Ability Cooldown Regeneration based on Missing Health. Max reached at 25% current Health.",
+   "display_name_key": "loc_talent_zealot_damage_taken_restores_cd",
+   "description_key": "loc_talent_zealot_damage_taken_restores_cd_new_description",
+   "format_values": {
+    "cooldown_restore": "1%",
+    "cooldown_regen": "+50%",
+    "current_health": "25%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_cooldown_based_on_health"
+   ],
+   "lua_snippet": "templates.zealot_cooldown_based_on_health = {\n\tclass_name = \"buff\",\n\tmax_stacks = 1,\n\tmax_stacks_cap = 1,\n\tpredicted = false,\n\tstart_func = function (template_data, template_context)\n\t\tif not template_context.is_server then\n\t\t\treturn\n\t\tend\n\n\t\tlocal unit = template_context.unit\n\n\t\ttemplate_data.health_extension = ScriptUnit.extension(unit, \"health_system\")\n\t\ttemplate_data.ability_extension = ScriptUnit.extension(unit, \"ability_system\")\n\n\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\n\t\ttemplate_data.timer = t + 1\n\tend,\n\tupdate_func = function (template_data, template_context, dt, t)\n\t\tif not template_context.is_server then\n\t\t\treturn\n\t\tend\n\n\t\tif t > template_data.timer then\n\t\t\tlocal cooldown = talent_settings_3.combat_ability_cd_restore_on_damage.cooldown_regen\n\t\t\tlocal health_percent = template_data.health_extension:current_health_percent()\n\t\t\tlocal multiplier = math.clamp((1 - health_percent) / (1 - talent_settings_3.combat_ability_cd_restore_on_damage.max_health), 0, 1)\n\t\t\tlocal value = cooldown * multiplier\n\n\t\t\ttemplate_data.timer = template_data.timer + 1\n\n\t\t\tif value > 0 then\n\t\t\t\ttemplate_data.ability_extension:restore_ability_resource(\"combat_ability\", value)\n\t\t\tend\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 36,
+   "talent": "zealot_additional_wounds",
+   "type": "default",
+   "x": 1175.0,
+   "y": 2105.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_additional_wounds",
+   "parents": [
+    16
+   ],
+   "children": [
+    14,
+    37
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Faith's Fortitude",
+   "name_source": "loc",
+   "en_desc": "+2 Wounds.",
+   "display_name_key": "loc_talent_zealot_3_tier_1_ability_3",
+   "description_key": "loc_talent_zealot_3_tier_1_ability_3_description",
+   "format_values": {
+    "health_segment": "+2"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_preacher_more_segments"
+   ],
+   "lua_snippet": "templates.zealot_preacher_more_segments = {\n\tclass_name = \"buff\",\n\tmax_stacks = 1,\n\tmax_stacks_cap = 1,\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.extra_max_amount_of_wounds] = talent_settings_3.mixed_3.extra_max_amount_of_wounds,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 37,
+   "talent": "zealot_martyrdom",
+   "type": "keystone",
+   "x": 1040.0,
+   "y": 2240.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_keystone_martyrdom",
+   "parents": [
+    13,
+    14,
+    35,
+    36,
+    62
+   ],
+   "children": [
+    14,
+    38,
+    39,
+    62,
+    71
+   ],
+   "exclusiveGroup": "keystone",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Martyrdom",
+   "name_source": "loc",
+   "en_desc": "• +10% Melee Damage for each missing Wound, up to a Maximum 5 missing Wounds.",
+   "display_name_key": "loc_talent_zealot_martyrdom",
+   "description_key": "loc_talent_zealot_martyrdom_desc",
+   "format_values": {
+    "damage": "+10%",
+    "max_wounds": "5"
+   },
+   "special_rule": [
+    "zealot_martyrdom"
+   ],
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_martyrdom_base"
+   ],
+   "lua_snippet": "templates.zealot_martyrdom_base = {\n\tclass_name = \"zealot_passive_buff\",\n\thud_always_show_stacks = true,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/zealot/zealot_keystone_martyrdom\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_keystone\",\n\thud_priority = 2,\n\tpredicted = false,\n\tlerped_stat_buffs = {\n\t\t[stat_buffs.melee_damage] = {\n\t\t\tmin = 0,\n\t\t\tmax = martyrdom_max_stacks * martyrdom_damage_step,\n\t\t},\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\n\t\ttemplate_data.coherency_extension = ScriptUnit.extension(unit, \"coherency_system\")\n\n\t\tlocal talent_extension = ScriptUnit.extension(unit, \"talent_system\")\n\n\t\ttemplate_data.max_stacks = martyrdom_max_stacks\n\t\ttemplate_data.martyrdom_grants_ally_power_bonus = talent_extension:has_special_rule(special_rules.zealot_martyrdom_grants_ally_power_bonus)\n\t\ttemplate_data.current_stacks = 0\n\n\t\tlocal health_extension = ScriptUnit.has_extension(unit, \"health_system\")\n\n\t\ttemplate_data.health_extension = health_extension\n\tend,\n\tupdate_func = _martyrdom_update_func,\n\tlerp_t_func = function (t, start_time, duration, template_data, template_context)\n\t\tlocal missing_segments = _martyrdom_missing_health_segments(template_data)\n\n\t\tif missing_segments ~= template_data.current_stacks then\n\t\t\tlocal player = template_context.player\n\n\t\t\tManagers.stats:record_private(\"hook_martyrdom_stacks\", player, missing_segments)\n\t\tend\n\n\t\ttemplate_data.current_stacks = missing_segments\n\n\t\tlocal lerp_t = math.clamp01(missing_segments / martyrdom_max_stacks)\n\n\t\treturn lerp_t\n\tend,\n\trelated_talents = {\n\t\t\"zealot_martyrdom\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 38,
+   "talent": "zealot_martyrdom_grants_toughness",
+   "type": "keystone_modifier",
+   "x": 965.0,
+   "y": 2375.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_martyrdom_grants_toughness",
+   "parents": [
+    37
+   ],
+   "children": [
+    59
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "1 - I Shall Not Fall",
+   "name_source": "loc",
+   "en_desc": "• +7.5% Toughness Damage Reduction per Stack of \"loc_talent_zealot_martyrdom\".",
+   "display_name_key": "loc_talent_zealot_martyrdom_grants_toughness",
+   "description_key": "loc_talent_zealot_martyrdom_grants_toughness_upd_desc",
+   "format_values": {
+    "talent_name": "\"loc_talent_zealot_martyrdom\"",
+    "toughness_damage_reduction": "+7.5%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_martyrdom_toughness"
+   ],
+   "lua_snippet": "templates.zealot_martyrdom_toughness = {\n\tclass_name = \"buff\",\n\tmax_stacks = 1,\n\tmax_stacks_cap = 1,\n\tpredicted = false,\n\tlerped_stat_buffs = {\n\t\t[stat_buffs.toughness_damage_taken_modifier] = {\n\t\t\tmin = 0,\n\t\t\tmax = toughness_reduction_per_stack * martyrdom_max_stacks,\n\t\t},\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\n\t\ttemplate_data.health_extension = ScriptUnit.extension(unit, \"health_system\")\n\tend,\n\tupdate_func = _martyrdom_update_func,\n\tlerp_t_func = function (t, start_time, duration, template_data, template_context)\n\t\tlocal missing_segments = _martyrdom_missing_health_segments(template_data)\n\n\t\treturn math.clamp01(missing_segments / martyrdom_max_stacks)\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 39,
+   "talent": "zealot_martyrdom_grants_attack_speed",
+   "type": "keystone_modifier",
+   "x": 1145.0,
+   "y": 2375.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_martyrdom_grants_attack_speed",
+   "parents": [
+    37
+   ],
+   "children": [
+    59
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "3 - Maniac",
+   "name_source": "loc",
+   "en_desc": "• +6% Attack Speed per Stack of \"loc_talent_zealot_martyrdom\".",
+   "display_name_key": "loc_talent_zealot_attack_speed_per_martyrdom",
+   "description_key": "loc_talent_zealot_attack_speed_per_martyrdom_upd_desc",
+   "format_values": {
+    "talent_name": "\"loc_talent_zealot_martyrdom\"",
+    "attack_speed": "+6%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_martyrdom_attack_speed"
+   ],
+   "lua_snippet": "templates.zealot_martyrdom_attack_speed = {\n\tclass_name = \"buff\",\n\tmax_stacks = 1,\n\tmax_stacks_cap = 1,\n\tpredicted = false,\n\tlerped_stat_buffs = {\n\t\t[stat_buffs.melee_attack_speed] = {\n\t\t\tmin = 0,\n\t\t\tmax = martyrdom_max_stacks * attack_speed,\n\t\t},\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\n\t\ttemplate_data.health_extension = ScriptUnit.extension(unit, \"health_system\")\n\tend,\n\tupdate_func = _martyrdom_update_func,\n\tlerp_t_func = function (t, start_time, duration, template_data, template_context)\n\t\tlocal missing_segments = _martyrdom_missing_health_segments(template_data)\n\n\t\treturn math.clamp01(missing_segments / martyrdom_max_stacks)\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 40,
+   "talent": "zealot_increase_ranged_close_damage",
+   "type": "default",
+   "x": 815.0,
+   "y": 455.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_increase_ranged_close_damage",
+   "parents": [
+    0
+   ],
+   "children": [
+    12,
+    32
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Anoint in Blood",
+   "name_source": "loc",
+   "en_desc": "Up to +25% Base Ranged Damage, reduced the further you are from the target.",
+   "display_name_key": "loc_talent_zealot_ranged_damage_increased_to_close",
+   "description_key": "loc_talent_zealot_ranged_damage_increased_to_close_desc",
+   "format_values": {
+    "damage": "+25%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_close_ranged_damage"
+   ],
+   "lua_snippet": "templates.zealot_close_ranged_damage = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tconditional_stat_buffs = {\n\t\t[stat_buffs.damage_near] = talent_settings_2.offensive_2_1.damage,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\t\tlocal inventory_component = unit_data_extension:read_component(\"inventory\")\n\n\t\ttemplate_data.inventory_component = inventory_component\n\tend,\n\tconditional_stat_buffs_func = function (template_data, template_context)\n\t\tlocal wielded_slot = template_data.inventory_component.wielded_slot\n\n\t\tif wielded_slot == \"slot_secondary\" then\n\t\t\treturn true\n\t\tend\n\n\t\treturn false\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 41,
+   "talent": "zealot_backstab_kills_restore_cd",
+   "type": "ability_modifier",
+   "x": 1415.0,
+   "y": 2105.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_backstab_kills_restore_cd",
+   "parents": [
+    67
+   ],
+   "children": [
+    42
+   ],
+   "exclusiveGroup": "cdr_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "4 - Pious Cut-Throat",
+   "name_source": "loc",
+   "en_desc": "• +75% Ability Cooldown Regeneration for 2 seconds after a Melee Backstab or Melee Weakspot Hit.",
+   "display_name_key": "loc_talent_zealot_backstab_kills_restore_cd",
+   "description_key": "loc_talent_zealot_cooldown_on_backstab_weakspot_desc",
+   "format_values": {
+    "ability_cooldown": "10%",
+    "cooldown": "+75%",
+    "duration": "2"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_combat_ability_weakspot_backstab_hit_cooldown"
+   ],
+   "lua_snippet": "templates.zealot_combat_ability_weakspot_backstab_hit_cooldown = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_melee_hit,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal ability_extension = ScriptUnit.extension(unit, \"ability_system\")\n\n\t\ttemplate_data.ability_extension = ability_extension\n\tend,\n\tproc_func = function (params, template_data, template_context)\n\t\tif not CheckProcFunctions.is_backstab(params, template_data, template_context) and not CheckProcFunctions.on_weakspot_hit(params, template_data, template_context) then\n\t\t\treturn\n\t\tend\n\n\t\tlocal ability_extension = template_data.ability_extension\n\t\tlocal ability_type = \"combat_ability\"\n\n\t\tif not ability_extension or not ability_extension:has_ability_type(ability_type) then\n\t\t\treturn\n\t\tend\n\n\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\n\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"zealot_weakspot_backstab_hit_cooldown_cooldown_buff\", t)\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 42,
+   "talent": "zealot_quickness_passive",
+   "type": "keystone",
+   "x": 1400.0,
+   "y": 2240.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_keystone_quickness",
+   "parents": [
+    41,
+    55,
+    56,
+    70,
+    72
+   ],
+   "children": [
+    43,
+    44,
+    56,
+    60,
+    70
+   ],
+   "exclusiveGroup": "keystone",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Inexorable Judgement",
+   "name_source": "loc",
+   "en_desc": "Moving grants you Momentum.\n• Stacks 20 times.\n\nWhen you Hit an Enemy, spend all Momentum and gain per Stack for 6 seconds:\n• +1% Damage,\n• +1% Melee Attack Speed,\n• +1% Ranged Attack Speed.",
+   "display_name_key": "loc_talent_zealot_quickness",
+   "description_key": "loc_talent_zealot_quickness_desc",
+   "format_values": {
+    "talent_name": "\"loc_talent_zealot_quickness\"",
+    "max_stacks": "20",
+    "melee_attack_speed": "+1%",
+    "ranged_attack_speed": "+1%",
+    "damage_modifier": "+1%",
+    "duration": "6"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_quickness_passive",
+    "zealot_quickness_active"
+   ],
+   "lua_snippet": "templates.zealot_quickness_passive = {\n\talways_show_in_hud = true,\n\tchild_buff_template = \"zealot_quickness_counter\",\n\tclass_name = \"parent_proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/zealot/zealot_keystone_quickness\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_keystone\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t\t[proc_events.on_successful_dodge] = 1,\n\t},\n\tadd_child_proc_events = {\n\t\t[proc_events.on_successful_dodge] = quickness_successful_dodge_stacks,\n\t},\n\tremove_child_proc_events = {\n\t\t[proc_events.on_hit] = quickness_max_stacks,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\t\tlocal talent_extension = ScriptUnit.extension(unit, \"talent_system\")\n\n\t\ttemplate_data.dodge_stacks = talent_extension:has_special_rule(special_rules.zealot_quickness_dodge_stacks)\n\t\ttemplate_data.toughness_per_stack = talent_extension:has_special_rule(special_rules.zealot_quickness_toughness_per_stack)\n\t\ttemplate_data.increased_duration = talent_extension:has_special_rule(special_rules.zealot_quickness_increased_duration)\n\t\ttemplate_data.locomotion_component = unit_data_extension:read_component(\"locomotion\")\n\t\ttemplate_data.sprint_character_state_component = unit_data_extension:read_component(\"sprint_character_state\")\n\t\ttemplate_data.movement_counter = 0\n\t\ttemplate_data.cooldown = 0\n\t\ttemplate_data.achievement_target = 15\n\t\ttemplate_data.achievement_target_reached = false\n\tend,\n\tspecific_check_proc_funcs = {\n\t\t[proc_events.on_hit] = function (params, template_data, template_context, t)\n\t\t\tlocal attack_type = params.attack_type\n\t\t\tlocal is_melee = attack_type == attack_types.melee\n\t\t\tlocal is_ranged = attack_type == attack_types.ranged\n\n\t\t\tif not is_melee and not is_ranged then\n\t\t\t\treturn false\n\t\t\tend\n\n\t\t\tlocal buff_extension = template_context.buff_extension\n\t\t\tlocal buff_name = template_data.increased_duration and \"zealot_quickness_active_increased_duration\" or \"zealot_quickness_active\"\n\t\t\tlocal is_active_buff_active = buff_extension:has_buff_using_buff_template(buff_name)\n\n\t\t\treturn not is_active_buff_active\n\t\tend,\n\t\t[proc_events.on_successful_dodge] = function (params, template_data, template_context)\n\t\t\treturn template_data.dodge_stacks\n\t\tend,\n\t},\n\trestore_child_update = function (template_data, template_context, dt, t)\n\t\tlocal player_velocity = template_data.locomotion_component.velocity_current\n\t\tlocal is_moving = Vector3.length(player_velocity) > 0\n\n\t\tif template_data.achievement_target_reached and template_data.cooldown <= t + 1 then\n\t\t\tManagers.stats:record_private(\"hook_zealot_movement_keystone_stop\", template_context.player)\n\n\t\t\ttemplate_data.achievement_target_reached = false\n-- ... (44 more lines)\n\ntemplates.zealot_quickness_active = {\n\tclass_name = \"buff\",\n\tduration = 6,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/zealot/zealot_keystone_quickness\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_keystone\",\n\thud_priority = 4,\n\tpredicted = false,\n\tmax_stacks = quickness_max_stacks,\n\tmax_stacks_cap = quickness_max_stacks,\n\tstat_buffs = {\n\t\t[stat_buffs.melee_attack_speed] = 0.01,\n\t\t[stat_buffs.ranged_attack_speed] = 0.01,\n\t\t[stat_buffs.damage] = 0.01,\n\t\t[stat_buffs.dodge_speed_multiplier] = 1.005,\n\t\t[stat_buffs.dodge_distance_modifier] = 0.005,\n\t\t[stat_buffs.dodge_cooldown_reset_modifier] = -0.01,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal talent_extension = ScriptUnit.extension(unit, \"talent_system\")\n\n\t\ttemplate_data.momentum_toughness_per_stack = talent_extension:has_special_rule(special_rules.zealot_momentum_toughness_replenish)\n\tend,\n\tupdate_func = function (template_data, template_context, dt, t)\n\t\tif template_data.momentum_toughness_per_stack then\n\t\t\tlocal stack_count = template_context.stack_count\n\n\t\t\tToughness.replenish_percentage(template_context.unit, talent_settings.zealot_momentum_toughness_replenish.toughness_to_restore * stack_count * dt, false, \"zealot_quickness_active\")\n\t\tend\n\tend,\n\trelated_talents = {\n\t\t\"zealot_quickness_passive\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 43,
+   "talent": "zealot_momentum_toughness_replenish",
+   "type": "keystone_modifier",
+   "x": 1325.0,
+   "y": 2375.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_quickness_toughness_per_stack",
+   "parents": [
+    42
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "1 - Retributor's Stance",
+   "name_source": "loc",
+   "en_desc": "• 0.5% Toughness is replenished per spent Stack of Momentum during its Duration.",
+   "display_name_key": "loc_talent_zealot_quickness_toughness_per_stack",
+   "description_key": "loc_talent_zealot_momentum_toughness_replenish_desc",
+   "format_values": {
+    "talent_name": "\"loc_talent_zealot_quickness\"",
+    "toughness": "0.5%"
+   },
+   "special_rule": "zealot_momentum_toughness_replenish",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 44,
+   "talent": "zealot_quickness_passive_dodge_stacks",
+   "type": "keystone_modifier",
+   "x": 1505.0,
+   "y": 2375.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_quickness_passive_dodge_stacks",
+   "parents": [
+    42
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "2 - Inebriate's Poise",
+   "name_source": "loc",
+   "en_desc": "• +3 Stacks of Momentum on a successful Dodge.",
+   "display_name_key": "loc_talent_zealot_quickness_dodge_stacks",
+   "description_key": "loc_talent_zealot_quickness_dodge_stacks_desc",
+   "format_values": {
+    "stacks": "3",
+    "talent_name": "\"loc_talent_zealot_quickness\""
+   },
+   "special_rule": "zealot_quickness_passive_dodge_stacks",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 45,
+   "talent": "zealot_crits_grant_cd",
+   "type": "ability_modifier",
+   "x": 695.0,
+   "y": 2105.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_crits_grant_cd",
+   "parents": [
+    11
+   ],
+   "children": [
+    47
+   ],
+   "exclusiveGroup": "cdr_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "4 - Invocation of Death",
+   "name_source": "loc",
+   "en_desc": "• +100% Ability Cooldown Regeneration for 3.25 seconds on Melee Critical Hits.",
+   "display_name_key": "loc_talent_maniac_cooldown_on_melee_crits",
+   "description_key": "loc_talent_maniac_cooldown_on_melee_crits_buff_desc",
+   "format_values": {
+    "time": "1.5",
+    "duration": "3.25",
+    "cooldown_regen": "+100%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_combat_ability_crits_reduce_cooldown"
+   ],
+   "lua_snippet": "templates.zealot_combat_ability_crits_reduce_cooldown = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t\t[proc_events.on_sweep_start] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal ability_extension = ScriptUnit.has_extension(unit, \"ability_system\")\n\n\t\ttemplate_data.ability_extension = ability_extension\n\tend,\n\tspecific_proc_func = {\n\t\ton_hit = function (params, template_data, template_context)\n\t\t\tif not template_data.active then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tif not CheckProcFunctions.on_melee_crit_hit(params, template_data, template_context) then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tif not template_data.ability_extension then\n\t\t\t\tlocal unit = template_context.unit\n\t\t\t\tlocal ability_extension = ScriptUnit.has_extension(unit, \"ability_system\")\n\n\t\t\t\tif not ability_extension then\n\t\t\t\t\treturn\n\t\t\t\tend\n\n\t\t\t\ttemplate_data.ability_extension = ability_extension\n\t\t\tend\n\n\t\t\tlocal ability_extension = template_data.ability_extension\n\t\t\tlocal ability_type = \"combat_ability\"\n\n\t\t\tif not ability_extension or not ability_extension:has_ability_type(ability_type) then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\ttemplate_data.active = false\n\n\t\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\n\t\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"zealot_crits_cooldown_buff\", t)\n\t\tend,\n\t\ton_sweep_start = function (params, template_data, template_context)\n\t\t\ttemplate_data.active = true\n\t\tend,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 46,
+   "talent": "zealot_resist_death_heal",
+   "type": "keystone_modifier",
+   "x": 1205.0,
+   "y": 1055.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_resist_death_healing",
+   "parents": [
+    3
+   ],
+   "children": [],
+   "exclusiveGroup": "resist_death_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Resist Death Heal",
+   "name_source": "humanized",
+   "en_desc": "",
+   "display_name_key": "loc_talent_zealot_heal_during_resist_death",
+   "description_key": "loc_talent_zealot_resist_death_heal_desc",
+   "format_values": {
+    "talent_name": "\"loc_talent_zealot_resist_death\"",
+    "health": "2.5%",
+    "multiplier": "3",
+    "max_health": "25%",
+    "more_health": "5%"
+   },
+   "special_rule": "zealot_resist_death_staggers",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_resist_death_leech"
+   ],
+   "lua_snippet": "templates.zealot_resist_death_leech = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_damage_dealt] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\ttemplate_data.heal_amount = 0\n\tend,\n\tcheck_proc_func = function (params, template_data, template_context)\n\t\tlocal unkillable = template_context.buff_extension:has_keyword(keywords.unkillable)\n\n\t\treturn unkillable\n\tend,\n\tproc_func = function (params, template_data, template_context)\n\t\tif not template_context.is_server then\n\t\t\treturn\n\t\tend\n\n\t\tlocal damage_dealt = params.damage\n\t\tlocal health_per_kill = damage_dealt * resist_death_leech\n\n\t\tif params.attack_type == attack_types.melee then\n\t\t\ttemplate_data.heal_amount = template_data.heal_amount + health_per_kill * resist_death_melee_multiplier\n\t\telse\n\t\t\ttemplate_data.heal_amount = template_data.heal_amount + health_per_kill\n\t\tend\n\n\t\tlocal unit = template_context.unit\n\t\tlocal health_extension = ScriptUnit.has_extension(unit, \"health_system\")\n\n\t\tif not health_extension then\n\t\t\treturn\n\t\tend\n\n\t\tlocal current_health_percent = health_extension:current_health_percent()\n\n\t\tif current_health_percent >= 0.25 then\n\t\t\treturn\n\t\tend\n\n\t\tlocal current_health = health_extension:current_health()\n\t\tlocal max_health = health_extension:max_health()\n\t\tlocal heal_left = max_health * 0.25 - current_health\n\t\tlocal amount_to_add = template_data.heal_amount\n\n\t\tamount_to_add = math.clamp(amount_to_add, 0, heal_left)\n\n\t\tHealth.add(unit, amount_to_add, \"leech\")\n\n\t\tlocal heal_percentage = math.round(100 * amount_to_add / max_health)\n\t\tlocal player_unit_spawn_manager = Managers.state.player_unit_spawn\n\t\tlocal player = player_unit_spawn_manager:owner(unit)\n\n\t\tManagers.stats:record_private(\"hook_zealot_health_leeched_during_resist_death\", player, heal_percentage)\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 47,
+   "talent": "zealot_fanatic_rage",
+   "type": "keystone",
+   "x": 680.0,
+   "y": 2240.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_keystone_fanatic_rage",
+   "parents": [
+    1,
+    9,
+    45,
+    61,
+    63
+   ],
+   "children": [
+    48,
+    49,
+    50,
+    61,
+    63
+   ],
+   "exclusiveGroup": "keystone",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Blazing Piety",
+   "name_source": "loc",
+   "en_desc": "When 25 enemies have died within 25 meters, you enter Fury and gain for 8 seconds:\n• +15% Critical Hit Chance.\n\nCritical Hits also count up towards triggering Fury.",
+   "display_name_key": "loc_talent_zealot_fanatic_rage",
+   "description_key": "loc_talent_zealot_fanatic_rage_crit_desc",
+   "format_values": {
+    "talent_name": "\"loc_talent_zealot_fanatic_rage\"",
+    "radius": "25",
+    "max_stacks": "25",
+    "duration": "8",
+    "crit_chance": "+15%"
+   },
+   "special_rule": "zealot_preacher_crits_grants_stack",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_fanatic_rage"
+   ],
+   "lua_snippet": "templates.zealot_fanatic_rage = {\n\talways_show_in_hud = true,\n\tclass_name = \"proc_buff\",\n\thud_always_show_stacks = true,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/zealot/zealot_keystone_fanatic_rage\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_keystone\",\n\thud_priority = 1,\n\tpredicted = false,\n\tuse_talent_resource = true,\n\tproc_events = {\n\t\t[proc_events.on_minion_death] = 1,\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tconditional_stat_buffs = {\n\t\t[stat_buffs.toughness_damage_taken_multiplier] = 0.75,\n\t},\n\tconditional_stat_buffs_func = function (template_data, template_context)\n\t\tif not template_data.toughness_on_max then\n\t\t\treturn false\n\t\tend\n\n\t\tlocal current_resource = template_data.talent_resource_component.current_resource\n\t\tlocal max_resource = template_data.talent_resource_component.max_resource\n\n\t\treturn current_resource == max_resource\n\tend,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\n\t\ttemplate_data.buff_extension = ScriptUnit.extension(unit, \"buff_system\")\n\t\ttemplate_data.side_system = Managers.state.extension:system(\"side_system\")\n\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\n\t\ttemplate_data.talent_resource_component = unit_data_extension:write_component(\"talent_resource\")\n\t\ttemplate_data.talent_resource_component.max_resource = talent_settings_3.passive_1.max_resource\n\t\ttemplate_data.remove_stack_t = nil\n\n\t\tlocal talent_extension = ScriptUnit.extension(unit, \"talent_system\")\n\n\t\ttemplate_data.kills_restore_cooldown = talent_extension:has_special_rule(special_rules.zealot_preacher_fanatic_kills_restore_cooldown)\n\t\ttemplate_data.crits_grants_stack = talent_extension:has_special_rule(special_rules.zealot_preacher_crits_grants_stack)\n\t\ttemplate_data.ability_extension = ScriptUnit.extension(unit, \"ability_system\")\n\t\ttemplate_data.toughness_on_max = talent_extension:has_special_rule(special_rules.zealot_fanatic_rage_toughness)\n\n\t\tlocal side = template_data.side_system.side_by_unit[unit]\n\t\tlocal side_name = side:name()\n\n\t\ttemplate_data.side_name = side_name\n\tend,\n\tspecific_proc_func = {\n\t\ton_minion_death = function (params, template_data, template_context)\n\t\t\tif not template_context.is_server then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tlocal unit = template_context.unit\n\t\t\tlocal unit_pos = POSITION_LOOKUP[unit]\n\t\t\tlocal dying_unit_pos = params.position and params.position:unbox() or unit_pos\n\t\t\tlocal distance_sq = Vector3.distance_squared(unit_pos, dying_unit_pos)\n-- ... (59 more lines)",
+   "suggested_pairs": []
+  },
+  {
+   "id": 48,
+   "talent": "zealot_fanatic_rage_toughness_on_max",
+   "type": "keystone_modifier",
+   "x": 695.0,
+   "y": 2435.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_fanatic_rage_toughness_on_max",
+   "parents": [
+    47
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "3 - Stalwart",
+   "name_source": "loc",
+   "en_desc": "Triggering Fury replenishes:\n• 50% Toughness.\n\nWhile Fury is active:\n• +25% Toughness Damage Reduction,\n• 2% Toughness per second.",
+   "display_name_key": "loc_talent_zealot_fanatic_rage_toughness",
+   "description_key": "loc_talent_zealot_fanatic_rage_toughness_replenish_desc",
+   "format_values": {
+    "talent_name": "\"loc_talent_zealot_fanatic_rage\"",
+    "toughness": "50%",
+    "toughness_small": "2%",
+    "toughness_damage_reduction": "+25%"
+   },
+   "special_rule": "zealot_fanatic_rage_toughness",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_fanatic_rage"
+   ],
+   "lua_snippet": "templates.zealot_fanatic_rage = {\n\talways_show_in_hud = true,\n\tclass_name = \"proc_buff\",\n\thud_always_show_stacks = true,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/zealot/zealot_keystone_fanatic_rage\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_keystone\",\n\thud_priority = 1,\n\tpredicted = false,\n\tuse_talent_resource = true,\n\tproc_events = {\n\t\t[proc_events.on_minion_death] = 1,\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tconditional_stat_buffs = {\n\t\t[stat_buffs.toughness_damage_taken_multiplier] = 0.75,\n\t},\n\tconditional_stat_buffs_func = function (template_data, template_context)\n\t\tif not template_data.toughness_on_max then\n\t\t\treturn false\n\t\tend\n\n\t\tlocal current_resource = template_data.talent_resource_component.current_resource\n\t\tlocal max_resource = template_data.talent_resource_component.max_resource\n\n\t\treturn current_resource == max_resource\n\tend,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\n\t\ttemplate_data.buff_extension = ScriptUnit.extension(unit, \"buff_system\")\n\t\ttemplate_data.side_system = Managers.state.extension:system(\"side_system\")\n\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\n\t\ttemplate_data.talent_resource_component = unit_data_extension:write_component(\"talent_resource\")\n\t\ttemplate_data.talent_resource_component.max_resource = talent_settings_3.passive_1.max_resource\n\t\ttemplate_data.remove_stack_t = nil\n\n\t\tlocal talent_extension = ScriptUnit.extension(unit, \"talent_system\")\n\n\t\ttemplate_data.kills_restore_cooldown = talent_extension:has_special_rule(special_rules.zealot_preacher_fanatic_kills_restore_cooldown)\n\t\ttemplate_data.crits_grants_stack = talent_extension:has_special_rule(special_rules.zealot_preacher_crits_grants_stack)\n\t\ttemplate_data.ability_extension = ScriptUnit.extension(unit, \"ability_system\")\n\t\ttemplate_data.toughness_on_max = talent_extension:has_special_rule(special_rules.zealot_fanatic_rage_toughness)\n\n\t\tlocal side = template_data.side_system.side_by_unit[unit]\n\t\tlocal side_name = side:name()\n\n\t\ttemplate_data.side_name = side_name\n\tend,\n\tspecific_proc_func = {\n\t\ton_minion_death = function (params, template_data, template_context)\n\t\t\tif not template_context.is_server then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tlocal unit = template_context.unit\n\t\t\tlocal unit_pos = POSITION_LOOKUP[unit]\n\t\t\tlocal dying_unit_pos = params.position and params.position:unbox() or unit_pos\n\t\t\tlocal distance_sq = Vector3.distance_squared(unit_pos, dying_unit_pos)\n-- ... (59 more lines)",
+   "suggested_pairs": []
+  },
+  {
+   "id": 49,
+   "talent": "zealot_fanatic_rage_improved",
+   "type": "keystone_modifier",
+   "x": 785.0,
+   "y": 2375.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_fanatic_rage_improved",
+   "parents": [
+    47
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "2 - Righteous Warrior",
+   "name_source": "loc",
+   "en_desc": "• +10% Critical Hit Chance from \"loc_talent_zealot_fanatic_rage\".",
+   "display_name_key": "loc_talent_zealot_fanatic_rage_improved",
+   "description_key": "loc_talent_zealot_fanatic_rage_improved_desc",
+   "format_values": {
+    "talent_name": "\"loc_talent_zealot_fanatic_rage\"",
+    "crit_chance": "+10%"
+   },
+   "special_rule": "zealot_preacher_increased_crit_chance",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 50,
+   "talent": "zealot_shared_fanatic_rage",
+   "type": "keystone_modifier",
+   "x": 605.0,
+   "y": 2375.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_shared_fanatic_rage",
+   "parents": [
+    47
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "1 - Infectious Zeal",
+   "name_source": "loc",
+   "en_desc": "While \"loc_talent_zealot_fanatic_rage\" is active, Allies in Coherency have:\n• +10% Critical Hit Chance.",
+   "display_name_key": "loc_talent_zealot_shared_fanatic_rage",
+   "description_key": "loc_talent_zealot_shared_fanatic_rage_new_desc",
+   "format_values": {
+    "talent_name": "\"loc_talent_zealot_fanatic_rage\"",
+    "crit_chance": "+10%"
+   },
+   "special_rule": "zealot_preacher_spread_fanatic_rage",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 51,
+   "talent": "zealot_improved_stun_grenade",
+   "type": "tactical",
+   "x": 800.0,
+   "y": 920.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_improved_stun_grenade",
+   "parents": [
+    65
+   ],
+   "children": [
+    3
+   ],
+   "exclusiveGroup": "blitz",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Stunstorm Grenade",
+   "name_source": "loc",
+   "en_desc": "Throw a Stun Grenade that explodes after 1.5 seconds and Electrocutes all Enemies within its blast radius.\n• This is an augmented version of \"loc_ability_shock_grenade\" with ++50% blast radius.\n• Explosion radius: 12 meters.\n• Lasts 8 seconds.\n\n• Staggers all Enemies in range except Mutants, Poxburster, Monstrosities and Captains/Twins.\n• Ignores Bulwark shields.",
+   "display_name_key": "loc_zealot_improved_stun_grenade",
+   "description_key": "loc_zealot_improved_stun_grenade_desc",
+   "format_values": {
+    "talent_name": "\"loc_ability_shock_grenade\"",
+    "radius": "+50%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_improved_stun_grenade"
+   ],
+   "lua_snippet": "templates.zealot_improved_stun_grenade = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.explosion_radius_modifier_shock] = 0.5,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 52,
+   "talent": "zealot_fotf_refund_cooldown",
+   "type": "ability_modifier",
+   "x": 545.0,
+   "y": 1865.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_dash_increased_duration",
+   "parents": [
+    22
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "1 - Unrelenting Fury",
+   "name_source": "loc",
+   "en_desc": "Killing an Elite or Specialist within 5 seconds of using \"loc_talent_maniac_attack_speed_after_dash\" restores:\n• +20% Ability Cooldown.\n\n• Maximum once per use.",
+   "display_name_key": "loc_talent_zealot_dash_increased_duration",
+   "description_key": "loc_talent_zealot_fotf_refund_cooldown_desc",
+   "format_values": {
+    "talent_name": "\"loc_talent_maniac_attack_speed_after_dash\"",
+    "duration": "5",
+    "cooldown": "+20%"
+   },
+   "special_rule": "zealot_fotf_refund_cooldown",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 53,
+   "talent": "zealot_stamina_cost_multiplier_aura",
+   "type": "aura",
+   "x": 1310.0,
+   "y": 1580.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_default_general_talent",
+   "parents": [
+    31
+   ],
+   "children": [
+    34
+   ],
+   "exclusiveGroup": "aura",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Zealous",
+   "name_source": "loc",
+   "en_desc": "For you and Allies in Coherency:\n• -15% Stamina Cost and\n• -0.15 seconds Stamina Regeneration Delay.\n\n• Includes Stamina drain by Blocking, Pushing, Sprinting, Jumping while Sprinting, Dodge-cancelling sticky attacks.",
+   "display_name_key": "loc_talent_zealot_stamina_cost_multiplier_aura",
+   "description_key": "loc_talent_zealot_stamina_cost_multiplier_delay_aura_description",
+   "format_values": {
+    "stamina_cost_multiplier": "-15%",
+    "stamina_delay": "0.15"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_stamina_cost_multiplier_aura"
+   ],
+   "lua_snippet": "templates.zealot_stamina_cost_multiplier_aura = {\n\tclass_name = \"buff\",\n\tcoherency_id = \"zealot_stamina_cost_multiplier_aura\",\n\tcoherency_priority = 1,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/zealot/zealot_default_general_talent-1\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_aura\",\n\thud_priority = 5,\n\tpredicted = false,\n\tbuff_category = buff_categories.aura,\n\tmax_stacks = talent_settings_2.coop_2.max_stacks,\n\tstart_func = _penance_start_func(\"zealot_stamina_cost_multiplier_aura_tracking_buff\"),\n\tstat_buffs = {\n\t\t[stat_buffs.stamina_cost_multiplier] = talent_settings.zealot_stamina_cost_multiplier_aura.stamina_cost_multiplier,\n\t\t[stat_buffs.stamina_regeneration_delay] = talent_settings.zealot_stamina_cost_multiplier_aura.stamina_delay,\n\t},\n\trelated_talents = {\n\t\t\"zealot_toughness_damage_reduction_coherency_improved\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 54,
+   "talent": "zealot_uninterruptible_no_slow_heavies",
+   "type": "default",
+   "x": 875.0,
+   "y": 1475.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_uninterruptible_no_slow_heavies",
+   "parents": [
+    68
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Unfaltering",
+   "name_source": "loc",
+   "en_desc": "• Become Uninterruptible while charging Melee Attacks.\n\n• Remove Heavy Melee Attack Movement Speed penalties.",
+   "display_name_key": "loc_talent_zealot_uninterruptible_no_slow_heavies",
+   "description_key": "loc_talent_zealot_uninterruptible_no_slow_heavies_desc",
+   "format_values": {
+    "reduction": "+100%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_uninterruptible_no_slow_heavies"
+   ],
+   "lua_snippet": "templates.zealot_uninterruptible_no_slow_heavies = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tconditional_keywords = {\n\t\tkeywords.uninterruptible,\n\t\tkeywords.stun_immune,\n\t},\n\tconditional_stat_buffs = {\n\t\t[stat_buffs.weapon_action_movespeed_reduction_multiplier] = talent_settings.zealot_uninterruptible_no_slow_heavies.multiplier,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal player_unit = template_context.unit\n\t\tlocal unit_data_extension = ScriptUnit.extension(player_unit, \"unit_data_system\")\n\n\t\ttemplate_data.weapon_action_component = unit_data_extension:read_component(\"weapon_action\")\n\tend,\n\tconditional_stat_buffs_func = function (template_data, template_context)\n\t\tlocal weapon_action_component = template_data.weapon_action_component\n\t\tlocal weapon_template = WeaponTemplate.current_weapon_template(weapon_action_component)\n\t\tlocal _, action_settings = Action.current_action(weapon_action_component, weapon_template)\n\t\tlocal is_windup = action_settings and action_settings.kind == \"windup\"\n\n\t\treturn is_windup\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 55,
+   "talent": "zealot_stacking_melee_damage_after_dodge",
+   "type": "default",
+   "x": 1535.0,
+   "y": 2105.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_stacking_melee_damage_after_dodge",
+   "parents": [
+    67
+   ],
+   "children": [
+    42,
+    56
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Riposte",
+   "name_source": "loc",
+   "en_desc": "• +5% Damage after Successful Dodge.\n• Stacking: 3 times.\n• Lasts: 8 seconds.",
+   "display_name_key": "loc_talent_zealot_stacking_melee_damage_after_dodge",
+   "description_key": "loc_talent_zealot_stacking_melee_damage_after_dodge_desc",
+   "format_values": {
+    "damage": "+5%",
+    "stacks": "3",
+    "duration": "8"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_stacking_melee_damage_after_dodge"
+   ],
+   "lua_snippet": "templates.zealot_stacking_melee_damage_after_dodge = {\n\tclass_name = \"proc_buff\",\n\tmax_stacks = 1,\n\tmax_stacks_cap = 1,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_successful_dodge] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal buff_extension = ScriptUnit.extension(unit, \"buff_system\")\n\n\t\ttemplate_data.buff_extension = buff_extension\n\tend,\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\n\t\ttemplate_data.buff_extension:add_internally_controlled_buff(\"zealot_stacking_melee_damage_after_dodge_effect\", t)\n\tend,\n\trelated_talents = {\n\t\t\"zealot_stacking_melee_damage_after_dodge\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 56,
+   "talent": "zealot_sprint_improvements",
+   "type": "default",
+   "x": 1535.0,
+   "y": 2255.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_improved_sprint",
+   "parents": [
+    42,
+    55
+   ],
+   "children": [
+    42
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Relentless Fervor",
+   "name_source": "loc",
+   "en_desc": "• +10% Sprint Speed and\n• -10% Sprint Cost.\n\nSprinting for 1 second grants:\n• Slowdown Immunity.",
+   "display_name_key": "loc_talent_zealot_dodge_improvements",
+   "description_key": "loc_talent_zealot_sprint_improvements_alt_desc",
+   "format_values": {
+    "sprint_speed": "+10%",
+    "sprint_cost": "-10%",
+    "duration": "1"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_sprint_improvements"
+   ],
+   "lua_snippet": "templates.zealot_sprint_improvements = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.sprinting_cost_multiplier] = talent_settings.zealot_sprint_improvements.sprint_cost,\n\t\t[stat_buffs.sprint_movement_speed] = talent_settings.zealot_sprint_improvements.sprint_speed,\n\t},\n\tproc_events = {\n\t\t[proc_events.on_sprint_started] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal buff_extension = ScriptUnit.extension(unit, \"buff_system\")\n\n\t\ttemplate_data.buff_extension = buff_extension\n\tend,\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal buff_extension = template_data.buff_extension\n\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\n\t\tbuff_extension:add_internally_controlled_buff(\"zealot_sprint_improvements_slowdown_immunity\", t)\n\tend,\n\trelated_talents = {\n\t\t\"zealot_sprint_improvements\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 57,
+   "talent": "zealot_damage_vs_nonthreat",
+   "type": "default",
+   "x": 1235.0,
+   "y": 1295.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_damage_vs_nonthreat",
+   "parents": [
+    27
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Unseen Blade",
+   "name_source": "loc",
+   "en_desc": "• +20% Damage vs Enemies not targeting you.",
+   "display_name_key": "loc_talent_zealot_damage_vs_nonthreat",
+   "description_key": "loc_talent_zealot_damage_vs_nonthreat_desc",
+   "format_values": {
+    "damage": "+20%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_damage_vs_nonthreat"
+   ],
+   "lua_snippet": "templates.zealot_damage_vs_nonthreat = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.damage_vs_nonthreat] = talent_settings.zealot_damage_vs_nonthreat.damage_vs_nonthreat,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 58,
+   "talent": "zealot_defensive_knockback",
+   "type": "default",
+   "x": 965.0,
+   "y": 1295.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_defensive_knockback",
+   "parents": [
+    21
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "The Master's Retribution",
+   "name_source": "loc",
+   "en_desc": "Knock back the Attacker on taking a Melee Hit.\n• Cooldown: 8 seconds.",
+   "display_name_key": "loc_talent_zealot_3_tier_3_ability_1",
+   "description_key": "loc_talent_zealot_3_tier_3_ability_1_description",
+   "format_values": {
+    "cooldown": "8"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_preacher_push_on_hit"
+   ],
+   "lua_snippet": "templates.zealot_preacher_push_on_hit = {\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/zealot/zealot_defensive_knockback\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_ability\",\n\thud_priority = 4,\n\tpredicted = false,\n\tcooldown_duration = talent_settings_3.defensive_1.cooldown_duration,\n\tproc_events = {\n\t\t[proc_events.on_player_hit_received] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit_data_extension = ScriptUnit.extension(template_context.unit, \"unit_data_system\")\n\n\t\ttemplate_data.character_state_component = unit_data_extension:read_component(\"character_state\")\n\tend,\n\tcheck_proc_func = function (params, template_data, template_context)\n\t\tlocal is_melee = params.attack_type == attack_types.melee\n\t\tlocal is_hurting_hit = AttackSettings.is_damaging_result[params.attack_result]\n\t\tlocal has_attacking_unit = not not params.attacking_unit and ALIVE[params.attacking_unit]\n\t\tlocal is_disabled = PlayerUnitStatus.is_disabled(template_data.character_state_component)\n\n\t\treturn is_melee and is_hurting_hit and has_attacking_unit and not is_disabled\n\tend,\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal is_server = template_context.is_server\n\n\t\tif is_server then\n\t\t\tlocal world = template_context.world\n\t\t\tlocal physics_world = World.physics_world(world)\n\t\t\tlocal unit = template_context.unit\n\t\t\tlocal attacking_unit = params.attacking_unit\n\t\t\tlocal player_position = POSITION_LOOKUP[unit]\n\t\t\tlocal attacking_position = POSITION_LOOKUP[attacking_unit]\n\t\t\tlocal push_direction = Vector3.normalize(Vector3.flat(attacking_position - player_position))\n\n\t\t\tif Vector3.length(push_direction) == 0 then\n\t\t\t\tpush_direction = Vector3.up()\n\t\t\tend\n\n\t\t\tlocal is_predicted = false\n\t\t\tlocal rewind_ms = 0\n\n\t\t\tPushAttack.push(physics_world, player_position, push_direction, rewind_ms, PUSH_POWER_LEVEL, PUSH_SETTINGS, unit, is_predicted, nil)\n\t\tend\n\tend,\n\trelated_talents = {\n\t\t\"zealot_defensive_knockback\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 59,
+   "talent": "zealot_martyrdom_toughness_modifier",
+   "type": "keystone_modifier",
+   "x": 1055.0,
+   "y": 2495.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_bleed_kills_stacking_damage",
+   "parents": [
+    38,
+    39,
+    71
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "4 - Restorative Verses",
+   "name_source": "loc",
+   "en_desc": "• +5% Toughness Replenishment per Stack of \"loc_talent_zealot_martyrdom\".",
+   "display_name_key": "loc_talent_zealot_martyrdom_toughness_modifier",
+   "description_key": "loc_talent_zealot_martyrdom_toughness_modifier_upd_desc",
+   "format_values": {
+    "toughness_modifier": "5%",
+    "talent_name": "\"loc_talent_zealot_martyrdom\""
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_martyrdom_toughness_modifier"
+   ],
+   "lua_snippet": "templates.zealot_martyrdom_toughness_modifier = {\n\tclass_name = \"buff\",\n\tmax_stacks = 1,\n\tmax_stacks_cap = 1,\n\tpredicted = false,\n\tlerped_stat_buffs = {\n\t\t[stat_buffs.toughness_replenish_modifier] = {\n\t\t\tmin = 0,\n\t\t\tmax = toughness_modifier_per_stack * martyrdom_max_stacks,\n\t\t},\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\n\t\ttemplate_data.health_extension = ScriptUnit.extension(unit, \"health_system\")\n\tend,\n\tupdate_func = _martyrdom_update_func,\n\tlerp_t_func = function (t, start_time, duration, template_data, template_context)\n\t\tlocal missing_segments = _martyrdom_missing_health_segments(template_data)\n\n\t\treturn math.clamp01(missing_segments / martyrdom_max_stacks)\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 60,
+   "talent": "zealot_quickness_increased_duration",
+   "type": "keystone_modifier",
+   "x": 1415.0,
+   "y": 2435.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_always_in_coherency",
+   "parents": [
+    42
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "3 - Eternal",
+   "name_source": "loc",
+   "en_desc": "• Duration of \"loc_talent_zealot_quickness\" increased to 10 seconds.",
+   "display_name_key": "loc_talent_zealot_quickness_increased_duration",
+   "description_key": "loc_talent_zealot_quickness_increased_duration_desc",
+   "format_values": {
+    "duration": "10",
+    "talent_name": "\"loc_talent_zealot_quickness\""
+   },
+   "special_rule": "zealot_quickness_increased_duration",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 61,
+   "talent": "zealot_bled_enemies_take_more_damage",
+   "type": "default",
+   "x": 575.0,
+   "y": 2255.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_bled_enemies_take_more_damage",
+   "parents": [
+    1,
+    47
+   ],
+   "children": [
+    47
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Blinded by Blood",
+   "name_source": "loc",
+   "en_desc": "Attacks that apply Bleed also debuff enemy for 5 seconds:\n• +115% Damage Taken.",
+   "display_name_key": "loc_talent_zealot_bled_enemies_take_more_damage",
+   "description_key": "loc_talent_zealot_bled_enemies_take_more_damage_desc",
+   "format_values": {
+    "damage_taken": "+115%",
+    "duration": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_bled_enemies_take_more_damage"
+   ],
+   "lua_snippet": "templates.zealot_bled_enemies_take_more_damage = {\n\tclass_name = \"proc_buff\",\n\tmax_stacks = 1,\n\tmax_stacks_cap = 1,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_buff_added] = 1,\n\t\t[proc_events.on_buff_stack_added] = 1,\n\t\t[proc_events.on_max_stack_refresh_buff] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_bleeding_buff_added,\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal target_unit = params.unit\n\t\tlocal extension_manager = Managers.state.extension\n\t\tlocal side_system = extension_manager:system(\"side_system\")\n\t\tlocal target_is_enemy = side_system:is_enemy(unit, target_unit)\n\n\t\tif target_is_enemy then\n\t\t\tlocal target_buff_extension = ScriptUnit.has_extension(target_unit, \"buff_system\")\n\n\t\t\tif target_buff_extension then\n\t\t\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\n\t\t\t\ttarget_buff_extension:add_internally_controlled_buff(\"zealot_bled_enemies_take_more_damage_effect\", t)\n\t\t\tend\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 62,
+   "talent": "zealot_more_damage_when_low_on_stamina",
+   "type": "default",
+   "x": 935.0,
+   "y": 2255.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_more_damage_when_low_on_stamina",
+   "parents": [
+    13,
+    37
+   ],
+   "children": [
+    37
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Desperation",
+   "name_source": "loc",
+   "en_desc": "Up to +20% Melee Damage based on missing Stamina:\n_______________________________\nStamina(%):   100|  80|  60|  40|  20|    0\nDamage(%):       0|    4|    8|   12|   16|  20\n_______________________________",
+   "display_name_key": "loc_talent_zealot_increased_damage_on_low_stamina",
+   "description_key": "loc_talent_zealot_damage_based_on_stamina_desc",
+   "format_values": {
+    "damage": "+20%",
+    "strength": "+20%",
+    "duration": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_more_power_when_low_on_stamina",
+    "zealot_melee_damage_on_stamina_depleted"
+   ],
+   "lua_snippet": "templates.zealot_more_power_when_low_on_stamina = {\n\tclass_name = \"buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/zealot/zealot_more_damage_when_low_on_stamina\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\tpredicted = false,\n\tlerped_stat_buffs = {\n\t\t[stat_buffs.melee_damage] = {\n\t\t\tmin = 0,\n\t\t\tmax = talent_settings.zealot_more_damage_when_low_on_stamina.melee_damage,\n\t\t},\n\t},\n\tlerp_t_func = function (t, start_time, duration, template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal current_stamina, max_stamina = Stamina.current_and_max_value(unit, template_data.stamina_component, template_data.base_stamina_template)\n\t\tlocal current_percent = current_stamina / max_stamina\n\n\t\ttemplate_data.current_percent = current_percent\n\n\t\treturn 1 - current_percent\n\tend,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\t\tlocal stamina_component = unit_data_extension:read_component(\"stamina\")\n\n\t\ttemplate_data.stamina_component = stamina_component\n\n\t\tlocal archetype = unit_data_extension:archetype()\n\t\tlocal base_stamina_template = archetype.stamina\n\n\t\ttemplate_data.base_stamina_template = base_stamina_template\n\n\t\tStamina.current_and_max_value(unit, stamina_component, base_stamina_template)\n\tend,\n\tduration_func = function (template_data, template_context)\n\t\tlocal current_percent = template_data.current_percent or 1\n\n\t\treturn math.clamp(1 - current_percent, 0.01, 1)\n\tend,\n}\n\ntemplates.zealot_melee_damage_on_stamina_depleted = {\n\tactive_duration = 5,\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/zealot/zealot_more_damage_when_low_on_stamina\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 3,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_stamina_depleted] = 1,\n\t},\n\tproc_stat_buffs = {\n\t\t[stat_buffs.melee_damage] = 0.2,\n\t},\n\trelated_talents = {\n\t\t\"zealot_more_damage_when_low_on_stamina\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 63,
+   "talent": "zealot_melee_crits_restore_stamina",
+   "type": "default",
+   "x": 815.0,
+   "y": 2255.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_melee_crits_restore_stamina",
+   "parents": [
+    9,
+    47
+   ],
+   "children": [
+    47
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "No Respite",
+   "name_source": "loc",
+   "en_desc": "• 10% Stamina replenished on Melee Critical Hit.\n• Cooldown: 1 seconds.",
+   "display_name_key": "loc_talent_zealot_melee_crits_restore_stamina",
+   "description_key": "loc_talent_zealot_melee_crits_restore_stamina_desc",
+   "format_values": {
+    "stamina": "10%",
+    "cooldown": "1"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_melee_crits_restore_stamina"
+   ],
+   "lua_snippet": "templates.zealot_melee_crits_restore_stamina = {\n\tclass_name = \"proc_buff\",\n\tmax_stacks = 1,\n\tmax_stacks_cap = 1,\n\tpredicted = false,\n\tcooldown_duration = talent_settings.zealot_melee_crits_restore_stamina.cooldown_duration,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal buff_extension = ScriptUnit.extension(unit, \"buff_system\")\n\n\t\ttemplate_data.buff_extension = buff_extension\n\tend,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_crit_melee,\n\tproc_func = function (params, template_data, template_context)\n\t\tStamina.add_stamina_percent(template_context.unit, talent_settings.zealot_melee_crits_restore_stamina.stamina)\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 64,
+   "talent": "zealot_revive_speed",
+   "type": "default",
+   "x": 1055.0,
+   "y": 1385.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_revive_speed",
+   "parents": [
+    21,
+    31,
+    68
+   ],
+   "children": [
+    19,
+    31,
+    68,
+    73,
+    81
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Providence",
+   "name_source": "loc",
+   "en_desc": "• +25% Revive Speed.\n\nAllies you Assist or Revive get for 5 seconds:\n• +10% Movement Speed and\n• +15% Toughness Damage Reduction.",
+   "display_name_key": "loc_talent_zealot_revive_speed",
+   "description_key": "loc_talent_zealot_revive_speed_desc",
+   "format_values": {
+    "tdr": "+15%",
+    "duration": "5",
+    "movement_speed": "+10%",
+    "revive_speed": "+25%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_revive_speed"
+   ],
+   "lua_snippet": "templates.zealot_revive_speed = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.revive_speed_modifier] = talent_settings.zealot_revive_speed.revive_speed_modifier,\n\t},\n\tproc_events = {\n\t\t[proc_events.on_revive] = 1,\n\t\t[proc_events.on_rescue] = 1,\n\t\t[proc_events.on_pull_up] = 1,\n\t\t[proc_events.on_remove_net] = 1,\n\t},\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\t\tlocal buff_extension = ScriptUnit.has_extension(params.target_unit, \"buff_system\")\n\n\t\tif buff_extension then\n\t\t\tbuff_extension:add_internally_controlled_buff(\"zealot_revive_speed_effect\", t)\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 65,
+   "talent": "zealot_damage_vs_elites",
+   "type": "default",
+   "x": 1055.0,
+   "y": 815.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_damage_vs_elites",
+   "parents": [
+    5,
+    18,
+    77
+   ],
+   "children": [
+    7,
+    8,
+    51
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Abolish Blasphemers",
+   "name_source": "loc",
+   "en_desc": "• +15% Damage vs Elites.",
+   "display_name_key": "loc_talent_zealot_damage_vs_elites",
+   "description_key": "loc_talent_zealot_damage_vs_elites_desc",
+   "format_values": {
+    "damage": "+15%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_damage_vs_elites"
+   ],
+   "lua_snippet": "templates.zealot_damage_vs_elites = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.damage_vs_elites] = talent_settings.zealot_damage_vs_elites.damage_vs_elites,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 66,
+   "talent": "zealot_weakspot_damage_reduction",
+   "type": "default",
+   "x": 1235.0,
+   "y": 1475.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_weakspot_damage_reduction",
+   "parents": [
+    31
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Hubris",
+   "name_source": "loc",
+   "en_desc": "• +15% Damage Resistance after Weakspot Kill.\n• Lasts: 4 seconds.",
+   "display_name_key": "loc_talent_zealot_weakspot_damage_reduction",
+   "description_key": "loc_talent_zealot_weakspot_damage_reduction_desc",
+   "format_values": {
+    "damage_resistance": "+15%",
+    "duration": "4"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_weakspot_damage_reduction"
+   ],
+   "lua_snippet": "templates.zealot_weakspot_damage_reduction = {\n\tclass_name = \"proc_buff\",\n\tmax_stacks = 1,\n\tmax_stacks_cap = 1,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_kill] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal buff_extension = ScriptUnit.extension(unit, \"buff_system\")\n\n\t\ttemplate_data.buff_extension = buff_extension\n\tend,\n\tcheck_proc_func = CheckProcFunctions.on_weakspot_kill,\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\n\t\ttemplate_data.buff_extension:add_internally_controlled_buff(\"zealot_weakspot_damage_reduction_effect\", t)\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 67,
+   "talent": "base_melee_damage_node_buff_medium_4",
+   "type": "stat",
+   "x": 1414.0,
+   "y": 1984.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/frames/talents/nodes/circular_small_frame",
+   "parents": [
+    16,
+    28
+   ],
+   "children": [
+    16,
+    41,
+    55,
+    72
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Medium",
+   "name_source": "loc",
+   "en_desc": "• {melee_damage:%s} Melee Damage.",
+   "display_name_key": "loc_talent_melee_damage_boost_medium",
+   "description_key": "loc_talent_melee_damage_boost_medium_desc",
+   "format_values": {},
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "player_melee_damage_node_buff_medium_4"
+   ],
+   "lua_snippet": null,
+   "suggested_pairs": [
+    [
+     "always_on",
+     "damage_bonus",
+     "• {melee_damage:%s} Melee Damage.",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": 68,
+   "talent": "zealot_elite_kills_empowers",
+   "type": "default",
+   "x": 785.0,
+   "y": 1385.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_elite_kills_empowers",
+   "parents": [
+    6,
+    64
+   ],
+   "children": [
+    17,
+    54,
+    64,
+    80
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Prime Target",
+   "name_source": "loc",
+   "en_desc": "After Elite Kill you gain:\n• +10% Damage and\n• 15% Toughness over 5 seconds.",
+   "display_name_key": "loc_talent_zealot_elite_kills_empowers",
+   "description_key": "loc_talent_zealot_elite_kills_empowers_desc",
+   "format_values": {
+    "damage": "+10%",
+    "toughness": "15%",
+    "duration": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_elite_kills_empowers"
+   ],
+   "lua_snippet": "templates.zealot_elite_kills_empowers = {\n\tclass_name = \"proc_buff\",\n\tmax_stacks = 1,\n\tmax_stacks_cap = 1,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_kill] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal buff_extension = ScriptUnit.extension(unit, \"buff_system\")\n\n\t\ttemplate_data.buff_extension = buff_extension\n\tend,\n\tcheck_proc_func = CheckProcFunctions.on_elite_kill,\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\n\t\ttemplate_data.buff_extension:add_internally_controlled_buff(\"zealot_elite_kills_empowers_effect\", t)\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 69,
+   "talent": "zealot_stealth_cooldown_regeneration",
+   "type": "ability_modifier",
+   "x": 1685.0,
+   "y": 1985.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_stealth_more_cd_more_damage",
+   "parents": [
+    29,
+    33
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "3 - Perfectionist",
+   "name_source": "loc",
+   "en_desc": "Restore Ability Cooldown on Stealth Kill:\n• 50% - Beast of Nurgle, Chaos Spawn, Daemonhosts, Plague Ogryn,\n• 30% - Bulwark, Crusher, Reaper,\n• 15% - others.",
+   "display_name_key": "loc_talent_zealot_stealth_increased_damage",
+   "description_key": "loc_talent_zealot_stealth_cooldown_regeneration_desc",
+   "format_values": {
+    "monster": "50%",
+    "ogryn": "30%",
+    "other": "15%"
+   },
+   "special_rule": "zealot_invisibility_refund_cooldown",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 70,
+   "talent": "zealot_suppress_on_backstab_kill",
+   "type": "default",
+   "x": 1295.0,
+   "y": 2255.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_heavy_multihits_increase_melee_damage",
+   "parents": [
+    42,
+    72
+   ],
+   "children": [
+    42
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Behind the Lines",
+   "name_source": "loc",
+   "en_desc": "Heavy Melee Backstab Kills suppress enemies within 8 meters.\n• Cooldown: 5 seconds.",
+   "display_name_key": "loc_talent_zealot_suppress_on_backstab_kill",
+   "description_key": "loc_talent_zealot_suppress_on_backstab_kill_desc",
+   "format_values": {
+    "cooldown": "5",
+    "range": "8",
+    "suppression_value": "200000"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_suppress_on_backstab_kill"
+   ],
+   "lua_snippet": "templates.zealot_suppress_on_backstab_kill = {\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/zealot/zealot_heavy_multihits_increase_melee_damage\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 4,\n\tpredicted = false,\n\tcooldown_duration = talent_settings.zealot_suppress_on_backstab_kill.cooldown_duration,\n\tproc_events = {\n\t\t[proc_events.on_kill] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.all(CheckProcFunctions.on_heavy_hit, CheckProcFunctions.is_backstab),\n\tproc_func = function (params, template_data, template_context)\n\t\tif not template_context.is_server then\n\t\t\treturn\n\t\tend\n\n\t\tlocal unit = template_context.unit\n\t\tlocal from_position = POSITION_LOOKUP[unit]\n\t\tlocal relation = \"enemy\"\n\t\tlocal suppression_settings = talent_settings.zealot_suppress_on_backstab_kill.suppression\n\n\t\tSuppression.apply_area_minion_suppression(unit, suppression_settings, from_position, relation)\n\tend,\n\trelated_talents = {\n\t\t\"zealot_suppress_on_backstab_kill\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 71,
+   "talent": "zealot_corruption_resistance_stacking",
+   "type": "keystone_modifier",
+   "x": 1055.0,
+   "y": 2375.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_reduced_corruption_damage_taken",
+   "parents": [
+    37
+   ],
+   "children": [
+    59
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "2 - On the Brink",
+   "name_source": "loc",
+   "en_desc": "• +10% Corruption Resistance per Stack of \"loc_talent_zealot_martyrdom\".",
+   "display_name_key": "loc_talent_zealot_corruption_resistance_stacking",
+   "description_key": "loc_talent_zealot_corruption_resistance_stacking_desc",
+   "format_values": {
+    "talent_name": "\"loc_talent_zealot_martyrdom\"",
+    "corruption_resistance": "+10%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_corruption_resistance_stacking"
+   ],
+   "lua_snippet": "templates.zealot_corruption_resistance_stacking = {\n\tclass_name = \"buff\",\n\thud_always_show = true,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/zealot/zealot_ability_chastise_the_wicked\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 3,\n\tpredicted = false,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\n\t\ttemplate_data.health_extension = ScriptUnit.extension(unit, \"health_system\")\n\tend,\n\tlerped_stat_buffs = {\n\t\t[stat_buffs.corruption_taken_multiplier] = {\n\t\t\tmin = 1,\n\t\t\tmax = martyrdom_max_stacks * corruption_taken_multiplier_per_stack,\n\t\t},\n\t},\n\tupdate_func = _martyrdom_update_func,\n\tlerp_t_func = function (t, start_time, duration, template_data, template_context)\n\t\tlocal missing_segments = _martyrdom_missing_health_segments(template_data)\n\n\t\treturn math.clamp01(missing_segments / martyrdom_max_stacks)\n\tend,\n\trelated_talents = {\n\t\t\"zealot_corruption_resistance_stacking\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 72,
+   "talent": "zealot_backstab_periodic_damage",
+   "type": "default",
+   "x": 1295.0,
+   "y": 2105.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_crits_rend",
+   "parents": [
+    67
+   ],
+   "children": [
+    42,
+    70
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Time to Kill",
+   "name_source": "loc",
+   "en_desc": "• +50% Melee Backstab Damage.\n• Cooldown: 8 seconds.",
+   "display_name_key": "loc_talent_zealot_backstab_periodic_damage",
+   "description_key": "loc_talent_zealot_backstab_periodic_damage_desc",
+   "format_values": {
+    "cooldown": "8",
+    "damage": "+50%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_backstab_periodic_damage"
+   ],
+   "lua_snippet": "templates.zealot_backstab_periodic_damage = {\n\tclass_name = \"proc_buff\",\n\thud_always_show = true,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/zealot/zealot_crits_rend\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 3,\n\tpredicted = false,\n\tcooldown_duration = talent_settings.zealot_backstab_periodic_damage.cooldown_duration,\n\tconditional_stat_buffs = {\n\t\t[stat_buffs.backstab_damage] = talent_settings.zealot_backstab_periodic_damage.backstab_damage,\n\t},\n\tkeywords = {\n\t\tkeywords.allow_backstabbing,\n\t},\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.is_damaging_backstab,\n\tproc_func = function (params, template_data, template_context)\n\t\treturn\n\tend,\n\tconditional_stat_buffs_func = function (template_data, template_context)\n\t\treturn template_context.active\n\tend,\n\trelated_talents = {\n\t\t\"zealot_backstab_periodic_damage\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 73,
+   "talent": "zealot_offensive_vs_many",
+   "type": "default",
+   "x": 965.0,
+   "y": 1475.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_damage_after_heavy_attack",
+   "parents": [
+    64
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Against the Odds",
+   "name_source": "loc",
+   "en_desc": "For every 2 enemies within 5 meters, gain:\n• +2% Damage and\n• +10% Cleave.\n• Stacks 5 times.",
+   "display_name_key": "loc_talent_zealot_offensive_vs_many",
+   "description_key": "loc_talent_zealot_offensive_vs_many_desc",
+   "format_values": {
+    "num_enemies": "2",
+    "damage": "+2%",
+    "cleave": "+10%",
+    "stacks": "5",
+    "range": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_offensive_vs_many"
+   ],
+   "lua_snippet": "templates.zealot_offensive_vs_many = {\n\tclass_name = \"buff\",\n\thud_always_show_stacks = true,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/zealot/zealot_damage_after_heavy_attack\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 3,\n\tpredicted = false,\n\tlerped_stat_buffs = {\n\t\t[stat_buffs.damage] = {\n\t\t\tmin = 0,\n\t\t\tmax = zealot_offensive_vs_many_max_stack * talent_settings.zealot_offensive_vs_many.damage,\n\t\t},\n\t\t[stat_buffs.max_hit_mass_attack_modifier] = {\n\t\t\tmin = 0,\n\t\t\tmax = zealot_offensive_vs_many_max_stack * talent_settings.zealot_offensive_vs_many.cleave,\n\t\t},\n\t},\n\tvisual_stack_count = function (template_data, template_context)\n\t\treturn template_data.current_stacks\n\tend,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal buff_extension = ScriptUnit.extension(unit, \"buff_system\")\n\n\t\ttemplate_data.buff_extension = buff_extension\n\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\t\tlocal character_state_component = unit_data_extension:read_component(\"character_state\")\n\n\t\ttemplate_data.character_state_component = character_state_component\n\n\t\tlocal broadphase_system = Managers.state.extension:system(\"broadphase_system\")\n\t\tlocal broadphase = broadphase_system.broadphase\n\n\t\ttemplate_data.broadphase = broadphase\n\t\ttemplate_data.broadphase_results = {}\n\n\t\tlocal side_system = Managers.state.extension:system(\"side_system\")\n\t\tlocal side = side_system.side_by_unit[unit]\n\t\tlocal enemy_side_names = side:relation_side_names(\"enemy\")\n\n\t\ttemplate_data.enemy_side_names = enemy_side_names\n\t\ttemplate_data.current_stacks = 0\n\t\ttemplate_data.lerp_value = 0\n\t\ttemplate_data.check_enemy_proximity_t = 0\n\tend,\n\tlerp_t_func = function (t, start_time, duration, template_data, template_context)\n\t\tlocal is_disabled = PlayerUnitStatus.is_disabled(template_data.character_state_component)\n\n\t\tif is_disabled then\n\t\t\treturn 0\n\t\tend\n\n\t\tlocal check_enemy_proximity_t = template_data.check_enemy_proximity_t\n\n\t\tif t < check_enemy_proximity_t then\n\t\t\treturn template_data.lerp_value\n\t\tend\n\n\t\ttemplate_data.check_enemy_proximity_t = t + 0.1\n-- ... (32 more lines)",
+   "suggested_pairs": []
+  },
+  {
+   "id": 74,
+   "talent": "zealot_resist_death_ability",
+   "type": "keystone_modifier",
+   "x": 905.0,
+   "y": 1055.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_zealous_pilgrim",
+   "parents": [
+    3
+   ],
+   "children": [],
+   "exclusiveGroup": "resist_death_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Resist Death Ability",
+   "name_source": "humanized",
+   "en_desc": "",
+   "display_name_key": "loc_talent_zealot_resist_death_ability",
+   "description_key": "loc_talent_zealot_resist_death_ability_offensive_desc",
+   "format_values": {
+    "stealth_name": "\"loc_ability_zealot_stealth\"",
+    "relic_name": "\"loc_talent_zealot_bolstering_prayer\"",
+    "duration": "4",
+    "attack_speed": "+10%",
+    "damage": "+10%"
+   },
+   "special_rule": "zealot_resist_death_ability",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_resist_death_ability",
+    "zealot_resist_death_offensive"
+   ],
+   "lua_snippet": "templates.zealot_resist_death_ability = {\n\tclass_name = \"server_only_proc_buff\",\n\tpredicted = false,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal talent_extension = ScriptUnit.extension(unit, \"talent_system\")\n\n\t\tif talent_extension:has_special_rule(special_rules.zealot_combat_ability_stealth) or talent_extension:has_special_rule(special_rules.zealot_channel_staggers) then\n\t\t\ttemplate_data.ability_handles_itself = true\n\t\tend\n\tend,\n\tproc_events = {\n\t\t[proc_events.on_combat_ability] = 1,\n\t},\n\tproc_func = function (params, template_data, template_context, t)\n\t\tif template_data.ability_handles_itself then\n\t\t\treturn false\n\t\tend\n\n\t\tlocal buff_extension = template_context.buff_extension\n\n\t\tbuff_extension:add_internally_controlled_buff(\"zealot_resist_death_temp\", t)\n\tend,\n}\n\ntemplates.zealot_resist_death_offensive = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tconditional_stat_buffs = {\n\t\t[stat_buffs.damage] = talent_settings.zealot_resist_death_subnodes.damage,\n\t\t[stat_buffs.attack_speed] = talent_settings.zealot_resist_death_subnodes.attack_speed,\n\t},\n\tupdate_func = function (template_data, template_context)\n\t\tlocal unkillable = template_context.buff_extension:has_keyword(keywords.unkillable)\n\n\t\ttemplate_data.unkillable = unkillable\n\tend,\n\tconditional_stat_buffs_func = function (template_data, template_context)\n\t\treturn template_data.unkillable\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 75,
+   "talent": "zealot_resist_death_fire",
+   "type": "keystone_modifier",
+   "x": 1145.0,
+   "y": 1175.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_fire_and_fury",
+   "parents": [
+    3
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Resist Death Fire",
+   "name_source": "humanized",
+   "en_desc": "",
+   "display_name_key": "loc_talent_zealot_resist_death_fire",
+   "description_key": "loc_talent_zealot_resist_death_fire_desc",
+   "format_values": {
+    "max_stacks": "12"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_resist_death_fire"
+   ],
+   "lua_snippet": "templates.zealot_resist_death_fire = {\n\tclass_name = \"server_only_proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.any(CheckProcFunctions.on_melee_hit, CheckProcFunctions.on_ranged_hit),\n\tproc_func = function (params, template_data, template_context, t)\n\t\tlocal unkillable = template_context.buff_extension:has_keyword(keywords.unkillable)\n\n\t\tif not unkillable then\n\t\t\treturn\n\t\tend\n\n\t\tlocal attacked_unit = params.attacked_unit\n\n\t\tif not HEALTH_ALIVE[attacked_unit] then\n\t\t\treturn\n\t\tend\n\n\t\tlocal buff_extension = ScriptUnit.has_extension(attacked_unit, \"buff_system\")\n\n\t\tif not buff_extension then\n\t\t\treturn\n\t\tend\n\n\t\tlocal attack_type = params.attack_type\n\t\tlocal is_melee = attack_type == attack_types.melee\n\t\tlocal stacks_to_add = is_melee and talent_settings.zealot_resist_death_subnodes.burn_stacks_melee or talent_settings.zealot_resist_death_subnodes.burn_stacks\n\t\tlocal burning_buff = \"flamer_assault\"\n\t\tlocal max_burn_stacks = talent_settings.zealot_resist_death_subnodes.max_burn_stacks\n\t\tlocal current_stacks = buff_extension:current_stacks(burning_buff)\n\n\t\tstacks_to_add = math.min(max_burn_stacks - current_stacks, stacks_to_add)\n\n\t\tif stacks_to_add > 0 then\n\t\t\tbuff_extension:add_internally_controlled_buff_with_stacks(burning_buff, stacks_to_add, t)\n\t\telse\n\t\t\tbuff_extension:refresh_duration_of_stacking_buff(burning_buff, t)\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 76,
+   "talent": "zealot_reload_from_melee",
+   "type": "default",
+   "x": 1415.0,
+   "y": 1295.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_increased_reload_speed_on_melee_kills",
+   "parents": [
+    27
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Out of Pocket",
+   "name_source": "loc",
+   "en_desc": "Melee Backstab Kills replenish 10% of your Missing Ammo from your Reserve when swapping to your Ranged Weapon.\n• Stacks {stacks:%s} times.",
+   "display_name_key": "loc_talent_zealot_reload_from_backstab",
+   "description_key": "loc_talent_zealot_reload_from_melee_desc",
+   "format_values": {
+    "ammo": "10%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_reload_from_melee"
+   ],
+   "lua_snippet": "templates.zealot_reload_from_melee = {\n\tclass_name = \"server_only_proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_kill] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_melee_kill,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\n\t\ttemplate_data.visual_loadout_extension = ScriptUnit.extension(unit, \"visual_loadout_system\")\n\t\ttemplate_data.inventory_slot_secondary_component = unit_data_extension:write_component(\"slot_secondary\")\n\t\ttemplate_data.ammo_pool = 0\n\tend,\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal inventory_slot_secondary_component = template_data.inventory_slot_secondary_component\n\t\tlocal missing_ammo_in_clip = Ammo.missing_ammo_in_clips(inventory_slot_secondary_component)\n\n\t\tif missing_ammo_in_clip < 1 then\n\t\t\treturn\n\t\tend\n\n\t\tlocal wanted_ammo = missing_ammo_in_clip * talent_settings.zealot_reload_from_melee.ammo\n\n\t\ttemplate_data.ammo_pool = template_data.ammo_pool + wanted_ammo\n\n\t\tif template_data.ammo_pool < 1 then\n\t\t\treturn\n\t\tend\n\n\t\tlocal ammo_restored = math.floor(template_data.ammo_pool)\n\n\t\tAmmo.transfer_from_reserve_to_clip(inventory_slot_secondary_component, ammo_restored)\n\n\t\ttemplate_data.ammo_pool = template_data.ammo_pool - ammo_restored\n\n\t\tlocal weapon_template = template_data.visual_loadout_extension:weapon_template_from_slot(\"slot_secondary\")\n\t\tlocal reload_template = weapon_template.reload_template\n\n\t\tif reload_template then\n\t\t\tReloadStates.reset(reload_template, inventory_slot_secondary_component)\n\t\tend\n\tend,\n\trelated_talents = {\n\t\t\"zealot_reload_from_melee\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 77,
+   "talent": "zealot_reduced_damage_from_ranged",
+   "type": "default",
+   "x": 905.0,
+   "y": 695.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_dodge_improvements",
+   "parents": [
+    5,
+    12,
+    32
+   ],
+   "children": [
+    5,
+    65
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Reduced Damage From Ranged",
+   "name_source": "humanized",
+   "en_desc": "",
+   "display_name_key": "loc_talent_zealot_reduced_damage_from_ranged",
+   "description_key": "loc_talent_zealot_reduced_damage_from_ranged_desc",
+   "format_values": {
+    "dr": "+20%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_reduced_damage_from_ranged"
+   ],
+   "lua_snippet": "templates.zealot_reduced_damage_from_ranged = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.ranged_damage_taken_multiplier] = talent_settings.zealot_reduced_damage_from_ranged.damage_taken,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 78,
+   "talent": "zealot_weapon_special_damage",
+   "type": "default",
+   "x": 875.0,
+   "y": 1295.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_tools_of_the_trade",
+   "parents": [
+    6
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Weapon Special Damage",
+   "name_source": "humanized",
+   "en_desc": "",
+   "display_name_key": "loc_talent_zealot_weapon_special_damage",
+   "description_key": "loc_talent_zealot_weapon_special_damage_desc",
+   "format_values": {
+    "damage": "+20%",
+    "duration": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_weapon_special_damage"
+   ],
+   "lua_snippet": "templates.zealot_weapon_special_damage = {\n\tclass_name = \"server_only_proc_buff\",\n\tmax_stacks = 1,\n\tmax_stacks_cap = 1,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_weapon_special_activate] = 1,\n\t},\n\tcheck_proc_func = function (params, template_data, template_context, t)\n\t\tlocal wielded_slot = params.wielded_slot\n\n\t\treturn wielded_slot == \"slot_primary\"\n\tend,\n\tproc_func = function (params, template_data, template_context, t)\n\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"zealot_weapon_special_damage_effect\", t)\n\tend,\n\trelated_talents = {\n\t\t\"zealot_weapon_special_damage\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 79,
+   "talent": "zealot_melee_kills_restore_toughness_to_target",
+   "type": "default",
+   "x": 1145.0,
+   "y": 1295.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_to_your_aid",
+   "parents": [
+    21
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Melee Kills Restore Toughness To Target",
+   "name_source": "humanized",
+   "en_desc": "",
+   "display_name_key": "loc_talent_zealot_melee_kills_restore_toughness_to_target",
+   "description_key": "loc_talent_zealot_melee_kills_restore_toughness_to_target_desc",
+   "format_values": {
+    "toughness": "7.5%",
+    "self_toughness": "5%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_melee_kills_restore_toughness_to_target"
+   ],
+   "lua_snippet": "templates.zealot_melee_kills_restore_toughness_to_target = {\n\tclass_name = \"server_only_proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_kill] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_melee_kill,\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal attacked_unit = params.attacked_unit\n\n\t\tif not attacked_unit then\n\t\t\treturn\n\t\tend\n\n\t\tlocal target_unit = params.attacked_unit_target_unit\n\n\t\tif not target_unit then\n\t\t\treturn\n\t\tend\n\n\t\tlocal unit = template_context.unit\n\n\t\tif target_unit == unit then\n\t\t\treturn\n\t\tend\n\n\t\tlocal toughness = talent_settings.zealot_melee_kills_restore_toughness_to_target.toughness\n\t\tlocal self_toughness = talent_settings.zealot_melee_kills_restore_toughness_to_target.self_toughness\n\n\t\tToughness.replenish_percentage(target_unit, toughness, nil, \"zealot_melee_kills_restore_toughness_to_target\")\n\t\tToughness.replenish_percentage(unit, self_toughness, nil, \"zealot_melee_kills_restore_toughness_to_target\")\n\tend,\n\trelated_talents = {\n\t\t\"zealot_melee_kills_restore_toughness_to_target\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 80,
+   "talent": "zealot_dmg_vs_burning_electrocuted",
+   "type": "default",
+   "x": 695.0,
+   "y": 1475.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_cleansing_flame",
+   "parents": [
+    68
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Dmg Vs Burning Electrocuted",
+   "name_source": "humanized",
+   "en_desc": "",
+   "display_name_key": "loc_talent_zealot_dmg_vs_burning_electrocuted",
+   "description_key": "loc_talent_zealot_dmg_vs_burning_electrocuted_desc",
+   "format_values": {
+    "damage": "+15%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_dmg_vs_burning_electrocuted"
+   ],
+   "lua_snippet": "templates.zealot_dmg_vs_burning_electrocuted = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.damage_vs_burning] = talent_settings.zealot_dmg_vs_burning_electrocuted.damage,\n\t\t[stat_buffs.damage_vs_electrocuted] = talent_settings.zealot_dmg_vs_burning_electrocuted.damage,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 81,
+   "talent": "zealot_improved_weapon_handling_after_dodge",
+   "type": "default",
+   "x": 1145.0,
+   "y": 1475.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_improved_weapon_handling_after_dodge",
+   "parents": [
+    64
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Dance of Death",
+   "name_source": "loc",
+   "en_desc": "On successful Dodge you gain for 3 seconds:\n• -75% Spread and\n• -50% Recoil.",
+   "display_name_key": "loc_talent_zealot_improved_spread_post_dodge",
+   "description_key": "loc_talent_zealot_improved_spread_post_dodge_desc",
+   "format_values": {
+    "duration": "3",
+    "spread": "-75%",
+    "recoil": "-50%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_improved_weapon_handling_after_dodge"
+   ],
+   "lua_snippet": "templates.zealot_improved_weapon_handling_after_dodge = {\n\tactive_duration = 3,\n\tallow_proc_while_active = true,\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/zealot/zealot_improved_weapon_handling_after_dodge\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 3,\n\tmax_stacks = 1,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_successful_dodge] = 1,\n\t},\n\tproc_stat_buffs = {\n\t\t[stat_buffs.spread_modifier] = -0.75,\n\t\t[stat_buffs.recoil_modifier] = -0.5,\n\t},\n\trelated_talents = {\n\t\t\"zealot_improved_weapon_handling_after_dodge\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 82,
+   "talent": "zealot_resist_death_golden_toughness",
+   "type": "keystone_modifier",
+   "x": 965.0,
+   "y": 1175.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_death_comes_frequently",
+   "parents": [
+    3
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Resist Death Golden Toughness",
+   "name_source": "humanized",
+   "en_desc": "",
+   "display_name_key": "loc_talent_zealot_resist_death_recuperate",
+   "description_key": "loc_talent_resist_death_toughness_desc",
+   "format_values": {
+    "toughness_bonus": "+5",
+    "max_toughness": "+40",
+    "duration": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "zealot_resist_death_golden_toughness"
+   ],
+   "lua_snippet": "templates.zealot_resist_death_golden_toughness = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tupdate_func = function (template_data, template_context, dt, t)\n\t\tlocal unkillable = template_context.buff_extension:has_keyword(keywords.unkillable)\n\n\t\tif not unkillable then\n\t\t\tif template_data.was_unkillable then\n\t\t\t\ttemplate_data.was_unkillable = nil\n\t\t\tend\n\n\t\t\treturn\n\t\tend\n\n\t\tif not template_data.was_unkillable then\n\t\t\ttemplate_data.was_unkillable = true\n\t\t\ttemplate_data.next_t = t + 1 - 0.25\n\t\tend\n\n\t\tif t >= template_data.next_t then\n\t\t\ttemplate_data.next_t = template_data.next_t + 1\n\n\t\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"zealot_resist_death_golden_toughness_buff\", t)\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  }
+ ]
+}

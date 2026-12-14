@@ -1,8 +1,9 @@
 import type { MouseEvent } from 'react'
-import { KEYWORD_BY_ID, KEYWORD_TOKENS } from '../design/taxonomy'
+import { DAUNTLESS_TAXONOMY, type VaultTaxonomy } from '../design/taxonomy'
 
 export interface KeywordPillProps {
   keywordId: string
+  taxonomy?: VaultTaxonomy
   size?: 'xs' | 'sm' | 'md'
   /** Optional counter badge such as "3/14" or "5" */
   countText?: string
@@ -20,6 +21,7 @@ export interface KeywordPillProps {
 
 export function KeywordPill({
   keywordId,
+  taxonomy = DAUNTLESS_TAXONOMY,
   size = 'sm',
   countText,
   statText,
@@ -30,8 +32,8 @@ export function KeywordPill({
   title,
   className = '',
 }: KeywordPillProps) {
-  const kw = KEYWORD_BY_ID[keywordId]
-  const tokens = KEYWORD_TOKENS[keywordId]
+  const kw = taxonomy.keywordById[keywordId]
+  const tokens = taxonomy.keywordTokens[keywordId]
 
   if (!kw || !tokens) {
     return (

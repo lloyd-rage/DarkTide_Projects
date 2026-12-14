@@ -1,0 +1,3683 @@
+{
+ "tree_meta": {
+  "archetype_name": "adamant",
+  "name": "adamant_tree",
+  "node_points": 30,
+  "version": 19,
+  "background_height": 2850,
+  "bounds": {
+   "minX": 425.0,
+   "maxX": 1715.0,
+   "minY": 303.0,
+   "maxY": 2615.0
+  },
+  "edge_count": 143
+ },
+ "base_stats_raw": {
+  "health": 200,
+  "critChance": 0.075,
+  "toughnessTemplate": "ArchetypeToughnessTemplates.adamant",
+  "staminaTemplate": "ArchetypeStaminaTemplates.adamant",
+  "numCompanions": 1
+ },
+ "abilities": {
+  "adamant_shout": {
+   "ability_group": "\"adamant_shout\"",
+   "max_charges": 1,
+   "resource_cost_per_charge": 60
+  },
+  "adamant_shout_improved": {
+   "ability_group": "\"adamant_shout\"",
+   "max_charges": 1,
+   "resource_cost_per_charge": 60
+  },
+  "adamant_charge": {
+   "ability_group": "\"adamant_charge\"",
+   "max_charges": 1,
+   "resource_cost_per_charge": 20
+  },
+  "adamant_stance": {
+   "ability_group": "\"adamant_stance\"",
+   "max_charges": 1,
+   "resource_cost_per_charge": 50
+  },
+  "adamant_area_buff_drone": {
+   "ability_group": "\"adamant_area_buff_drone\"",
+   "max_charges": 1,
+   "resource_cost_per_charge": 60
+  },
+  "adamant_grenade": {
+   "stat_buff": "\"extra_max_amount_of_grenades\"",
+   "max_charges": 3
+  },
+  "adamant_grenade_improved": {
+   "stat_buff": "\"extra_max_amount_of_grenades\"",
+   "max_charges": 4
+  },
+  "adamant_whistle": {
+   "ability_group": "\"adamant_whistle\"",
+   "stat_buff": "\"extra_max_amount_of_grenades\"",
+   "max_charges": 2,
+   "resource_cost_per_charge": 50
+  },
+  "adamant_shock_mine": {
+   "max_charges": 2,
+   "stat_buff": "\"extra_max_amount_of_grenades\""
+  }
+ },
+ "coverage": {
+  "archetype": "adamant",
+  "nodes": 87,
+  "edges": 143,
+  "root_id_0_verified": true,
+  "localized_names": "85/87",
+  "localized_descs": "84/87",
+  "buff_templates_matched": "63/86",
+  "auto_tagged_stat_nodes": 5
+ },
+ "nodes": [
+  {
+   "id": 0,
+   "talent": null,
+   "type": "start",
+   "x": 1035.0,
+   "y": 303.0,
+   "cost": 0,
+   "max_points": 1,
+   "icon": "content/ui/materials/frames/talents/starting_points/starting_point_adamant",
+   "parents": [],
+   "children": [
+    14,
+    15,
+    54
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 0,
+    "all_parents_chosen": false
+   },
+   "en_name": "Node 0",
+   "name_source": "fallback",
+   "en_desc": "",
+   "display_name_key": null,
+   "description_key": null,
+   "format_values": {},
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 1,
+   "talent": "adamant_companion_coherency",
+   "type": "aura",
+   "x": 800.0,
+   "y": 1370.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_companion_coherency",
+   "parents": [
+    36,
+    76
+   ],
+   "children": [
+    48
+   ],
+   "exclusiveGroup": "aura_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false,
+    "incompatible_talent": "adamant_disable_companion"
+   },
+   "en_name": "Part of the Squad",
+   "name_source": "loc",
+   "en_desc": "• +7.5% Toughness Damage Reduction for you and Allies in Coherency.\n\nYour Cyber-Mastiff counts towards unit Coherency.",
+   "display_name_key": "loc_talent_adamant_companion_coherency",
+   "description_key": "loc_talent_adamant_companion_coherency_alt_desc",
+   "format_values": {
+    "tdr": "+7.5%"
+   },
+   "special_rule": "adamant_dog_counts_towards_coherency",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_companion_counts_for_coherency",
+    "adamant_companion_aura"
+   ],
+   "lua_snippet": "templates.adamant_companion_counts_for_coherency = {\n\tclass_name = \"proc_buff\",\n\tmax_stacks = 1,\n\tmax_stacks_cap = 1,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_player_companion_spawn] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tif not template_context.is_server then\n\t\t\treturn\n\t\tend\n\n\t\ttemplate_data.coherency_system = Managers.state.extension:system(\"coherency_system\")\n\tend,\n\tcheck_proc_func = function (params, template_data, template_context)\n\t\tlocal is_companion_ours = params.owner_unit and params.owner_unit == template_context.unit\n\t\tlocal is_arbites_companion_dog = params.companion_breed_name == \"companion_dog\"\n\n\t\treturn is_companion_ours and is_arbites_companion_dog\n\tend,\n\tproc_func = function (params, template_data, template_context)\n\t\tif not template_context.is_server then\n\t\t\treturn\n\t\tend\n\n\t\tlocal spawned_companion_unit = params.companion_unit\n\n\t\ttemplate_data.coherency_buff_index = template_data.coherency_system:add_external_buff(spawned_companion_unit, \"adamant_companion_coherency_tracking_buff\")\n\t\ttemplate_data.companion_unit = params.companion_unit\n\tend,\n\tstop_func = function (template_data, template_context)\n\t\tlocal companion_unit = template_data.companion_unit\n\n\t\tif ALIVE[companion_unit] and template_data.coherency_buff_index then\n\t\t\ttemplate_data.coherency_system:remove_external_buff(companion_unit, template_data.coherency_buff_index)\n\t\tend\n\tend,\n\trelated_talents = {\n\t\t\"adamant_companion_coherency\",\n\t},\n}\n\ntemplates.adamant_companion_aura = {\n\tclass_name = \"buff\",\n\tcoherency_id = \"adamant_companion_coherency\",\n\tcoherency_priority = 2,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/adamant/adamant_companion_coherency\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_aura\",\n\thud_priority = 5,\n\tmax_stacks = 1,\n\tpredicted = false,\n\tbuff_category = buff_categories.aura,\n\tstat_buffs = {\n\t\t[stat_buffs.toughness_damage_taken_modifier] = talent_settings.coherency.companion.tdr,\n\t},\n\trelated_talents = {\n\t\t\"adamant_companion_coherency\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 2,
+   "talent": "adamant_reload_speed_aura",
+   "type": "aura",
+   "x": 1040.0,
+   "y": 1370.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_wield_speed_aura",
+   "parents": [
+    36,
+    83
+   ],
+   "children": [
+    48
+   ],
+   "exclusiveGroup": "aura_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Ruthless Efficiency",
+   "name_source": "loc",
+   "en_desc": "• +12.5% Reload Speed for you and Allies in Coherency.",
+   "display_name_key": "loc_talent_adamant_wield_speed_aura",
+   "description_key": "loc_talent_adamant_reload_speed_aura_desc",
+   "format_values": {
+    "reload_speed": "+12.5%"
+   },
+   "special_rule": "adamant_dog_counts_towards_coherency",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_no_companion_coherency",
+    "adamant_reload_speed_aura"
+   ],
+   "lua_snippet": "templates.adamant_no_companion_coherency = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n}\n\ntemplates.adamant_reload_speed_aura = {\n\tclass_name = \"buff\",\n\tcoherency_id = \"adamant_reload_speed_coherency\",\n\tcoherency_priority = 2,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/adamant/adamant_wield_speed_aura\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_aura\",\n\thud_priority = 5,\n\tmax_stacks = 1,\n\tpredicted = false,\n\tbuff_category = buff_categories.aura,\n\tstat_buffs = {\n\t\t[stat_buffs.reload_speed] = talent_settings.coherency.reload_speed_aura.reload_speed,\n\t},\n\tstart_func = _penance_start_func(\"adamant_wield_speed_aura_tracking_buff\"),\n\trelated_talents = {\n\t\t\"adamant_reload_speed_aura\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 3,
+   "talent": "adamant_execution_order",
+   "type": "keystone",
+   "x": 680.0,
+   "y": 2360.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_exterminator",
+   "parents": [
+    49,
+    67,
+    68
+   ],
+   "children": [
+    49,
+    62,
+    63,
+    64,
+    68
+   ],
+   "exclusiveGroup": "keystone_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Execution Order",
+   "name_source": "loc",
+   "en_desc": "Periodically mark Elites, Specialists and Bosses for Mercy Sanction. Killing a Marked Enemy replenishes:\n• 15% Toughness.\n\nYour Cyber-Mastiff gains for 8 seconds after attacking a Marked Enemy:\n• +150% Cyber-Mastiff Damage.\n\nYou gain for 8 seconds after killing a Marked Enemy:\n• +10% Damage and\n• +10% Attack Speed.",
+   "display_name_key": "loc_talent_adamant_exterminator",
+   "description_key": "loc_talent_execution_order_description",
+   "format_values": {
+    "time": "8",
+    "toughness": "15%",
+    "damage": "+10%",
+    "dog_damage": "+150%",
+    "attack_speed": "+10%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_execution_order"
+   ],
+   "lua_snippet": "templates.adamant_execution_order = {\n\tclass_name = \"server_only_proc_buff\",\n\thide_in_hud = true,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t\t[proc_events.on_kill] = 1,\n\t\t[proc_events.on_minion_death] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal broadphase_system = Managers.state.extension:system(\"broadphase_system\")\n\t\tlocal broadphase = broadphase_system.broadphase\n\n\t\ttemplate_data.broadphase = broadphase\n\t\ttemplate_data.broadphase_results = {}\n\t\ttemplate_data.targets = {}\n\t\ttemplate_data.deleted_units = {}\n\n\t\tlocal unit = template_context.unit\n\t\tlocal side_system = Managers.state.extension:system(\"side_system\")\n\t\tlocal side = side_system.side_by_unit[unit]\n\t\tlocal enemy_side_names = side:relation_side_names(\"enemy\")\n\n\t\ttemplate_data.enemy_side_names = enemy_side_names\n\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\n\t\ttemplate_data.first_person_component = unit_data_extension:read_component(\"first_person\")\n\n\t\tlocal buff_extension = ScriptUnit.extension(unit, \"buff_system\")\n\n\t\ttemplate_data.buff_extension = buff_extension\n\n\t\tlocal coherency_extension = ScriptUnit.extension(unit, \"coherency_system\")\n\n\t\ttemplate_data.coherency_extension = coherency_extension\n\t\ttemplate_data.mark_bonus_buff = \"adamant_mark_enemies_passive_bonus_stacking\"\n\t\ttemplate_data.distance = 40\n\t\ttemplate_data.next_t = 0\n\n\t\tlocal talent_extension = ScriptUnit.extension(unit, \"talent_system\")\n\t\tlocal adamant_execution_order_crit = special_rules.adamant_execution_order_crit\n\t\tlocal adamant_execution_order_cdr = special_rules.adamant_execution_order_cdr\n\t\tlocal adamant_execution_order_rending = special_rules.adamant_execution_order_rending\n\t\tlocal adamant_execution_order_permastack = special_rules.adamant_execution_order_permastack\n\t\tlocal adamant_execution_order_monster_debuff = special_rules.adamant_execution_order_monster_debuff\n\t\tlocal adamant_execution_order_ally_toughness = special_rules.adamant_execution_order_ally_toughness\n\n\t\ttemplate_data.adamant_execution_order_crit = talent_extension:has_special_rule(adamant_execution_order_crit)\n\t\ttemplate_data.adamant_execution_order_cdr = talent_extension:has_special_rule(adamant_execution_order_cdr)\n\t\ttemplate_data.adamant_execution_order_rending = talent_extension:has_special_rule(adamant_execution_order_rending)\n\t\ttemplate_data.adamant_execution_order_permastack = talent_extension:has_special_rule(adamant_execution_order_permastack)\n\t\ttemplate_data.adamant_execution_order_monster_debuff = talent_extension:has_special_rule(adamant_execution_order_monster_debuff)\n\t\ttemplate_data.adamant_execution_order_ally_toughness = talent_extension:has_special_rule(adamant_execution_order_ally_toughness)\n\tend,\n\tupdate_func = function (template_data, template_context, dt, t)\n\t\t_adamant_mark_enemies_select_unit(template_data, template_context, nil, t)\n\tend,\n\tspecific_check_proc_funcs = {\n\t\t[proc_events.on_hit] = function (params, template_data, template_context, t)\n-- ... (52 more lines)",
+   "suggested_pairs": []
+  },
+  {
+   "id": 4,
+   "talent": "adamant_terminus_warrant",
+   "type": "keystone",
+   "x": 1040.0,
+   "y": 2360.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_terminus_warrant",
+   "parents": [
+    53,
+    71,
+    72
+   ],
+   "children": [
+    53,
+    60,
+    61,
+    72,
+    78
+   ],
+   "exclusiveGroup": "keystone_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Terminus Warrant",
+   "name_source": "loc",
+   "en_desc": "Ranged Attacks grant Stacks of Melee Justice.\n• Up to 20 Stacks.\n• Stacks have no duration.\n• 1 Stack per Enemy Hit.\n• 3 Stacks per Weakspot hit.\n\nWielding your Primary Weapon spends your Melee Justice Stacks to grant you for 12 seconds:\n• +10% Melee Strength and\n• +20% Toughness Damage Reduction.\n\nMelee Hits grant Stacks of Ranged Justice.\n• Up to 20 Stacks.\n• Stacks have no duration.\n• 1 Stack per Enemy Hit.\n• Cyber-Mastiff attacks do not count.\n\nWielding your Secondary Weapon spends your Ranged Justice Stacks to grant you for 12 seconds:\n• +10% Ranged Strength,\n• +50% Ranged Cleave and\n• +50% Suppression.",
+   "display_name_key": "loc_talent_adamant_bullet_rain",
+   "description_key": "loc_talent_adamant_terminus_warrant_new_desc",
+   "format_values": {
+    "max_stacks": "20",
+    "weakspot_stacks": "3",
+    "melee_strength": "+10%",
+    "melee_impact": "+25%",
+    "ranged_strength": "+10%",
+    "tdr": "+20%",
+    "suppression": "+50%",
+    "ranged_cleave": "+50%",
+    "ranged_duration": "12",
+    "melee_duration": "12"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_terminus_warrant"
+   ],
+   "lua_snippet": "templates.adamant_terminus_warrant = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tkeywords = {\n\t\tkeywords.adamant_terminus_warrant,\n\t},\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t\t[proc_events.on_wield_melee] = 1,\n\t\t[proc_events.on_wield_ranged] = 1,\n\t\t[proc_events.on_shoot] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal talent_extension = ScriptUnit.extension(unit, \"talent_system\")\n\n\t\ttemplate_data.has_upgrade_talent = talent_extension:has_special_rule(special_rules.adamant_terminus_warrant_upgrade_talent)\n\t\ttemplate_data.has_cdr_talent = talent_extension:has_special_rule(special_rules.adamant_terminus_warrant_cdr_talent)\n\t\ttemplate_data.has_support_talent = talent_extension:has_special_rule(special_rules.adamant_terminus_warrant_support_talent)\n\t\ttemplate_data.has_ranged_talent = talent_extension:has_special_rule(special_rules.adamant_terminus_warrant_ranged_talent)\n\t\ttemplate_data.max_stacks = talent_settings.terminus_warrant.max_stacks\n\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\n\t\ttemplate_data.inventory_component = unit_data_extension:read_component(\"inventory\")\n\t\ttemplate_data.inventory_slot_secondary_component = unit_data_extension:write_component(\"slot_secondary\")\n\n\t\tlocal visual_loadout_extension = ScriptUnit.extension(unit, \"visual_loadout_system\")\n\n\t\ttemplate_data.visual_loadout_extension = visual_loadout_extension\n\t\ttemplate_data.coherency_extension = ScriptUnit.has_extension(unit, \"coherency_system\")\n\tend,\n\tspecific_proc_func = {\n\t\ton_hit = function (params, template_data, template_context, t)\n\t\t\tif not template_context.is_server then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tif CheckProcFunctions.attacker_is_my_companion(params, template_data, template_context) then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tlocal is_ranged_attack = params.attack_type == attack_types.ranged or params.damage_profile and params.damage_profile.count_as_ranged_attack\n\n\t\t\tif is_ranged_attack then\n\t\t\t\tlocal attacked_unit = params.attacked_unit\n\n\t\t\t\tif not teminus_warrant_attacked_units[attacked_unit] then\n\t\t\t\t\tlocal weakspot_hit = params.hit_weakspot\n\t\t\t\t\tlocal stacks = weakspot_hit and talent_settings.terminus_warrant.ranged_stacks_on_weakspot or 1\n\n\t\t\t\t\tfor i = 1, stacks do\n\t\t\t\t\t\tlocal _, buff_id = template_context.buff_extension:add_externally_controlled_buff(\"adamant_terminus_warrant_melee\", t)\n\n\t\t\t\t\t\ttemplate_data.melee_buff_id = buff_id\n\t\t\t\t\tend\n\n\t\t\t\t\tteminus_warrant_attacked_units[attacked_unit] = true\n\t\t\t\tend\n\t\t\tend\n-- ... (99 more lines)",
+   "suggested_pairs": []
+  },
+  {
+   "id": 5,
+   "talent": "adamant_forceful",
+   "type": "keystone",
+   "x": 1400.0,
+   "y": 2360.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_forceful",
+   "parents": [
+    21,
+    55,
+    59
+   ],
+   "children": [
+    21,
+    30,
+    31,
+    32,
+    59
+   ],
+   "exclusiveGroup": "keystone_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Forceful",
+   "name_source": "loc",
+   "en_desc": "Staggering Hits and Blocked Attacks grant Stacks of Forceful.\n• Lasts 5 seconds.\n• Stacks 10 times.\n\nEach Stack gives:\n• +5% Impact and\n• +2.5% Damage Resistance.\n\n• Remove Stack on Damage taken.",
+   "display_name_key": "loc_talent_adamant_forceful",
+   "description_key": "loc_talent_adamant_forceful_base_alt_desc",
+   "format_values": {
+    "impact": "+5%",
+    "dr": "+2.5%",
+    "stacks": "10",
+    "duration": "5",
+    "forceful_name": "\"loc_talent_adamant_forceful\""
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_forceful"
+   ],
+   "lua_snippet": "templates.adamant_forceful = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t\t[proc_events.on_block] = 1,\n\t\t[proc_events.on_player_hit_received] = 1,\n\t\t[proc_events.on_combat_ability] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal ability_strength = special_rules.adamant_forceful_ability_strength\n\t\tlocal unit = template_context.unit\n\t\tlocal talent_extension = ScriptUnit.extension(unit, \"talent_system\")\n\n\t\ttemplate_data.ability_strength = talent_extension:has_special_rule(ability_strength)\n\t\ttemplate_data.prevent_stacks = false\n\tend,\n\tupdate_func = function (template_data, template_context)\n\t\tif template_data.prevent_stacks then\n\t\t\tlocal has_buff = template_context.buff_extension:has_buff_using_buff_template(\"adamant_forceful_stacks\")\n\n\t\t\tif not has_buff then\n\t\t\t\ttemplate_data.prevent_stacks = false\n\t\t\tend\n\t\tend\n\tend,\n\tspecific_proc_func = {\n\t\ton_combat_ability = function (params, template_data, template_context, t)\n\t\t\tif template_data.ability_strength then\n\t\t\t\tlocal has_buff = template_context.buff_extension:has_buff_using_buff_template(\"adamant_forceful_stacks\")\n\n\t\t\t\tif has_buff then\n\t\t\t\t\ttemplate_data.prevent_stacks = true\n\t\t\t\tend\n\t\t\tend\n\t\tend,\n\t\ton_hit = function (params, template_data, template_context, t)\n\t\t\tif template_data.prevent_stacks then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tif params.target_number > 1 then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tif CheckProcFunctions.attacker_is_my_companion(params, template_data, template_context) then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tif CheckProcFunctions.on_staggering_hit(params, template_data, template_context, t) then\n\t\t\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"adamant_forceful_stacks\", t)\n\t\t\tend\n\t\tend,\n\t\ton_block = function (params, template_data, template_context, t)\n\t\t\tif template_data.prevent_stacks then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"adamant_forceful_stacks\", t)\n\t\tend,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 6,
+   "talent": "adamant_whistle",
+   "type": "tactical",
+   "x": 860.0,
+   "y": 950.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_whistle_improved",
+   "parents": [
+    22,
+    27
+   ],
+   "children": [
+    23
+   ],
+   "exclusiveGroup": "blitz_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false,
+    "incompatible_talent": "adamant_disable_companion"
+   },
+   "en_name": "Remote Detonation",
+   "name_source": "loc",
+   "en_desc": "Cause an Explosion at your Cyber-Mastiff's Location. Staggering and Electrocuting nearby Enemies.\n• 2 Charges.\n• Cooldown 50 seconds.\n\n• Base Damage: [600-200].\n\n• Forces a light Stagger on all enemies within radius for 2.5 seconds.\n• Max explosion radius: 4 meters.\n\n• Arbitrator cannot pick up grenade Ammo.",
+   "display_name_key": "loc_talent_ability_detonate",
+   "description_key": "loc_talent_ability_detonate_description",
+   "format_values": {
+    "cooldown": "50",
+    "max_charges": "2"
+   },
+   "special_rule": [
+    "no_grenades",
+    "adamant_whistle"
+   ],
+   "player_ability": "adamant_whistle",
+   "ability_info": {
+    "ability_group": "\"adamant_whistle\"",
+    "stat_buff": "\"extra_max_amount_of_grenades\"",
+    "max_charges": 2,
+    "resource_cost_per_charge": 50
+   },
+   "buff_templates": [
+    "adamant_whistle_replenishment"
+   ],
+   "lua_snippet": "templates.adamant_whistle_replenishment = {\n\tclass_name = \"buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/adamant/adamant_whistle_improved\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_blitz\",\n\thud_priority = 4,\n\tpredicted = false,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\n\t\ttemplate_data.ability_extension = ScriptUnit.has_extension(unit, \"ability_system\")\n\t\ttemplate_data.fx_extension = ScriptUnit.extension(unit, \"fx_system\")\n\t\ttemplate_data.first_person_extension = ScriptUnit.extension(unit, \"first_person_system\")\n\t\ttemplate_data.missing_charges = 0\n\n\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\t\tlocal buff_extension = ScriptUnit.extension(unit, \"buff_system\")\n\n\t\tbuff_extension:add_internally_controlled_buff(\"adamant_whistle_explosion_stagger_tracking_buff\", t)\n\tend,\n\tupdate_func = function (template_data, template_context, dt, t, template)\n\t\tif not template_data.ability_extension then\n\t\t\tlocal unit = template_context.unit\n\t\t\tlocal ability_extension = ScriptUnit.has_extension(unit, \"ability_system\")\n\n\t\t\tif not ability_extension then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\ttemplate_data.ability_extension = ability_extension\n\t\tend\n\n\t\tlocal ability_extension = template_data.ability_extension\n\n\t\tif not ability_extension or not ability_extension:has_ability_type(\"grenade_ability\") then\n\t\t\ttemplate_data.next_charge_t = nil\n\t\t\ttemplate_data.missing_charges = 0\n\n\t\t\treturn\n\t\tend\n\n\t\tlocal missing_charges = ability_extension and ability_extension:missing_ability_charges(\"grenade_ability\")\n\n\t\tif missing_charges == 0 then\n\t\t\ttemplate_data.next_charge_t = nil\n\t\t\ttemplate_data.missing_charges = 0\n\n\t\t\treturn\n\t\tend\n\n\t\ttemplate_data.missing_charges = missing_charges\n\n\t\tlocal next_charge_t = template_data.next_charge_t\n\n\t\tif not next_charge_t then\n\t\t\tlocal ability_charge_regen_time = ability_extension:max_regen_time_for_ability_charge(\"grenade_ability\")\n\n\t\t\ttemplate_data.next_charge_t = t + ability_charge_regen_time\n\t\t\ttemplate_data.ability_charge_regen_time = ability_charge_regen_time\n\n\t\t\treturn\n-- ... (36 more lines)",
+   "suggested_pairs": []
+  },
+  {
+   "id": 7,
+   "talent": "adamant_grenade_improved",
+   "type": "tactical",
+   "x": 1220.0,
+   "y": 950.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_grenade",
+   "parents": [
+    22,
+    28
+   ],
+   "children": [
+    23
+   ],
+   "exclusiveGroup": "blitz_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Arbites Grenade",
+   "name_source": "loc",
+   "en_desc": "Throw an \"loc_talent_ability_adamant_grenade\" that explodes after a short delay.\n• 4 Max Grenades.\n• This is an augmented version of \"loc_talent_ability_adamant_grenade\".",
+   "display_name_key": "loc_talent_ability_adamant_grenade_improved",
+   "description_key": "loc_talent_ability_adamant_grenade_improved_description",
+   "format_values": {
+    "charges": "4",
+    "talent_name": "\"loc_talent_ability_adamant_grenade\""
+   },
+   "special_rule": [
+    "no_grenades",
+    "adamant_whistle"
+   ],
+   "player_ability": "adamant_grenade_improved",
+   "ability_info": {
+    "stat_buff": "\"extra_max_amount_of_grenades\"",
+    "max_charges": 4
+   },
+   "buff_templates": [
+    "adamant_grenade_cluster_kills_tracking_buff"
+   ],
+   "lua_snippet": "templates.adamant_grenade_cluster_kills_tracking_buff = {\n\tclass_name = \"proc_buff\",\n\tmax_stacks = 1,\n\tmax_stacks_cap = 1,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_kill] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\ttemplate_data.last_grenade_kill_t = 0\n\t\ttemplate_data.num_enemies_killed_in_cluster = 0\n\t\ttemplate_data.recorded_cluster = false\n\tend,\n\tcheck_proc_func = function (params, template_data, template_context, t)\n\t\tlocal is_grenade_kill = params.damage_profile.name == \"close_adamant_grenade\" or params.damage_profile.name == \"adamant_grenade\"\n\n\t\treturn template_context.is_server and is_grenade_kill\n\tend,\n\tproc_func = function (params, template_data, template_context, t)\n\t\tif not template_context.is_server then\n\t\t\treturn\n\t\tend\n\n\t\tif t - template_data.last_grenade_kill_t > 0.25 then\n\t\t\ttemplate_data.num_enemies_killed_in_cluster = 0\n\t\t\ttemplate_data.recorded_cluster = false\n\t\tend\n\n\t\ttemplate_data.last_grenade_kill_t = t\n\t\ttemplate_data.num_enemies_killed_in_cluster = template_data.num_enemies_killed_in_cluster + 1\n\n\t\tif not template_data.recorded_cluster and template_data.num_enemies_killed_in_cluster >= target_num_enemies_killed_from_grenade then\n\t\t\tManagers.stats:record_private(\"hook_adamant_killed_cluster_of_enemies_with_grenade\", template_context.player)\n\n\t\t\ttemplate_data.recorded_cluster = true\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 8,
+   "talent": "adamant_damage_vs_staggered_aura",
+   "type": "aura",
+   "x": 1280.0,
+   "y": 1370.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_damage_vs_staggered_aura",
+   "parents": [
+    26,
+    83
+   ],
+   "children": [
+    48
+   ],
+   "exclusiveGroup": "aura_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Breaking Dissent",
+   "name_source": "loc",
+   "en_desc": "• +10% Damage vs Staggered for you and Allies in Coherency.",
+   "display_name_key": "loc_talent_adamant_damage_vs_staggered_aura",
+   "description_key": "loc_talent_adamant_damage_vs_staggered_aura_alt_desc",
+   "format_values": {
+    "damage_vs_stagger": "+10%"
+   },
+   "special_rule": "adamant_dog_counts_towards_coherency",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_no_companion_coherency",
+    "adamant_damage_vs_staggered_aura"
+   ],
+   "lua_snippet": "templates.adamant_no_companion_coherency = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n}\n\ntemplates.adamant_damage_vs_staggered_aura = {\n\tclass_name = \"buff\",\n\tcoherency_id = \"adamant_damage_vs_staggered_coherency\",\n\tcoherency_priority = 2,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/adamant/adamant_damage_vs_suppressed\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_aura\",\n\thud_priority = 5,\n\tmax_stacks = 1,\n\tpredicted = false,\n\tbuff_category = buff_categories.aura,\n\tstat_buffs = {\n\t\t[stat_buffs.damage_vs_staggered] = talent_settings.coherency.adamant_damage_vs_staggered_aura.damage_vs_staggered,\n\t},\n\tstart_func = _penance_start_func(\"adamant_damage_vs_staggered_aura_tracking_buff\"),\n\trelated_talents = {\n\t\t\"adamant_damage_vs_staggered_aura\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 9,
+   "talent": "adamant_charge",
+   "type": "ability",
+   "x": 1389.0,
+   "y": 1899.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_ability_charge",
+   "parents": [
+    39
+   ],
+   "children": [
+    37,
+    45,
+    58,
+    82
+   ],
+   "exclusiveGroup": "ability_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Break the Line",
+   "name_source": "loc",
+   "en_desc": "Charge forward and Bash, causing high Stagger to enemies in front of you, and gain for 6 seconds:\n• +25% Damage,\n• +50% Impact.\n\n• During the Bash you count as Blocking.\n• Base Cooldown: PlayerAbilities.adamant_charge.resource_cost_per_charge seconds.",
+   "display_name_key": "loc_talent_adamant_charge_ability_name",
+   "description_key": "loc_ability_adamant_charge_blocking_desc",
+   "format_values": {
+    "cooldown": "PlayerAbilities.adamant_charge.resource_cost_per_charge",
+    "range": "3.75",
+    "duration": "6",
+    "damage": "+25%",
+    "stagger": "+50%"
+   },
+   "special_rule": null,
+   "player_ability": "adamant_charge",
+   "ability_info": {
+    "ability_group": "\"adamant_charge\"",
+    "max_charges": 1,
+    "resource_cost_per_charge": 20
+   },
+   "buff_templates": [
+    "adamant_charge_passive_buff"
+   ],
+   "lua_snippet": "templates.adamant_charge_passive_buff = {\n\tclass_name = \"proc_buff\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_lunge_start] = 1,\n\t\t[proc_events.on_lunge_end] = 1,\n\t},\n\tconditional_keywords = {\n\t\tkeywords.count_as_blocking,\n\t\tkeywords.count_as_blocking_vs_ranged,\n\t\tkeywords.count_as_dodge_vs_chaos_hound_pounce,\n\t\tkeywords.count_as_dodge_vs_netgunner,\n\t},\n\tconditional_keywords_func = function (template_data)\n\t\treturn template_data.lunging\n\tend,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\n\t\ttemplate_data.ability_extension = ScriptUnit.extension(unit, \"ability_system\")\n\tend,\n\tspecific_proc_func = {\n\t\ton_lunge_start = function (params, template_data, template_context, t)\n\t\t\ttemplate_data.lunging = true\n\t\tend,\n\t\ton_lunge_end = function (params, template_data, template_context, t)\n\t\t\ttemplate_data.lunging = false\n\n\t\t\tlocal buff_extension = template_context.buff_extension\n\n\t\t\tbuff_extension:add_internally_controlled_buff(\"adamant_post_charge_buff\", t)\n\t\tend,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 10,
+   "talent": "adamant_area_buff_drone_improved",
+   "type": "ability",
+   "x": 1029.0,
+   "y": 1839.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_ability_area_buff_drone",
+   "parents": [
+    38,
+    39
+   ],
+   "children": [
+    43,
+    44,
+    82
+   ],
+   "exclusiveGroup": "ability_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Nuncio-Aquila",
+   "name_source": "dev_name",
+   "en_desc": "",
+   "display_name_key": "loc_talent_ability_area_buff_drone",
+   "description_key": "loc_talent_ability_area_buff_drone_new_improved_description",
+   "format_values": {
+    "nuncio_name": "\"loc_talent_ability_area_buff_drone\"",
+    "range": "7.5",
+    "duration": "20",
+    "damage_taken": "+115%",
+    "suppression": "+30%",
+    "impact": "+30%",
+    "toughness": "7.5%",
+    "recoil": "-25%",
+    "cooldown": "60"
+   },
+   "special_rule": "adamant_buff_drone_improved",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 11,
+   "talent": "adamant_stance",
+   "type": "ability",
+   "x": 669.0,
+   "y": 1899.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_ability_stance",
+   "parents": [
+    38
+   ],
+   "children": [
+    41,
+    50,
+    82
+   ],
+   "exclusiveGroup": "ability_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Castigator's Stance",
+   "name_source": "loc",
+   "en_desc": "Enter the \"loc_talent_adamant_stance_ability_name\" for 10 seconds, during which you have:\n• +20% Strength,\n• +15% Movement Speed,\n• -+70% Damage Taken,\n• -100% Movement Speed Penalty from Actions.\n• On activation you replenish all Toughness.\n• You cannot Sprint.\n\n• Base Cooldown: 50 seconds.",
+   "display_name_key": "loc_talent_adamant_stance_ability_name",
+   "description_key": "loc_talent_adamant_stance_ability_power_description",
+   "format_values": {
+    "cooldown": "50",
+    "talent_name": "\"loc_talent_adamant_stance_ability_name\"",
+    "duration": "10",
+    "movement_speed": "+15%",
+    "movement_reduction": "100%",
+    "damage": "+20%",
+    "strength": "+20%",
+    "damage_taken": "+70%",
+    "cooldown_percent": "5%",
+    "toughness": "5%"
+   },
+   "special_rule": null,
+   "player_ability": "adamant_stance",
+   "ability_info": {
+    "ability_group": "\"adamant_stance\"",
+    "max_charges": 1,
+    "resource_cost_per_charge": 50
+   },
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 12,
+   "talent": "adamant_shock_mine",
+   "type": "tactical",
+   "x": 1040.0,
+   "y": 950.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_shock_mine",
+   "parents": [
+    22
+   ],
+   "children": [
+    23
+   ],
+   "exclusiveGroup": "blitz_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Voltaic Shock Mine",
+   "name_source": "loc",
+   "en_desc": "Throw a \"loc_talent_ability_shock_mine\" that activates as it lands.\nFor 15 seconds it will Electrocute all enemies within 3 meters.",
+   "display_name_key": "loc_talent_ability_shock_mine",
+   "description_key": "loc_talent_ability_shock_mine_description",
+   "format_values": {
+    "talent_name": "\"loc_talent_ability_shock_mine\"",
+    "range": "3",
+    "duration": "15"
+   },
+   "special_rule": [
+    "no_grenades",
+    "adamant_whistle"
+   ],
+   "player_ability": "adamant_shock_mine",
+   "ability_info": {
+    "max_charges": 2,
+    "stat_buff": "\"extra_max_amount_of_grenades\""
+   },
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 13,
+   "talent": "adamant_toughness_regen_near_companion",
+   "type": "default",
+   "x": 875.0,
+   "y": 725.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_toughness_regen_near_companion",
+   "parents": [
+    16,
+    17,
+    35
+   ],
+   "children": [
+    22,
+    27
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false,
+    "incompatible_talent": "adamant_disable_companion"
+   },
+   "en_name": "Man and Cyber-Mastiff",
+   "name_source": "loc",
+   "en_desc": "• 5% Toughness replenished per second while Cyber-Mastiff is within 8 meters of you.",
+   "display_name_key": "loc_talent_adamant_toughness_regen_near_companion",
+   "description_key": "loc_talent_adamant_toughness_regen_near_companion_desc",
+   "format_values": {
+    "toughness": "5%",
+    "range": "8"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_toughness_regen_near_companion"
+   ],
+   "lua_snippet": "templates.adamant_toughness_regen_near_companion = {\n\talways_show_in_hud = true,\n\tclass_name = \"buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/adamant/adamant_toughness_regen_near_companion\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 3,\n\tpredicted = false,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\t\tlocal character_state_component = unit_data_extension:read_component(\"character_state\")\n\n\t\ttemplate_data.character_state_component = character_state_component\n\t\ttemplate_data.check_t = 0\n\tend,\n\tupdate_func = function (template_data, template_context, dt, t, template)\n\t\tif template_data.is_active and template_context.is_server then\n\t\t\tlocal percent_toughness = talent_settings.toughness_regen_near_companion.toughness_percentage_per_second * dt\n\n\t\t\tToughness.replenish_percentage(template_context.unit, percent_toughness, false, \"near_companion_toughness\")\n\t\tend\n\n\t\tlocal check_t = template_data.check_t\n\n\t\tif t < check_t then\n\t\t\treturn\n\t\tend\n\n\t\ttemplate_data.check_t = t + 0.1\n\n\t\tlocal is_disabled = PlayerUnitStatus.is_disabled(template_data.character_state_component)\n\n\t\tif is_disabled then\n\t\t\ttemplate_data.is_active = false\n\n\t\t\treturn\n\t\tend\n\n\t\tlocal player_unit = template_context.unit\n\t\tlocal player_position = POSITION_LOOKUP[player_unit]\n\t\tlocal companion_spawner_extension = ScriptUnit.has_extension(player_unit, \"companion_spawner_system\")\n\t\tlocal companion_units = companion_spawner_extension and companion_spawner_extension:companion_units()\n\t\tlocal companion_unit = companion_units and #companion_units > 0 and companion_units[1] or nil\n\n\t\tif ALIVE[companion_unit] then\n\t\t\tlocal companion_position = POSITION_LOOKUP[companion_unit]\n\t\t\tlocal distance = Vector3.distance_squared(player_position, companion_position)\n\t\t\tlocal is_active = distance <= toughness_range_sq\n\n\t\t\ttemplate_data.is_active = is_active\n\t\tend\n\tend,\n\tconditional_stat_buffs_func = function (template_data, template_context)\n\t\treturn template_data.is_active\n\tend,\n\trelated_talents = {\n\t\t\"adamant_toughness_regen_near_companion\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 14,
+   "talent": "adamant_damage_after_reloading",
+   "type": "default",
+   "x": 1055.0,
+   "y": 485.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_damage_after_reloading",
+   "parents": [
+    0
+   ],
+   "children": [
+    17
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Withering Fire",
+   "name_source": "loc",
+   "en_desc": "• +15% Ranged Damage for 5 seconds after Reloading.",
+   "display_name_key": "loc_talent_adamant_damage_after_reloading",
+   "description_key": "loc_talent_adamant_damage_after_reloading_desc",
+   "format_values": {
+    "damage": "+15%",
+    "duration": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_damage_after_reloading"
+   ],
+   "lua_snippet": "templates.adamant_damage_after_reloading = {\n\tallow_proc_while_active = true,\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/adamant/adamant_damage_after_reloading\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 3,\n\tpredicted = false,\n\tactive_duration = talent_settings.damage_after_reloading.duration,\n\tproc_events = {\n\t\t[proc_events.on_reload] = 1,\n\t},\n\tproc_stat_buffs = {\n\t\t[stat_buffs.ranged_damage] = talent_settings.damage_after_reloading.ranged_damage,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 15,
+   "talent": "adamant_multiple_hits_attack_speed",
+   "type": "default",
+   "x": 1235.0,
+   "y": 485.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_multiple_hits_attack_speed",
+   "parents": [
+    0
+   ],
+   "children": [
+    17,
+    18,
+    86
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Hammer of Judgement",
+   "name_source": "loc",
+   "en_desc": "• +10% Melee Attack Speed for 3 seconds on hitting 3 or more enemies with a Melee Attack.",
+   "display_name_key": "loc_talent_adamant_multiple_hits_attack_speed",
+   "description_key": "loc_talent_adamant_multiple_hits_attack_speed_desc",
+   "format_values": {
+    "melee_attack_speed": "+10%",
+    "hits": "3",
+    "duration": "3"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_multiple_hits_attack_speed"
+   ],
+   "lua_snippet": "templates.adamant_multiple_hits_attack_speed = {\n\tallow_proc_while_active = true,\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/adamant/adamant_multiple_hits_attack_speed\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 3,\n\tpredicted = false,\n\tactive_duration = talent_settings.multiple_hits_attack_speed.duration,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tcheck_proc_func = function (params, template_data, template_context)\n\t\tlocal is_melee = params.attack_type == attack_types.melee\n\n\t\tif not is_melee then\n\t\t\treturn false\n\t\tend\n\n\t\tlocal min = talent_settings.multiple_hits_attack_speed.num_hits\n\t\tlocal hit = params.target_number\n\n\t\treturn min == hit\n\tend,\n\tproc_stat_buffs = {\n\t\t[stat_buffs.melee_attack_speed] = talent_settings.multiple_hits_attack_speed.melee_attack_speed,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 16,
+   "talent": "adamant_elite_special_kills_replenish_toughness",
+   "type": "default",
+   "x": 875.0,
+   "y": 605.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_elite_special_kills_replenish_toughness",
+   "parents": [
+    17,
+    35,
+    54
+   ],
+   "children": [
+    13,
+    17,
+    35
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Target Neutralised",
+   "name_source": "loc",
+   "en_desc": "On Elite or Specialist Kill you replenish:\n• 10% Toughness instantly and\n• 10% Toughness over 4 seconds.",
+   "display_name_key": "loc_talent_adamant_elite_special_kills_replenish_toughness",
+   "description_key": "loc_talent_adamant_elite_special_kills_replenish_toughness_desc",
+   "format_values": {
+    "toughness": "10%",
+    "instant_toughness": "10%",
+    "duration": "4"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_elite_special_kills_replenish_toughness"
+   ],
+   "lua_snippet": "templates.adamant_elite_special_kills_replenish_toughness = {\n\tclass_name = \"proc_buff\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_kill] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_elite_or_special_kill,\n\tproc_func = function (params, template_data, template_context, t)\n\t\tlocal buff_extension = ScriptUnit.extension(template_context.unit, \"buff_system\")\n\n\t\tbuff_extension:add_internally_controlled_buff(\"adamant_toughness_on_elite_kill_effect\", t)\n\t\tToughness.replenish_percentage(template_context.unit, talent_settings.elite_special_kills_replenish_toughness.instant_toughness, false)\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 17,
+   "talent": "adamant_close_kills_restore_toughness",
+   "type": "default",
+   "x": 1055.0,
+   "y": 605.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_close_kills_restore_toughness",
+   "parents": [
+    14,
+    15,
+    16,
+    18,
+    54
+   ],
+   "children": [
+    13,
+    16,
+    18,
+    20,
+    56
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Up Close",
+   "name_source": "loc",
+   "en_desc": "• 5% Toughness replenished after killing enemy within 12.5 meters.",
+   "display_name_key": "loc_talent_adamant_close_kills_restore_toughness",
+   "description_key": "loc_talent_adamant_close_kills_restore_toughness_desc",
+   "format_values": {
+    "toughness": "5%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_close_kills_restore_toughness"
+   ],
+   "lua_snippet": "templates.adamant_close_kills_restore_toughness = {\n\tclass_name = \"proc_buff\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_kill] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_close_kill,\n\tproc_func = function (params, template_data, template_context, t)\n\t\tlocal toughness = talent_settings.close_kills_restore_toughness.toughness\n\n\t\tToughness.replenish_percentage(template_context.unit, toughness)\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 18,
+   "talent": "adamant_staggers_replenish_toughness",
+   "type": "default",
+   "x": 1235.0,
+   "y": 605.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_staggers_replenish_toughness",
+   "parents": [
+    15,
+    17,
+    86
+   ],
+   "children": [
+    17,
+    56,
+    86
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Force of Will",
+   "name_source": "loc",
+   "en_desc": "• 7.5% Toughness replenished on Staggering Melee Attack.",
+   "display_name_key": "loc_talent_adamant_staggers_replenish_toughness",
+   "description_key": "loc_talent_adamant_staggers_replenish_toughness_melee_desc",
+   "format_values": {
+    "toughness": "7.5%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_staggers_replenish_toughness"
+   ],
+   "lua_snippet": "templates.adamant_staggers_replenish_toughness = {\n\tclass_name = \"proc_buff\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.all(CheckProcFunctions.on_staggering_hit, CheckProcFunctions.on_melee_hit),\n\tproc_func = function (params, template_data, template_context, t)\n\t\tif params.target_number and params.target_number > 1 then\n\t\t\treturn\n\t\tend\n\n\t\tlocal toughness = talent_settings.staggers_replenish_toughness.toughness\n\n\t\tToughness.replenish_percentage(template_context.unit, toughness)\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 19,
+   "talent": "adamant_dog_attacks_electrocute",
+   "type": "default",
+   "x": 815.0,
+   "y": 1205.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_dog_attacks_electrocute",
+   "parents": [
+    23
+   ],
+   "children": [
+    36,
+    76
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false,
+    "incompatible_talent": "adamant_disable_companion"
+   },
+   "en_name": "Voltaic Mandibles Augment",
+   "name_source": "loc",
+   "en_desc": "Your Cyber-Mastiff Electrocutes Enemies it attacks for 5 seconds.",
+   "display_name_key": "loc_talent_adamant_dog_attacks_electrocute",
+   "description_key": "loc_talent_adamant_dog_attacks_electrocute_desc",
+   "format_values": {
+    "duration": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_dog_attacks_electrocute"
+   ],
+   "lua_snippet": "templates.adamant_dog_attacks_electrocute = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.attacker_is_my_companion,\n\tproc_func = function (params, template_data, template_context, t)\n\t\tlocal pounce = params.damage_profile and params.damage_profile.companion_pounce\n\n\t\tif pounce then\n\t\t\tlocal victim_unit = params.attacked_unit\n\n\t\t\tif HEALTH_ALIVE[victim_unit] then\n\t\t\t\tlocal buff_extension = ScriptUnit.has_extension(victim_unit, \"buff_system\")\n\n\t\t\t\tif buff_extension then\n\t\t\t\t\tlocal player_unit = template_context.unit\n\n\t\t\t\t\tbuff_extension:add_internally_controlled_buff(\"dog_attacks_electrocute_electrocute_buff\", t, \"owner_unit\", player_unit)\n\t\t\t\tend\n\t\t\tend\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 20,
+   "talent": "adamant_stamina_spent_replenish_toughness",
+   "type": "default",
+   "x": 1055.0,
+   "y": 725.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_stamina_regens_toughness",
+   "parents": [
+    17
+   ],
+   "children": [
+    22
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Walk It Off",
+   "name_source": "loc",
+   "en_desc": "• 10% Toughness replenished over 3 seconds per 1 Stamina spent.",
+   "display_name_key": "loc_talent_adamant_stamina_regens_toughness",
+   "description_key": "loc_talent_adamant_stamina_spent_replenish_toughness_desc",
+   "format_values": {
+    "stamina": "1",
+    "toughness": "10%",
+    "duration": "3"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_stamina_spent_replenish_toughness"
+   ],
+   "lua_snippet": "templates.adamant_stamina_spent_replenish_toughness = {\n\tclass_name = \"buff\",\n\tprediced = false,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\t\tlocal stamina_component = unit_data_extension:read_component(\"stamina\")\n\n\t\ttemplate_data.stamina_component = stamina_component\n\n\t\tlocal archetype = unit_data_extension:archetype()\n\t\tlocal base_stamina_template = archetype.stamina\n\n\t\ttemplate_data.base_stamina_template = base_stamina_template\n\n\t\tlocal current_stamina, max_stamina = Stamina.current_and_max_value(unit, stamina_component, base_stamina_template)\n\n\t\ttemplate_data.spent_stamina = 0\n\t\ttemplate_data.last_stamina = current_stamina\n\t\ttemplate_data.max_stamina = max_stamina\n\tend,\n\tupdate_func = function (template_data, template_context, dt, t)\n\t\tlocal unit = template_context.unit\n\t\tlocal current_stamina, max_stamina = Stamina.current_and_max_value(unit, template_data.stamina_component, template_data.base_stamina_template)\n\t\tlocal max_dif = template_data.max_stamina - max_stamina\n\t\tlocal dif = template_data.last_stamina - current_stamina\n\n\t\tif max_dif ~= 0 then\n\t\t\ttemplate_data.max_stamina = max_stamina\n\t\telseif dif > 0 then\n\t\t\ttemplate_data.spent_stamina = template_data.spent_stamina + dif\n\t\tend\n\n\t\tif template_data.spent_stamina >= talent_settings.stamina_spent_replenish_toughness.stamina then\n\t\t\ttemplate_data.spent_stamina = template_data.spent_stamina - talent_settings.stamina_spent_replenish_toughness.stamina\n\n\t\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"adamant_stamina_spent_replenish_toughness_buff\", t)\n\t\tend\n\n\t\ttemplate_data.last_stamina = current_stamina\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 21,
+   "talent": "adamant_limit_dmg_taken_from_hits",
+   "type": "default",
+   "x": 1535.0,
+   "y": 2375.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_limit_dmg_taken_from_hits",
+   "parents": [
+    5,
+    55,
+    57
+   ],
+   "children": [
+    5
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "True Grit",
+   "name_source": "loc",
+   "en_desc": "Limit the Maximum Health Damage Taken from an Attack to 50.",
+   "display_name_key": "loc_talent_adamant_limit_dmg_taken_from_hits",
+   "description_key": "loc_talent_adamant_limit_dmg_taken_from_hits_desc",
+   "format_values": {
+    "limit": "50"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_limit_dmg_taken_from_hits"
+   ],
+   "lua_snippet": "templates.adamant_limit_dmg_taken_from_hits = {\n\tclass_name = \"buff\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tkeywords = {\n\t\tkeywords.limit_health_damage_taken,\n\t},\n\tstat_buffs = {\n\t\t[stat_buffs.max_health_damage_taken_per_hit] = talent_settings.limit_dmg_taken_from_hits.limit,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 22,
+   "talent": "base_toughness_damage_reduction_node_buff_medium_1",
+   "type": "stat",
+   "x": 1054.0,
+   "y": 844.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/frames/talents/nodes/circular_small_frame",
+   "parents": [
+    13,
+    20,
+    27,
+    28,
+    56
+   ],
+   "children": [
+    6,
+    7,
+    12,
+    27,
+    28
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Toughness Damage Reduction Medium",
+   "name_source": "loc",
+   "en_desc": "• {toughness:%s} Toughness Damage Reduction.",
+   "display_name_key": "loc_talent_toughness_damage_reduction_medium",
+   "description_key": "loc_talent_toughness_damage_reduction_medium_desc",
+   "format_values": {},
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "player_toughness_damage_reduction_node_buff_medium_1"
+   ],
+   "lua_snippet": null,
+   "suggested_pairs": [
+    [
+     "always_on",
+     "tdr",
+     "• {toughness:%s} Toughness Damage Reduction.",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": 23,
+   "talent": "adamant_armor",
+   "type": "default",
+   "x": 1055.0,
+   "y": 1085.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_armor",
+   "parents": [
+    6,
+    7,
+    12
+   ],
+   "children": [
+    19,
+    24,
+    84
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Arbitrator Armour",
+   "name_source": "loc",
+   "en_desc": "• +25 Toughness.",
+   "display_name_key": "loc_talent_adamant_armor",
+   "description_key": "loc_talent_adamant_armor_desc",
+   "format_values": {
+    "toughness": "+25"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_armor"
+   ],
+   "lua_snippet": "templates.adamant_armor = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.toughness] = talent_settings.armor.toughness,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 24,
+   "talent": "adamant_ammo_belt",
+   "type": "default",
+   "x": 1055.0,
+   "y": 1205.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_ammo_belt",
+   "parents": [
+    23
+   ],
+   "children": [
+    36,
+    83
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Ammo Belt",
+   "name_source": "loc",
+   "en_desc": "• +25% Ammo Capacity.",
+   "display_name_key": "loc_talent_adamant_ammo_belt",
+   "description_key": "loc_talent_adamant_ammo_belt_desc",
+   "format_values": {
+    "ammo": "+25%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_ammo_belt"
+   ],
+   "lua_snippet": "templates.adamant_ammo_belt = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.ammo_reserve_capacity] = talent_settings.ammo_belt.ammo_reserve_capacity,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 25,
+   "talent": "adamant_rebreather",
+   "type": "default",
+   "x": 935.0,
+   "y": 2135.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_rebreather",
+   "parents": [
+    82
+   ],
+   "children": [
+    80
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Rebreather",
+   "name_source": "loc",
+   "en_desc": "• +20% Corruption Resistance and\n• +75% Reduced Damage taken from Toxic Gas.",
+   "display_name_key": "loc_talent_adamant_rebreather",
+   "description_key": "loc_talent_adamant_rebreather_desc",
+   "format_values": {
+    "corruption": "+20%",
+    "toxic_reduction": "+75%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_rebreather"
+   ],
+   "lua_snippet": "templates.adamant_rebreather = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.corruption_taken_multiplier] = talent_settings.rebreather.corruption_taken_multiplier,\n\t\t[stat_buffs.damage_taken_from_toxic_gas_multiplier] = talent_settings.rebreather.damage_taken_from_toxic_gas_multiplier,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 26,
+   "talent": "adamant_hitting_multiple_gives_tdr",
+   "type": "default",
+   "x": 1415.0,
+   "y": 1295.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_hitting_multiple_gives_tdr",
+   "parents": [
+    84
+   ],
+   "children": [
+    8
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Suppression Protocols",
+   "name_source": "loc",
+   "en_desc": "Hitting 3 or more enemies with an Attack grants you for 5 seconds:\n• +20% Toughness Damage Reduction.",
+   "display_name_key": "loc_talent_adamant_hitting_multiple_gives_tdr",
+   "description_key": "loc_talent_adamant_hitting_multiple_gives_tdr_desc",
+   "format_values": {
+    "tdr": "+20%",
+    "hits": "3",
+    "duration": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_hitting_multiple_gives_tdr"
+   ],
+   "lua_snippet": "templates.adamant_hitting_multiple_gives_tdr = {\n\tallow_proc_while_active = true,\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/adamant/adamant_hitting_multiple_gives_tdr\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 3,\n\tpredicted = false,\n\tactive_duration = talent_settings.hitting_multiple_gives_tdr.duration,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tcheck_proc_func = function (params, template_data, template_context)\n\t\tlocal min = talent_settings.hitting_multiple_gives_tdr.num_hits\n\t\tlocal hit = params.target_number\n\n\t\treturn min == hit\n\tend,\n\tproc_stat_buffs = {\n\t\t[stat_buffs.toughness_damage_taken_multiplier] = talent_settings.hitting_multiple_gives_tdr.tdr,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 27,
+   "talent": "base_ranged_damage_node_buff_medium_1",
+   "type": "stat",
+   "x": 874.0,
+   "y": 844.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/frames/talents/nodes/circular_small_frame",
+   "parents": [
+    13,
+    22
+   ],
+   "children": [
+    6,
+    22
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Ranged Damage Boost Medium",
+   "name_source": "loc",
+   "en_desc": "• {ranged_damage:%s} Ranged Damage.",
+   "display_name_key": "loc_talent_ranged_damage_medium",
+   "description_key": "loc_talent_ranged_damage_medium_desc",
+   "format_values": {},
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "player_ranged_damage_node_buff_medium_1"
+   ],
+   "lua_snippet": null,
+   "suggested_pairs": [
+    [
+     "always_on",
+     "damage_bonus",
+     "• {ranged_damage:%s} Ranged Damage.",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": 28,
+   "talent": "base_melee_damage_node_buff_medium_1",
+   "type": "stat",
+   "x": 1234.0,
+   "y": 844.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/frames/talents/nodes/circular_small_frame",
+   "parents": [
+    22,
+    56
+   ],
+   "children": [
+    7,
+    22
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Medium",
+   "name_source": "loc",
+   "en_desc": "• {melee_damage:%s} Melee Damage.",
+   "display_name_key": "loc_talent_melee_damage_boost_medium",
+   "description_key": "loc_talent_melee_damage_boost_medium_desc",
+   "format_values": {},
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "player_melee_damage_node_buff_medium_1"
+   ],
+   "lua_snippet": null,
+   "suggested_pairs": [
+    [
+     "always_on",
+     "damage_bonus",
+     "• {melee_damage:%s} Melee Damage.",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": 29,
+   "talent": "adamant_disable_companion",
+   "type": "keystone",
+   "x": 1040.0,
+   "y": 1640.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_disable_companion",
+   "parents": [
+    48
+   ],
+   "children": [
+    38,
+    39
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Lone Wolf",
+   "name_source": "loc",
+   "en_desc": "You are no longer accompanied by your Cyber-Mastiff, but gain:\n• +20% Damage,\n• +10% Attack Speed,\n• +15% Toughness Damage Reduction.\n\nBlitz Ability:\n• +1 max charge.\n• 1 charge replenished every:\n    • 45 seconds - \"loc_talent_ability_adamant_grenade_improved\",\n    • 90 seconds - \"loc_talent_ability_shock_mine\".",
+   "display_name_key": "loc_talent_adamant_disable_companion",
+   "description_key": "loc_talent_adamant_disable_companion_replenish_split_desc",
+   "format_values": {
+    "damage": "+20%",
+    "tdr": "+15%",
+    "attack_speed": "+10%",
+    "charges": "+1",
+    "time": "60",
+    "grenade_time": "45",
+    "time_shock_mine": "90",
+    "grenade_blitz_name": "\"loc_talent_ability_adamant_grenade_improved\"",
+    "shock_mine_name": "\"loc_talent_ability_shock_mine\""
+   },
+   "special_rule": "disable_companion",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_disable_companion_buff",
+    "adamant_grenade_replenishment"
+   ],
+   "lua_snippet": "templates.adamant_disable_companion_buff = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.damage] = talent_settings.disable_companion.damage,\n\t\t[stat_buffs.toughness_damage_taken_modifier] = talent_settings.disable_companion.tdr,\n\t\t[stat_buffs.attack_speed] = talent_settings.disable_companion.attack_speed,\n\t\t[stat_buffs.extra_max_amount_of_grenades] = talent_settings.disable_companion.extra_max_amount_of_grenades,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal is_server = template_context.is_server\n\t\tlocal unit_spawner_manager = Managers.state.unit_spawner\n\n\t\tif is_server and unit_spawner_manager then\n\t\t\tlocal companion_spawner_extension = ScriptUnit.has_extension(unit, \"companion_spawner_system\")\n\n\t\t\tif companion_spawner_extension then\n\t\t\t\tcompanion_spawner_extension:despawn_companion_units()\n\t\t\tend\n\t\tend\n\tend,\n}\n\ntemplates.adamant_grenade_replenishment = {\n\tclass_name = \"buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/adamant/adamant_disable_companion\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_keystone\",\n\thud_priority = 4,\n\tpredicted = false,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\n\t\ttemplate_data.ability_extension = ScriptUnit.has_extension(unit, \"ability_system\")\n\t\ttemplate_data.fx_extension = ScriptUnit.extension(unit, \"fx_system\")\n\t\ttemplate_data.first_person_extension = ScriptUnit.extension(unit, \"first_person_system\")\n\t\ttemplate_data.missing_charges = 0\n\n\t\tlocal is_mine = template_data.ability_extension:get_current_grenade_ability_name() == \"adamant_shock_mine\"\n\n\t\ttemplate_data.cooldown = is_mine and mine_replenishment_cooldown or grenade_replenishment_cooldown\n\tend,\n\tupdate_func = function (template_data, template_context, dt, t, template)\n\t\tif not template_data.ability_extension then\n\t\t\tlocal unit = template_context.unit\n\t\t\tlocal ability_extension = ScriptUnit.has_extension(unit, \"ability_system\")\n\n\t\t\tif not ability_extension then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\ttemplate_data.ability_extension = ability_extension\n\t\tend\n\n\t\tlocal ability_extension = template_data.ability_extension\n\n\t\tif not ability_extension or not ability_extension:has_ability_type(ABILITY_TYPE) then\n\t\t\ttemplate_data.next_grenade_t = nil\n\t\t\ttemplate_data.missing_charges = 0\n\n\t\t\treturn\n\t\tend\n\n\t\tlocal missing_charges = ability_extension and ability_extension:missing_ability_charges(ABILITY_TYPE)\n\n\t\tif missing_charges == 0 then\n\t\t\ttemplate_data.next_grenade_t = nil\n\t\t\ttemplate_data.missing_charges = 0\n\n\t\t\treturn\n\t\tend\n\n\t\ttemplate_data.missing_charges = missing_charges\n\n\t\tlocal next_grenade_t = template_data.next_grenade_t\n\n\t\tif not next_grenade_t then\n\t\t\ttemplate_data.next_grenade_t = t + template_data.cooldown\n\n\t\t\treturn\n\t\tend\n\n\t\tif next_grenade_t < t then\n\t\t\tif ability_extension and ability_extension:has_ability_type(ABILITY_TYPE) then\n-- ... (36 more lines)",
+   "suggested_pairs": []
+  },
+  {
+   "id": 30,
+   "talent": "adamant_forceful_toughness_regen_per_stack",
+   "type": "keystone_modifier",
+   "x": 1415.0,
+   "y": 2495.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_forceful_toughness_regen",
+   "parents": [
+    5
+   ],
+   "children": [
+    33,
+    34
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "2 - Will of the Lex",
+   "name_source": "loc",
+   "en_desc": "• +0.5% Toughness replenished each second per Forceful Stack.",
+   "display_name_key": "loc_talent_adamant_forceful_toughness_regen",
+   "description_key": "loc_talent_adamant_forceful_toughness_regen_per_stack_desc",
+   "format_values": {
+    "toughness": "+0.5%"
+   },
+   "special_rule": "adamant_forceful_toughness_regen",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 31,
+   "talent": "adamant_forceful_stun_immune_and_block_all",
+   "type": "keystone_modifier",
+   "x": 1295.0,
+   "y": 2495.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_forceful_melee",
+   "parents": [
+    5
+   ],
+   "children": [
+    33
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "1 - Adamant Will",
+   "name_source": "loc",
+   "en_desc": "While having 10 Stacks of Forceful and for 3 seconds after dropping below 10 Stacks you gain:\n• Stun Immunity and\n• Perfect blocks can block All Attacks.",
+   "display_name_key": "loc_talent_adamant_forceful_stamina_block_and_push_alt",
+   "description_key": "loc_talent_adamant_forceful_stun_immune_and_block_all_linger_desc",
+   "format_values": {
+    "duration": "3"
+   },
+   "special_rule": "adamant_forceful_stun_immune",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 32,
+   "talent": "adamant_forceful_offensive",
+   "type": "keystone_modifier",
+   "x": 1535.0,
+   "y": 2495.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_forceful_ranged",
+   "parents": [
+    5
+   ],
+   "children": [
+    34
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "3 - Targets Acquired",
+   "name_source": "loc",
+   "en_desc": "While having 10 Stacks of Forceful and for 3 seconds after dropping below 10 Stacks you gain:\n• +10% Attack Speed and\n• +50% Cleave.",
+   "display_name_key": "loc_talent_adamant_forceful_ranged",
+   "description_key": "loc_talent_adamant_forceful_melee_alt_desc",
+   "format_values": {
+    "duration": "3",
+    "attack_speed": "+10%",
+    "cleave": "+50%"
+   },
+   "special_rule": "adamant_forceful_offensive",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 33,
+   "talent": "adamant_forceful_ability_damage",
+   "type": "keystone_modifier",
+   "x": 1355.0,
+   "y": 2615.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_forceful_refresh_on_ability",
+   "parents": [
+    30,
+    31
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "4 - Arbites Vigilant",
+   "name_source": "loc",
+   "en_desc": "On Combat Ability use, you spend all Stacks and gain per Stack:\n• +2.5% Strength.\n• Lasts 12 seconds.",
+   "display_name_key": "loc_talent_adamant_forceful_refresh_on_ability",
+   "description_key": "loc_talent_adamant_forceful_ability_damage",
+   "format_values": {
+    "strength": "+2.5%",
+    "duration": "12"
+   },
+   "special_rule": "adamant_forceful_ability_strength",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 34,
+   "talent": "adamant_forceful_stagger_on_low_high",
+   "type": "keystone_modifier",
+   "x": 1475.0,
+   "y": 2615.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_forceful_companion",
+   "parents": [
+    30,
+    32
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "5 - Judicial Force",
+   "name_source": "loc",
+   "en_desc": "Stagger nearby Enemies upon reaching 0 Stacks or 10 Stacks of Forceful.\n• Cooldown 5 seconds.\n• Cooldown is separate for 0 Stacks and for 10 Stacks.",
+   "display_name_key": "loc_talent_adamant_forceful_melee",
+   "description_key": "loc_talent_adamant_forceful_stagger_on_low_high_desc",
+   "format_values": {
+    "low_stacks": "0",
+    "high_stacks": "10",
+    "cooldown": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_forceful_stagger"
+   ],
+   "lua_snippet": "templates.adamant_forceful_stagger = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstart_func = function (template_data, template_context)\n\t\ttemplate_data.stacks = 0\n\t\ttemplate_data.next_low_t = 0\n\t\ttemplate_data.next_high_t = 0\n\tend,\n\tupdate_func = function (template_data, template_context, dt, t)\n\t\tlocal stacks = template_context.buff_extension:current_stacks(\"adamant_forceful_stacks\")\n\n\t\tif template_data.stacks > 0 and stacks <= 0 then\n\t\t\tif t >= template_data.next_low_t then\n\t\t\t\t_forceful_explosion(template_data, template_context)\n\n\t\t\t\ttemplate_data.next_low_t = t + talent_settings.forceful.internal_cd\n\t\t\tend\n\t\telseif template_data.stacks < talent_settings.forceful.stacks and stacks >= talent_settings.forceful.stacks and t >= template_data.next_high_t then\n\t\t\t_forceful_explosion(template_data, template_context)\n\n\t\t\ttemplate_data.next_high_t = t + talent_settings.forceful.internal_cd\n\t\tend\n\n\t\ttemplate_data.stacks = stacks\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 35,
+   "talent": "adamant_dog_pounces_bleed_nearby",
+   "type": "default",
+   "x": 695.0,
+   "y": 605.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_dog_pounces_bleed_nearby",
+   "parents": [
+    16,
+    54
+   ],
+   "children": [
+    13,
+    16
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false,
+    "incompatible_talent": "adamant_disable_companion"
+   },
+   "en_name": "Razor-Jaw Augment",
+   "name_source": "loc",
+   "en_desc": "• 6 Stacks of Bleed applied to Enemies knocked away by your Cyber Mastiff's Pounce.",
+   "display_name_key": "loc_talent_adamant_dog_pounces_bleed_nearby",
+   "description_key": "loc_talent_adamant_dog_pounces_bleed_nearby_desc",
+   "format_values": {
+    "stacks": "6"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_dog_pounces_bleed_nearby"
+   ],
+   "lua_snippet": "templates.adamant_dog_pounces_bleed_nearby = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.attacker_is_my_companion,\n\tproc_func = function (params, template_data, template_context, t)\n\t\tif not template_data.companion_unit then\n\t\t\tlocal companion_spawner_extension = ScriptUnit.has_extension(template_context.unit, \"companion_spawner_system\")\n\t\t\tlocal companion_units = companion_spawner_extension and companion_spawner_extension:companion_units()\n\t\t\tlocal companion_unit = companion_units and #companion_units > 0 and companion_units[1] or nil\n\n\t\t\ttemplate_data.companion_unit = companion_unit\n\t\tend\n\n\t\tlocal pounce = params.damage_profile and params.damage_profile.dog_bleed\n\n\t\tif pounce then\n\t\t\tlocal victim_unit = params.attacked_unit\n\n\t\t\tif HEALTH_ALIVE[victim_unit] then\n\t\t\t\tlocal buff_extension = ScriptUnit.has_extension(victim_unit, \"buff_system\")\n\n\t\t\t\tif buff_extension then\n\t\t\t\t\tlocal stacks = talent_settings.dog_pounces_bleed_nearby.bleed_stacks\n\n\t\t\t\t\tbuff_extension:add_internally_controlled_buff_with_stacks(\"bleed\", stacks, t, \"owner_unit\", template_data.companion_unit)\n\t\t\t\tend\n\t\t\tend\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 36,
+   "talent": "adamant_damage_reduction_after_elite_kill",
+   "type": "default",
+   "x": 935.0,
+   "y": 1295.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_damage_reduction_after_elite_kill",
+   "parents": [
+    19,
+    24
+   ],
+   "children": [
+    1,
+    2
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Imposing Force",
+   "name_source": "loc",
+   "en_desc": "• +25% Damage Resistance for 5 seconds after Elite or Specialist Kill.",
+   "display_name_key": "loc_talent_adamant_damage_reduction_after_elite_kill",
+   "description_key": "loc_talent_adamant_damage_reduction_after_elite_kill_desc",
+   "format_values": {
+    "damage_reduction": "+25%",
+    "duration": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_damage_reduction_after_elite_kill"
+   ],
+   "lua_snippet": "templates.adamant_damage_reduction_after_elite_kill = {\n\tallow_proc_while_active = true,\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/adamant/adamant_damage_reduction_after_elite_kill\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 3,\n\tpredicted = false,\n\tactive_duration = talent_settings.damage_reduction_after_elite_kill.duration,\n\tproc_events = {\n\t\t[proc_events.on_kill] = 1,\n\t},\n\tproc_stat_buffs = {\n\t\t[stat_buffs.damage_taken_multiplier] = talent_settings.damage_reduction_after_elite_kill.damage_taken_multiplier,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_elite_or_special_kill,\n\trelated_talents = {\n\t\t\"adamant_damage_reduction_after_elite_kill\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 37,
+   "talent": "adamant_staggers_reduce_damage_taken",
+   "type": "default",
+   "x": 1415.0,
+   "y": 2075.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_staggers_reduce_damage_taken",
+   "parents": [
+    9,
+    82
+   ],
+   "children": [
+    55,
+    73,
+    82,
+    85
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Hold the Line",
+   "name_source": "loc",
+   "en_desc": "Staggering an Enemy grants 1 Stack of +3% Damage Resistance, on the next Melee hit taken.\n• Stacks 5 times.\n• Lasts 8 seconds.\n\nStaggering Non-Human Sized Enemies grants 5 Stacks.",
+   "display_name_key": "loc_talent_adamant_staggers_reduce_damage_taken",
+   "description_key": "loc_talent_adamant_staggers_reduce_damage_taken_alt_desc",
+   "format_values": {
+    "ogryn_stacks": "5",
+    "normal_stacks": "1",
+    "max_stacks": "5",
+    "damage_taken_multiplier": "+3%",
+    "duration": "8"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_staggers_reduce_damage_taken"
+   ],
+   "lua_snippet": "templates.adamant_staggers_reduce_damage_taken = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_staggering_hit,\n\tproc_func = function (params, template_data, template_context, t)\n\t\tlocal tags = params.tags\n\t\tlocal is_ogryn = tags and tags.ogryn or tags.monster\n\t\tlocal stacks = is_ogryn and talent_settings.staggers_reduce_damage_taken.ogryn_stacks or talent_settings.staggers_reduce_damage_taken.normal_stacks\n\n\t\ttemplate_context.buff_extension:add_internally_controlled_buff_with_stacks(\"adamant_staggers_reduce_damage_taken_buff\", stacks, t)\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 38,
+   "talent": "base_cleave_node_buff_medium_1",
+   "type": "stat",
+   "x": 904.0,
+   "y": 1744.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/frames/talents/nodes/circular_small_frame",
+   "parents": [
+    29,
+    39,
+    48,
+    70
+   ],
+   "children": [
+    10,
+    11,
+    39
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Cleave Boost Medium",
+   "name_source": "loc",
+   "en_desc": "• {cleave:%s} Cleave.",
+   "display_name_key": "loc_talent_cleave_boost_medium",
+   "description_key": "loc_talent_cleave_boost_medium_desc",
+   "format_values": {},
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "player_cleave_node_buff_medium_1"
+   ],
+   "lua_snippet": null,
+   "suggested_pairs": [
+    [
+     "always_on",
+     "cleave_impact",
+     "• {cleave:%s} Cleave.",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": 39,
+   "talent": "base_impact_node_buff_medium_1",
+   "type": "stat",
+   "x": 1204.0,
+   "y": 1744.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/frames/talents/nodes/circular_small_frame",
+   "parents": [
+    29,
+    38,
+    48,
+    69
+   ],
+   "children": [
+    9,
+    10,
+    38
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Impact Boost",
+   "name_source": "loc",
+   "en_desc": "• {impact:%s} Impact.",
+   "display_name_key": "loc_talent_impact_boost_medium",
+   "description_key": "loc_talent_impact_boost_medium_desc",
+   "format_values": {},
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "player_impact_node_buff_medium_1"
+   ],
+   "lua_snippet": null,
+   "suggested_pairs": [
+    [
+     "always_on",
+     "cleave_impact",
+     "• {impact:%s} Impact.",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": 40,
+   "talent": "adamant_stance_ranged_kills_transfer_ammo",
+   "type": "ability_modifier",
+   "x": 425.0,
+   "y": 1925.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_weapon_handling",
+   "parents": [
+    41
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "1 - Blessed Armament",
+   "name_source": "loc",
+   "en_desc": "During \"loc_talent_adamant_stance_ability_name\", Ranged Kills replenish:\n• Up to 10% of the total Ammo in your Clip from Reserve.\n• Rounded Up.\n• Can occur once per Attack.",
+   "display_name_key": "loc_talent_adamant_stance_ranged_kills_transfer_ammo",
+   "description_key": "loc_talent_adamant_stance_ranged_kills_transfer_ammo_no_cd_desc",
+   "format_values": {
+    "ammo": "10%",
+    "cooldown": "1.5",
+    "stance_name": "\"loc_talent_adamant_stance_ability_name\""
+   },
+   "special_rule": "adamant_stance_ammo_from_reserve",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 41,
+   "talent": "adamant_stance_elite_kills_stack_damage",
+   "type": "ability_modifier",
+   "x": 545.0,
+   "y": 1925.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_verispex",
+   "parents": [
+    11
+   ],
+   "children": [
+    40,
+    42
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "2 - Writ of Execution",
+   "name_source": "loc",
+   "en_desc": "During \"loc_talent_adamant_stance_ability_name\", each Elite or Specialist Kill grants:\n• +7.5% Damage.\n• Maximum 6 Stacks.\n• Lasts 12 seconds.",
+   "display_name_key": "loc_talent_adamant_stance_elite_kills_stack_damage",
+   "description_key": "loc_talent_adamant_stance_elite_kills_stack_damage_desc",
+   "format_values": {
+    "stance_name": "\"loc_talent_adamant_stance_ability_name\"",
+    "damage": "+7.5%",
+    "duration": "12",
+    "stacks": "6"
+   },
+   "special_rule": "adamant_stance_elite_kills_stack_damage",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 42,
+   "talent": "adamant_stance_dog_bloodlust",
+   "type": "ability_modifier",
+   "x": 485.0,
+   "y": 2015.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_shout_dog",
+   "parents": [
+    41
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false,
+    "incompatible_talent": "adamant_disable_companion"
+   },
+   "en_name": "3 - Bloodlust",
+   "name_source": "loc",
+   "en_desc": "During \"loc_talent_adamant_stance_ability_name\" your Cyber-Mastiff has:\n• +75% Damage.",
+   "display_name_key": "loc_talent_adamant_stance_bloodlust",
+   "description_key": "loc_talent_adamant_stance_bloodlust_desc",
+   "format_values": {
+    "stance_name": "\"loc_talent_adamant_stance_ability_name\"",
+    "damage": "+75%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_hunt_stance_dog_bloodlust"
+   ],
+   "lua_snippet": "templates.adamant_hunt_stance_dog_bloodlust = {\n\tclass_name = \"proc_buff\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_combat_ability] = 1,\n\t},\n\tactive_duration = talent_settings.combat_ability.stance.duration,\n\tproc_keywords = {\n\t\tkeywords.adamant_dog_bloodlust,\n\t},\n\tproc_stat_buffs = {\n\t\t[stat_buffs.companion_damage_modifier] = talent_settings.combat_ability.stance.companion_damage,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 43,
+   "talent": "adamant_drone_buff_talent",
+   "type": "ability_modifier",
+   "x": 935.0,
+   "y": 1925.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_restore_toughness_to_allies_on_combat_ability",
+   "parents": [
+    10
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "1 - Inspiring Recitation",
+   "name_source": "loc",
+   "en_desc": "Affected Allies also gain:\n• +30% Toughness Damage Reduction,\n• +30% Revive Speed and\n• +10% Attack Speed.",
+   "display_name_key": "loc_talent_adamant_drone_buff_talent",
+   "description_key": "loc_talent_adamant_drone_buff_talent_alt_desc",
+   "format_values": {
+    "tdr": "30%",
+    "revive_speed": "30%",
+    "attack_speed": "10%"
+   },
+   "special_rule": "adamant_drone_buff_talent",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 44,
+   "talent": "adamant_drone_debuff_talent",
+   "type": "ability_modifier",
+   "x": 1175.0,
+   "y": 1925.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_companion_coherency_improved",
+   "parents": [
+    10
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "2 - Fear of Justice",
+   "name_source": "loc",
+   "en_desc": "Affected enemies also gain debuffs to their Melee Attacks:\n• -25% Damage,\n• +-25% time between attacks.",
+   "display_name_key": "loc_talent_adamant_drone_debuff_talent",
+   "description_key": "loc_talent_adamant_drone_debuff_talent_desc",
+   "format_values": {
+    "attack_speed_reduction": "-25%",
+    "damage_reduction": "25%"
+   },
+   "special_rule": "adamant_drone_debuff_talent",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 45,
+   "talent": "adamant_charge_toughness",
+   "type": "ability_modifier",
+   "x": 1565.0,
+   "y": 1925.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_terminus_warrant_toughness",
+   "parents": [
+    9
+   ],
+   "children": [
+    46,
+    47
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "1 - Commendation from Condemnation",
+   "name_source": "loc",
+   "en_desc": "For each Elite, Specialist, or Monstrosity hit you replenish:\n• 20% Toughness and\n• 15% Stamina.\nUp to 100% Toughness and 75% Stamina.",
+   "display_name_key": "loc_talent_adamant_charge_toughness_name",
+   "description_key": "loc_talent_adamant_charge_toughness_alt_description",
+   "format_values": {
+    "toughness": "20%",
+    "stamina": "15%",
+    "toughness_max": "100%",
+    "stamina_max": "75%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_charge_toughness_buff"
+   ],
+   "lua_snippet": "templates.adamant_charge_toughness_buff = {\n\tclass_name = \"proc_buff\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t\t[proc_events.on_lunge_end] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\n\t\ttemplate_data.ability_extension = ScriptUnit.extension(unit, \"ability_system\")\n\t\ttemplate_data.hits = 0\n\tend,\n\tspecific_proc_func = {\n\t\ton_hit = function (params, template_data, template_context, t)\n\t\t\tlocal damage_profile_name = params.damage_profile and params.damage_profile.name\n\n\t\t\tif damage_profile_name ~= \"adamant_charge_impact\" then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tlocal elite = params.tags.elite or params.tags.special or params.tags.monster\n\n\t\t\tif not elite then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tlocal attacked_unit = params.attacked_unit\n\n\t\t\tif _adamant_toughness_hits[attacked_unit] then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\t_adamant_toughness_hits[attacked_unit] = true\n\t\t\ttemplate_data.hits = template_data.hits + 1\n\t\tend,\n\t\ton_lunge_end = function (params, template_data, template_context, t)\n\t\t\tlocal toughness = talent_settings.combat_ability.charge.toughness * template_data.hits\n\n\t\t\ttoughness = math.min(toughness, talent_settings.combat_ability.charge.toughness_max)\n\n\t\t\tToughness.replenish_percentage(template_context.unit, toughness, false, \"adamant_charge\")\n\n\t\t\tlocal stamina = talent_settings.combat_ability.charge.stamina * template_data.hits\n\n\t\t\tstamina = math.min(stamina, talent_settings.combat_ability.charge.stamina_max)\n\n\t\t\tStamina.add_stamina_percent(template_context.unit, stamina)\n\n\t\t\ttemplate_data.hits = 0\n\n\t\t\ttable.clear(_adamant_toughness_hits)\n\t\tend,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 46,
+   "talent": "adamant_charge_cooldown_reduction",
+   "type": "ability_modifier",
+   "x": 1715.0,
+   "y": 1925.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_pinning_dog_kills_cdr",
+   "parents": [
+    45
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "2 - Targeted Brutality",
+   "name_source": "loc",
+   "en_desc": "At charge end, reduce Cooldown of your Break the Line per hit during charge:\n• 1 second per Elite/Specialist/Monstrosity,\n• 0.5 seconds per other enemy.\n• Max reduction: {max_cooldown} seconds.",
+   "display_name_key": "loc_talent_adamant_charge_cooldown_name",
+   "description_key": "loc_talent_adamant_charge_cooldown_alt_description",
+   "format_values": {
+    "cooldown": "0.5",
+    "cooldown_elite": "1",
+    "max_cooldown": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_charge_cooldown_buff"
+   ],
+   "lua_snippet": "templates.adamant_charge_cooldown_buff = {\n\tclass_name = \"proc_buff\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t\t[proc_events.on_lunge_end] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\n\t\ttemplate_data.ability_extension = ScriptUnit.extension(unit, \"ability_system\")\n\t\ttemplate_data.cooldown = 0\n\tend,\n\tspecific_proc_func = {\n\t\ton_hit = function (params, template_data, template_context, t)\n\t\t\tlocal damage_profile_name = params.damage_profile and params.damage_profile.name\n\n\t\t\tif damage_profile_name ~= \"adamant_charge_impact\" then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tlocal elite = params.tags.elite or params.tags.special or params.tags.monster\n\t\t\tlocal time = elite and talent_settings.combat_ability.charge.cooldown_elite or talent_settings.combat_ability.charge.cooldown_reduction\n\n\t\t\ttemplate_data.cooldown = template_data.cooldown + time\n\t\tend,\n\t\ton_lunge_end = function (params, template_data, template_context, t)\n\t\t\tlocal cooldown_time = math.min(template_data.cooldown, talent_settings.combat_ability.charge.cooldown_max)\n\n\t\t\tif cooldown_time > 0 then\n\t\t\t\ttemplate_data.ability_extension:restore_ability_resource(\"combat_ability\", cooldown_time)\n\n\t\t\t\ttemplate_data.cooldown = 0\n\t\t\tend\n\t\tend,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 47,
+   "talent": "adamant_charge_longer_distance",
+   "type": "ability_modifier",
+   "x": 1655.0,
+   "y": 2015.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_ability_shout_improved",
+   "parents": [
+    45
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "4 - Engage",
+   "name_source": "loc",
+   "en_desc": "• +7.5 meters to the distance of \"loc_talent_adamant_charge_ability_name\".",
+   "display_name_key": "loc_talent_adamant_charge_longer_distance",
+   "description_key": "loc_talent_adamant_charge_longer_distance_desc",
+   "format_values": {
+    "distance": "7.5",
+    "charge_ability_name": "\"loc_talent_adamant_charge_ability_name\""
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_charge_increased_distance"
+   ],
+   "lua_snippet": "templates.adamant_charge_increased_distance = {\n\tclass_name = \"buff\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.lunge_distance] = talent_settings.combat_ability.charge.distance_increase,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 48,
+   "talent": "adamant_plasteel_plates",
+   "type": "default",
+   "x": 1055.0,
+   "y": 1505.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_plasteel_plates",
+   "parents": [
+    1,
+    2,
+    8
+   ],
+   "children": [
+    29,
+    38,
+    39,
+    69,
+    70
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Plasteel Plates",
+   "name_source": "loc",
+   "en_desc": "• +25 Toughness.",
+   "display_name_key": "loc_talent_adamant_plasteel_plates",
+   "description_key": "loc_talent_adamant_plasteel_plates_desc",
+   "format_values": {
+    "toughness": "+25"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_plasteel_plates"
+   ],
+   "lua_snippet": "templates.adamant_plasteel_plates = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.toughness] = talent_settings.plasteel_plates.toughness,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 49,
+   "talent": "adamant_dog_applies_brittleness",
+   "type": "default",
+   "x": 575.0,
+   "y": 2375.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_whistle",
+   "parents": [
+    3,
+    67,
+    74
+   ],
+   "children": [
+    3
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false,
+    "incompatible_talent": "adamant_disable_companion"
+   },
+   "en_name": "Serrated Maw",
+   "name_source": "loc",
+   "en_desc": "Your Cyber-Mastiff applies on attack:\n• 6 Stacks of Brittleness.",
+   "display_name_key": "loc_talent_adamant_dog_applies_brittleness",
+   "description_key": "loc_talent_adamant_dog_applies_brittleness_desc",
+   "format_values": {
+    "stacks": "6"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_dog_applies_brittleness"
+   ],
+   "lua_snippet": "templates.adamant_dog_applies_brittleness = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.attacker_is_my_companion,\n\tproc_func = function (params, template_data, template_context, t)\n\t\tlocal initial_pounce = params.damage_profile and params.damage_profile.initial_pounce\n\n\t\tif initial_pounce then\n\t\t\tlocal victim_unit = params.attacked_unit\n\n\t\t\tif HEALTH_ALIVE[victim_unit] then\n\t\t\t\tlocal buff_extension = ScriptUnit.has_extension(victim_unit, \"buff_system\")\n\n\t\t\t\tif buff_extension then\n\t\t\t\t\tlocal stacks = talent_settings.dog_applies_brittleness.stacks\n\n\t\t\t\t\tbuff_extension:add_internally_controlled_buff_with_stacks(\"rending_debuff\", stacks, t)\n\t\t\t\tend\n\t\t\tend\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 50,
+   "talent": "adamant_dodge_grants_damage",
+   "type": "default",
+   "x": 695.0,
+   "y": 2075.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_dodge_grants_damage",
+   "parents": [
+    11,
+    82
+   ],
+   "children": [
+    52,
+    67,
+    77,
+    82
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Arbites Revelatum",
+   "name_source": "loc",
+   "en_desc": "• +15% Damage for 5 seconds after Successful Dodge.",
+   "display_name_key": "loc_talent_adamant_dodge_grants_damage",
+   "description_key": "loc_talent_adamant_dodge_grants_damage_desc",
+   "format_values": {
+    "damage": "15%",
+    "duration": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_dodge_grants_damage"
+   ],
+   "lua_snippet": "templates.adamant_dodge_grants_damage = {\n\tallow_proc_while_active = true,\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/adamant/adamant_dodge_grants_damage\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 4,\n\tpredicted = false,\n\tactive_duration = talent_settings.dodge_grants_damage.duration,\n\tproc_events = {\n\t\t[proc_events.on_successful_dodge] = 1,\n\t},\n\tproc_stat_buffs = {\n\t\t[stat_buffs.damage] = talent_settings.dodge_grants_damage.damage,\n\t},\n\trelated_talents = {\n\t\t\"adamant_dodge_grants_damage\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 51,
+   "talent": "adamant_stacking_weakspot_strength",
+   "type": "default",
+   "x": 815.0,
+   "y": 2255.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_stacking_weakspot_strength",
+   "parents": [
+    67,
+    77
+   ],
+   "children": [
+    68
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Soulguilt Scan",
+   "name_source": "loc",
+   "en_desc": "Weakspot Hits grants:\n• +2% Weakspot attacks strength.\n• Stacks 8 times.\n• Lasts 10 seconds.",
+   "display_name_key": "loc_talent_adamant_stacking_weakspot_strength",
+   "description_key": "loc_talent_adamant_stacking_weakspot_strength_duration_desc",
+   "format_values": {
+    "strength": "2%",
+    "max_stacks": "8",
+    "duration": "10"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_stacking_weakspot_strength"
+   ],
+   "lua_snippet": "templates.adamant_stacking_weakspot_strength = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_weakspot_hit,\n\tproc_func = function (params, template_data, template_context, t)\n\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"adamant_stacking_weakspot_strength_buff\", t)\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 52,
+   "talent": "adamant_elite_special_kills_reload_speed",
+   "type": "default",
+   "x": 575.0,
+   "y": 2135.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_elite_special_kills_reload_speed",
+   "parents": [
+    50
+   ],
+   "children": [
+    74
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Judicious Efficiency",
+   "name_source": "loc",
+   "en_desc": "• +20% Reload Speed on next reload after Elite or Specialist Kill.",
+   "display_name_key": "loc_talent_adamant_elite_special_kills_reload_speed",
+   "description_key": "loc_talent_adamant_elite_special_kills_reload_speed_desc",
+   "format_values": {
+    "reload_speed": "20%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_elite_special_kills_reload_speed"
+   ],
+   "lua_snippet": "templates.adamant_elite_special_kills_reload_speed = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_kill] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_elite_or_special_kill,\n\tproc_func = function (params, template_data, template_context, t)\n\t\tlocal player_unit = template_context.unit\n\t\tlocal buff_extension = ScriptUnit.extension(player_unit, \"buff_system\")\n\t\tlocal reload_buff = \"adamant_increased_reload_speed_elite_kill\"\n\n\t\tbuff_extension:add_internally_controlled_buff(reload_buff, t)\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 53,
+   "talent": "adamant_movement_speed_on_block",
+   "type": "default",
+   "x": 935.0,
+   "y": 2375.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_movement_speed_on_block",
+   "parents": [
+    4,
+    71,
+    80
+   ],
+   "children": [
+    4
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "March",
+   "name_source": "loc",
+   "en_desc": "• +15% Movement Speed on Ranged Hit.\n• Lasts 3 seconds.",
+   "display_name_key": "loc_talent_adamant_movement_speed_on_block",
+   "description_key": "loc_talent_adamant_movement_speed_on_block_alt_desc",
+   "format_values": {
+    "movement_speed": "+15%",
+    "duration": "3"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_movement_speed_on_block"
+   ],
+   "lua_snippet": "templates.adamant_movement_speed_on_block = {\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/adamant/adamant_movement_speed_on_block\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 4,\n\tpredicted = true,\n\tactive_duration = talent_settings.movement_speed_on_block.duration,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_ranged_hit,\n\tproc_stat_buffs = {\n\t\t[stat_buffs.movement_speed] = talent_settings.movement_speed_on_block.movement_speed,\n\t},\n\trelated_talents = {\n\t\t\"adamant_movement_speed_on_block\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 54,
+   "talent": "adamant_elite_special_kills_offensive_boost",
+   "type": "default",
+   "x": 875.0,
+   "y": 485.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_elite_special_kills_offensive_boost",
+   "parents": [
+    0
+   ],
+   "children": [
+    16,
+    17,
+    35
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "No Escape",
+   "name_source": "loc",
+   "en_desc": "On Elite or Specialist Kill, gain:\n• +10% Damage and\n• +10% Movement Speed.\n• Lasts 4 seconds.",
+   "display_name_key": "loc_talent_adamant_elite_special_kills_offensive_boost",
+   "description_key": "loc_talent_adamant_elite_special_kills_offensive_boost_alt_desc",
+   "format_values": {
+    "damage": "+10%",
+    "movement_speed": "+10%",
+    "duration": "4"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_elite_special_kills_offensive_boost"
+   ],
+   "lua_snippet": "templates.adamant_elite_special_kills_offensive_boost = {\n\tallow_proc_while_active = true,\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/adamant/adamant_elite_special_kills_offensive_boost\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 3,\n\tpredicted = true,\n\tactive_duration = talent_settings.elite_special_kills_offensive_boost.duration,\n\tproc_events = {\n\t\t[proc_events.on_kill] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_elite_or_special_kill,\n\tproc_stat_buffs = {\n\t\t[stat_buffs.damage] = talent_settings.elite_special_kills_offensive_boost.damage,\n\t\t[stat_buffs.movement_speed] = talent_settings.elite_special_kills_offensive_boost.movement_speed,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 55,
+   "talent": "adamant_cleave_after_push",
+   "type": "default",
+   "x": 1415.0,
+   "y": 2195.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_cleave_after_push",
+   "parents": [
+    37
+   ],
+   "children": [
+    5,
+    21,
+    57,
+    59,
+    79
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Drive them Back",
+   "name_source": "loc",
+   "en_desc": "Pushing grants for 5 seconds:\n• 75% Cleave.",
+   "display_name_key": "loc_talent_adamant_cleave_after_push",
+   "description_key": "loc_talent_adamant_cleave_after_push_desc",
+   "format_values": {
+    "cleave": "75%",
+    "duration": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_cleave_after_push"
+   ],
+   "lua_snippet": "templates.adamant_cleave_after_push = {\n\tallow_proc_while_active = true,\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/adamant/adamant_cleave_after_push\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 3,\n\tpredicted = false,\n\tactive_duration = talent_settings.cleave_after_push.duration,\n\tproc_events = {\n\t\t[proc_events.on_push_finish] = 1,\n\t},\n\tcheck_proc_func = function (params, template_data, template_context)\n\t\treturn params.num_hit_units > 0\n\tend,\n\tproc_stat_buffs = {\n\t\t[stat_buffs.max_melee_hit_mass_attack_modifier] = talent_settings.cleave_after_push.cleave,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 56,
+   "talent": "adamant_shield_plates",
+   "type": "default",
+   "x": 1235.0,
+   "y": 725.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_shield_plates",
+   "parents": [
+    17,
+    18,
+    86
+   ],
+   "children": [
+    22,
+    28
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Shield Plates",
+   "name_source": "loc",
+   "en_desc": "• 15% Toughness replenished over 3 seconds on successful Block.\n\n• 10% Toughness instantly replenished on Perfect Block.\n\n• Cooldown 1 second.",
+   "display_name_key": "loc_talent_adamant_shield_plates",
+   "description_key": "loc_talent_adamant_shield_plates_alt_desc",
+   "format_values": {
+    "toughness": "15%",
+    "perfect_toughness": "10%",
+    "duration": "3",
+    "cooldown": "1"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_shield_plates"
+   ],
+   "lua_snippet": "templates.adamant_shield_plates = {\n\tclass_name = \"proc_buff\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_perfect_block] = 1,\n\t\t[proc_events.on_block] = 1,\n\t},\n\tspecific_proc_func = {\n\t\ton_perfect_block = function (params, template_data, template_context, t)\n\t\t\tif not template_data.perfect_t or t > template_data.perfect_t then\n\t\t\t\tlocal toughness = talent_settings.shield_plates.perfect_toughness\n\n\t\t\t\tToughness.replenish_percentage(template_context.unit, toughness)\n\n\t\t\t\ttemplate_data.perfect_t = t + talent_settings.shield_plates.icd\n\t\t\tend\n\t\tend,\n\t\ton_block = function (params, template_data, template_context, t)\n\t\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"adamant_shield_plates_buff\", t)\n\t\tend,\n\t},\n\trelated_talents = {\n\t\t\"adamant_shield_plates\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 57,
+   "talent": "adamant_heavy_attacks_increase_damage",
+   "type": "default",
+   "x": 1535.0,
+   "y": 2255.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_heavy_attacks_increase_damage",
+   "parents": [
+    55,
+    73
+   ],
+   "children": [
+    21
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Weight of the Lex",
+   "name_source": "loc",
+   "en_desc": "• +15% Damage for 5 seconds after Heavy Melee Attack.",
+   "display_name_key": "loc_talent_adamant_heavy_attacks_increase_damage",
+   "description_key": "loc_talent_adamant_heavy_attacks_increase_damage_desc",
+   "format_values": {
+    "damage": "+15%",
+    "duration": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_heavy_attacks_increase_damage"
+   ],
+   "lua_snippet": "templates.adamant_heavy_attacks_increase_damage = {\n\tallow_proc_while_active = true,\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/adamant/adamant_heavy_attacks_increase_damage\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 3,\n\tpredicted = false,\n\tactive_duration = talent_settings.heavy_attacks_increase_damage.duration,\n\tproc_events = {\n\t\t[proc_events.on_sweep_finish] = 1,\n\t},\n\tcheck_proc_func = function (params, template_data, template_context)\n\t\tif not params.is_heavy then\n\t\t\treturn false\n\t\tend\n\n\t\treturn params.num_hit_units > 0\n\tend,\n\tproc_stat_buffs = {\n\t\t[stat_buffs.damage] = talent_settings.heavy_attacks_increase_damage.damage,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 58,
+   "talent": "adamant_dog_damage_after_ability",
+   "type": "ability_modifier",
+   "x": 1505.0,
+   "y": 2015.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_dog_damage_after_ability",
+   "parents": [
+    9
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false,
+    "incompatible_talent": "adamant_disable_companion"
+   },
+   "en_name": "3 - Kill Order",
+   "name_source": "loc",
+   "en_desc": "After using your Combat Ability your Cyber-Mastiff gain for 12 seconds:\n• +50% Damage.",
+   "display_name_key": "loc_talent_adamant_dog_damage_after_ability",
+   "description_key": "loc_talent_adamant_dog_damage_after_ability_desc",
+   "format_values": {
+    "companion_damage": "+50%",
+    "duration": "12"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_dog_damage_after_ability"
+   ],
+   "lua_snippet": "templates.adamant_dog_damage_after_ability = {\n\tallow_proc_while_active = true,\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/adamant/adamant_dog_damage_after_ability\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_ability\",\n\thud_priority = 3,\n\tpredicted = false,\n\tskip_tactical_overlay = true,\n\tactive_duration = talent_settings.dog_damage_after_ability.duration,\n\tproc_events = {\n\t\t[proc_events.on_combat_ability] = 1,\n\t},\n\tproc_stat_buffs = {\n\t\t[stat_buffs.companion_damage_modifier] = talent_settings.dog_damage_after_ability.damage,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 59,
+   "talent": "adamant_melee_attacks_on_staggered_rend",
+   "type": "default",
+   "x": 1295.0,
+   "y": 2375.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_melee_attacks_on_staggered_rend",
+   "parents": [
+    5,
+    55,
+    79
+   ],
+   "children": [
+    5
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Strike Down",
+   "name_source": "loc",
+   "en_desc": "• +15% Melee Rending on Staggered Enemies.",
+   "display_name_key": "loc_talent_adamant_melee_attacks_on_staggered_rend",
+   "description_key": "loc_talent_adamant_melee_attacks_on_staggered_rend_alt_desc",
+   "format_values": {
+    "rending": "+15%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_melee_attacks_on_staggered_rend"
+   ],
+   "lua_snippet": "templates.adamant_melee_attacks_on_staggered_rend = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.melee_rending_vs_staggered_multiplier] = talent_settings.melee_attacks_on_staggered_rend.rending_multiplier,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 60,
+   "talent": "adamant_terminus_warrant_cdr",
+   "type": "keystone_modifier",
+   "x": 935.0,
+   "y": 2495.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_terminus_warrant_ranged",
+   "parents": [
+    4
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "1 - Obstinate",
+   "name_source": "loc",
+   "en_desc": "Spending 20 Stacks grants you for 12 seconds:\n• +33% Ability Cooldown Regeneration.",
+   "display_name_key": "loc_talent_adamant_bullet_rain_tdr",
+   "description_key": "loc_talent_adamant_terminus_warrant_cdr_desc",
+   "format_values": {
+    "cdr": "+33%",
+    "stacks": "20",
+    "duration": "12"
+   },
+   "special_rule": "adamant_terminus_warrant_cdr_talent",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 61,
+   "talent": "adamant_terminus_warrant_support",
+   "type": "keystone_modifier",
+   "x": 1175.0,
+   "y": 2495.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_terminus_warrant_tdr",
+   "parents": [
+    4
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "2 - Terminal Decree",
+   "name_source": "loc",
+   "en_desc": "You and Allies in Coherency replenish per Stack you spend:\n• +1% Toughness.\n\n• Up to 20 Toughness.",
+   "display_name_key": "loc_talent_adamant_bullet_rain_toughness",
+   "description_key": "loc_talent_adamant_terminus_warrant_support_desc",
+   "format_values": {
+    "toughness": "+1%"
+   },
+   "special_rule": "adamant_terminus_warrant_support_talent",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 62,
+   "talent": "adamant_execution_order_crit",
+   "type": "keystone_modifier",
+   "x": 575.0,
+   "y": 2495.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_exterminator_stamina_ammo",
+   "parents": [
+    3
+   ],
+   "children": [
+    65
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "1 - Efficient Killer",
+   "name_source": "loc",
+   "en_desc": "On killing a Marked Enemy, you gain:\n• +10% Crit Chance and\n• +25% Crit Damage.\n• Lasts 8 seconds.",
+   "display_name_key": "loc_talent_adamant_exterminator_toughness",
+   "description_key": "loc_talent_execution_order_crit_description",
+   "format_values": {
+    "time": "8",
+    "crit_chance": "+10%",
+    "crit_damage": "+25%"
+   },
+   "special_rule": "adamant_execution_order_crit",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 63,
+   "talent": "adamant_execution_order_cdr",
+   "type": "keystone_modifier",
+   "x": 695.0,
+   "y": 2495.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_exterminator_ability_cooldown",
+   "parents": [
+    3
+   ],
+   "children": [
+    65,
+    66
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "2 - Malocator",
+   "name_source": "loc",
+   "en_desc": "• +50% Cooldown Regeneration for 8 seconds after killing a Marked Enemy.",
+   "display_name_key": "loc_talent_adamant_exterminator_ability_cooldown",
+   "description_key": "loc_talent_execution_order_cdr_on_kill_description",
+   "format_values": {
+    "time": "8",
+    "regen": "+50%"
+   },
+   "special_rule": "adamant_execution_order_cdr",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 64,
+   "talent": "adamant_execution_order_rending",
+   "type": "keystone_modifier",
+   "x": 815.0,
+   "y": 2495.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_exterminator_stack_during_activation",
+   "parents": [
+    3
+   ],
+   "children": [
+    66
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "3 - No Lenience",
+   "name_source": "loc",
+   "en_desc": "• +10% Rending for 8 seconds after killing a Marked Enemy.",
+   "display_name_key": "loc_talent_adamant_exterminator_stack_during_activation",
+   "description_key": "loc_talent_execution_order_command_applies_brittleness_description",
+   "format_values": {
+    "time": "8",
+    "rending": "+10%"
+   },
+   "special_rule": "adamant_execution_order_rending",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 65,
+   "talent": "adamant_execution_order_permastack",
+   "type": "keystone_modifier",
+   "x": 635.0,
+   "y": 2615.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_exterminator_boss_damage",
+   "parents": [
+    62,
+    63
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "4 - Keeping Protocol",
+   "name_source": "loc",
+   "en_desc": "Killing a Marked Enemy grants:\n• +1% Damage vs Monstrosities and\n• +100% Damage Resistance vs Monstrosities.\n• Stacks 30 times.\n• Lasts until the end of the Mission.",
+   "display_name_key": "loc_talent_execution_order_perma_buff",
+   "description_key": "loc_talent_execution_order_perma_buff_new_description",
+   "format_values": {
+    "max_stacks": "30",
+    "damage": "+1%",
+    "damage_red": "+100%"
+   },
+   "special_rule": "adamant_execution_order_permastack",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 66,
+   "talent": "adamant_pinning_dog_bonus_moving_towards",
+   "type": "keystone_modifier",
+   "x": 755.0,
+   "y": 2615.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_pinning_dog_bonus_moving_towards",
+   "parents": [
+    63,
+    64
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false,
+    "incompatible_talent": "adamant_disable_companion"
+   },
+   "en_name": "5 - Not Far Behind",
+   "name_source": "loc",
+   "en_desc": "After Pounce you gain for 5 seconds:\n• +10% Damage and\n• +10% Movement Speed.",
+   "display_name_key": "loc_talent_adamant_pinning_dog_bonus_moving_towards",
+   "description_key": "loc_talent_adamant_pinning_dog_bonus_moving_towards_description",
+   "format_values": {
+    "movement_speed": "+10%",
+    "damage": "+10%",
+    "time": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_pinning_dog_bonus_moving_towards"
+   ],
+   "lua_snippet": "templates.adamant_pinning_dog_bonus_moving_towards = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_player_companion_pounce] = 1,\n\t},\n\tspecific_proc_func = {\n\t\ton_player_companion_pounce = function (params, template_data, template_context, t)\n\t\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"adamant_pinning_dog_bonus_moving_towards_buff\", t)\n\t\tend,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 67,
+   "talent": "adamant_crit_chance_on_kill",
+   "type": "default",
+   "x": 695.0,
+   "y": 2195.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_crit_chance_on_kill",
+   "parents": [
+    50
+   ],
+   "children": [
+    3,
+    49,
+    51,
+    68,
+    74
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Zealous Dedication",
+   "name_source": "loc",
+   "en_desc": "• +2% Critical Strike Chance on Kill.\n• Stacks 8 times.\n• Lasts 10 seconds.",
+   "display_name_key": "loc_talent_adamant_crit_chance_on_kill",
+   "description_key": "loc_talent_adamant_crit_chance_on_kill_desc",
+   "format_values": {
+    "crit_chance": "2%",
+    "duration": "10",
+    "max_stacks": "8"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_crit_chance_on_kill"
+   ],
+   "lua_snippet": "templates.adamant_crit_chance_on_kill = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_kill] = 1,\n\t},\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal buff_extension = ScriptUnit.has_extension(unit, \"buff_system\")\n\n\t\tif buff_extension then\n\t\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\n\t\t\tbuff_extension:add_internally_controlled_buff(\"adamant_crit_chance_on_kill_effect\", t)\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 68,
+   "talent": "adamant_crits_rend",
+   "type": "default",
+   "x": 815.0,
+   "y": 2375.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_crits_rend",
+   "parents": [
+    3,
+    51,
+    67
+   ],
+   "children": [
+    3
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Prosecution Blow",
+   "name_source": "loc",
+   "en_desc": "• +20% Rending on Ranged Critical Strike.",
+   "display_name_key": "loc_talent_adamant_crits_rend",
+   "description_key": "loc_talent_adamant_crits_rend_alt_desc",
+   "format_values": {
+    "rending": "+20%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_crits_rend"
+   ],
+   "lua_snippet": "templates.adamant_crits_rend = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.ranged_critical_strike_rending_multiplier] = talent_settings.crits_rend.rending,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 69,
+   "talent": "adamant_companion_focus_ranged",
+   "type": "keystone",
+   "x": 1220.0,
+   "y": 1610.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_dog_focus_ranged",
+   "parents": [
+    48
+   ],
+   "children": [
+    39
+   ],
+   "exclusiveGroup": "dog_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false,
+    "incompatible_talent": "adamant_disable_companion"
+   },
+   "en_name": "Go Get 'Em!",
+   "name_source": "loc",
+   "en_desc": "• +50% Damage to Ranged Enemies dealt by your Cyber-Mastiff.\n\nRanged Enemies become its Primary targets.",
+   "display_name_key": "loc_talent_adamant_cyber_mastiff_ranged",
+   "description_key": "loc_talent_adamant_cyber_mastiff_ranged_desc",
+   "format_values": {
+    "damage": "+50%"
+   },
+   "special_rule": "adamant_companion_ranged_focus",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_companion_focus_ranged"
+   ],
+   "lua_snippet": "templates.adamant_companion_focus_ranged = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.companion_damage_vs_ranged] = talent_settings.companion_focus_ranged.damage,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 70,
+   "talent": "adamant_companion_focus_elite",
+   "type": "keystone",
+   "x": 860.0,
+   "y": 1610.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_dog_focus_elites",
+   "parents": [
+    48
+   ],
+   "children": [
+    38
+   ],
+   "exclusiveGroup": "dog_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false,
+    "incompatible_talent": "adamant_disable_companion"
+   },
+   "en_name": "Unleashed Brutality",
+   "name_source": "loc",
+   "en_desc": "• +25% Damage to Elite and Specialist Enemies dealt by your Cyber-Mastiff.\n\nElite and Specialist Enemies become its Primary targets.",
+   "display_name_key": "loc_talent_adamant_cyber_mastiff_elites",
+   "description_key": "loc_talent_adamant_cyber_mastiff_elites_desc",
+   "format_values": {
+    "damage": "+25%"
+   },
+   "special_rule": "adamant_companion_elite_focus",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_companion_focus_elite"
+   ],
+   "lua_snippet": "templates.adamant_companion_focus_elite = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.companion_damage_vs_elites] = talent_settings.companion_focus_elite.damage,\n\t\t[stat_buffs.companion_damage_vs_special] = talent_settings.companion_focus_elite.damage,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 71,
+   "talent": "adamant_dodge_improvement",
+   "type": "default",
+   "x": 1055.0,
+   "y": 2195.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_suppression_immunity",
+   "parents": [
+    82
+   ],
+   "children": [
+    4,
+    53,
+    72,
+    75,
+    80
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Street Smarts",
+   "name_source": "loc",
+   "en_desc": "• +1 Effective Dodges.\n\n• +25% Dodge Duration, increased from 0.2 to 0.25 seconds.",
+   "display_name_key": "loc_talent_adamant_dodge_improvement",
+   "description_key": "loc_talent_adamant_dodge_improvement_desc",
+   "format_values": {
+    "dodge": "+1",
+    "dodge_duration": "+25%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_dodge_improvement"
+   ],
+   "lua_snippet": "templates.adamant_dodge_improvement = {\n\tclass_name = \"buff\",\n\tprediced = false,\n\tstat_buffs = {\n\t\t[stat_buffs.extra_consecutive_dodges] = talent_settings.dodge_improvement.dodge,\n\t\t[stat_buffs.dodge_linger_time_modifier] = talent_settings.dodge_improvement.dodge_duration,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 72,
+   "talent": "adamant_monster_hunter",
+   "type": "default",
+   "x": 1175.0,
+   "y": 2375.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/execution_order_perma_buff",
+   "parents": [
+    4,
+    71,
+    75
+   ],
+   "children": [
+    4
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Monstrosity Hunter",
+   "name_source": "loc",
+   "en_desc": "• +20% Damage to Ogryns and Monstrosities.",
+   "display_name_key": "loc_talent_adamant_monster_hunter",
+   "description_key": "loc_talent_adamant_monster_hunter_desc",
+   "format_values": {
+    "damage": "+20%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_monster_hunter"
+   ],
+   "lua_snippet": "templates.adamant_monster_hunter = {\n\tclass_name = \"buff\",\n\tprediced = false,\n\tstat_buffs = {\n\t\t[stat_buffs.damage_vs_ogryn_and_monsters] = talent_settings.monster_hunter.damage,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 73,
+   "talent": "adamant_first_melee_hit_increased_damage",
+   "type": "default",
+   "x": 1535.0,
+   "y": 2135.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_wield_speed_on_melee_kill",
+   "parents": [
+    37
+   ],
+   "children": [
+    57
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "The Emperor's Fist",
+   "name_source": "loc",
+   "en_desc": "The First target hit by a Melee attack additionally receives:\n• +15% Melee Damage and\n• +30% Impact.",
+   "display_name_key": "loc_talent_adamant_first_melee_hit_increased_damage",
+   "description_key": "loc_talent_adamant_first_melee_hit_increased_damage_desc",
+   "format_values": {
+    "damage": "+15%",
+    "impact": "+30%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_first_melee_hit_increased_damage"
+   ],
+   "lua_snippet": "templates.adamant_first_melee_hit_increased_damage = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_sweep_start] = 1,\n\t\t[proc_events.on_sweep_finish] = 1,\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tconditional_stat_buffs = {\n\t\t[stat_buffs.melee_damage] = talent_settings.first_melee_hit_increased_damage.damage,\n\t\t[stat_buffs.impact_modifier] = talent_settings.first_melee_hit_increased_damage.impact,\n\t},\n\tspecific_proc_func = {\n\t\ton_sweep_start = function (params, template_data, template_context)\n\t\t\ttemplate_data.active = true\n\t\tend,\n\t\ton_hit = function (params, template_data, template_context)\n\t\t\tif not CheckProcFunctions.on_melee_hit(params, template_data, template_context) then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\ttemplate_data.active = false\n\t\tend,\n\t\ton_sweep_finish = function (params, template_data, template_context)\n\t\t\ttemplate_data.active = false\n\t\tend,\n\t},\n\tconditional_stat_buffs_func = function (template_data, template_context)\n\t\treturn template_data.active\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 74,
+   "talent": "adamant_pinning_dog_elite_damage",
+   "type": "default",
+   "x": 575.0,
+   "y": 2255.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_pinning_dog_elite_damage",
+   "parents": [
+    52,
+    67
+   ],
+   "children": [
+    49
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false,
+    "incompatible_talent": "adamant_disable_companion"
+   },
+   "en_name": "Target Selection",
+   "name_source": "loc",
+   "en_desc": "Killing a Pounced Elite or Specialist grants:\n• +15% Damage vs Elites and Specialists.\n• Lasts 8 seconds.",
+   "display_name_key": "loc_talent_adamant_pinning_dog_elite_damage",
+   "description_key": "loc_talent_adamant_pinning_dog_elite_damage_description",
+   "format_values": {
+    "damage": "+15%",
+    "time": "8"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_pinning_dog_elite_damage"
+   ],
+   "lua_snippet": "templates.adamant_pinning_dog_elite_damage = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_player_companion_pounce] = 1,\n\t\t[proc_events.on_player_companion_pounce_finish] = 1,\n\t\t[proc_events.on_kill] = 1,\n\t},\n\tspecific_proc_func = {\n\t\ton_player_companion_pounce = function (params, template_data, template_context)\n\t\t\tlocal pounced_unit = params.pounced_unit\n\n\t\t\ttemplate_data.pounced_unit = pounced_unit\n\t\tend,\n\t\ton_player_companion_pounce_finish = function (params, template_data, template_context)\n\t\t\ttemplate_data.pounced_unit = nil\n\t\tend,\n\t\ton_kill = function (params, template_data, template_context, t)\n\t\t\tlocal victim_unit = params.attacked_unit\n\n\t\t\tif not victim_unit or victim_unit ~= template_data.pounced_unit then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tif not CheckProcFunctions.on_elite_or_special_kill(params) then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"adamant_pinning_dog_elite_damage_buff\", t)\n\t\tend,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 75,
+   "talent": "adamant_increased_damage_to_high_health",
+   "type": "default",
+   "x": 1175.0,
+   "y": 2255.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_increased_damage_vs_horde",
+   "parents": [
+    71,
+    81
+   ],
+   "children": [
+    72
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Target Priority",
+   "name_source": "loc",
+   "en_desc": "• +15% Damage to Enemies above 75% Health.",
+   "display_name_key": "loc_talent_adamant_increased_damage_to_high_health",
+   "description_key": "loc_talent_adamant_increased_damage_to_high_health_desc",
+   "format_values": {
+    "damage": "15%",
+    "health": "75%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_increased_damage_to_high_health"
+   ],
+   "lua_snippet": "templates.adamant_increased_damage_to_high_health = {\n\tclass_name = \"buff\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.damage_vs_healthy] = talent_settings.increased_damage_to_high_health.damage,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 76,
+   "talent": "adamant_pinning_dog_kills_buff_allies",
+   "type": "default",
+   "x": 695.0,
+   "y": 1295.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_pinning_dog_kills_buff_allies",
+   "parents": [
+    19
+   ],
+   "children": [
+    1
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false,
+    "incompatible_talent": "adamant_disable_companion"
+   },
+   "en_name": "Canine Morale",
+   "name_source": "loc",
+   "en_desc": "Killing Pounced Targets grants for you and Allies in Coherency for 5 seconds:\n• +20% Toughness Damage Reduction,\n• 2% Toughness per second, up to +10%.",
+   "display_name_key": "loc_talent_adamant_pinning_dog_kills_buff_allies",
+   "description_key": "loc_talent_adamant_pinning_dog_kills_buff_allies_description",
+   "format_values": {
+    "tdr": "+20%",
+    "toughness": "+10%",
+    "duration": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_pinning_dog_kills_buff_allies"
+   ],
+   "lua_snippet": "templates.adamant_pinning_dog_kills_buff_allies = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_player_companion_pounce] = 1,\n\t\t[proc_events.on_player_companion_pounce_finish] = 1,\n\t\t[proc_events.on_kill] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal coherency_extension = ScriptUnit.extension(unit, \"coherency_system\")\n\n\t\ttemplate_data.coherency_extension = coherency_extension\n\tend,\n\tspecific_proc_func = {\n\t\ton_player_companion_pounce = function (params, template_data, template_context)\n\t\t\tlocal pounced_unit = params.pounced_unit\n\n\t\t\ttemplate_data.pounced_unit = pounced_unit\n\t\tend,\n\t\ton_player_companion_pounce_finish = function (params, template_data, template_context)\n\t\t\ttemplate_data.pounced_unit = nil\n\t\tend,\n\t\ton_kill = function (params, template_data, template_context, t)\n\t\t\tlocal victim_unit = params.attacked_unit\n\n\t\t\tif not victim_unit or victim_unit ~= template_data.pounced_unit then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tlocal units_in_coherency = template_data.coherency_extension:in_coherence_units()\n\n\t\t\tfor unit, _ in pairs(units_in_coherency) do\n\t\t\t\tlocal buff_extension = ScriptUnit.has_extension(unit, \"buff_system\")\n\n\t\t\t\tif buff_extension then\n\t\t\t\t\tbuff_extension:add_internally_controlled_buff(\"adamant_pinning_dog_kills_buff_allies_buff\", t)\n\t\t\t\tend\n\t\t\tend\n\t\tend,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 77,
+   "talent": "adamant_sprinting_sliding",
+   "type": "default",
+   "x": 815.0,
+   "y": 2135.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_sprinting_sliding",
+   "parents": [
+    50
+   ],
+   "children": [
+    51
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Rapid Movement",
+   "name_source": "loc",
+   "en_desc": "• +5% Sprint Speed for 5 seconds after Sliding.\n\n• +5% Stamina on Kill.\n• Cooldown 0.75 seconds.",
+   "display_name_key": "loc_talent_adamant_sprinting_sliding",
+   "description_key": "loc_talent_adamant_sprinting_sliding_description",
+   "format_values": {
+    "speed": "+5%",
+    "stamina": "+5%",
+    "duration": "5",
+    "cd": "0.75"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_sprinting_sliding",
+    "adamant_sprinting_sliding_kills"
+   ],
+   "lua_snippet": "templates.adamant_sprinting_sliding = {\n\tallow_proc_while_active = true,\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/adamant/adamant_sprinting_sliding\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 3,\n\tpredicted = false,\n\tactive_duration = talent_settings.sprinting_sliding.duration,\n\tproc_events = {\n\t\t[proc_events.on_slide_end] = 1,\n\t},\n\tproc_stat_buffs = {\n\t\t[stat_buffs.sprint_movement_speed] = talent_settings.sprinting_sliding.speed,\n\t},\n\trelated_talents = {\n\t\t\"adamant_sprinting_sliding\",\n\t},\n}\n\ntemplates.adamant_sprinting_sliding_kills = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_kill] = 1,\n\t},\n\tcooldown_duration = talent_settings.sprinting_sliding.cd,\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal stamina = talent_settings.sprinting_sliding.stamina\n\n\t\tStamina.add_stamina_percent(template_context.unit, stamina)\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 78,
+   "talent": "adamant_terminus_warrant_improved_combined",
+   "type": "keystone_modifier",
+   "x": 1055.0,
+   "y": 2555.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_terminus_warrant_fire_rate",
+   "parents": [
+    4
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "3 - Writ of Judgement",
+   "name_source": "loc",
+   "en_desc": "Spending 20 Stacks grants you for 12 seconds:\n• +10% Attack Speed and\n• +10% Critical Hit Chance.",
+   "display_name_key": "loc_talent_adamant_bullet_rain_ability",
+   "description_key": "loc_talent_adamant_terminus_warrant_improved_combined_desc",
+   "format_values": {
+    "attack_speed": "+10%",
+    "crit_chance": "+10%",
+    "rending": "+15%",
+    "crit_damage": "+25%",
+    "weakspot_damage": "+25%",
+    "melee_stacks": "20",
+    "ranged_stacks": "20",
+    "duration": "12"
+   },
+   "special_rule": "adamant_terminus_warrant_upgrade_talent",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 79,
+   "talent": "adamant_ranged_damage_on_melee_stagger",
+   "type": "default",
+   "x": 1295.0,
+   "y": 2255.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_mag_strips",
+   "parents": [
+    55,
+    85
+   ],
+   "children": [
+    59
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Final Warning",
+   "name_source": "loc",
+   "en_desc": "• +15% Ranged Damage on Melee Staggering Hits.\n• Lasts 5 seconds.",
+   "display_name_key": "loc_talent_adamant_ranged_damage_on_melee_stagger",
+   "description_key": "loc_talent_adamant_ranged_damage_on_melee_stagger_desc",
+   "format_values": {
+    "damage": "15%",
+    "duration": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_ranged_damage_on_melee_stagger"
+   ],
+   "lua_snippet": "templates.adamant_ranged_damage_on_melee_stagger = {\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/adamant/adamant_mag_strips\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 4,\n\tpredicted = false,\n\tactive_duration = talent_settings.ranged_damage_on_melee_stagger.duration,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t\t[proc_events.on_push_hit] = 1,\n\t},\n\tcheck_proc_func = function (params, template_data, template_context, t)\n\t\tif not CheckProcFunctions.on_staggering_hit(params, template_data, template_context) then\n\t\t\treturn false\n\t\tend\n\n\t\tlocal attack_type = params.attack_type\n\n\t\tif attack_type ~= attack_types.melee and attack_type ~= attack_types.push then\n\t\t\treturn false\n\t\tend\n\n\t\treturn true\n\tend,\n\tproc_stat_buffs = {\n\t\t[stat_buffs.ranged_damage] = talent_settings.ranged_damage_on_melee_stagger.ranged_damage,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 80,
+   "talent": "adamant_clip_size",
+   "type": "default",
+   "x": 935.0,
+   "y": 2255.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_clip_size",
+   "parents": [
+    25,
+    71
+   ],
+   "children": [
+    53
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Priority Endowment",
+   "name_source": "loc",
+   "en_desc": "• +15% Clip Size.\n\n• Rounded Up.",
+   "display_name_key": "loc_talent_adamant_clip_size",
+   "description_key": "loc_talent_adamant_clip_size_alt_desc",
+   "format_values": {
+    "clip_size": "+15%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_clip_size"
+   ],
+   "lua_snippet": "templates.adamant_clip_size = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.clip_size_modifier] = talent_settings.clip_size.clip_size_modifier,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 81,
+   "talent": "adamant_damage_vs_suppressed",
+   "type": "default",
+   "x": 1175.0,
+   "y": 2135.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_damage_vs_suppressed",
+   "parents": [
+    82
+   ],
+   "children": [
+    75
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Cower, Miscreants!",
+   "name_source": "loc",
+   "en_desc": "• +25% Damage vs Suppressed Enemies.",
+   "display_name_key": "loc_talent_adamant_damage_vs_suppressed",
+   "description_key": "loc_talent_adamant_damage_vs_suppressed_desc",
+   "format_values": {
+    "damage_vs_suppressed": "+25%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_damage_vs_suppressed"
+   ],
+   "lua_snippet": "templates.adamant_damage_vs_suppressed = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.damage_vs_suppressed] = talent_settings.damage_vs_suppressed.damage_vs_suppressed,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 82,
+   "talent": "adamant_stacking_damage",
+   "type": "default",
+   "x": 1055.0,
+   "y": 2075.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_pinning_dog_permanent_stacks",
+   "parents": [
+    9,
+    10,
+    11,
+    37,
+    50
+   ],
+   "children": [
+    25,
+    37,
+    50,
+    71,
+    81
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Justified Measures",
+   "name_source": "loc",
+   "en_desc": "• +2% Damage on Successful Attack.\n• Maximum 5 Stacks.\n• Lasts 5 seconds.",
+   "display_name_key": "loc_talent_adamant_stacking_damage",
+   "description_key": "loc_talent_adamant_stacking_damage_desc",
+   "format_values": {
+    "damage": "+2%",
+    "duration": "5",
+    "stacks": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_stacking_damage"
+   ],
+   "lua_snippet": "templates.adamant_stacking_damage = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tproc_func = function (params, template_data, template_context, t)\n\t\tif params.target_number > 1 then\n\t\t\treturn\n\t\tend\n\n\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"adamant_stacking_damage_buff\", t)\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 83,
+   "talent": "adamant_staggered_enemies_deal_less_damage",
+   "type": "default",
+   "x": 1175.0,
+   "y": 1295.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_staggered_enemies_deal_less_damage",
+   "parents": [
+    24,
+    84
+   ],
+   "children": [
+    2,
+    8
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Suppression Force",
+   "name_source": "loc",
+   "en_desc": "Enemies Staggered by Melee Attacks, Pushes, and direct impacts of Break the Line deal:\n• -20% Damage.\n• Lasts 5 seconds.",
+   "display_name_key": "loc_talent_adamant_staggered_enemies_deal_less_damage",
+   "description_key": "loc_talent_adamant_staggered_enemies_deal_less_damage_desc",
+   "format_values": {
+    "damage": "-20%",
+    "duration": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_staggered_enemies_deal_less_damage"
+   ],
+   "lua_snippet": "templates.adamant_staggered_enemies_deal_less_damage = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t\t[proc_events.on_push_hit] = 1,\n\t},\n\tspecific_proc_func = {\n\t\ton_hit = function (params, template_data, template_context, t)\n\t\t\tif CheckProcFunctions.on_kill(params) then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tif not CheckProcFunctions.on_melee_stagger_hit(params) then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tlocal victim_unit = params.attacked_unit\n\t\t\tlocal buff_extension = ScriptUnit.has_extension(victim_unit, \"buff_system\")\n\n\t\t\tif HEALTH_ALIVE[victim_unit] and buff_extension then\n\t\t\t\tlocal num_stacks = 1\n\n\t\t\t\tbuff_extension:add_internally_controlled_buff_with_stacks(\"adamant_staggered_enemies_deal_less_damage_debuff\", num_stacks, t, \"owner_unit\", template_context.unit)\n\t\t\tend\n\t\tend,\n\t\ton_push_hit = function (params, template_data, template_context, t)\n\t\t\tlocal victim_unit = params.pushed_unit\n\n\t\t\tif not MinionState.is_minion(victim_unit) or not MinionState.is_staggered(victim_unit) then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tlocal buff_extension = ScriptUnit.has_extension(victim_unit, \"buff_system\")\n\n\t\t\tif HEALTH_ALIVE[victim_unit] and buff_extension then\n\t\t\t\tlocal num_stacks = 1\n\n\t\t\t\tbuff_extension:add_internally_controlled_buff_with_stacks(\"adamant_staggered_enemies_deal_less_damage_debuff\", num_stacks, t, \"owner_unit\", template_context.unit)\n\t\t\tend\n\t\tend,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 84,
+   "talent": "adamant_melee_weakspot_hits_count_as_stagger",
+   "type": "default",
+   "x": 1295.0,
+   "y": 1205.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_melee_weakspot_hits_count_as_stagger",
+   "parents": [
+    23
+   ],
+   "children": [
+    26,
+    83
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Concussive",
+   "name_source": "loc",
+   "en_desc": "Melee Weakspot Hits make the Enemy count as Staggered for 4 seconds.",
+   "display_name_key": "loc_talent_adamant_melee_weakspot_hits_count_as_stagger",
+   "description_key": "loc_talent_adamant_melee_weakspot_hits_count_as_stagger_desc",
+   "format_values": {
+    "duration": "4"
+   },
+   "special_rule": "adamant_melee_weakspots_count_as_staggered",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_melee_weakspot_hits_count_as_stagger"
+   ],
+   "lua_snippet": "templates.adamant_melee_weakspot_hits_count_as_stagger = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.all(CheckProcFunctions.on_weakspot_hit, CheckProcFunctions.on_melee_hit),\n\tproc_func = function (params, template_data, template_context, t)\n\t\tlocal victim_unit = params.attacked_unit\n\t\tlocal buff_extension = ScriptUnit.has_extension(victim_unit, \"buff_system\")\n\n\t\tif buff_extension then\n\t\t\tbuff_extension:add_internally_controlled_buff(\"adamant_melee_weakspot_hits_count_as_stagger_debuff\", t)\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 85,
+   "talent": "adamant_staggering_enemies_take_more_damage",
+   "type": "default",
+   "x": 1295.0,
+   "y": 2135.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_pinning_dog_cleave_bonus",
+   "parents": [
+    37
+   ],
+   "children": [
+    79
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Target the Weak",
+   "name_source": "loc",
+   "en_desc": "",
+   "display_name_key": "loc_talent_adamant_staggered_enemies_take_more_damage",
+   "description_key": "loc_talent_ogryn_big_bully_heavy_hits_new_desc",
+   "format_values": {
+    "damage": "+15%",
+    "duration": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_staggering_increases_damage_taken"
+   ],
+   "lua_snippet": "templates.adamant_staggering_increases_damage_taken = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t\t[proc_events.on_push_hit] = 1,\n\t},\n\tspecific_proc_func = {\n\t\ton_hit = function (params, template_data, template_context, t)\n\t\t\tif CheckProcFunctions.on_kill(params) then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tif not CheckProcFunctions.on_melee_stagger_hit(params) then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tlocal victim_unit = params.attacked_unit\n\t\t\tlocal buff_extension = ScriptUnit.has_extension(victim_unit, \"buff_system\")\n\n\t\t\tif HEALTH_ALIVE[victim_unit] and buff_extension then\n\t\t\t\tlocal num_stacks = 1\n\n\t\t\t\tbuff_extension:add_internally_controlled_buff_with_stacks(\"adamant_staggering_enemies_take_more_damage\", num_stacks, t, \"owner_unit\", template_context.unit)\n\t\t\tend\n\t\tend,\n\t\ton_push_hit = function (params, template_data, template_context, t)\n\t\t\tlocal victim_unit = params.pushed_unit\n\n\t\t\tif not MinionState.is_minion(victim_unit) or not MinionState.is_staggered(victim_unit) then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tlocal buff_extension = ScriptUnit.has_extension(victim_unit, \"buff_system\")\n\n\t\t\tif HEALTH_ALIVE[victim_unit] and buff_extension then\n\t\t\t\tlocal num_stacks = 1\n\n\t\t\t\tbuff_extension:add_internally_controlled_buff_with_stacks(\"adamant_staggering_enemies_take_more_damage\", num_stacks, t, \"owner_unit\", template_context.unit)\n\t\t\tend\n\t\tend,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 86,
+   "talent": "adamant_perfect_block_damage_boost",
+   "type": "default",
+   "x": 1415.0,
+   "y": 605.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/adamant/adamant_perfect_block_damage_boost",
+   "parents": [
+    15,
+    18
+   ],
+   "children": [
+    18,
+    56
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Retaliatory Force",
+   "name_source": "loc",
+   "en_desc": "• -15% Block Cost.\n\nOn Perfect Block you gain for 8 seconds:\n• +15% Damage and\n• +15% Attack Speed.",
+   "display_name_key": "loc_talent_adamant_perfect_block_damage_boost",
+   "description_key": "loc_talent_adamant_perfect_block_damage_boost_alt_desc",
+   "format_values": {
+    "damage": "+15%",
+    "attack_speed": "+15%",
+    "duration": "8",
+    "block_cost": "15%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "adamant_perfect_block_damage_boost"
+   ],
+   "lua_snippet": "templates.adamant_perfect_block_damage_boost = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_perfect_block] = 1,\n\t},\n\tstat_buffs = {\n\t\t[stat_buffs.block_cost_multiplier] = talent_settings.perfect_block_damage_boost.block_cost,\n\t},\n\tproc_func = function (params, template_data, template_context, t)\n\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"adamant_perfect_block_damage_boost_buff\", t)\n\tend,\n}",
+   "suggested_pairs": []
+  }
+ ]
+}

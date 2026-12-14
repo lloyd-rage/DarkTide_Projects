@@ -1,5 +1,15 @@
 import vaultJson from '../data/dauntless_vault.json'
 
+export type ClassId =
+  | 'dauntless'
+  | 'veteran'
+  | 'zealot'
+  | 'psyker'
+  | 'ogryn'
+  | 'adamant'
+  | 'broker'
+  | 'cryptic'
+
 export type QuadrantId =
   | 'active_trigger'
   | 'reactive_trigger'
@@ -16,13 +26,29 @@ export type KeywordSide = 'trigger' | 'effect'
 
 export type NodeType =
   | 'start'
+  | 'default'
+  | 'stat'
+  | 'tactical'
+  | 'tactical_modifier'
+  | 'ability'
+  | 'ability_modifier'
   | 'ability_choice'
   | 'ability_choice_modifier'
-  | 'default'
+  | 'aura'
   | 'keystone'
   | 'keystone_modifier'
 
-export type BranchRegion = 'root' | 'upper' | 'left' | 'middle' | 'right'
+export type BranchRegion =
+  | 'root'
+  | 'upper'
+  | 'left'
+  | 'middle'
+  | 'right'
+  | 'center'
+  | 'nw'
+  | 'ne'
+  | 'sw'
+  | 'se'
 
 export interface QuadrantMeta {
   label: string
@@ -92,6 +118,7 @@ export interface VaultNode {
     min_points_spent: number
     children_unlock_points: number
     all_parents_chosen: boolean
+    incompatible_talent?: string | readonly string[] | null
   }
   cost: number
   faithCost: number | null
@@ -105,26 +132,39 @@ export interface VaultNode {
   synergy: number[]
 }
 
+export interface BranchLabel {
+  label: string
+  x: number
+  y: number
+}
+
+export interface VaultBaseStats {
+  health: number
+  toughness: number
+  stamina?: number
+  critChance?: number
+  faith?: number
+  faithRegen?: number
+  wounds: number
+}
+
+export interface VaultMeta {
+  archetype: ClassId
+  displayName?: string
+  patch: string
+  treeVersion: number
+  pointBudget: number
+  maxActsOfFaith?: number
+  nodeCount: number
+  edgeCount: number
+  bounds: { minX: number; maxX: number; minY: number; maxY: number }
+  branchLabels?: BranchLabel[]
+  innateAura?: { name: string; desc: string }
+  baseStats: VaultBaseStats
+}
+
 export interface VaultSchema {
-  meta: {
-    archetype: string
-    patch: string
-    treeVersion: number
-    pointBudget: number
-    maxActsOfFaith: number
-    nodeCount: number
-    edgeCount: number
-    bounds: { minX: number; maxX: number; minY: number; maxY: number }
-    innateAura: { name: string; desc: string }
-    baseStats: {
-      health: number
-      toughness: number
-      stamina: number
-      faith: number
-      faithRegen: number
-      wounds: number
-    }
-  }
+  meta: VaultMeta
   quadrants: Record<QuadrantId, QuadrantMeta>
   keywords: KeywordDefinition[]
   nodes: VaultNode[]
@@ -132,4 +172,13 @@ export interface VaultSchema {
   exclusiveGroups: Record<string, { max: number; nodes: number[] }>
 }
 
-export const VAULT = vaultJson as unknown as VaultSchema
+export type VaultData = VaultSchema
+
+export const DAUNTLESS_DEFAULT_BRANCH_LABELS: readonly BranchLabel[] = [
+  { label: 'Sainted Reliquae', x: 575, y: 1375 },
+  { label: 'Beacon of Conviction', x: 1115, y: 1535 },
+  { label: 'Penitent of the Blade', x: 1655, y: 1375 },
+]
+
+export const VAULT: VaultData = vaultJson as unknown as VaultData
+export const DAUNTLESS_VAULT: VaultData = VAULT

@@ -1,0 +1,3282 @@
+{
+ "tree_meta": {
+  "archetype_name": "veteran",
+  "name": "veteran_tree",
+  "node_points": 30,
+  "version": 35,
+  "background_height": 2700,
+  "bounds": {
+   "minX": 545.0,
+   "maxX": 1565.0,
+   "minY": 285.0,
+   "maxY": 2465.0
+  },
+  "edge_count": 138
+ },
+ "base_stats_raw": {
+  "health": 150,
+  "critChance": 0.1,
+  "toughnessTemplate": "ArchetypeToughnessTemplates.veteran",
+  "staminaTemplate": "ArchetypeStaminaTemplates.veteran",
+  "numCompanions": 0
+ },
+ "abilities": {
+  "veteran_frag_grenade": {
+   "stat_buff": "\"extra_max_amount_of_grenades\"",
+   "max_charges": 3
+  },
+  "veteran_smoke_grenade": {
+   "stat_buff": "\"extra_max_amount_of_grenades\"",
+   "max_charges": 3
+  },
+  "veteran_krak_grenade": {
+   "stat_buff": "\"extra_max_amount_of_grenades\"",
+   "max_charges": 3
+  },
+  "veteran_combat_ability_stance": {
+   "ability_group": "\"volley_fire_stance\""
+  },
+  "veteran_combat_ability_stance_improved": {
+   "ability_group": "\"volley_fire_stance\""
+  },
+  "veteran_combat_ability_stealth": {
+   "ability_group": "\"veteran_stealth\"",
+   "resource_cost_per_charge": 40
+  },
+  "veteran_combat_ability_shout": {
+   "ability_group": "\"voice_of_command\"",
+   "resource_cost_per_charge": 40
+  }
+ },
+ "coverage": {
+  "archetype": "veteran",
+  "nodes": 77,
+  "edges": 138,
+  "root_id_0_verified": true,
+  "localized_names": "75/77",
+  "localized_descs": "75/77",
+  "buff_templates_matched": "64/76",
+  "auto_tagged_stat_nodes": 3
+ },
+ "nodes": [
+  {
+   "id": 0,
+   "talent": "veteran_combat_ability_stance",
+   "type": "start",
+   "x": 1035.0,
+   "y": 285.0,
+   "cost": 0,
+   "max_points": 1,
+   "icon": "content/ui/materials/frames/talents/starting_points/starting_point_veteran",
+   "parents": [],
+   "children": [
+    6,
+    30,
+    45
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 0,
+    "all_parents_chosen": false
+   },
+   "en_name": "Volley Fire",
+   "name_source": "loc",
+   "en_desc": "You enter Ranged Stance for 6 seconds, instantly equip your Ranged weapon and gain:\n• +25% Ranged Damage,\n• +25% Ranged Weakspot Damage,\n• +50% Ranged Stagger strength,\n• -60% Weapon Sway,\n• -38% Spread,\n• -24% Recoil,\n• Suppression Immunity.\n\n• Base Cooldown: PlayerAbilities.veteran_combat_ability_stance.resource_cost_per_charge seconds.\n\n• Killing an outlined enemy refreshes Ranged Stance's active duration by 6 seconds.",
+   "display_name_key": "loc_talent_veteran_2_combat_ability",
+   "description_key": "loc_ability_veteran_base_ability_desc",
+   "format_values": {
+    "damage": "+25%",
+    "weakspot_damage": "+25%",
+    "duration": "6",
+    "cooldown": "PlayerAbilities.veteran_combat_ability_stance.resource_cost_per_charge"
+   },
+   "special_rule": [
+    "veteran_combat_ability_stance"
+   ],
+   "player_ability": "veteran_combat_ability_stance",
+   "ability_info": {
+    "ability_group": "\"volley_fire_stance\""
+   },
+   "buff_templates": [
+    "veteran_combat_ability_increased_ranged_and_weakspot_damage_base"
+   ],
+   "lua_snippet": "templates.veteran_combat_ability_increased_ranged_and_weakspot_damage_base = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tconditional_stat_buffs = {\n\t\t[stat_buffs.ranged_weakspot_damage] = talent_settings_2.combat_ability_base.ranged_weakspot_damage,\n\t\t[stat_buffs.ranged_impact_modifier] = talent_settings_2.combat_ability_base.ranged_impact_modifier,\n\t\t[stat_buffs.ranged_damage] = talent_settings_2.combat_ability_base.ranged_damage,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal buff_extension = ScriptUnit.extension(template_context.unit, \"buff_system\")\n\n\t\ttemplate_data.buff_extension = buff_extension\n\tend,\n\tupdate_func = function (template_data, template_context)\n\t\ttemplate_data.active = template_data.buff_extension:has_keyword(keywords.veteran_combat_ability_stance)\n\tend,\n\tconditional_stat_buffs_func = function (template_data, template_context)\n\t\treturn template_data.active\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 1,
+   "talent": "veteran_aura_elite_kills_restore_grenade",
+   "type": "default",
+   "x": 1175.0,
+   "y": 2045.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_aura_elite_kills_restore_grenade",
+   "parents": [
+    35,
+    58
+   ],
+   "children": [
+    5,
+    11,
+    15
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Demolition Team",
+   "name_source": "loc",
+   "en_desc": "• 5% chance to replenish a Grenade when you or an Ally in Coherency kills an Elite or Specialist Enemy.\n\n• Procs regardless of whether you are in Coherency with Allies or not.",
+   "display_name_key": "loc_talent_ranger_grenade_on_elite_kills_coop",
+   "description_key": "loc_talent_veteran_grenade_on_elite_kills_coop_desc",
+   "format_values": {
+    "chance": "5%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_aura_gain_grenade_on_elite_kill"
+   ],
+   "lua_snippet": "templates.veteran_aura_gain_grenade_on_elite_kill = {\n\tclass_name = \"server_only_proc_buff\",\n\tmax_stacks = 1,\n\tmax_stacks_cap = 1,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_minion_death] = talent_settings_2.coop_2.proc_chance,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\n\t\ttemplate_data.coherency_extension = ScriptUnit.extension(unit, \"coherency_system\")\n\tend,\n\tcheck_proc_func = CheckProcFunctions.on_elite_or_special_minion_death,\n\tproc_func = function (params, template_data, template_context)\n\t\tif not template_context.is_server then\n\t\t\treturn\n\t\tend\n\n\t\tlocal attacking_unit = params.attacking_unit\n\t\tlocal units_in_coherence = template_data.coherency_extension:in_coherence_units()\n\t\tlocal attacking_unit_is_in_coherency = false\n\n\t\tfor coherency_unit, _ in pairs(units_in_coherence) do\n\t\t\tif coherency_unit == attacking_unit then\n\t\t\t\tattacking_unit_is_in_coherency = true\n\n\t\t\t\tbreak\n\t\t\tend\n\t\tend\n\n\t\tif not attacking_unit_is_in_coherency then\n\t\t\treturn\n\t\tend\n\n\t\tlocal unit = template_context.unit\n\t\tlocal fx_extension = ScriptUnit.has_extension(unit, \"fx_system\")\n\n\t\tif fx_extension then\n\t\t\tlocal position = POSITION_LOOKUP[unit]\n\n\t\t\tfx_extension:trigger_exclusive_wwise_event(\"wwise/events/player/play_pick_up_ammo_01\", position)\n\t\tend\n\n\t\tlocal ability_extension = ScriptUnit.has_extension(unit, \"ability_system\")\n\n\t\tif ability_extension and ability_extension:has_ability_type(GREANDE_ABILITY_TYPE) then\n\t\t\tability_extension:restore_ability_charge(GREANDE_ABILITY_TYPE, grenades_restored)\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 2,
+   "talent": "veteran_faster_reload_on_non_empty_clips",
+   "type": "default",
+   "x": 1325.0,
+   "y": 605.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_faster_reload_on_non_empty_clips",
+   "parents": [
+    6,
+    50
+   ],
+   "children": [
+    48,
+    50
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Tactical Reload",
+   "name_source": "loc",
+   "en_desc": "• +25% Reload Speed if your Weapon contains Ammo.\n\n• This also increases the speed of the loading special action of Combat Shotguns.",
+   "display_name_key": "loc_talent_ranger_reload_speed_empty_mag",
+   "description_key": "loc_talent_veteran_reload_speed_non_empty_mag_desc",
+   "format_values": {
+    "reload_speed": "+25%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_reload_speed_on_non_empty_clip"
+   ],
+   "lua_snippet": "templates.veteran_reload_speed_on_non_empty_clip = {\n\tclass_name = \"buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/veteran/veteran_faster_reload_on_non_empty_clips\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 4,\n\tpredicted = false,\n\tconditional_stat_buffs = {\n\t\t[stat_buffs.reload_speed] = talent_settings_2.offensive_1_2.reload_speed,\n\t},\n\tconditional_stat_buffs_func = function (template_data, template_context)\n\t\treturn template_data.is_active\n\tend,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\t\tlocal inventory_component = unit_data_extension:read_component(\"inventory\")\n\n\t\ttemplate_data.inventory_component = inventory_component\n\tend,\n\tupdate_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal inventory_component = template_data.inventory_component\n\t\tlocal wielded_slot = inventory_component.wielded_slot\n\t\tlocal ammo_percentage = Ammo.current_slot_clip_percentage(unit, wielded_slot)\n\t\tlocal is_reloading = ConditionalFunctions.is_reloading(template_data, template_context)\n\t\tlocal active = ammo_percentage > 0\n\n\t\tif not is_reloading then\n\t\t\ttemplate_data.is_active = active\n\t\tend\n\tend,\n\tcheck_active_func = ConditionalFunctions.is_reloading,\n\trelated_talents = {\n\t\t\"veteran_faster_reload_on_non_empty_clips\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 3,
+   "talent": "veteran_reload_speed_on_elite_kill",
+   "type": "default",
+   "x": 785.0,
+   "y": 605.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_reload_speed_on_elite_kill",
+   "parents": [
+    30,
+    49
+   ],
+   "children": [
+    48,
+    49
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Volley Adept",
+   "name_source": "loc",
+   "en_desc": "• +30% Reload Speed on Elite and Specialist Enemy Kill.\n\n• Consumed on Reload.\n• This also increases the speed of the loading special action of Combat Shotguns.",
+   "display_name_key": "loc_talent_veteran_reload_speed_on_elite_kill",
+   "description_key": "loc_talent_veteran_reload_speed_on_elite_kill_desc",
+   "format_values": {
+    "reload_speed": "+30%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_reload_speed_on_elite_kill"
+   ],
+   "lua_snippet": "templates.veteran_reload_speed_on_elite_kill = {\n\tclass_name = \"server_only_proc_buff\",\n\tmax_stacks = 1,\n\tmax_stacks_cap = 1,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_kill] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_elite_or_special_kill,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\n\t\ttemplate_data.buff_extension = ScriptUnit.extension(unit, \"buff_system\")\n\tend,\n\tproc_func = function (params, template_data, template_context, t)\n\t\ttemplate_data.buff_extension:add_internally_controlled_buff(\"veteran_reload_speed_on_elite_kill_effect\", t)\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 4,
+   "talent": "veteran_increased_weakspot_damage",
+   "type": "default",
+   "x": 935.0,
+   "y": 2045.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_increased_weakspot_damage",
+   "parents": [
+    35,
+    42
+   ],
+   "children": [
+    32,
+    33,
+    51
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Precision Strikes",
+   "name_source": "loc",
+   "en_desc": "• +30% Weakspot Damage of Melee and Ranged attacks.",
+   "display_name_key": "loc_talent_veteran_increased_weakspot_damage",
+   "description_key": "loc_talent_veteran_increased_weakspot_damage_desc",
+   "format_values": {
+    "damage": "+30%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_increased_weakspot_damage"
+   ],
+   "lua_snippet": "templates.veteran_increased_weakspot_damage = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.weakspot_damage] = talent_settings_2.passive_1.weakspot_damage,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 5,
+   "talent": "veteran_increased_melee_crit_chance_and_melee_finesse",
+   "type": "default",
+   "x": 1295.0,
+   "y": 2165.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_increased_melee_crit_chance_and_melee_finesse",
+   "parents": [
+    1,
+    11,
+    15
+   ],
+   "children": [
+    7,
+    8,
+    11,
+    65
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Desperado",
+   "name_source": "loc",
+   "en_desc": "• +10% Melee Critical Hit Chance.\n• +25% Melee Finesse Bonus.",
+   "display_name_key": "loc_talent_veteran_increased_melee_crit_chance_and_melee_finesse",
+   "description_key": "loc_talent_veteran_increased_melee_crit_chance_and_melee_finesse_desc",
+   "format_values": {
+    "crit_chance": "+10%",
+    "finesse": "+25%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_increased_melee_crit_chance_and_melee_finesse"
+   ],
+   "lua_snippet": "templates.veteran_increased_melee_crit_chance_and_melee_finesse = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.melee_critical_strike_chance] = 0.1,\n\t\t[stat_buffs.melee_finesse_modifier_bonus] = 0.25,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 6,
+   "talent": "veteran_all_kills_replenish_toughness",
+   "type": "default",
+   "x": 1295.0,
+   "y": 455.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_all_kills_replenish_toughness",
+   "parents": [
+    0
+   ],
+   "children": [
+    2,
+    50
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Out for Blood",
+   "name_source": "loc",
+   "en_desc": "• template_context.template_override_data.toughness_percentage of Maximum Toughness replenished on any Kill.\n\n• Procs on Melee and Ranged kills as well as on kills from explosions and DoTs.",
+   "display_name_key": "loc_talent_veteran_all_kills_replenish_toughness",
+   "description_key": "loc_talent_veteran_all_kills_replenish_toughness_description",
+   "format_values": {
+    "toughness": "template_context.template_override_data.toughness_percentage"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_all_kills_replenish_bonus_toughness"
+   ],
+   "lua_snippet": "templates.veteran_all_kills_replenish_bonus_toughness = {\n\tclass_name = \"server_only_proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_kill] = 1,\n\t},\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal toughness_percentage = template_context.template_override_data.toughness_percentage\n\n\t\tToughness.replenish_percentage(template_context.unit, toughness_percentage, false, \"talent_toughness_3\")\n\tend,\n\ttalent_overrides = {\n\t\t{\n\t\t\ttoughness_percentage = talent_settings_3.toughness_3.toughness,\n\t\t},\n\t\t{\n\t\t\ttoughness_percentage = talent_settings_3.toughness_3.toughness * 2,\n\t\t},\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 7,
+   "talent": "veteran_increase_damage_after_sprinting",
+   "type": "default",
+   "x": 1295.0,
+   "y": 2285.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_increase_damage_after_sprinting",
+   "parents": [
+    5,
+    11,
+    19
+   ],
+   "children": [
+    16,
+    19,
+    56,
+    65
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Skirmisher",
+   "name_source": "loc",
+   "en_desc": "• +6.25% to all Base Damage for 10 seconds after Sprinting or Sliding.\n• Stacks 4 times.",
+   "display_name_key": "loc_talent_veteran_damage_damage_after_sprinting",
+   "description_key": "loc_talent_veteran_damage_damage_after_sprinting_or_sliding_desc",
+   "format_values": {
+    "base_damage": "+6.25%",
+    "duration": "10",
+    "stacks": "4"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_damage_after_sprinting",
+    "veteran_damage_after_sprinting_buff"
+   ],
+   "lua_snippet": "templates.veteran_damage_after_sprinting = {\n\tclass_name = \"buff\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\n\t\ttemplate_data.sprint_character_state_component = unit_data_extension:read_component(\"sprint_character_state\")\n\t\ttemplate_data.buff_extension = ScriptUnit.extension(unit, \"buff_system\")\n\n\t\tlocal movement_state_component = unit_data_extension:read_component(\"movement_state\")\n\n\t\ttemplate_data.movement_state_component = movement_state_component\n\t\ttemplate_data.sprinting = false\n\t\ttemplate_data.next_buff_t = 0\n\t\ttemplate_data.value = 0\n\tend,\n\tupdate_func = function (template_data, template_context, dt, t)\n\t\tlocal sprint_character_state_component = template_data.sprint_character_state_component\n\t\tlocal is_sprinting = Sprint.is_sprinting(sprint_character_state_component)\n\t\tlocal is_sliding = template_data.movement_state_component.method == \"sliding\"\n\t\tlocal add_buff = is_sprinting or is_sliding\n\n\t\tif add_buff then\n\t\t\ttemplate_data.value = template_data.value + dt\n\t\telse\n\t\t\ttemplate_data.value = 0.5\n\t\tend\n\n\t\tif template_data.value >= 1 then\n\t\t\ttemplate_data.value = template_data.value - 1\n\n\t\t\ttemplate_data.buff_extension:add_internally_controlled_buff(\"veteran_damage_after_sprinting_buff\", t)\n\t\tend\n\tend,\n}\n\ntemplates.veteran_damage_after_sprinting_buff = {\n\tclass_name = \"buff\",\n\tduration = 10,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/veteran/veteran_increase_damage_after_sprinting\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 4,\n\tmax_stacks = 4,\n\tpredicted = false,\n\trefresh_duration_on_stack = true,\n\tstat_buffs = {\n\t\t[stat_buffs.damage] = 0.0625,\n\t},\n\trelated_talents = {\n\t\t\"veteran_increase_damage_after_sprinting\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 8,
+   "talent": "veteran_crits_apply_rending",
+   "type": "default",
+   "x": 1415.0,
+   "y": 2165.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_crits_apply_rending",
+   "parents": [
+    5,
+    15
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Exploit Weakness",
+   "name_source": "loc",
+   "en_desc": "• +20% Damage for 6 seconds on Melee Critical Hits.",
+   "display_name_key": "loc_talent_veteran_crits_rend",
+   "description_key": "loc_talent_veteran_crits_rend_alt_description",
+   "format_values": {
+    "damage": "20%",
+    "duration": "6"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_melee_crits_increase_damage"
+   ],
+   "lua_snippet": "templates.veteran_melee_crits_increase_damage = {\n\tactive_duration = 6,\n\tallow_proc_while_active = true,\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/veteran/veteran_crits_apply_rending\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_melee_crit_hit,\n\tproc_stat_buffs = {\n\t\t[stat_buffs.damage] = 0.2,\n\t},\n\trelated_talents = {\n\t\t\"veteran_kill_grants_damage_to_other_slot\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 9,
+   "talent": "veteran_smoke_grenade",
+   "type": "tactical",
+   "x": 1280.0,
+   "y": 830.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_blitz_smoke_grenade",
+   "parents": [
+    48
+   ],
+   "children": [
+    34,
+    39
+   ],
+   "exclusiveGroup": "blitz",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Smoke Grenade",
+   "name_source": "loc",
+   "en_desc": "Throw a grenade that explodes after 1.5 seconds and creates a lingering Smoke cloud for smoke_grenade.damage.fuse.spawn_unit.unit_template_parameters.duration seconds. The cloud blocks line of sight for most enemies and reduces the sight range of enemies inside it.\n\n• Smoke cloud effect radius: 5.5 meters.\n• Has no effect on Bombers, Mutants, and Poxbursters.",
+   "display_name_key": "loc_ability_smoke_grenade",
+   "description_key": "loc_ability_smoke_grenade_description",
+   "format_values": {
+    "talent_name": "\"loc_ability_smoke_grenade\"",
+    "duration": "smoke_grenade.damage.fuse.spawn_unit.unit_template_parameters.duration"
+   },
+   "special_rule": null,
+   "player_ability": "veteran_smoke_grenade",
+   "ability_info": {
+    "stat_buff": "\"extra_max_amount_of_grenades\"",
+    "max_charges": 3
+   },
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 10,
+   "talent": "veteran_invisibility_on_combat_ability",
+   "type": "ability",
+   "x": 1299.0,
+   "y": 1749.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_ability_undercover",
+   "parents": [
+    20,
+    75
+   ],
+   "children": [
+    21,
+    31,
+    35,
+    47,
+    58
+   ],
+   "exclusiveGroup": "combat",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Infiltrate",
+   "name_source": "loc",
+   "en_desc": "You enter Stealth for 8 seconds and gain:\n• +30% Damage,\n• +25% Movement Speed,\n• Full Toughness Restoration.\n\n• Base Cooldown: PlayerAbilities.veteran_combat_ability_stealth.resource_cost_per_charge seconds.\n• The Damage bonus lingers for an additional 8 seconds after Stealth ends.\n• Exiting Stealth Suppresses nearby Enemies.\n• Attacking ends Stealth.",
+   "display_name_key": "loc_talent_veteran_invisibility_on_combat_ability",
+   "description_key": "loc_talent_veteran_invisibility_on_combat_ability_damage_desc",
+   "format_values": {
+    "talent_name": "\"loc_talent_veteran_invisibility_on_combat_ability\"",
+    "duration": "8",
+    "cooldown": "PlayerAbilities.veteran_combat_ability_stealth.resource_cost_per_charge",
+    "movement_speed": "+25%",
+    "damage_duration": "8",
+    "damage": "+30%"
+   },
+   "special_rule": [
+    "veteran_combat_ability_stealth"
+   ],
+   "player_ability": "veteran_combat_ability_stealth",
+   "ability_info": {
+    "ability_group": "\"veteran_stealth\"",
+    "resource_cost_per_charge": 40
+   },
+   "buff_templates": [
+    "veteran_invisibility_on_combat_ability",
+    "veteran_invisibility",
+    "veteran_damage_bonus_leaving_invisibility"
+   ],
+   "lua_snippet": "templates.veteran_invisibility_on_combat_ability = {\n\tallow_proc_while_active = true,\n\tclass_name = \"server_only_proc_buff\",\n\tforce_predicted_proc = true,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_combat_ability] = 1,\n\t},\n\tproc_func = function (params, template_data, template_context, t)\n\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"veteran_invisibility\", t)\n\tend,\n}\n\ntemplates.veteran_invisibility = {\n\tallow_proc_while_active = true,\n\tclass_name = \"proc_buff\",\n\tduration = 8,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/veteran/veteran_ability_undercover\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_ability\",\n\tpredicted = true,\n\tunique_buff_id = \"veteran_invisibility\",\n\tstagger_range = in_melee_range + 1,\n\tkeywords = {\n\t\tkeywords.invisible,\n\t},\n\tstat_buffs = {\n\t\t[stat_buffs.movement_speed] = 0.25,\n\t},\n\tproc_events = {\n\t\t[proc_events.on_shoot] = 1,\n\t\t[proc_events.on_hit] = 1,\n\t\t[proc_events.on_action_start] = 1,\n\t\t[proc_events.on_revive] = 1,\n\t\t[proc_events.on_rescue] = 1,\n\t\t[proc_events.on_pull_up] = 1,\n\t\t[proc_events.on_remove_net] = 1,\n\t},\n\tplayer_effects = {\n\t\twwise_state = {\n\t\t\tgroup = \"player_ability\",\n\t\t\toff_state = \"none\",\n\t\t\ton_state = \"zealot_invisible\",\n\t\t},\n\t\twwise_parameters = {\n\t\t\tplayer_zealot_invisible_effect = 1,\n\t\t},\n\t},\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\t\tlocal damage = params.damage\n\n\t\tif template_data.exit_grace and t < template_data.exit_grace and (not damage or damage <= 0) then\n\t\t\treturn\n\t\tend\n\n\t\tlocal buff_extension = template_context.buff_extension\n\t\tlocal can_attack_during_invisibility = not not buff_extension:has_keyword(keywords.can_attack_during_invisibility)\n\t\tlocal unit = template_context.unit\n\t\tlocal attack_instigator_unit = params.attack_instigator_unit\n\n\t\tif attack_instigator_unit and attack_instigator_unit ~= unit then\n\t\t\treturn\n\t\tend\n\n\t\tlocal damage_type = params.damage_type\n\n\t\tif damage_type and (ALLOWED_INVISIBILITY_DAMAGE_TYPES[damage_type] or can_attack_during_invisibility) then\n\t\t\treturn\n\t\tend\n\n\t\tlocal result = params.attack_result\n\n\t\tif damage and damage <= 0 and (not result or result ~= attack_results.toughness_absorbed) then\n-- ... (100 more lines)\n\ntemplates.veteran_damage_bonus_leaving_invisibility = {\n\tclass_name = \"veteran_stealth_bonuses_buff\",\n\tduration = 8,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/veteran/veteran_damage_bonus_leaving_invisibility\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_ability\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.damage] = 0.3,\n\t},\n\trelated_talents = {\n\t\t\"veteran_damage_bonus_leaving_invisibility\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 11,
+   "talent": "veteran_movement_speed_towards_downed",
+   "type": "default",
+   "x": 1175.0,
+   "y": 2165.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_movement_speed_towards_downed",
+   "parents": [
+    1,
+    5,
+    52
+   ],
+   "children": [
+    5,
+    7,
+    19,
+    69
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Leave No One Behind",
+   "name_source": "loc",
+   "en_desc": "When moving towards a Knocked Down or Incapacitated Ally, you gain:\n• +20% Assist Speed,\n• +20% Revive Speed,\n• +20% Movement Speed, and\n• Stun Immunity.\n\nWhenever you Revive a Knocked Down Ally, they receive for 5 seconds:\n• +33% Damage Reduction.",
+   "display_name_key": "loc_talent_veteran_movement_speed_towards_downed",
+   "description_key": "loc_talent_veteran_movement_speed_towards_downed_description",
+   "format_values": {
+    "movement_speed": "+20%",
+    "damage_reduction": "+33%",
+    "duration": "5",
+    "revive_speed": "+20%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_increased_move_speed_when_moving_towards_disabled_allies"
+   ],
+   "lua_snippet": "templates.veteran_increased_move_speed_when_moving_towards_disabled_allies = {\n\talways_active = true,\n\tclass_name = \"server_only_proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/veteran/veteran_movement_speed_towards_downed\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 4,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_revive] = 1,\n\t},\n\tstat_buffs = {\n\t\t[stat_buffs.revive_speed_modifier] = 0.2,\n\t\t[stat_buffs.assist_speed_modifier] = 0.2,\n\t},\n\tconditional_stat_buffs = {\n\t\t[stat_buffs.movement_speed] = talent_settings_3.defensive_1.movement_speed,\n\t},\n\tconditional_keywords = {\n\t\tkeywords.stun_immune,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit_data_extension = ScriptUnit.extension(template_context.unit, \"unit_data_system\")\n\n\t\ttemplate_data.first_person_component = unit_data_extension:read_component(\"first_person\")\n\n\t\tlocal interactor_extension = ScriptUnit.extension(template_context.unit, \"interactor_system\")\n\n\t\ttemplate_data.interactor_extension = interactor_extension\n\tend,\n\tconditional_stat_buffs_func = function (template_data, template_context)\n\t\tlocal local_player_unit = template_context.unit\n\t\tlocal side_system = Managers.state.extension:system(\"side_system\")\n\t\tlocal side = side_system.side_by_unit[local_player_unit]\n\t\tlocal player_units = side.valid_player_units\n\t\tlocal knocked_allies = false\n\n\t\tfor _, unit in pairs(player_units) do\n\t\t\tif ALIVE[unit] and unit ~= local_player_unit then\n\t\t\t\tlocal unit_data_extension = ScriptUnit.has_extension(unit, \"unit_data_system\")\n\t\t\t\tlocal character_state_component = unit_data_extension:read_component(\"character_state\")\n\t\t\t\tlocal requires_help = PlayerUnitStatus.requires_help(character_state_component)\n\n\t\t\t\tif requires_help then\n\t\t\t\t\tlocal position = POSITION_LOOKUP[local_player_unit]\n\t\t\t\t\tlocal rotation = template_data.first_person_component.rotation\n\t\t\t\t\tlocal look_direction = Quaternion.forward(rotation)\n\t\t\t\t\tlocal ally_position = POSITION_LOOKUP[unit]\n\t\t\t\t\tlocal ally_direction = Vector3.normalize(ally_position - position)\n\t\t\t\t\tlocal dot = Vector3.dot(look_direction, ally_direction)\n\n\t\t\t\t\tif dot > dot_threshold then\n\t\t\t\t\t\tknocked_allies = true\n\n\t\t\t\t\t\tbreak\n\t\t\t\t\tend\n\t\t\t\tend\n\t\t\tend\n\t\tend\n\n\t\ttemplate_data.is_active = knocked_allies\n-- ... (37 more lines)",
+   "suggested_pairs": []
+  },
+  {
+   "id": 12,
+   "talent": "veteran_extra_grenade",
+   "type": "tactical_modifier",
+   "x": 877.5,
+   "y": 967.5,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_extra_grenade",
+   "parents": [
+    39,
+    54
+   ],
+   "children": [
+    55
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Grenadier",
+   "name_source": "loc",
+   "en_desc": "• +1 extra Grenade.\n\n• 20% chance to throw an additional Grenade. Consumes only 1 Grenade.",
+   "display_name_key": "loc_talent_veteran_extra_grenade",
+   "description_key": "loc_talent_veteran_extra_grenade_and_throw_chance_description",
+   "format_values": {
+    "ammo": "1",
+    "chance": "20%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_extra_grenade",
+    "veteran_extra_grenade_throw_chance"
+   ],
+   "lua_snippet": "templates.veteran_extra_grenade = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.extra_max_amount_of_grenades] = 1,\n\t},\n}\n\ntemplates.veteran_extra_grenade_throw_chance = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.extra_grenade_throw_chance] = 0.2,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 13,
+   "talent": "veteran_rending_bonus",
+   "type": "default",
+   "x": 1055.0,
+   "y": 2165.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_rending_bonus",
+   "parents": [
+    52
+   ],
+   "children": [
+    69
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Rending Strikes",
+   "name_source": "loc",
+   "en_desc": "• +10% Rending to all weapons.",
+   "display_name_key": "loc_talent_veteran_rending_bonus",
+   "description_key": "loc_talent_veteran_rending_bonus_desc",
+   "format_values": {
+    "rending_multiplier": "+10%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_rending_bonus"
+   ],
+   "lua_snippet": "templates.veteran_rending_bonus = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.rending_multiplier] = 0.1,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 14,
+   "talent": "veteran_movement_speed_coherency",
+   "type": "aura",
+   "x": 1280.0,
+   "y": 1520.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_aura_assault_unit",
+   "parents": [
+    22
+   ],
+   "children": [
+    20,
+    75
+   ],
+   "exclusiveGroup": "aura",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Close and Kill",
+   "name_source": "loc",
+   "en_desc": "• +7.5% Movement Speed for your and Allies in Coherency.\n\n• Does not stack with the same Aura from another Veteran.",
+   "display_name_key": "loc_talent_veteran_movement_speed_coherency",
+   "description_key": "loc_talent_veteran_movement_speed_coherency_desc",
+   "format_values": {
+    "movement_speed": "+7.5%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_movement_speed_coherency"
+   ],
+   "lua_snippet": "templates.veteran_movement_speed_coherency = {\n\tclass_name = \"buff\",\n\tcoherency_id = \"veteran_movement_speed_coherency\",\n\tcoherency_priority = 2,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/veteran/veteran_aura_assault_unit\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_aura\",\n\thud_priority = 5,\n\tmax_stacks = 1,\n\tpredicted = false,\n\tbuff_category = buff_categories.aura,\n\tstat_buffs = {\n\t\t[stat_buffs.movement_speed] = 0.075,\n\t},\n\tstart_func = _penance_start_func(\"veteran_movement_speed_coherency_tracking_buff\"),\n\trelated_talents = {\n\t\t\"veteran_movement_speed_coherency\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 15,
+   "talent": "veteran_dodging_grants_crit",
+   "type": "default",
+   "x": 1295.0,
+   "y": 2045.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_dodging_grants_crit",
+   "parents": [
+    1,
+    58
+   ],
+   "children": [
+    5,
+    8
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Reciprocity",
+   "name_source": "loc",
+   "en_desc": "• +5% Critical Hit Chance for 8 seconds on successful Dodge.\n• Stacks 5 times.\n\n Effect triggers on dodging:\n   • Melee attacks,\n   • Ranged attacks,\n   • Pox Hound jump,\n   • Trapper net and\n   • Mutant grab.\n\n Effect does not trigger on dodging:\n   • Gunner's burst fire,\n   • Reaper's shooting, and\n   • Sniper's shot.",
+   "display_name_key": "loc_talent_veteran_dodging_grants_crit",
+   "description_key": "loc_talent_veteran_dodging_grants_crit_description",
+   "format_values": {
+    "crit_chance": "+5%",
+    "duration": "8",
+    "stacks": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_dodging_grants_crit",
+    "veteran_dodging_crit_buff"
+   ],
+   "lua_snippet": "templates.veteran_dodging_grants_crit = {\n\tclass_name = \"server_only_proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_successful_dodge] = 1,\n\t},\n\tproc_func = function (params, template_data, template_context, t)\n\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"veteran_dodging_crit_buff\", t)\n\tend,\n}\n\ntemplates.veteran_dodging_crit_buff = {\n\tclass_name = \"buff\",\n\tduration = 8,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/veteran/veteran_dodging_grants_crit\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 1,\n\tmax_stacks = 5,\n\tpredicted = false,\n\trefresh_duration_on_stack = true,\n\tstat_buffs = {\n\t\t[stat_buffs.critical_strike_chance] = 0.05,\n\t},\n\trelated_talents = {\n\t\t\"veteran_dodging_grants_crit\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 16,
+   "talent": "veteran_kill_grants_damage_to_other_slot",
+   "type": "default",
+   "x": 1295.0,
+   "y": 2405.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_kill_grants_damage_to_other_slot",
+   "parents": [
+    7,
+    19
+   ],
+   "children": [
+    56
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Agile Engagement",
+   "name_source": "loc",
+   "en_desc": "• +25% Ranged Damage on killing an enemy with a Melee attack.\n• Lasts 6 seconds.\n\n• +25% Melee Damage on killing an enemy with a Ranged attack.\n• Lasts 6 seconds.",
+   "display_name_key": "loc_talent_veteran_kill_grants_damage_to_other_slot",
+   "description_key": "loc_talent_veteran_kill_grants_damage_to_other_slot_desc",
+   "format_values": {
+    "damage": "+25%",
+    "duration": "6"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_melee_kills_grant_range_damage",
+    "veteran_ranged_kills_grant_melee_damage"
+   ],
+   "lua_snippet": "templates.veteran_melee_kills_grant_range_damage = {\n\tactive_duration = 6,\n\tallow_proc_while_active = true,\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/veteran/veteran_kill_grants_damage_to_other_slot\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_kill] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_melee_kill,\n\tproc_stat_buffs = {\n\t\t[stat_buffs.ranged_damage] = 0.25,\n\t},\n\trelated_talents = {\n\t\t\"veteran_kill_grants_damage_to_other_slot\",\n\t},\n}\n\ntemplates.veteran_ranged_kills_grant_melee_damage = {\n\tactive_duration = 6,\n\tallow_proc_while_active = true,\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/veteran/veteran_kill_grants_damage_to_other_slot\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_kill] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_ranged_kill,\n\tproc_stat_buffs = {\n\t\t[stat_buffs.melee_damage] = 0.25,\n\t},\n\trelated_talents = {\n\t\t\"veteran_kill_grants_damage_to_other_slot\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 17,
+   "talent": "veteran_hits_cause_bleed",
+   "type": "default",
+   "x": 1295.0,
+   "y": 1295.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_hits_cause_bleed",
+   "parents": [
+    18,
+    40,
+    74
+   ],
+   "children": [
+    22,
+    74
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Serrated Blade",
+   "name_source": "loc",
+   "en_desc": "2 Stacks of Bleed to the target on Melee Hit.\n• Up to 16 Stacks.\n• Lasts 1.5 seconds.\n• Ticks every 0.5 seconds.\n\n• Above average armor Damage.\n• Low armor Damage vs Carapace.",
+   "display_name_key": "loc_talent_veteran_hits_cause_bleed",
+   "description_key": "loc_talent_veteran_hits_cause_bleed_desc",
+   "format_values": {
+    "stacks": "2"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_hits_cause_bleed"
+   ],
+   "lua_snippet": "templates.veteran_hits_cause_bleed = {\n\tclass_name = \"server_only_proc_buff\",\n\tnum_stacks_on_hit = 2,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.all(CheckProcFunctions.on_damaging_hit, CheckProcFunctions.on_non_kill, CheckProcFunctions.on_melee_hit),\n\tproc_func = function (params, template_data, template_context, t)\n\t\tlocal hit_unit = params.attacked_unit\n\t\tlocal buff_extension = ScriptUnit.has_extension(hit_unit, \"buff_system\")\n\n\t\tif HEALTH_ALIVE[hit_unit] and buff_extension then\n\t\t\tlocal unit = template_context.unit\n\t\t\tlocal num_stacks = template_context.template.num_stacks_on_hit\n\n\t\t\tbuff_extension:add_internally_controlled_buff_with_stacks(\"bleed\", num_stacks, t, \"owner_unit\", unit)\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 18,
+   "talent": "veteran_attack_speed",
+   "type": "default",
+   "x": 1295.0,
+   "y": 1085.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_attack_speed",
+   "parents": [
+    34,
+    39,
+    57
+   ],
+   "children": [
+    17,
+    40,
+    57
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Trench Fighter Drill",
+   "name_source": "loc",
+   "en_desc": "• +10% Melee Attack Speed.",
+   "display_name_key": "loc_talent_veteran_attack_speed",
+   "description_key": "loc_talent_veteran_attack_speed_description",
+   "format_values": {
+    "melee_attack_speed": "+10%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_attack_speed"
+   ],
+   "lua_snippet": "templates.veteran_attack_speed = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.melee_attack_speed] = 0.1,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 19,
+   "talent": "veteran_continous_hits_apply_rending",
+   "type": "default",
+   "x": 1175.0,
+   "y": 2285.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_continous_hits_apply_rending",
+   "parents": [
+    7,
+    11,
+    69
+   ],
+   "children": [
+    7,
+    16,
+    69
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Onslaught",
+   "name_source": "loc",
+   "en_desc": "On continuous hits to a Single target:\n• {rending_multiplier:%s} Brittleness for {duration:%s} seconds.\n• Stacks {max_stacks:%s} times.",
+   "display_name_key": "loc_talent_veteran_continous_hits_apply_rending",
+   "description_key": "loc_talent_veteran_continous_hits_apply_rending_description",
+   "format_values": {},
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_consecutive_hits_apply_rending",
+    "rending_debuff"
+   ],
+   "lua_snippet": "templates.veteran_consecutive_hits_apply_rending = {\n\tclass_name = \"server_only_proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t\t[proc_events.on_shoot] = 1,\n\t\t[proc_events.on_sweep_start] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\ttemplate_data.new_shot = true\n\tend,\n\tspecific_proc_func = {\n\t\ton_hit = function (params, template_data, template_context)\n\t\t\tif not template_data.new_shot then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tif params.damage_profile and params.damage_profile.is_buff_damage then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tlocal attacked_unit = params.attacked_unit\n\n\t\t\tif not HEALTH_ALIVE[attacked_unit] then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tif attacked_unit == template_data.current_unit then\n\t\t\t\tlocal buff_extension = ScriptUnit.has_extension(attacked_unit, \"buff_system\")\n\n\t\t\t\tif buff_extension then\n\t\t\t\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\n\t\t\t\t\tbuff_extension:add_internally_controlled_buff(\"rending_debuff\", t)\n\t\t\t\tend\n\t\t\telse\n\t\t\t\ttemplate_data.current_unit = attacked_unit\n\t\t\tend\n\n\t\t\ttemplate_data.new_shot = false\n\t\tend,\n\t\ton_shoot = function (params, template_data, template_context)\n\t\t\ttemplate_data.new_shot = true\n\t\tend,\n\t\ton_sweep_start = function (params, template_data, template_context)\n\t\t\ttemplate_data.new_shot = true\n\t\tend,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 20,
+   "talent": "base_toughness_node_buff_medium_2",
+   "type": "stat",
+   "x": 1054.0,
+   "y": 1654.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/frames/talents/nodes/circular_small_frame",
+   "parents": [
+    14,
+    41,
+    53,
+    75,
+    76
+   ],
+   "children": [
+    10,
+    25,
+    37,
+    75,
+    76
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Toughness Boost Medium",
+   "name_source": "loc",
+   "en_desc": "• {toughness:%s} Toughness.",
+   "display_name_key": "loc_talent_toughness_boost_medium",
+   "description_key": "loc_talent_toughness_boost_medium_desc",
+   "format_values": {},
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "player_toughness_node_buff_medium_2"
+   ],
+   "lua_snippet": null,
+   "suggested_pairs": [
+    [
+     "always_on",
+     "max_stats",
+     "• {toughness:%s} Toughness.",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": 21,
+   "talent": "veteran_reduced_threat_after_combat_ability",
+   "type": "ability_modifier",
+   "x": 1415.0,
+   "y": 1865.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_reduced_threat_when_still",
+   "parents": [
+    10
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "3 - Low Profile",
+   "name_source": "loc",
+   "en_desc": "• -90% Threat for 10 seconds on leaving Stealth.\n• Less likely to be targeted by enemies.",
+   "display_name_key": "loc_talent_veteran_reduced_threat_after_combat_ability",
+   "description_key": "loc_talent_veteran_reduced_threat_after_stealth_desc",
+   "format_values": {
+    "threat_multiplier": "-90%",
+    "duration": "10",
+    "talent_name": "\"loc_talent_veteran_invisibility_on_combat_ability\""
+   },
+   "special_rule": "veteran_reduced_threat_after_combat_ability",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_buffs_after_combat_ability",
+    "veteran_reduced_threat_generation"
+   ],
+   "lua_snippet": "templates.veteran_buffs_after_combat_ability = {\n\tclass_name = \"server_only_proc_buff\",\n\tpredicted = false,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\n\t\ttemplate_data.coherency_extension = ScriptUnit.extension(unit, \"coherency_system\")\n\t\ttemplate_data.talent_extension = ScriptUnit.extension(unit, \"talent_system\")\n\tend,\n\tproc_events = {\n\t\t[proc_events.on_combat_ability] = 1,\n\t},\n\tproc_func = function (params, template_data, template_context, t)\n\t\tlocal talent_extension = template_data.talent_extension\n\n\t\tif talent_extension:has_special_rule(special_rules.veteran_combat_ability_stealth) then\n\t\t\treturn false\n\t\tend\n\n\t\tlocal buff_extension = template_context.buff_extension\n\t\tlocal reduced_threat = talent_extension:has_special_rule(special_rules.veteran_reduced_threat_after_combat_ability)\n\n\t\tif reduced_threat then\n\t\t\tbuff_extension:add_internally_controlled_buff(\"veteran_reduced_threat_generation\", t)\n\t\tend\n\n\t\tlocal close_damage = talent_extension:has_special_rule(special_rules.veteran_increased_close_damage_after_combat_ability)\n\n\t\tif close_damage then\n\t\t\tbuff_extension:add_internally_controlled_buff(\"veteran_increased_close_damage_after_combat_ability\", t)\n\t\tend\n\n\t\tlocal weakspot_power = talent_extension:has_special_rule(special_rules.veteran_increased_weakspot_power_after_combat_ability)\n\n\t\tif weakspot_power then\n\t\t\tbuff_extension:add_internally_controlled_buff(\"veteran_increased_weakspot_power_after_combat_ability\", t)\n\t\tend\n\tend,\n}\n\ntemplates.veteran_reduced_threat_generation = {\n\tclass_name = \"veteran_stealth_bonuses_buff\",\n\tduration = 10,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/veteran/veteran_reduced_threat_when_still\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_ability\",\n\tmax_stacks = 1,\n\tmax_stacks_cap = 1,\n\tpredicted = false,\n\trefresh_duration_on_stack = true,\n\tstat_buffs = {\n\t\t[stat_buffs.threat_weight_multiplier] = talent_settings_2.defensive_3.threat_weight_multiplier,\n\t},\n\trelated_talents = {\n\t\t\"veteran_reduced_threat_when_still\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 22,
+   "talent": "veteran_replenish_toughness_outside_melee",
+   "type": "default",
+   "x": 1055.0,
+   "y": 1415.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_replenish_toughness_outside_melee",
+   "parents": [
+    17,
+    23,
+    28,
+    40,
+    74
+   ],
+   "children": [
+    14,
+    41,
+    53
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Catch a Breath",
+   "name_source": "loc",
+   "en_desc": "• 5% Toughness replenished per second when not targeted by Melee Attacks for 5 seconds.\n\n• This Talent goes on Cooldown for 5 seconds after Blocking or receiving Melee damage.",
+   "display_name_key": "loc_talent_veteran_replenish_toughness_outside_melee",
+   "description_key": "loc_talent_veteran_replenish_toughness_outside_melee_hit_desc",
+   "format_values": {
+    "toughness": "5%",
+    "range": "talent_settings_2.toughness_3.range",
+    "duration": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_toughness_regen_out_of_melee"
+   ],
+   "lua_snippet": "templates.veteran_toughness_regen_out_of_melee = {\n\talways_show_in_hud = true,\n\tclass_name = \"server_only_proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/veteran/veteran_replenish_toughness_outside_melee\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 4,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_player_hit_received] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\ttemplate_data.last_hit_t = 0\n\tend,\n\tcheck_proc_func = function (params, template_data, template_context, t)\n\t\tlocal is_melee_hit = CheckProcFunctions.on_melee_hit(params, template_data, template_context, t)\n\t\tlocal attacked_unit = params.attacked_unit\n\t\tlocal unit = template_context.unit\n\n\t\treturn is_melee_hit and attacked_unit == unit\n\tend,\n\tproc_func = function (params, template_data, template_context, t)\n\t\ttemplate_data.last_hit_t = t\n\tend,\n\tupdate_func = function (template_data, template_context, dt, t, template)\n\t\tlocal is_active = t > template_data.last_hit_t + melee_hit_cooldown_toughness\n\n\t\tif is_active and template_context.is_server then\n\t\t\tToughness.replenish_percentage(template_context.unit, talent_settings_2.toughness_3.toughness * dt, false, \"talent_toughness_3\")\n\t\tend\n\n\t\ttemplate_data.is_active = is_active\n\tend,\n\tconditional_stat_buffs_func = function (template_data, template_context)\n\t\treturn template_data.is_active\n\tend,\n\trelated_talents = {\n\t\t\"veteran_replenish_toughness_outside_melee\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 23,
+   "talent": "veteran_bonus_crit_chance_on_ammo",
+   "type": "default",
+   "x": 965.0,
+   "y": 1295.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_bonus_crit_chance_on_ammo",
+   "parents": [
+    28,
+    40
+   ],
+   "children": [
+    22,
+    28
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Opening Salvo",
+   "name_source": "loc",
+   "en_desc": "• +10% Ranged Critical Hit Chance for the first 20% of Ammo after a Reload.",
+   "display_name_key": "loc_talent_veteran_bonus_crit_chance_on_ammo",
+   "description_key": "loc_talent_veteran_bonus_crit_chance_on_ammo_desc",
+   "format_values": {
+    "crit_chance": "+10%",
+    "ammo": "20%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_bonus_crit_chance_on_ammo"
+   ],
+   "lua_snippet": "templates.veteran_bonus_crit_chance_on_ammo = {\n\tammunition_percentage = 0.8,\n\tclass_name = \"buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/veteran/veteran_bonus_crit_chance_on_ammo\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tconditional_stat_buffs = {\n\t\t[stat_buffs.ranged_critical_strike_chance] = 0.1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\n\t\ttemplate_data.slot_component = unit_data_extension:read_component(\"slot_secondary\")\n\t\ttemplate_data.inventory_component = unit_data_extension:read_component(\"inventory\")\n\tend,\n\tconditional_stat_buffs_func = function (template_data, template_context)\n\t\tif template_data.inventory_component.wielded_slot ~= \"slot_secondary\" then\n\t\t\treturn false\n\t\tend\n\n\t\tlocal slot_component = template_data.slot_component\n\t\tlocal current_animation_clip, max_ammunition_clip = Ammo.current_ammo_in_clips(slot_component), Ammo.max_ammo_in_clips(slot_component)\n\t\tlocal current_animation_percentage = current_animation_clip / max_ammunition_clip\n\t\tlocal ammunition_percentage = template_context.template.ammunition_percentage\n\n\t\treturn ammunition_percentage <= current_animation_percentage\n\tend,\n\trelated_talents = {\n\t\t\"veteran_bonus_crit_chance_on_ammo\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 24,
+   "talent": "veteran_ranged_power_out_of_melee",
+   "type": "default",
+   "x": 815.0,
+   "y": 2285.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_ranged_power_out_of_melee",
+   "parents": [
+    32,
+    33,
+    44
+   ],
+   "children": [
+    26,
+    44,
+    61,
+    73
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Kill Zone",
+   "name_source": "loc",
+   "en_desc": "+15% Base Ranged Damage when you have avoided Melee Attacks for 8 seconds.\n\n• This Talent goes on Cooldown for 8 seconds after Blocking or receiving Melee damage.",
+   "display_name_key": "loc_talent_veteran_ranged_power_out_of_melee",
+   "description_key": "loc_talent_veteran_ranged_power_out_of_melee_new_desc",
+   "format_values": {
+    "ranged_damage": "+15%",
+    "radius": "DamageSettings.in_melee_range",
+    "cooldown": "8"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_ranged_power_out_of_melee"
+   ],
+   "lua_snippet": "templates.veteran_ranged_power_out_of_melee = {\n\talways_show_in_hud = true,\n\tclass_name = \"server_only_proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/veteran/veteran_ranged_power_out_of_melee\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 4,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_player_hit_received] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_melee_hit,\n\tproc_func = function (params, template_data, template_context, t)\n\t\tlocal attacked_unit = params.attacked_unit\n\t\tlocal unit = template_context.unit\n\n\t\tif attacked_unit ~= unit then\n\t\t\treturn\n\t\tend\n\n\t\ttemplate_data.last_hit_t = t\n\tend,\n\tconditional_stat_buffs = {\n\t\t[stat_buffs.ranged_damage] = 0.15,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\ttemplate_data.last_hit_t = 0\n\tend,\n\tupdate_func = function (template_data, template_context, dt, t, template)\n\t\ttemplate_data.is_active = t > template_data.last_hit_t + melee_hit_cooldown\n\tend,\n\tconditional_stat_buffs_func = function (template_data, template_context)\n\t\treturn template_data.is_active\n\tend,\n\trelated_talents = {\n\t\t\"veteran_ranged_power_out_of_melee\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 25,
+   "talent": "veteran_combat_ability_elite_and_special_outlines",
+   "type": "ability",
+   "x": 759.0,
+   "y": 1749.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_ability_volley_fire",
+   "parents": [
+    20,
+    76
+   ],
+   "children": [
+    27,
+    29,
+    35,
+    42,
+    60
+   ],
+   "exclusiveGroup": "combat",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Executioner's Stance",
+   "name_source": "loc",
+   "en_desc": "You enter Ranged Stance for 6 seconds, instantly equip your Ranged weapon and gain:\n• +25% Ranged Damage,\n• +25% Ranged Weakspot Damage,\n• +100% Ranged Stagger strength,\n• -60% Weapon Sway,\n• -38% Spread,\n• -24% Recoil,\n• 10% Toughness replenishes per second,\n• Suppression Immunity.\n\n• This is an augmented version of \"loc_talent_veteran_2_combat_ability\".\n• Base Cooldown: PlayerAbilities.veteran_combat_ability_stance.resource_cost_per_charge seconds.\n\n• Human-sized Elite and Specialist Enemies within 50 meters of the Veteran are highlighted for 6 seconds.\n• Killing an outlined enemy refreshes Ranged Stance's active duration by 6 seconds. This also refreshes the duration of outlines on enemies for Veteran.\n• Outlines are only visible to Veteran.",
+   "display_name_key": "loc_talent_veteran_combat_ability_elite_and_special_outlines",
+   "description_key": "loc_talent_veteran_ranged_stance_toughness_description",
+   "format_values": {
+    "talent_name": "\"loc_talent_veteran_combat_ability_elite_and_special_outlines\"",
+    "duration": "6",
+    "damage": "+25%",
+    "weakspot_damage": "+25%",
+    "toughness": "10%",
+    "cooldown": "PlayerAbilities.veteran_combat_ability_stance.resource_cost_per_charge",
+    "old_talent_name": "\"loc_talent_veteran_2_combat_ability\"",
+    "refresh_duration": "6"
+   },
+   "special_rule": [
+    "veteran_combat_ability_stance",
+    "veteran_combat_ability_outlines",
+    "veteran_combat_ability_elite_and_special_outlines",
+    "veteran_combat_ability_outlined_kills_extends_duration"
+   ],
+   "player_ability": "veteran_combat_ability_stance_improved",
+   "ability_info": {
+    "ability_group": "\"volley_fire_stance\""
+   },
+   "buff_templates": [
+    "veteran_combat_ability_increased_ranged_and_weakspot_damage_outlines"
+   ],
+   "lua_snippet": "templates.veteran_combat_ability_increased_ranged_and_weakspot_damage_outlines = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tconditional_stat_buffs = {\n\t\t[stat_buffs.ranged_weakspot_damage] = talent_settings_2.combat_ability.ranged_weakspot_damage - talent_settings_2.combat_ability_base.ranged_weakspot_damage,\n\t\t[stat_buffs.ranged_impact_modifier] = talent_settings_2.combat_ability.ranged_impact_modifier - talent_settings_2.combat_ability_base.ranged_impact_modifier,\n\t\t[stat_buffs.ranged_damage] = talent_settings_2.combat_ability.ranged_damage - talent_settings_2.combat_ability_base.ranged_damage,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal buff_extension = ScriptUnit.extension(template_context.unit, \"buff_system\")\n\n\t\ttemplate_data.buff_extension = buff_extension\n\tend,\n\tupdate_func = function (template_data, template_context, dt)\n\t\ttemplate_data.active = template_data.buff_extension:has_keyword(keywords.veteran_combat_ability_stance)\n\n\t\tif template_data.active then\n\t\t\tlocal toughness = talent_settings_2.combat_ability.toughness * dt\n\n\t\t\tToughness.replenish_percentage(template_context.unit, toughness, false, \"veteran_ranged_stance\")\n\t\tend\n\tend,\n\tconditional_stat_buffs_func = function (template_data, template_context)\n\t\treturn template_data.active\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 26,
+   "talent": "veteran_no_ammo_consumption_on_lasweapon_crit",
+   "type": "default",
+   "x": 815.0,
+   "y": 2405.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_no_ammo_consumption_on_lasweapon_crit",
+   "parents": [
+    24,
+    44
+   ],
+   "children": [
+    73
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Shock Trooper",
+   "name_source": "loc",
+   "en_desc": "• Critical Shots with Las-weapons consume no Ammo.",
+   "display_name_key": "loc_talent_veteran_no_ammo_consumption_on_lasweapon_crit",
+   "description_key": "loc_talent_veteran_no_ammo_consumption_on_lasweapon_crit_desc",
+   "format_values": {},
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_no_ammo_consumption_on_lasweapon_crit"
+   ],
+   "lua_snippet": "templates.veteran_no_ammo_consumption_on_lasweapon_crit = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tconditional_keywords = {\n\t\tkeywords.no_ammo_consumption_on_crits,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\n\t\ttemplate_data.inventory_component = unit_data_extension:read_component(\"inventory\")\n\t\ttemplate_data.inventory_slot_component = unit_data_extension:read_component(\"slot_secondary\")\n\t\ttemplate_data.visual_loadout_extension = ScriptUnit.extension(unit, \"visual_loadout_system\")\n\tend,\n\tconditional_stat_buffs_func = function (template_data, template_context, t)\n\t\tlocal inventory_component = template_data.inventory_component\n\t\tlocal wielded_slot = inventory_component.wielded_slot\n\n\t\tif wielded_slot ~= \"slot_secondary\" then\n\t\t\treturn false\n\t\tend\n\n\t\tlocal inventory_slot_component = template_data.inventory_slot_component\n\n\t\tif inventory_slot_component and Ammo.current_ammo_in_clips(inventory_slot_component) < 1 then\n\t\t\treturn false\n\t\tend\n\n\t\tlocal weapon_template_or_nil = PlayerUnitVisualLoadout.wielded_weapon_template(template_data.visual_loadout_extension, inventory_component)\n\n\t\tif not weapon_template_or_nil then\n\t\t\treturn false\n\t\tend\n\n\t\tlocal weapon_keywords = weapon_template_or_nil.keywords\n\n\t\tif not table.array_contains(weapon_keywords, \"lasweapon\") then\n\t\t\treturn false\n\t\tend\n\n\t\treturn true\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 27,
+   "talent": "veteran_combat_ability_coherency_outlines",
+   "type": "ability_modifier",
+   "x": 665.0,
+   "y": 1775.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_combat_ability_coherency_outlines",
+   "parents": [
+    25
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "1 - Enhanced Target Priority",
+   "name_source": "loc",
+   "en_desc": "• \"loc_talent_veteran_combat_ability_elite_and_special_outlines\" now outlines all Specials and human-sized Elites for Allies in Coherency for 6 seconds.",
+   "display_name_key": "loc_talent_veteran_combat_ability_coherency_outlines",
+   "description_key": "loc_talent_veteran_combat_ability_coherency_outlines_description",
+   "format_values": {
+    "talent_name": "\"loc_talent_veteran_combat_ability_elite_and_special_outlines\"",
+    "duration": "6"
+   },
+   "special_rule": [
+    "veteran_combat_ability_coherency_outlines"
+   ],
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 28,
+   "talent": "veteran_increased_ranged_cleave",
+   "type": "default",
+   "x": 815.0,
+   "y": 1295.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_combat_ability_increased_ranged_and_weakspot_damage",
+   "parents": [
+    23,
+    40,
+    55
+   ],
+   "children": [
+    22,
+    23
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Withering Fire",
+   "name_source": "loc",
+   "en_desc": "+50% Ranged Cleave.",
+   "display_name_key": "loc_talent_veteran_increased_ranged_cleave",
+   "description_key": "loc_talent_veteran_increased_ranged_cleave_desc",
+   "format_values": {
+    "cleave": "+50%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_increased_ranged_cleave"
+   ],
+   "lua_snippet": "templates.veteran_increased_ranged_cleave = {\n\tclass_name = \"buff\",\n\tprediced = false,\n\tstat_buffs = {\n\t\t[stat_buffs.ranged_max_hit_mass_attack_modifier] = talent_settings.veteran_increased_ranged_cleave.cleave,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 29,
+   "talent": "veteran_combat_ability_ranged_roamer_outlines",
+   "type": "ability_modifier",
+   "x": 695.0,
+   "y": 1865.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_combat_ability_ranged_enemies_outlines_ranged_weakspot_damage_bonus",
+   "parents": [
+    25
+   ],
+   "children": [],
+   "exclusiveGroup": "stance_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "2 - Counter-Fire",
+   "name_source": "loc",
+   "en_desc": "• \"loc_talent_veteran_combat_ability_elite_and_special_outlines\" now outlines Scab/Dreg Stalkers and Scab Shooters, additionally to all human-sized Elites and Specials.",
+   "display_name_key": "loc_talent_veteran_combat_ability_ranged_enemies_outlines",
+   "description_key": "loc_talent_veteran_combat_ability_ranged_enemies_outlines_description",
+   "format_values": {
+    "talent_name": "\"loc_talent_veteran_combat_ability_elite_and_special_outlines\""
+   },
+   "special_rule": [
+    "veteran_combat_ability_ranged_roamer_outlines"
+   ],
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 30,
+   "talent": "veteran_replenish_toughness_on_weakspot_kill",
+   "type": "default",
+   "x": 815.0,
+   "y": 455.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_replenish_toughness_on_weakspot_kill",
+   "parents": [
+    0
+   ],
+   "children": [
+    3,
+    49
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Exhilarating Takedown",
+   "name_source": "loc",
+   "en_desc": "On Ranged Weakspot Kill, you gain:\n• 15% Toughness,\n• +90% Toughness Damage Reduction.\n• Lasts 8 seconds.\n• Stacks 3 times.",
+   "display_name_key": "loc_talent_veteran_toughness_on_weakspot_kill",
+   "description_key": "loc_talent_veteran_toughness_on_weakspot_kill_alt_desc",
+   "format_values": {
+    "toughness": "15%",
+    "toughness_damage_reduction": "+90%",
+    "duration": "8",
+    "stacks": "3"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_ranged_weakspot_toughness_recovery",
+    "veteran_ranged_weakspot_toughenss_buff"
+   ],
+   "lua_snippet": "templates.veteran_ranged_weakspot_toughness_recovery = {\n\tclass_name = \"server_only_proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_ranged_weakspot_kills,\n\tproc_func = function (params, template_data, template_context)\n\t\tToughness.replenish_percentage(template_context.unit, talent_settings_2.toughness_2.toughness, false, \"talent_toughness_2\")\n\n\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\t\tlocal buff_extension = ScriptUnit.has_extension(template_context.unit, \"buff_system\")\n\n\t\tif buff_extension then\n\t\t\tbuff_extension:add_internally_controlled_buff(\"veteran_ranged_weakspot_toughenss_buff\", t)\n\t\tend\n\tend,\n}\n\ntemplates.veteran_ranged_weakspot_toughenss_buff = {\n\tclass_name = \"buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/veteran/veteran_replenish_toughness_on_weakspot_kill\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 4,\n\tpredicted = false,\n\trefresh_duration_on_remove_stack = true,\n\trefresh_duration_on_stack = true,\n\tduration = talent_settings_2.toughness_2.duration,\n\tmax_stacks = talent_settings_2.toughness_2.max_stacks,\n\tstat_buffs = {\n\t\t[stat_buffs.toughness_damage_taken_multiplier] = talent_settings_2.toughness_2.toughness_damage_taken_multiplier,\n\t},\n\trelated_talents = {\n\t\t\"veteran_replenish_toughness_on_weakspot_kill\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 31,
+   "talent": "veteran_toughness_bonus_leaving_invisibility",
+   "type": "ability_modifier",
+   "x": 1325.0,
+   "y": 1895.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_toughness_damage_reduction_during_ability",
+   "parents": [
+    10
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "2 - Hunter's Resolve",
+   "name_source": "loc",
+   "en_desc": "• +50% Toughness Damage Reduction for 10 seconds upon leaving Stealth.",
+   "display_name_key": "loc_talent_veteran_toughness_bonus_leaving_invisibility",
+   "description_key": "loc_talent_veteran_toughness_bonus_leaving_invisibility_desc",
+   "format_values": {
+    "talent_name": "\"loc_talent_veteran_invisibility_on_combat_ability\"",
+    "tdr": "+50%",
+    "duration": "10"
+   },
+   "special_rule": "toughness_bonyus_leaving_invisibility",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_toughness_bonus_leaving_invisibility"
+   ],
+   "lua_snippet": "templates.veteran_toughness_bonus_leaving_invisibility = {\n\tclass_name = \"veteran_stealth_bonuses_buff\",\n\tduration = 10,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/veteran/veteran_toughness_damage_reduction_during_ability\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_ability\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.toughness_damage_taken_multiplier] = 0.5,\n\t},\n\trelated_talents = {\n\t\t\"veteran_toughness_bonus_leaving_invisibility\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 32,
+   "talent": "veteran_ammo_increase",
+   "type": "default",
+   "x": 815.0,
+   "y": 2165.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_ammo_increase",
+   "parents": [
+    4,
+    33,
+    51
+   ],
+   "children": [
+    24,
+    33,
+    59,
+    61
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Fully Loaded",
+   "name_source": "loc",
+   "en_desc": "• +25% Maximum Ammo in reserve.\n\n• Rounds down.",
+   "display_name_key": "loc_talent_veteran_ammo_increase",
+   "description_key": "loc_talent_veteran_ammo_increase_desc",
+   "format_values": {
+    "ammo": "+25%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_ammo_increase"
+   ],
+   "lua_snippet": "templates.veteran_ammo_increase = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.ammo_reserve_capacity] = 0.25,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 33,
+   "talent": "veteran_allies_in_coherency_share_toughness_gain",
+   "type": "default",
+   "x": 935.0,
+   "y": 2165.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_allies_in_coherency_share_toughness_gain",
+   "parents": [
+    4,
+    32,
+    52
+   ],
+   "children": [
+    24,
+    32,
+    44,
+    69
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Born Leader",
+   "name_source": "loc",
+   "en_desc": "• +50% Coherency radius.\n\n• 20% of any Toughness you replenish is also granted to Allies in Coherency.",
+   "display_name_key": "loc_talent_veteran_allies_share_toughness",
+   "description_key": "loc_talent_veteran_allies_share_toughness_coherency_increase_description",
+   "format_values": {
+    "toughness": "20%",
+    "radius": "+50%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_share_toughness_gained"
+   ],
+   "lua_snippet": "templates.veteran_share_toughness_gained = {\n\tclass_name = \"server_only_proc_buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.coherency_radius_modifier] = talent_settings_3.coop_3.radius,\n\t},\n\tproc_events = {\n\t\t[proc_events.on_toughness_replenished] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal coherency_extension = ScriptUnit.extension(unit, \"coherency_system\")\n\n\t\ttemplate_data.coherency_extension = coherency_extension\n\tend,\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal reason = params.reason\n\n\t\tif reason == TOUGHNESS_SHARING_REASON then\n\t\t\treturn\n\t\tend\n\n\t\tlocal amount = params.amount\n\t\tlocal percent = talent_settings_3.coop_3.percent\n\t\tlocal toughness_to_restore = amount * percent\n\t\tlocal units_in_coherency = template_data.coherency_extension:in_coherence_units()\n\n\t\tfor unit, _ in pairs(units_in_coherency) do\n\t\t\tif unit ~= template_context.unit then\n\t\t\t\tToughness.replenish_flat(unit, toughness_to_restore, false, TOUGHNESS_SHARING_REASON)\n\t\t\tend\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 34,
+   "talent": "veteran_improved_grenades",
+   "type": "tactical_modifier",
+   "x": 1237.5,
+   "y": 967.5,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_improved_grenades",
+   "parents": [
+    9,
+    39
+   ],
+   "children": [
+    18
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Grenade Tinkerer",
+   "name_source": "loc",
+   "en_desc": "\"loc_ability_krak_grenade\":\n• +75% explosion Damage.\n\n\"loc_ability_frag_grenade\":\n• +25% explosion Damage,\n• +25% Radius.\n• Does not affect Bleeds applied by the explosion.\n\n\"loc_ability_smoke_grenade\":\n• +100% Duration. Increases from 15 to 30 seconds.",
+   "display_name_key": "loc_talent_veteran_improved_grenades",
+   "description_key": "loc_talent_veteran_improved_grenades_desc",
+   "format_values": {
+    "krak_grenade": "\"loc_ability_krak_grenade\"",
+    "frag_grenade": "\"loc_ability_frag_grenade\"",
+    "smoke_grenade": "\"loc_ability_smoke_grenade\"",
+    "frag_damage": "+25%",
+    "frag_radius": "+25%",
+    "krak": "+75%",
+    "smoke": "+100%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_improved_grenades"
+   ],
+   "lua_snippet": "templates.veteran_improved_grenades = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.frag_damage] = 0.25,\n\t\t[stat_buffs.explosion_radius_modifier_frag] = 0.25,\n\t\t[stat_buffs.krak_damage] = 0.75,\n\t\t[stat_buffs.smoke_fog_duration_modifier] = 1,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 35,
+   "talent": "veteran_elite_kills_reduce_cooldown",
+   "type": "ability_modifier",
+   "x": 1055.0,
+   "y": 1925.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_elite_kills_reduce_cooldown",
+   "parents": [
+    10,
+    25,
+    37,
+    42,
+    58
+   ],
+   "children": [
+    1,
+    4,
+    42,
+    52,
+    58
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Tactical Awareness",
+   "name_source": "loc",
+   "en_desc": "On Specialist Kill:\n• +100% Combat Ability Cooldown Regeneration for 3 seconds.",
+   "display_name_key": "loc_talent_veteran_elite_kills_reduce_cooldown",
+   "description_key": "loc_talent_veteran_elite_kills_reduce_cooldown_alt_desc",
+   "format_values": {
+    "talent_name": "\"loc_ability_veteran_base_ability\"",
+    "duration": "6",
+    "regen": "+100%",
+    "time": "3"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_combat_ability_cooldown_reduction_on_elite_kills"
+   ],
+   "lua_snippet": "templates.veteran_combat_ability_cooldown_reduction_on_elite_kills = {\n\tclass_name = \"server_only_proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_kill] = talent_settings_3.passive_1.on_hit_proc_chance,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal ability_extension = ScriptUnit.extension(unit, \"ability_system\")\n\n\t\ttemplate_data.ability_extension = ability_extension\n\t\ttemplate_data.cooldown_reduction = talent_settings_3.passive_1.cooldown_reduction\n\t\ttemplate_data.talent_cooldown_reduction = talent_settings_3.passive_1.talent_cooldown_reduction\n\tend,\n\tcheck_proc_func = CheckProcFunctions.on_special_kill,\n\tproc_func = function (params, template_data, template_context, t)\n\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"veteran_combat_ability_cooldown_reduction_on_elite_kills_buff\", t)\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 36,
+   "talent": "veteran_krak_grenade",
+   "type": "tactical",
+   "x": 1040.0,
+   "y": 830.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_blitz_krak_grenade",
+   "parents": [
+    48
+   ],
+   "children": [
+    39
+   ],
+   "exclusiveGroup": "blitz",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Krak Grenade",
+   "name_source": "loc",
+   "en_desc": "Throw a grenade that explodes after 1 second and deals devastating Damage. Sticks to Flak Armoured, Carapace Armoured and Unyielding Enemies.\n\n• Base Damage: [2400-500].\n\n• Deals high Stagger against all enemies including Monstrosities.\n• Max explosion radius: 5 meters.",
+   "display_name_key": "loc_talent_ability_krak_grenade",
+   "description_key": "loc_talent_ability_krak_grenade_desc",
+   "format_values": {
+    "talent_name": "\"loc_talent_ability_krak_grenade\""
+   },
+   "special_rule": null,
+   "player_ability": "veteran_krak_grenade",
+   "ability_info": {
+    "stat_buff": "\"extra_max_amount_of_grenades\"",
+    "max_charges": 3
+   },
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 37,
+   "talent": "veteran_combat_ability_stagger_nearby_enemies",
+   "type": "ability",
+   "x": 1029.0,
+   "y": 1749.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_ability_voice_of_command",
+   "parents": [
+    20
+   ],
+   "children": [
+    35,
+    38,
+    46
+   ],
+   "exclusiveGroup": "combat",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Voice of Command",
+   "name_source": "loc",
+   "en_desc": "• 100% Toughness restored on activation.\n• Staggers all Enemies within 9 meters.\n• Base Cooldown PlayerAbilities.veteran_combat_ability_shout.resource_cost_per_charge seconds.\n\n• Holding the ability button shows shout range. Cancel by blocking.\n• Cannot Stagger already Staggered enemies and enemies with an active Void shield.",
+   "display_name_key": "loc_talent_veteran_combat_ability_stagger_nearby_enemies",
+   "description_key": "loc_talent_veteran_combat_ability_stagger_nearby_enemies_description",
+   "format_values": {
+    "talent_name": "\"loc_talent_veteran_combat_ability_stagger_nearby_enemies\"",
+    "range": "9",
+    "cooldown": "PlayerAbilities.veteran_combat_ability_shout.resource_cost_per_charge"
+   },
+   "special_rule": "veteran_combat_ability_stagger_nearby_enemies",
+   "player_ability": "veteran_combat_ability_shout",
+   "ability_info": {
+    "ability_group": "\"voice_of_command\"",
+    "resource_cost_per_charge": 40
+   },
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 38,
+   "talent": "veteran_combat_ability_revive_nearby_allies",
+   "type": "ability_modifier",
+   "x": 1175.0,
+   "y": 1775.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_combat_ability_revive_nearby_allies",
+   "parents": [
+    37
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "2 - Only In Death Does Duty End",
+   "name_source": "loc",
+   "en_desc": "• \"loc_talent_veteran_combat_ability_stagger_nearby_enemies\" revives Knocked Down Allies within its radius.",
+   "display_name_key": "loc_talent_veteran_combat_ability_revives",
+   "description_key": "loc_talent_veteran_combat_ability_revives_new_description",
+   "format_values": {
+    "talent_name": "\"loc_talent_veteran_combat_ability_stagger_nearby_enemies\"",
+    "ability_cooldown": "50%",
+    "range": "33%"
+   },
+   "special_rule": "squad_leader_shout_special_rule",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_combat_ability_revive_nearby_allies"
+   ],
+   "lua_snippet": "templates.veteran_combat_ability_revive_nearby_allies = {\n\tclass_name = \"buff\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.combat_ability_resource_cost_per_use_modifier] = 0.5,\n\t\t[stat_buffs.shout_radius_modifier] = -0.33,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 39,
+   "talent": "veteran_replenish_grenades",
+   "type": "tactical_modifier",
+   "x": 1057.5,
+   "y": 967.5,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_replenish_grenades",
+   "parents": [
+    9,
+    36,
+    54
+   ],
+   "children": [
+    12,
+    18,
+    34,
+    55,
+    57
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Replenish Grenade Continuously - You replenish a grenade every 60 seconds",
+   "name_source": "dev_name",
+   "en_desc": "",
+   "display_name_key": "loc_talent_ranger_replenish_grenade",
+   "description_key": "loc_talent_veteran_grenade_regeneration_per_grenade_desc",
+   "format_values": {
+    "amount": "1",
+    "time": "75",
+    "krak_time": "90",
+    "krak_grenade": "\"loc_talent_ability_krak_grenade\"",
+    "frag_time": "60",
+    "frag_grenade": "\"loc_talent_veteran_grenade_apply_bleed\"",
+    "smoke_time": "60",
+    "smoke_grenade": "\"loc_ability_smoke_grenade\""
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_grenade_replenishment"
+   ],
+   "lua_snippet": "templates.veteran_grenade_replenishment = {\n\tclass_name = \"buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/veteran/veteran_replenish_grenades\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_blitz\",\n\thud_priority = 4,\n\tpredicted = false,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\n\t\ttemplate_data.ability_extension = ScriptUnit.has_extension(unit, \"ability_system\")\n\t\ttemplate_data.fx_extension = ScriptUnit.extension(unit, \"fx_system\")\n\t\ttemplate_data.first_person_extension = ScriptUnit.extension(unit, \"first_person_system\")\n\t\ttemplate_data.missing_charges = 0\n\t\ttemplate_data.grenade_replenishment_cooldown = talent_settings_2.offensive_1_3.grenade_replenishment_cooldown\n\n\t\tlocal ability_name = template_data.ability_extension:get_current_grenade_ability_name()\n\n\t\ttemplate_data.ability_found = ability_name ~= nil\n\n\t\tif ability_name == \"veteran_krak_grenade\" then\n\t\t\ttemplate_data.grenade_replenishment_cooldown = talent_settings_2.offensive_1_3.krak_time\n\t\telseif ability_name == \"veteran_frag_grenade\" then\n\t\t\ttemplate_data.grenade_replenishment_cooldown = talent_settings_2.offensive_1_3.frag_time\n\t\telseif ability_name == \"veteran_smoke_grenade\" then\n\t\t\ttemplate_data.grenade_replenishment_cooldown = talent_settings_2.offensive_1_3.smoke_time\n\t\tend\n\tend,\n\tupdate_func = function (template_data, template_context, dt, t, template)\n\t\tif not template_data.ability_extension then\n\t\t\tlocal unit = template_context.unit\n\t\t\tlocal ability_extension = ScriptUnit.has_extension(unit, \"ability_system\")\n\n\t\t\tif not ability_extension then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\ttemplate_data.ability_extension = ability_extension\n\t\tend\n\n\t\tlocal ability_extension = template_data.ability_extension\n\n\t\tif not ability_extension or not ability_extension:has_ability_type(GREANDE_ABILITY_TYPE) then\n\t\t\ttemplate_data.next_grenade_t = nil\n\t\t\ttemplate_data.missing_charges = 0\n\n\t\t\treturn\n\t\tend\n\n\t\tif not template_data.ability_found then\n\t\t\tlocal ability_name = template_data.ability_extension:get_current_grenade_ability_name()\n\n\t\t\ttemplate_data.ability_found = ability_name ~= nil\n\n\t\t\tif ability_name == \"veteran_krak_grenade\" then\n\t\t\t\ttemplate_data.grenade_replenishment_cooldown = talent_settings_2.offensive_1_3.krak_time\n\t\t\telseif ability_name == \"veteran_frag_grenade\" then\n\t\t\t\ttemplate_data.grenade_replenishment_cooldown = talent_settings_2.offensive_1_3.frag_time\n\t\t\telseif ability_name == \"veteran_smoke_grenade\" then\n\t\t\t\ttemplate_data.grenade_replenishment_cooldown = talent_settings_2.offensive_1_3.smoke_time\n\t\t\tend\n-- ... (59 more lines)",
+   "suggested_pairs": []
+  },
+  {
+   "id": 40,
+   "talent": "veteran_better_deployables",
+   "type": "default",
+   "x": 1055.0,
+   "y": 1205.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_better_deployables",
+   "parents": [
+    18,
+    55,
+    57
+   ],
+   "children": [
+    17,
+    22,
+    23,
+    28,
+    74
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Field Improvisation",
+   "name_source": "loc",
+   "en_desc": "Medi-Packs provide:\n• +improved_medical_crate.heal_multiplier - 1 Healing Speed,\n• improved_medical_crate.toughness_percentage_per_second Toughness per second,\n• Cleanse Corruption up to the next Wound.\n\n• Ammo Crates also restore Grenades.",
+   "display_name_key": "loc_talent_veteran_better_deployables",
+   "description_key": "loc_talent_veteran_better_deployables_description",
+   "format_values": {
+    "damage_heal": "+improved_medical_crate.heal_multiplier - 1",
+    "toughness": "improved_medical_crate.toughness_percentage_per_second"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_better_deployables"
+   ],
+   "lua_snippet": "templates.veteran_better_deployables = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tkeywords = {\n\t\tkeywords.improved_medical_crate,\n\t\tkeywords.improved_ammo_pickups,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 41,
+   "talent": "veteran_increased_damage_coherency",
+   "type": "aura",
+   "x": 1040.0,
+   "y": 1520.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_aura_commanding_presence",
+   "parents": [
+    22
+   ],
+   "children": [
+    20
+   ],
+   "exclusiveGroup": "aura",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Fire Team",
+   "name_source": "loc",
+   "en_desc": "• +7.5% Damage for you and Allies in Coherency.\n\n• Does not stack with the same Aura from another Veteran.",
+   "display_name_key": "loc_talent_veteran_damage_coherency",
+   "description_key": "loc_talent_veteran_damage_coherency_desc",
+   "format_values": {
+    "damage": "+7.5%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_damage_coherency"
+   ],
+   "lua_snippet": "templates.veteran_damage_coherency = {\n\tclass_name = \"buff\",\n\tcoherency_id = \"veteran_damage_coherency\",\n\tcoherency_priority = 2,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/veteran/veteran_aura_commanding_presence\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_aura\",\n\thud_priority = 5,\n\tmax_stacks = 1,\n\tpredicted = false,\n\tbuff_category = buff_categories.aura,\n\tstat_buffs = {\n\t\t[stat_buffs.damage] = 0.075,\n\t},\n\tstart_func = _penance_start_func(\"veteran_damage_coherency_tracking_buff\"),\n\trelated_talents = {\n\t\t\"veteran_increased_damage_coherency\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 42,
+   "talent": "veteran_increased_weakspot_power_after_combat_ability",
+   "type": "ability_modifier",
+   "x": 935.0,
+   "y": 1925.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_ability_marksman",
+   "parents": [
+    25,
+    35
+   ],
+   "children": [
+    4,
+    35,
+    51
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "4 - Marksman",
+   "name_source": "loc",
+   "en_desc": "+20% Strength to Weakspot Hits for 10 seconds on Combat Ability use.\n\n• When using \"loc_talent_veteran_invisibility_on_combat_ability\", this is applied after leaving Stealth.",
+   "display_name_key": "loc_talent_veteran_ability_marksman",
+   "description_key": "loc_talent_veteran_ability_marksman_desc",
+   "format_values": {
+    "power": "+20%",
+    "duration": "10",
+    "talent_name": "\"loc_talent_veteran_invisibility_on_combat_ability\""
+   },
+   "special_rule": "veteran_increased_weakspot_power_after_combat_ability",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_buffs_after_combat_ability",
+    "veteran_increased_weakspot_power_after_combat_ability"
+   ],
+   "lua_snippet": "templates.veteran_buffs_after_combat_ability = {\n\tclass_name = \"server_only_proc_buff\",\n\tpredicted = false,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\n\t\ttemplate_data.coherency_extension = ScriptUnit.extension(unit, \"coherency_system\")\n\t\ttemplate_data.talent_extension = ScriptUnit.extension(unit, \"talent_system\")\n\tend,\n\tproc_events = {\n\t\t[proc_events.on_combat_ability] = 1,\n\t},\n\tproc_func = function (params, template_data, template_context, t)\n\t\tlocal talent_extension = template_data.talent_extension\n\n\t\tif talent_extension:has_special_rule(special_rules.veteran_combat_ability_stealth) then\n\t\t\treturn false\n\t\tend\n\n\t\tlocal buff_extension = template_context.buff_extension\n\t\tlocal reduced_threat = talent_extension:has_special_rule(special_rules.veteran_reduced_threat_after_combat_ability)\n\n\t\tif reduced_threat then\n\t\t\tbuff_extension:add_internally_controlled_buff(\"veteran_reduced_threat_generation\", t)\n\t\tend\n\n\t\tlocal close_damage = talent_extension:has_special_rule(special_rules.veteran_increased_close_damage_after_combat_ability)\n\n\t\tif close_damage then\n\t\t\tbuff_extension:add_internally_controlled_buff(\"veteran_increased_close_damage_after_combat_ability\", t)\n\t\tend\n\n\t\tlocal weakspot_power = talent_extension:has_special_rule(special_rules.veteran_increased_weakspot_power_after_combat_ability)\n\n\t\tif weakspot_power then\n\t\t\tbuff_extension:add_internally_controlled_buff(\"veteran_increased_weakspot_power_after_combat_ability\", t)\n\t\tend\n\tend,\n}\n\ntemplates.veteran_increased_weakspot_power_after_combat_ability = {\n\tclass_name = \"veteran_stealth_bonuses_buff\",\n\tduration = 10,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/veteran/veteran_increased_close_damage_after_combat_ability\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_ability\",\n\tmax_stacks = 1,\n\tmax_stacks_cap = 1,\n\tpredicted = false,\n\trefresh_duration_on_stack = true,\n\tstat_buffs = {\n\t\t[stat_buffs.weakspot_power_level_modifier] = 0.2,\n\t},\n\trelated_talents = {\n\t\t\"veteran_increased_weakspot_power_after_combat_ability\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 43,
+   "talent": "veteran_replenish_toughness_and_boost_allies",
+   "type": "default",
+   "x": 1055.0,
+   "y": 605.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_replenish_toughness_and_boost_allies",
+   "parents": [
+    45
+   ],
+   "children": [
+    48
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Covering Fire",
+   "name_source": "loc",
+   "en_desc": "When you Kill an Enemy with a Ranged Attack, Allies within 8 meters of the target gain:\n• 15% Toughness,\n• +15% to all Base Damage for 6 seconds.",
+   "display_name_key": "loc_talent_veteran_replenish_toughness_and_boost_allies",
+   "description_key": "loc_talent_veteran_replenish_toughness_and_boost_allies_desc",
+   "format_values": {
+    "radius": "8",
+    "toughness": "15%",
+    "base_damage": "+15%",
+    "duration": "6"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_replenish_toughness_of_ally_close_to_victim"
+   ],
+   "lua_snippet": "templates.veteran_replenish_toughness_of_ally_close_to_victim = {\n\tclass_name = \"server_only_proc_buff\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal side_system = Managers.state.extension:system(\"side_system\")\n\t\tlocal unit = template_context.unit\n\n\t\ttemplate_data.side = side_system.side_by_unit[unit]\n\tend,\n\tcheck_proc_func = function (params, template_data, template_context, t)\n\t\tlocal is_ranged_kill = CheckProcFunctions.on_ranged_kill(params, template_data, template_context, t)\n\n\t\tif not is_ranged_kill then\n\t\t\treturn false\n\t\tend\n\n\t\tlocal victim_unit = params.attacked_unit\n\t\tlocal victim_pos = victim_unit and POSITION_LOOKUP[victim_unit] or params.hit_world_position:unbox()\n\n\t\treturn not not victim_pos\n\tend,\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal victim_unit = params.attacked_unit\n\t\tlocal victim_pos = victim_unit and POSITION_LOOKUP[victim_unit] or params.hit_world_position:unbox()\n\t\tlocal player_units = template_data.side.valid_player_units\n\t\tlocal local_unit = template_context.unit\n\t\tlocal chosen_ally_unit\n\t\tlocal range = talent_settings_2.coop_3.range\n\n\t\tfor i = 1, #player_units do\n\t\t\tlocal player_unit = player_units[i]\n\n\t\t\tif player_unit ~= local_unit then\n\t\t\t\tlocal player_pos = POSITION_LOOKUP[player_unit]\n\t\t\t\tlocal dist = Vector3.distance_squared(victim_pos, player_pos)\n\n\t\t\t\tif dist < range * range then\n\t\t\t\t\trange = dist\n\t\t\t\t\tchosen_ally_unit = player_unit\n\t\t\t\tend\n\t\t\tend\n\t\tend\n\n\t\tif chosen_ally_unit then\n\t\t\tToughness.replenish_percentage(chosen_ally_unit, talent_settings_2.coop_3.toughness_percent, false, \"ranger_coop_talent\")\n\n\t\t\tlocal buff_extension = ScriptUnit.has_extension(chosen_ally_unit, \"buff_system\")\n\n\t\t\tif buff_extension then\n\t\t\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\n\t\t\t\tbuff_extension:add_internally_controlled_buff(\"veteran_replenish_toughness_of_ally_close_to_victim_damage_buff\", t)\n\t\t\tend\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 44,
+   "talent": "veteran_ally_kills_increase_damage",
+   "type": "default",
+   "x": 935.0,
+   "y": 2285.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_ally_kills_increase_damage",
+   "parents": [
+    24,
+    33,
+    69
+   ],
+   "children": [
+    24,
+    26,
+    69
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Competitive Urge",
+   "name_source": "loc",
+   "en_desc": "Whenever an Ally kills an Enemy you have a 2.5% chance to gain for 8 seconds:\n• +20% Base Damage,\n• +20% Melee Impact,\n• +20% Suppression dealt.",
+   "display_name_key": "loc_talent_veteran_ally_kills_increase_damage",
+   "description_key": "loc_talent_veteran_ally_kills_increase_damage_description",
+   "format_values": {
+    "proc_chance": "2.5%",
+    "damage": "+20%",
+    "melee_impact": "+20%",
+    "suppression": "+20%",
+    "duration": "8"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_allies_kills_chance_to_trigger_increased_damage",
+    "veteran_allies_kills_damage_buff"
+   ],
+   "lua_snippet": "templates.veteran_allies_kills_chance_to_trigger_increased_damage = {\n\tclass_name = \"server_only_proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_minion_death] = talent_settings_3.offensive_3.on_minion_death_proc_chance,\n\t},\n\tcheck_proc_func = function (params, template_data, template_context)\n\t\tlocal current_unit = template_context.unit\n\t\tlocal attacking_unit = params.attacking_unit\n\t\tlocal is_killed_by_this_unit = current_unit == attacking_unit\n\n\t\treturn not is_killed_by_this_unit\n\tend,\n\tproc_func = function (params, template_data, template_context, t)\n\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"veteran_allies_kills_damage_buff\", t)\n\tend,\n}\n\ntemplates.veteran_allies_kills_damage_buff = {\n\tclass_name = \"buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/veteran/veteran_ally_kills_increase_damage\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 1,\n\tmax_stacks = 1,\n\tpredicted = false,\n\trefresh_duration_on_stack = true,\n\tduration = talent_settings_3.offensive_3.active_duration,\n\tstat_buffs = {\n\t\t[stat_buffs.suppression_dealt] = talent_settings_3.offensive_3.suppression_dealt,\n\t\t[stat_buffs.damage] = talent_settings_3.offensive_3.damage,\n\t\t[stat_buffs.melee_impact_modifier] = talent_settings_3.offensive_3.melee_impact_modifier,\n\t},\n\tplayer_effects = {\n\t\ton_screen_effect = \"content/fx/particles/screenspace/screen_veteran_killshot\",\n\t},\n\trelated_talents = {\n\t\t\"veteran_ally_kills_increase_damage\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 45,
+   "talent": "veteran_elite_kills_replenish_toughness",
+   "type": "default",
+   "x": 1055.0,
+   "y": 455.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_elite_kills_replenish_toughness",
+   "parents": [
+    0
+   ],
+   "children": [
+    43,
+    49,
+    50
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Confirmed Kill",
+   "name_source": "loc",
+   "en_desc": "On Elite or Specialist Kill:\n• 10% Toughness restored instantly,\n• 2% Toughness per second, up to 20% over 10 seconds.",
+   "display_name_key": "loc_talent_veteran_toughness_on_elite_kill",
+   "description_key": "loc_talent_veteran_toughness_on_elite_kill_desc",
+   "format_values": {
+    "toughness": "10%",
+    "toughness_over_time": "20%",
+    "duration": "10"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_toughness_on_elite_kill"
+   ],
+   "lua_snippet": "templates.veteran_toughness_on_elite_kill = {\n\tclass_name = \"server_only_proc_buff\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_kill] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_elite_or_special_kill,\n\tproc_func = function (params, template_data, template_context, t)\n\t\tlocal buff_extension = ScriptUnit.extension(template_context.unit, \"buff_system\")\n\n\t\tbuff_extension:add_internally_controlled_buff(\"veteran_toughness_on_elite_kill_effect\", t)\n\t\tToughness.replenish_percentage(template_context.unit, talent_settings_2.toughness_1.instant_toughness, false, \"talent_toughness_1\")\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 46,
+   "talent": "veteran_combat_ability_increase_and_restore_toughness_to_coherency",
+   "type": "ability_modifier",
+   "x": 935.0,
+   "y": 1775.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_combat_ability_increase_and_restore_toughness_to_coherency",
+   "parents": [
+    37
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "1 - Duty and Honour",
+   "name_source": "loc",
+   "en_desc": "\"loc_talent_veteran_combat_ability_stagger_nearby_enemies\" now also grants to you and Allies in Coherency:\n• +75 Toughness for 10 seconds.\n\n• Can be replenished by Melee kills, respective Talents, and Weapon Blessings.\n• It acts as a 'second' Toughness bar.\n• This can exceed your Maximum Toughness.",
+   "display_name_key": "loc_talent_veteran_combat_ability_increase_and_restore_toughness_to_coherency",
+   "description_key": "loc_talent_veteran_combat_ability_increase_and_restore_toughness_to_coherency_description",
+   "format_values": {
+    "talent_name": "\"loc_talent_veteran_combat_ability_stagger_nearby_enemies\"",
+    "toughness": "+75",
+    "duration": "10"
+   },
+   "special_rule": "veteran_combat_ability_increase_and_restore_toughness_to_coherency",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_combat_ability_increase_toughness_to_coherency"
+   ],
+   "lua_snippet": "templates.veteran_combat_ability_increase_toughness_to_coherency = {\n\tclass_name = \"buff\",\n\tduration = 10,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/veteran/veteran_combat_ability_increase_and_restore_toughness_to_coherency\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_ability\",\n\tpredicted = false,\n\tbuff_category = buff_categories.talents_secondary,\n\tstat_buffs = {\n\t\t[stat_buffs.toughness_bonus_flat] = 75,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tif not template_context.is_server then\n\t\t\treturn\n\t\tend\n\tend,\n\trelated_talents = {\n\t\t\"veteran_combat_ability_increase_and_restore_toughness_to_coherency\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 47,
+   "talent": "veteran_combat_ability_extra_charge",
+   "type": "ability_modifier",
+   "x": 1445.0,
+   "y": 1775.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_combat_ability_extra_charge",
+   "parents": [
+    10
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "1 - Overwatch",
+   "name_source": "loc",
+   "en_desc": "• +1 Combat Ability charge.\n• +33% Cooldown.\n\n• The Cooldown of the Second charge only starts after the First charge finished its Cooldown.",
+   "display_name_key": "loc_talent_veteran_combat_ability_extra_charge",
+   "description_key": "loc_talent_veteran_combat_ability_extra_charge_description",
+   "format_values": {
+    "talent_name": "\"loc_ability_veteran_base_ability\"",
+    "charges": "+1",
+    "ability_cooldown": "+33%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_combat_ability_extra_charge"
+   ],
+   "lua_snippet": "templates.veteran_combat_ability_extra_charge = {\n\tclass_name = \"buff\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.ability_extra_charges] = 1,\n\t\t[stat_buffs.combat_ability_resource_cost_per_use_modifier] = 0.33,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 48,
+   "talent": "veteran_reduced_toughness_damage_in_coherency",
+   "type": "default",
+   "x": 1055.0,
+   "y": 725.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_reduced_toughness_damage_in_coherency",
+   "parents": [
+    2,
+    3,
+    43,
+    49,
+    50
+   ],
+   "children": [
+    9,
+    36,
+    54
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Close Order Drill",
+   "name_source": "loc",
+   "en_desc": "• +11% Toughness Damage Reduction per Ally in Coherency. Stacks up to +33%.",
+   "display_name_key": "loc_talent_veteran_toughness_damage_reduction_per_ally",
+   "description_key": "loc_talent_veteran_toughness_damage_reduction_per_ally_description",
+   "format_values": {
+    "toughness": "+33%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_toughness_damage_reduction_per_ally_in_coherency"
+   ],
+   "lua_snippet": "templates.veteran_toughness_damage_reduction_per_ally_in_coherency = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tlerped_stat_buffs = {\n\t\t[stat_buffs.toughness_damage_taken_multiplier] = {\n\t\t\tmin = talent_settings_3.toughness_1.min,\n\t\t\tmax = talent_settings_3.toughness_1.max,\n\t\t},\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal coherency_extension = ScriptUnit.extension(unit, \"coherency_system\")\n\n\t\ttemplate_data.coherency_extension = coherency_extension\n\tend,\n\tlerp_t_func = function (t, start_time, duration, template_data, template_context)\n\t\tlocal num_units = template_data.coherency_extension:num_units_in_coherency() - 1\n\t\tlocal max_units = 3\n\t\tlocal fraction = math.clamp(num_units / max_units, 0, 1)\n\n\t\treturn fraction\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 49,
+   "talent": "veteran_increased_damage_based_on_range",
+   "type": "default",
+   "x": 935.0,
+   "y": 605.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_increased_damage_based_on_range",
+   "parents": [
+    3,
+    30,
+    45
+   ],
+   "children": [
+    3,
+    48
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Longshot",
+   "name_source": "loc",
+   "en_desc": "• +10% Ranged Damage at a distance within DamageSettings.ranged_close meters.\n\nAgainst targets beyond DamageSettings.ranged_close meters, Ranged Damage increases linearly up to +25% at DamageSettings.ranged_far meters:\n_______________________________\nDistance (m):   1| DamageSettings.ranged_close|   15|  20|   25| 30+\nDamage (%):  10|    10| ~12| ~16| ~20| 25\n_______________________________",
+   "display_name_key": "loc_talent_veteran_increased_damage_based_on_range",
+   "description_key": "loc_talent_veteran_increased_damage_based_on_range_new_desc",
+   "format_values": {
+    "max_damage": "+20%",
+    "ranged_damage": "+10%",
+    "max_ranged_damage": "+25%",
+    "ranged_close": "DamageSettings.ranged_close",
+    "ranged_far": "DamageSettings.ranged_far"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_increase_ranged_far_damage"
+   ],
+   "lua_snippet": "templates.veteran_increase_ranged_far_damage = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.ranged_damage] = talent_settings_2.offensive_1_1.ranged_damage_min,\n\t\t[stat_buffs.ranged_damage_far] = talent_settings_2.offensive_1_1.ranged_damage_max,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 50,
+   "talent": "veteran_reduce_swap_time",
+   "type": "default",
+   "x": 1175.0,
+   "y": 605.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_default_utility_talent",
+   "parents": [
+    2,
+    6,
+    45
+   ],
+   "children": [
+    2,
+    48
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "One Motion",
+   "name_source": "loc",
+   "en_desc": "• {swap_speed} Swap Speed.\n\n• This reduces the time of wielding actions when Swapping item slots (Weapons, Grenades, Stimms, Medpacks, Ammo crates, Books, etc).",
+   "display_name_key": "loc_talent_veteran_reduce_swap_time",
+   "description_key": "loc_talent_veteran_reduce_swap_time_desc",
+   "format_values": {
+    "swap_speed": "+50%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_reduce_swap_time"
+   ],
+   "lua_snippet": "templates.veteran_reduce_swap_time = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.wield_speed] = 0.5,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 51,
+   "talent": "veteran_ads_drain_stamina",
+   "type": "default",
+   "x": 815.0,
+   "y": 2045.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_ads_drain_stamina",
+   "parents": [
+    4,
+    42
+   ],
+   "children": [
+    32,
+    59
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Deadshot",
+   "name_source": "loc",
+   "en_desc": "While Aiming with Stamina above 0 you gain:\n• +25% Critical Chance,\n• -+60% Weapon Sway,\n• -19% Spread,\n• -12% Recoil.\nAiming also drains Stamina:\n• 0.33 per second,\n• 0.1 per shot.\n\n• This talent has no effect on Plasma Gun.",
+   "display_name_key": "loc_talent_ranger_ads_drains_stamina_boost",
+   "description_key": "loc_talent_veteran_ads_drains_stamina_boost_desc",
+   "format_values": {
+    "crit_chance": "+25%",
+    "sway_reduction": "+60%",
+    "stamina": "0.33",
+    "stamina_per_shot": "0.1"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_ads_stamina_boost"
+   ],
+   "lua_snippet": "templates.veteran_ads_stamina_boost = {\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/veteran/veteran_ads_drain_stamina\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 4,\n\tpredicted = true,\n\tproc_events = {\n\t\t[proc_events.on_shoot] = 1,\n\t},\n\tconditional_stat_buffs = {\n\t\t[stat_buffs.critical_strike_chance] = talent_settings_2.offensive_2_2.critical_strike_chance,\n\t\t[stat_buffs.spread_modifier] = talent_settings_2.offensive_2_2.spread_modifier,\n\t\t[stat_buffs.recoil_modifier] = talent_settings_2.offensive_2_2.recoil_modifier,\n\t\t[stat_buffs.sway_modifier] = talent_settings_2.offensive_2_2.sway_modifier,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit_data_extension = ScriptUnit.extension(template_context.unit, \"unit_data_system\")\n\n\t\ttemplate_data.alternate_fire_component = unit_data_extension:read_component(\"alternate_fire\")\n\t\ttemplate_data.stamina_component = unit_data_extension:read_component(\"stamina\")\n\t\ttemplate_data.sway_component = unit_data_extension:write_component(\"sway_control\")\n\t\ttemplate_data.inventory_component = unit_data_extension:read_component(\"inventory\")\n\t\ttemplate_data.stamina_per_second = talent_settings_2.offensive_2_2.stamina_per_second\n\t\ttemplate_data.shot_stamina = talent_settings_2.offensive_2_2.shot_stamina\n\tend,\n\tconditional_stat_buffs_func = function (template_data, template_context)\n\t\treturn template_data.is_active\n\tend,\n\tupdate_func = function (template_data, template_context, dt, t)\n\t\tlocal is_active, is_alternate_fire_active = _is_in_weapon_alternate_fire_with_stamina(template_data, template_context)\n\n\t\ttemplate_data.is_active = is_active\n\n\t\tif not is_alternate_fire_active then\n\t\t\ttemplate_data.applied_end_sway = nil\n\n\t\t\treturn\n\t\tend\n\n\t\tlocal cost_per_second = template_data.stamina_per_second\n\t\tlocal remaining_stamina = Stamina.drain(template_context.unit, cost_per_second * dt, t)\n\n\t\tif remaining_stamina == 0 and not template_data.applied_end_sway then\n\t\t\ttemplate_data.applied_end_sway = true\n\n\t\t\tSway.add_fixed_immediate_sway(template_data.sway_component, 1, 1)\n\t\tend\n\n\t\ttemplate_data.remaining_stamina = remaining_stamina\n\tend,\n\tproc_func = function (params, template_data, template_context, t)\n\t\tif not template_data.alternate_fire_component.is_active then\n\t\t\treturn\n\t\tend\n\n\t\tlocal shoot_cost = template_data.shot_stamina\n\n\t\tStamina.drain(template_context.unit, shoot_cost, t)\n\tend,\n\tcheck_active_func = function (template_data, template_context)\n-- ... (17 more lines)",
+   "suggested_pairs": []
+  },
+  {
+   "id": 52,
+   "talent": "veteran_big_game_hunter",
+   "type": "default",
+   "x": 1055.0,
+   "y": 2045.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_big_game_hunter",
+   "parents": [
+    35
+   ],
+   "children": [
+    11,
+    13,
+    33
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Bring it Down!",
+   "name_source": "loc",
+   "en_desc": "• +20% Damage to Ogryns and Monstrosities.\n\n• Does not buff Damage against Captains/Twins.",
+   "display_name_key": "loc_talent_veteran_big_game_hunter",
+   "description_key": "loc_talent_veteran_big_game_hunter_description",
+   "format_values": {
+    "damage": "+20%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_big_game_hunter"
+   ],
+   "lua_snippet": "templates.veteran_big_game_hunter = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.damage_vs_ogryn_and_monsters] = 0.2,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 53,
+   "talent": "veteran_aura_gain_ammo_on_elite_kill_improved",
+   "type": "aura",
+   "x": 800.0,
+   "y": 1520.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_aura_scavengers",
+   "parents": [
+    22
+   ],
+   "children": [
+    20,
+    76
+   ],
+   "exclusiveGroup": "aura",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Survivalist",
+   "name_source": "loc",
+   "en_desc": "• 0.5% Ammo replenishes for you and Allies in Coherency whenever any of you Kill an Elite or Specialist Enemy. This can occur once every 5 seconds.\n• This is an augmented version of \"loc_talent_veteran_elite_kills_grant_ammo_coop\".\n\n• Does not stack with the same Aura from another Veteran.",
+   "display_name_key": "loc_talent_veteran_elite_kills_grant_ammo_coop_improved",
+   "description_key": "loc_talent_veteran_elite_kills_grant_ammo_coop_improved_cd_desc",
+   "format_values": {
+    "talent_name": "\"loc_talent_veteran_elite_kills_grant_ammo_coop\"",
+    "ammo_1": "0.25%",
+    "ammo_2": "0.5%",
+    "cooldown": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_aura_gain_ammo_on_elite_kill_improved"
+   ],
+   "lua_snippet": "templates.veteran_aura_gain_ammo_on_elite_kill_improved = {\n\talways_show_in_hud = true,\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/veteran/veteran_aura_scavengers\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_aura\",\n\thud_priority = 5,\n\tmax_stacks = 1,\n\tmax_stacks_cap = 1,\n\tpredicted = false,\n\tbuff_category = buff_categories.aura,\n\tcooldown_duration = talent_settings_2.coherency.cooldown,\n\tproc_events = {\n\t\t[proc_events.on_minion_death] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\n\t\ttemplate_data.coherency_extension = ScriptUnit.extension(unit, \"coherency_system\")\n\tend,\n\tcheck_proc_func = function (params, template_data, template_context, t)\n\t\tlocal is_elite_or_special_minion_death = CheckProcFunctions.on_elite_or_special_minion_death(params, template_data, template_context, t)\n\n\t\treturn is_elite_or_special_minion_death\n\tend,\n\tproc_func = function (params, template_data, template_context)\n\t\tif not template_context.is_server then\n\t\t\treturn\n\t\tend\n\n\t\tlocal unit = template_context.unit\n\n\t\tif unit ~= params.attacking_unit then\n\t\t\treturn\n\t\tend\n\n\t\tlocal units_in_coherence = template_data.coherency_extension:in_coherence_units()\n\n\t\tfor coherency_unit, _ in pairs(units_in_coherence) do\n\t\t\tlocal ammo_percent = talent_settings_2.coherency.ammo_replenishment_percent_improved\n\t\t\tlocal ammo_gained = Ammo.add_to_all_slots(coherency_unit, ammo_percent)\n\t\t\tlocal unit_data_extension = ScriptUnit.has_extension(coherency_unit, \"unit_data_system\")\n\n\t\t\tif unit_data_extension then\n\t\t\t\tlocal player = Managers.state.player_unit_spawn:owner(unit)\n\n\t\t\t\tif player then\n\t\t\t\t\tManagers.stats:record_private(\"hook_veteran_ammo_given\", player, ammo_gained)\n\t\t\t\tend\n\t\t\tend\n\t\tend\n\tend,\n\trelated_talents = {\n\t\t\"veteran_aura_gain_ammo_on_elite_kill_improved\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 54,
+   "talent": "veteran_grenade_apply_bleed",
+   "type": "tactical",
+   "x": 800.0,
+   "y": 830.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_blitz_frag_grenade_bleed",
+   "parents": [
+    48
+   ],
+   "children": [
+    12,
+    39
+   ],
+   "exclusiveGroup": "blitz",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Shredder Frag Grenade",
+   "name_source": "loc",
+   "en_desc": "Throw a Frag Grenade that explodes after 1.7 seconds. Applies 6 Stacks of Bleed to all Enemies Hit, causing Damage over time.\n• This is an augmented version of \"loc_ability_frag_grenade\".\n\n• Base Damage: [500-200].\n\n• Deals high Stagger against all enemies including Monstrosities.\n• Max explosion radius: 10 meters.\n• Up to 16 Max Bleed Stacks.",
+   "display_name_key": "loc_talent_veteran_grenade_apply_bleed",
+   "description_key": "loc_talent_veteran_grenade_apply_bleed_desc",
+   "format_values": {
+    "talent_name": "\"loc_ability_frag_grenade\"",
+    "stacks": "6"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_frag_grenade_bleed"
+   ],
+   "lua_snippet": "templates.veteran_frag_grenade_bleed = {\n\tclass_name = \"server_only_proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.all(CheckProcFunctions.on_damaging_hit, CheckProcFunctions.on_non_kill, CheckProcFunctions.on_explosion_hit),\n\tproc_func = function (params, template_data, template_context, t)\n\t\tlocal damage_type = params.damage_type\n\n\t\tif not damage_type or damage_type ~= damage_types.grenade_frag then\n\t\t\treturn\n\t\tend\n\n\t\tlocal hit_unit = params.attacked_unit\n\t\tlocal buff_extension = ScriptUnit.has_extension(hit_unit, \"buff_system\")\n\n\t\tif HEALTH_ALIVE[hit_unit] and buff_extension then\n\t\t\tlocal unit = template_context.unit\n\t\t\tlocal num_stacks = talent_settings_2.offensive_2_1.stacks\n\n\t\t\tbuff_extension:add_internally_controlled_buff_with_stacks(\"bleed\", num_stacks, t, \"owner_unit\", unit)\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 55,
+   "talent": "veteran_increase_damage_vs_elites",
+   "type": "default",
+   "x": 815.0,
+   "y": 1085.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_increased_damage_vs_elites",
+   "parents": [
+    12,
+    39,
+    57
+   ],
+   "children": [
+    28,
+    40,
+    57
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Superiority Complex",
+   "name_source": "loc",
+   "en_desc": "• +15% Base Damage to Elite Enemies.",
+   "display_name_key": "loc_talent_veteran_increase_damage_vs_elites",
+   "description_key": "loc_talent_veteran_increase_damage_vs_elites_desc",
+   "format_values": {
+    "damage": "+15%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_increase_elite_damage"
+   ],
+   "lua_snippet": "templates.veteran_increase_elite_damage = {\n\tclass_name = \"buff\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.damage_vs_elites] = 0.15,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 56,
+   "talent": "veteran_dodging_grants_stamina",
+   "type": "default",
+   "x": 1415.0,
+   "y": 2405.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_dodging_grants_stamina",
+   "parents": [
+    7,
+    16
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Dodging Shots grants stamina - Dodging, Sprinting or Sliding to avoid ranged attacks grants stamina.",
+   "name_source": "dev_name",
+   "en_desc": "",
+   "display_name_key": "loc_talent_ranger_stamina_on_ranged_dodge",
+   "description_key": "loc_talent_veteran_stamina_on_ranged_dodge_movement_speed_desc",
+   "format_values": {
+    "stamina": "+30%",
+    "movement_speed": "+5%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_stamina_on_ranged_dodges"
+   ],
+   "lua_snippet": "templates.veteran_stamina_on_ranged_dodges = {\n\tclass_name = \"proc_buff\",\n\tcooldown_duration = 3,\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.movement_speed] = talent_settings_2.defensive_2.movement_speed,\n\t},\n\tproc_events = {\n\t\t[proc_events.on_ranged_dodge] = 1,\n\t},\n\tproc_func = function (params, template_data, template_context)\n\t\tStamina.add_stamina_percent(template_context.unit, talent_settings_2.defensive_2.stamina_percent)\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 57,
+   "talent": "veteran_tdr_on_high_toughness",
+   "type": "default",
+   "x": 1055.0,
+   "y": 1085.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_block_break_gives_tdr",
+   "parents": [
+    18,
+    39,
+    55
+   ],
+   "children": [
+    18,
+    40,
+    55
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Iron Will",
+   "name_source": "loc",
+   "en_desc": "• +50% Toughness Damage Reduction if above 75% Toughness.",
+   "display_name_key": "loc_talent_veteran_block_break_gives_tdr",
+   "description_key": "loc_talent_veteran_tdr_on_high_toughness_desc",
+   "format_values": {
+    "toughness_percent": "75%",
+    "toughness_damage_reduction": "+50%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_tdr_on_high_toughness"
+   ],
+   "lua_snippet": "templates.veteran_tdr_on_high_toughness = {\n\talways_show_in_hud = true,\n\tclass_name = \"buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/veteran/veteran_block_break_gives_tdr\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 1,\n\tpredicted = false,\n\tconditional_stat_buffs = {\n\t\t[stat_buffs.toughness_damage_taken_multiplier] = 0.5,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal toughness_extension = ScriptUnit.has_extension(template_context.unit, \"toughness_system\")\n\n\t\ttemplate_data.toughness_extension = toughness_extension\n\tend,\n\tconditional_stat_buffs_func = function (template_data, template_context)\n\t\tlocal current_toughness = template_data.toughness_extension:current_toughness_percent()\n\n\t\treturn current_toughness > 0.75\n\tend,\n\trelated_talents = {\n\t\t\"veteran_tdr_on_high_toughness\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 58,
+   "talent": "veteran_increased_close_damage_after_combat_ability",
+   "type": "ability_modifier",
+   "x": 1175.0,
+   "y": 1925.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_increased_close_damage_after_combat_ability",
+   "parents": [
+    10,
+    35
+   ],
+   "children": [
+    1,
+    15,
+    35
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "4 - Close Quarters Killzone",
+   "name_source": "loc",
+   "en_desc": "• +15% Damage for 10 seconds to enemies within 12.5 meters on Combat Ability use.\nBeyond 12.5 meters, the Damage buff decreases linearly until it loses its effect at 30 meters:\n_______________________________\nDistance (m)   1 | 12.5 |   15 | 20 | 25 | 30\nDamage (%): 15 |    15 | ~13 |  ~9 | ~4 |   0\n_______________________________\n• This also increases the Damage of explosions and DoTs as long as Veteran stays within 30 meters to the enemy.\n\n• When using \"loc_talent_veteran_invisibility_on_combat_ability\", this begins on leaving Stealth.",
+   "display_name_key": "loc_talent_veteran_ability_assault",
+   "description_key": "loc_talent_veteran_ability_assault_desc",
+   "format_values": {
+    "power": "+15%",
+    "duration": "10",
+    "talent_name": "\"loc_talent_veteran_invisibility_on_combat_ability\""
+   },
+   "special_rule": "veteran_increased_close_damage_after_combat_ability",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_buffs_after_combat_ability",
+    "veteran_increased_close_damage_after_combat_ability"
+   ],
+   "lua_snippet": "templates.veteran_buffs_after_combat_ability = {\n\tclass_name = \"server_only_proc_buff\",\n\tpredicted = false,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\n\t\ttemplate_data.coherency_extension = ScriptUnit.extension(unit, \"coherency_system\")\n\t\ttemplate_data.talent_extension = ScriptUnit.extension(unit, \"talent_system\")\n\tend,\n\tproc_events = {\n\t\t[proc_events.on_combat_ability] = 1,\n\t},\n\tproc_func = function (params, template_data, template_context, t)\n\t\tlocal talent_extension = template_data.talent_extension\n\n\t\tif talent_extension:has_special_rule(special_rules.veteran_combat_ability_stealth) then\n\t\t\treturn false\n\t\tend\n\n\t\tlocal buff_extension = template_context.buff_extension\n\t\tlocal reduced_threat = talent_extension:has_special_rule(special_rules.veteran_reduced_threat_after_combat_ability)\n\n\t\tif reduced_threat then\n\t\t\tbuff_extension:add_internally_controlled_buff(\"veteran_reduced_threat_generation\", t)\n\t\tend\n\n\t\tlocal close_damage = talent_extension:has_special_rule(special_rules.veteran_increased_close_damage_after_combat_ability)\n\n\t\tif close_damage then\n\t\t\tbuff_extension:add_internally_controlled_buff(\"veteran_increased_close_damage_after_combat_ability\", t)\n\t\tend\n\n\t\tlocal weakspot_power = talent_extension:has_special_rule(special_rules.veteran_increased_weakspot_power_after_combat_ability)\n\n\t\tif weakspot_power then\n\t\t\tbuff_extension:add_internally_controlled_buff(\"veteran_increased_weakspot_power_after_combat_ability\", t)\n\t\tend\n\tend,\n}\n\ntemplates.veteran_increased_close_damage_after_combat_ability = {\n\tclass_name = \"veteran_stealth_bonuses_buff\",\n\tduration = 10,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/veteran/veteran_increased_close_damage_after_combat_ability\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_ability\",\n\tmax_stacks = 1,\n\tmax_stacks_cap = 1,\n\tpredicted = false,\n\trefresh_duration_on_stack = true,\n\tstat_buffs = {\n\t\t[stat_buffs.damage_near] = 0.15,\n\t},\n\trelated_talents = {\n\t\t\"veteran_increased_close_damage_after_combat_ability\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 59,
+   "talent": "veteran_clip_size",
+   "type": "default",
+   "x": 695.0,
+   "y": 2165.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_increased_ammo_reserve",
+   "parents": [
+    32,
+    51
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Lock and Load",
+   "name_source": "loc",
+   "en_desc": "• {damage:%s} Damage to Ogryns and Monstrosities.\n\n• Does not buff Damage against Captains/Twins.",
+   "display_name_key": "loc_talent_veteran_2_tier_2_name_2",
+   "description_key": "loc_talent_adamant_clip_size_alt_desc",
+   "format_values": {
+    "clip_size": "+25%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_clip_size"
+   ],
+   "lua_snippet": "templates.veteran_clip_size = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.clip_size_modifier] = talent_settings.clip_size.clip_size_modifier,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 60,
+   "talent": "veteran_combat_ability_ogryn_outlines",
+   "type": "ability_modifier",
+   "x": 785.0,
+   "y": 1895.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_big_game_hunter",
+   "parents": [
+    25
+   ],
+   "children": [],
+   "exclusiveGroup": "stance_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "3 - The Bigger they Are...",
+   "name_source": "loc",
+   "en_desc": "• \"loc_talent_veteran_combat_ability_elite_and_special_outlines\" now outlines Bulwarks, Crushers and Reapers, Captains, and Monstrosity Enemies, additionally to all human-sized Elites and Specials.\n\n• Duration increased to 9 seconds.",
+   "display_name_key": "loc_talent_ranger_volley_fire_big_game_hunter",
+   "description_key": "loc_talent_veteran_combat_ability_ogryn_outlines_damage_description",
+   "format_values": {
+    "talent_name": "\"loc_talent_veteran_combat_ability_elite_and_special_outlines\"",
+    "damage": "+25%",
+    "duration": "9"
+   },
+   "special_rule": [
+    "veteran_combat_ability_ogryn_outlines"
+   ],
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_combat_ability_increased_damage_vs_ogryn_and_monsters"
+   ],
+   "lua_snippet": "templates.veteran_combat_ability_increased_damage_vs_ogryn_and_monsters = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tconditional_stat_buffs = {},\n\tstart_func = function (template_data, template_context)\n\t\tlocal buff_extension = ScriptUnit.extension(template_context.unit, \"buff_system\")\n\n\t\ttemplate_data.buff_extension = buff_extension\n\tend,\n\tupdate_func = function (template_data, template_context, dt)\n\t\ttemplate_data.active = template_data.buff_extension:has_keyword(keywords.veteran_combat_ability_stance)\n\tend,\n\tconditional_stat_buffs_func = function (template_data, template_context)\n\t\treturn template_data.active\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 61,
+   "talent": "veteran_snipers_focus",
+   "type": "keystone",
+   "x": 680.0,
+   "y": 2270.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_snipers_focus",
+   "parents": [
+    24,
+    32
+   ],
+   "children": [
+    62,
+    63,
+    64
+   ],
+   "exclusiveGroup": "keystone",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Marksman's Focus",
+   "name_source": "loc",
+   "en_desc": "Ranged Weakspot kills grant 3 Stacks of Focus.\n\n• Up to {max_stacks} Max Stacks.\n• Lasts 5 seconds.\n• Stacks are refreshed on Weakspot Hit. and decay one at a time.\n\nEach Stack of Focus grants:\n• +7.5% Ranged Finesse strength,\n• +1% Reload Speed.",
+   "display_name_key": "loc_talent_veteran_snipers_focus",
+   "description_key": "loc_talent_veteran_snipers_focus_duration_desc",
+   "format_values": {
+    "power": "+7.5%",
+    "reload_speed": "+1%",
+    "grace_time": "6",
+    "grace_time_hit": "3",
+    "stacks": "3",
+    "max_stacks": "10",
+    "duration": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_snipers_focus"
+   ],
+   "lua_snippet": "templates.veteran_snipers_focus = {\n\tclass_name = \"server_only_proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal talent_extension = ScriptUnit.extension(unit, \"talent_system\")\n\n\t\ttemplate_data.toughness_bonus = talent_extension:has_special_rule(\"veteran_snipers_focus_toughness_bonus\")\n\n\t\tlocal increased_stacks_talent = talent_extension:has_special_rule(\"veteran_snipers_focus_increased_stacks\")\n\n\t\ttemplate_data.max_stacks = increased_stacks_talent and snipers_focus_max_stacks_talent or snipers_focus_max_stacks\n\t\ttemplate_data.buff = increased_stacks_talent and \"veteran_snipers_focus_stat_buff_increased_stacks\" or \"veteran_snipers_focus_stat_buff\"\n\tend,\n\tproc_func = function (params, template_data, template_context, t)\n\t\tif not template_context.is_server then\n\t\t\treturn\n\t\tend\n\n\t\tif not params.hit_weakspot then\n\t\t\treturn\n\t\tend\n\n\t\tlocal ranged_kill = params.attack_result == attack_results.died and params.attack_type == attack_types.ranged\n\n\t\tif ranged_kill then\n\t\t\ttemplate_context.buff_extension:add_internally_controlled_buff_with_stacks(template_data.buff, snipers_focus_stacks_per_weakspot_kill, t)\n\n\t\t\tif template_data.toughness_bonus then\n\t\t\t\tStamina.add_stamina_percent(template_context.unit, 0.1)\n\t\t\tend\n\t\telse\n\t\t\tlocal current_stacks = template_context.buff_extension:current_stacks(template_data.buff)\n\n\t\t\tif current_stacks > 0 then\n\t\t\t\ttemplate_context.buff_extension:refresh_duration_of_stacking_buff(template_data.buff, t)\n\t\t\tend\n\t\tend\n\tend,\n\trelated_talents = {\n\t\t\"veteran_snipers_focus\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 62,
+   "talent": "veteran_snipers_focus_rending_bonus",
+   "type": "keystone_modifier",
+   "x": 575.0,
+   "y": 2195.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_snipers_focus_rending_bonus",
+   "parents": [
+    61
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "1 - Chink in their Armour",
+   "name_source": "loc",
+   "en_desc": "• +15% Rending when at, or over, 10 Stacks of Focus.",
+   "display_name_key": "loc_talent_veteran_snipers_focus_rending_bonus",
+   "description_key": "loc_talent_veteran_snipers_focus_rending_bonus_description",
+   "format_values": {
+    "rending": "+15%",
+    "stacks": "10"
+   },
+   "special_rule": "veteran_snipers_focus_rending_bonus",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_snipers_focus_rending_buff"
+   ],
+   "lua_snippet": "templates.veteran_snipers_focus_rending_buff = {\n\tclass_name = \"buff\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.rending_multiplier] = 0.15,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 63,
+   "talent": "veteran_snipers_focus_toughness_bonus",
+   "type": "keystone_modifier",
+   "x": 545.0,
+   "y": 2285.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_snipers_focus_toughness_bonus",
+   "parents": [
+    61
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "2 - Tunnel Vision",
+   "name_source": "loc",
+   "en_desc": "• +4% Toughness Replenishment per Focus Stack.\n\n• 10% Stamina restored on Ranged Weakspot kills.",
+   "display_name_key": "loc_talent_veteran_snipers_focus_toughness_bonus",
+   "description_key": "loc_talent_veteran_snipers_focus_stamina_bonus_desc",
+   "format_values": {
+    "toughness_replenish_multiplier": "+4%",
+    "stamina": "10%"
+   },
+   "special_rule": "veteran_snipers_focus_toughness_bonus",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 64,
+   "talent": "veteran_snipers_focus_increased_stacks",
+   "type": "keystone_modifier",
+   "x": 575.0,
+   "y": 2375.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_snipers_focus_increased_stacks",
+   "parents": [
+    61
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "3 - Long Range Assassin",
+   "name_source": "loc",
+   "en_desc": "• +5 Maximum Focus Stacks. Increases from 10 to 15.",
+   "display_name_key": "loc_talent_veteran_snipers_focus_increased_stacks",
+   "description_key": "loc_talent_veteran_snipers_focus_increased_stacks_description",
+   "format_values": {
+    "stacks": "10",
+    "new_stacks": "15"
+   },
+   "special_rule": "veteran_snipers_focus_increased_stacks",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 65,
+   "talent": "veteran_weapon_switch_passive",
+   "type": "keystone",
+   "x": 1400.0,
+   "y": 2270.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_weapon_switch_passive",
+   "parents": [
+    5,
+    7
+   ],
+   "children": [
+    66,
+    67,
+    68
+   ],
+   "exclusiveGroup": "keystone",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Weapons Specialist",
+   "name_source": "loc",
+   "en_desc": "Gain Ranged Specialist on Melee kills.\n• Stacks max_ranged_stacks times.\n\nGain Melee Specialist on Ranged kill.\n• Stacks max_melee_stacks times.\n\nWhen you wield your Ranged weapon, you activate your Ranged Specialist effect, to gain per Stack:\n• +2% Reload Speed, up to 20%,\n• +2% Ranged Attack Speed, up to 20%,\n• +33% Ranged Critical Hit Chance on your next shot. Guaranteed Crit at 3 Stacks.\n• Lasts veteran_weapon_switch_ranged_duration seconds.\n\nWhen you wield your Melee weapon, you activate your Melee Specialist effect, to gain:\n• +15% Melee Attack Speed,\n• +10% Dodge Speed,\n• +10% Dodge Distance.\n• Lasts 10 seconds.",
+   "display_name_key": "loc_talent_veteran_weapon_switch",
+   "description_key": "loc_talent_veteran_weapon_switch_new_description",
+   "format_values": {
+    "ranged_attack_speed": "+2%",
+    "ranged_stacks": "max_ranged_stacks",
+    "ranged_crit_chance": "+33%",
+    "ranged_duration": "veteran_weapon_switch_ranged_duration",
+    "melee_attack_speed": "+15%",
+    "melee_stacks": "max_melee_stacks",
+    "dodge_modifier": "10%",
+    "melee_duration": "10",
+    "reload_speed": "2%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_weapon_switch_passive_buff",
+    "veteran_weapon_switch_ranged_buff",
+    "veteran_weapon_switch_melee_buff"
+   ],
+   "lua_snippet": "templates.veteran_weapon_switch_passive_buff = {\n\tclass_name = \"server_only_proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_kill] = 1,\n\t\t[proc_events.on_wield_ranged] = 1,\n\t\t[proc_events.on_wield_melee] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\n\t\ttemplate_data.inventory_slot_secondary_component = unit_data_extension:write_component(\"slot_secondary\")\n\t\ttemplate_data.inventory_component = unit_data_extension:read_component(\"inventory\")\n\t\ttemplate_data.talent_resource_component = unit_data_extension:write_component(\"talent_resource\")\n\t\ttemplate_data.talent_resource_component.current_resource = 0\n\t\ttemplate_data.ranged_stacks = 0\n\t\ttemplate_data.melee_stacks = 0\n\t\ttemplate_data.max_ranged_stacks = max_ranged_stacks\n\t\ttemplate_data.max_melee_stacks = max_melee_stacks\n\n\t\tlocal talent_extension = ScriptUnit.extension(unit, \"talent_system\")\n\n\t\ttemplate_data.restore_ammo = talent_extension:has_special_rule(\"veteran_weapon_switch_replenish_ammo\")\n\t\ttemplate_data.give_reload_speed = talent_extension:has_special_rule(\"veteran_weapon_switch_reload_speed\")\n\t\ttemplate_data.restore_toughness = talent_extension:has_special_rule(\"veteran_weapon_switch_replenish_toughness\")\n\t\ttemplate_data.last_ranged_toughness = 0\n\t\ttemplate_data.last_melee_toughness = 0\n\n\t\tlocal visual_loadout_extension = ScriptUnit.extension(unit, \"visual_loadout_system\")\n\n\t\ttemplate_data.visual_loadout_extension = visual_loadout_extension\n\tend,\n\tspecific_proc_func = {\n\t\ton_kill = function (params, template_data, template_context, t)\n\t\t\tlocal wielded_slot_name = template_data.inventory_component.wielded_slot\n\n\t\t\tif wielded_slot_name == \"slot_primary\" then\n\t\t\t\tif template_data.ranged_stacks < template_data.max_ranged_stacks then\n\t\t\t\t\ttemplate_data.ranged_stacks = template_data.ranged_stacks + 1\n\t\t\t\t\ttemplate_data.talent_resource_component.current_resource = template_data.ranged_stacks\n\n\t\t\t\t\tif not template_data.ranged_id then\n\t\t\t\t\t\tlocal _, ranged_id = template_context.buff_extension:add_externally_controlled_buff(\"veteran_weapon_switch_ranged_visual\", t)\n\n\t\t\t\t\t\ttemplate_data.ranged_id = ranged_id\n\t\t\t\t\tend\n\n\t\t\t\t\tif template_data.restore_ammo then\n\t\t\t\t\t\tlocal weapon_template = template_data.visual_loadout_extension:weapon_template_from_slot(\"slot_secondary\")\n\t\t\t\t\t\tlocal reload_template = weapon_template.reload_template\n\n\t\t\t\t\t\tif reload_template then\n\t\t\t\t\t\t\tReloadStates.reset(reload_template, template_data.inventory_slot_secondary_component)\n\t\t\t\t\t\tend\n\t\t\t\t\tend\n\t\t\t\tend\n\t\t\telseif wielded_slot_name == \"slot_secondary\" and template_data.melee_stacks < template_data.max_melee_stacks then\n\t\t\t\ttemplate_data.melee_stacks = template_data.melee_stacks + 1\n\t\t\t\ttemplate_data.talent_resource_component.current_resource = template_data.melee_stacks\n-- ... (82 more lines)\n\ntemplates.veteran_weapon_switch_ranged_buff = {\n\tclass_name = \"server_only_proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/veteran/veteran_weapon_switch_crit_bonus\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_keystone\",\n\tpredicted = false,\n\tskip_tactical_overlay = true,\n\tmax_stacks = max_ranged_stacks,\n\tmax_stacks_cap = max_ranged_stacks,\n\tduration = veteran_weapon_switch_ranged_duration,\n\tproc_events = {\n\t\t[proc_events.on_shoot] = 1,\n\t\t[proc_events.on_kill] = 1,\n\t},\n\tstat_buffs = {\n\t\t[stat_buffs.ranged_attack_speed] = talent_settings.veteran_weapon_swap_keystone.ranged_attack_speed,\n\t\t[stat_buffs.reload_speed] = talent_settings.veteran_weapon_swap_keystone.reload_speed,\n\t},\n\tconditional_stat_buffs = {\n\t\t[stat_buffs.ranged_critical_strike_chance] = 0.33,\n\t},\n\tspecific_proc_func = {\n\t\ton_shoot = function (params, template_data, template_context)\n\t\t\ttemplate_data.shot = true\n\t\tend,\n\t\ton_kill = function (params, template_data, template_context, t)\n\t\t\tManagers.stats:record_private(\"hook_veteran_weapon_switch_keystone\", template_context.player, params)\n\t\tend,\n\t},\n\tconditional_stat_buffs_func = function (template_data, template_context)\n\t\treturn not template_data.shot\n\tend,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\n\t\ttemplate_data.inventory_component = unit_data_extension:read_component(\"inventory\")\n\tend,\n\tconditional_exit_func = function (template_data, template_context)\n\t\tlocal wielded_slot_name = template_data.inventory_component.wielded_slot\n\n\t\treturn wielded_slot_name ~= \"slot_secondary\"\n\tend,\n\trelated_talents = {\n\t\t\"veteran_weapon_switch_passive\",\n\t},\n}\n\ntemplates.veteran_weapon_switch_melee_buff = {\n\tclass_name = \"server_only_proc_buff\",\n\tduration = 10,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/veteran/veteran_weapon_switch_cleave_bonus\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_keystone\",\n\tpredicted = false,\n\tskip_tactical_overlay = true,\n\tmax_stacks = max_melee_stacks,\n\tmax_stacks_cap = max_melee_stacks,\n\tproc_events = {\n\t\t[proc_events.on_kill] = 1,\n\t},\n\tstat_buffs = {\n\t\t[stat_buffs.melee_attack_speed] = 0.15,\n\t\t[stat_buffs.dodge_speed_multiplier] = 1.1,\n\t\t[stat_buffs.dodge_distance_modifier] = 0.1,\n\t},\n\tproc_func = function (params, template_data, template_context, t)\n\t\tManagers.stats:record_private(\"hook_veteran_weapon_switch_keystone\", template_context.player, params)\n\tend,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal talent_extension = ScriptUnit.extension(unit, \"talent_system\")\n\t\tlocal restore_stamina = talent_extension:has_special_rule(\"veteran_weapon_switch_replenish_stamina\")\n\t\tlocal stamina_reduction = talent_extension:has_special_rule(\"veteran_weapon_switch_stamina_reduction\")\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\n\t\ttemplate_data.inventory_component = unit_data_extension:read_component(\"inventory\")\n\n\t\tif restore_stamina then\n\t\t\tStamina.add_stamina_percent(template_context.unit, 0.2)\n\t\tend\n\n\t\tif stamina_reduction then\n\t\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\n\t\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"veteran_weapon_switch_melee_stamina_reduction\", t)\n\t\tend\n\tend,\n\tconditional_exit_func = function (template_data, template_context)\n\t\tlocal wielded_slot_name = template_data.inventory_component.wielded_slot\n\n\t\treturn wielded_slot_name ~= \"slot_primary\"\n\tend,\n\trelated_talents = {\n\t\t\"veteran_weapon_switch_melee\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 66,
+   "talent": "veteran_weapon_switch_replenish_toughness",
+   "type": "keystone_modifier",
+   "x": 1565.0,
+   "y": 2285.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_weapon_switch_faster_2",
+   "parents": [
+    65
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "3 - On Your Toes",
+   "name_source": "loc",
+   "en_desc": "Activating Melee Specialist or Ranged Specialist replenishes:\n• 20% Toughness.\n• Cooldown: 3 seconds each.",
+   "display_name_key": "loc_talent_veteran_weapon_switch_replenish_toughness",
+   "description_key": "loc_talent_veteran_weapon_switch_replenish_toughness_description",
+   "format_values": {
+    "toughness": "20%",
+    "cooldown": "3"
+   },
+   "special_rule": "veteran_weapon_switch_replenish_toughness",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 67,
+   "talent": "veteran_weapon_switch_replenish_ammo",
+   "type": "keystone_modifier",
+   "x": 1535.0,
+   "y": 2375.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_weapon_switch_crit_bonus",
+   "parents": [
+    65
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "1 - Always Prepared",
+   "name_source": "loc",
+   "en_desc": "On activation, Ranged Specialist restores from Reserves per Stack:\n• 3.3% of your missing Clip ammo, up to 33%.\n• Rounded up.",
+   "display_name_key": "loc_talent_veteran_weapon_switch_replenish_ammo",
+   "description_key": "loc_talent_veteran_weapon_switch_replenish_ammo_description",
+   "format_values": {
+    "ammo": "3.3%"
+   },
+   "special_rule": "veteran_weapon_switch_replenish_ammo",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 68,
+   "talent": "veteran_weapon_switch_replenish_stamina",
+   "type": "keystone_modifier",
+   "x": 1535.0,
+   "y": 2195.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_weapon_switch_cleave_bonus",
+   "parents": [
+    65
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "2 - Invigorated",
+   "name_source": "loc",
+   "en_desc": "On activation, Melee Specialist grants you for veteran_weapon_switch_melee_bonuses_duration seconds:\n• +20% Maximum Stamina,\n• 25% Stamina Cost Reduction.",
+   "display_name_key": "loc_talent_veteran_weapon_switch_replenish_stamina",
+   "description_key": "loc_talent_veteran_weapon_switch_replenish_stamina_new_description",
+   "format_values": {
+    "stamina": "20%",
+    "stamina_reduction": "25%",
+    "duration": "veteran_weapon_switch_melee_bonuses_duration"
+   },
+   "special_rule": [
+    "veteran_weapon_switch_replenish_stamina",
+    "veteran_weapon_switch_stamina_reduction"
+   ],
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_weapon_switch_melee_stamina_reduction"
+   ],
+   "lua_snippet": "templates.veteran_weapon_switch_melee_stamina_reduction = {\n\tclass_name = \"buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/veteran/veteran_weapon_switch_long_duration\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_keystone\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\trefresh_duration_on_stack = true,\n\tduration = veteran_weapon_switch_melee_bonuses_duration,\n\tstat_buffs = {\n\t\t[stat_buffs.stamina_cost_multiplier] = 0.75,\n\t},\n\trelated_talents = {\n\t\t\"veteran_weapon_switch_stamina_reduction\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 69,
+   "talent": "veteran_improved_tag",
+   "type": "keystone",
+   "x": 1040.0,
+   "y": 2270.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_improved_tag",
+   "parents": [
+    11,
+    13,
+    19,
+    33,
+    44
+   ],
+   "children": [
+    19,
+    44,
+    70,
+    71,
+    72
+   ],
+   "exclusiveGroup": "keystone",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Focus Target!",
+   "name_source": "loc",
+   "en_desc": "Gain 1 Stack of Focus Target every 1.5 seconds.\n• Stacks 4 times.\n\nTagging an Enemy applies all Focus Target Stacks to them and resets your Stacks to 1.\n• Enemies tagged with this Talent are highlighted Yellow.\n\nPer Stack, enemy takes:\n• +105% Damage, up to +20% Damage.\n• Lasts 25 seconds.",
+   "display_name_key": "loc_talent_veteran_improved_tag",
+   "description_key": "loc_talent_veteran_improved_tag_description",
+   "format_values": {
+    "damage": "+105%",
+    "time": "1.5",
+    "max_stacks": "4"
+   },
+   "special_rule": "veteran_improved_tag",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_improved_tag",
+    "veteran_improved_tag_debuff"
+   ],
+   "lua_snippet": "templates.veteran_improved_tag = {\n\talways_active = true,\n\talways_show_in_hud = true,\n\tclass_name = \"server_only_proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/veteran/veteran_improved_tag\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_keystone\",\n\thud_priority = 1,\n\tpredicted = false,\n\tuse_talent_resource = true,\n\tproc_events = {\n\t\t[proc_events.on_tag_unit] = 1,\n\t\t[proc_events.on_minion_death] = 1,\n\t},\n\tkeywords = {\n\t\tkeywords.veteran_tag,\n\t},\n\tspecific_proc_func = {\n\t\ton_tag_unit = function (params, template_data, template_context, t)\n\t\t\tif not template_context.is_server then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tif params.tagger_unit ~= template_context.unit then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tif params.tag_name ~= \"enemy_over_here_veteran\" then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\ttemplate_data.remove_t = t + tag_duration\n\n\t\t\tlocal total_stack = template_data.stacks\n\t\t\tlocal stacks_to_apply = total_stack\n\t\t\tlocal previous_unit = template_data.outlined_unit\n\t\t\tlocal outlined_unit = params.unit\n\n\t\t\tif previous_unit == outlined_unit then\n\t\t\t\tstacks_to_apply = template_data.stacks - template_data.stacks_applied\n\n\t\t\t\tif stacks_to_apply <= 0 then\n\t\t\t\t\treturn\n\t\t\t\tend\n\t\t\tend\n\n\t\t\tif previous_unit ~= outlined_unit then\n\t\t\t\tlocal buff_extension = ScriptUnit.has_extension(previous_unit, \"buff_system\")\n\n\t\t\t\tif buff_extension and buff_extension:has_buff_using_buff_template(\"veteran_improved_tag_debuff\") then\n\t\t\t\t\tfor _, buff_id in pairs(template_data.enemy_buff_ids) do\n\t\t\t\t\t\tbuff_extension:remove_externally_controlled_buff(buff_id)\n\t\t\t\t\tend\n\t\t\t\tend\n\n\t\t\t\ttable.clear(template_data.enemy_buff_ids)\n\t\t\tend\n\n\t\t\ttemplate_data.outlined_unit = outlined_unit\n\t\t\ttemplate_data.stacks_applied = total_stack\n\t\t\ttemplate_data.stack_to_apply = stacks_to_apply\n-- ... (183 more lines)\n\ntemplates.veteran_improved_tag_debuff = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tmax_stacks = talent_settings.veteran_tag.max_stacks_talent,\n\tstat_buffs = {\n\t\t[stat_buffs.damage_taken_multiplier] = 1 + talent_settings.veteran_tag.damage,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 70,
+   "talent": "veteran_improved_tag_dead_bonus",
+   "type": "keystone_modifier",
+   "x": 965.0,
+   "y": 2405.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_improved_tag_dead_coherency_bonus",
+   "parents": [
+    69
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "1 - Target Down!",
+   "name_source": "loc",
+   "en_desc": "When an enemy tagged with Focus Target dies, you and Allies in Coherency restore per Stack:\n• 5% Toughness and\n• 5% Stamina.",
+   "display_name_key": "loc_talent_veteran_improved_tag_dead_bonus",
+   "description_key": "loc_talent_veteran_improved_tag_dead_bonus_description",
+   "format_values": {
+    "toughness": "5%",
+    "stamina": "5%"
+   },
+   "special_rule": "veteran_improved_tag_dead_bonus",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 71,
+   "talent": "veteran_improved_tag_dead_coherency_bonus",
+   "type": "keystone_modifier",
+   "x": 1145.0,
+   "y": 2405.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_improved_tag_dead_bonus",
+   "parents": [
+    69
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "2 - Redirect Fire!",
+   "name_source": "loc",
+   "en_desc": "When an enemy tagged with Focus Target dies, you and Allies in Coherency gain per Stack:\n• +2.5% Damage.\n• Lasts 10 seconds.",
+   "display_name_key": "loc_talent_veteran_improved_tag_dead_coherency_bonus",
+   "description_key": "loc_talent_veteran_improved_tag_dead_coherency_bonus_description",
+   "format_values": {
+    "damage": "+2.5%",
+    "duration": "10"
+   },
+   "special_rule": "veteran_improved_tag_dead_coherency_bonus",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_improved_tag_allied_buff"
+   ],
+   "lua_snippet": "templates.veteran_improved_tag_allied_buff = {\n\tclass_name = \"buff\",\n\tduration = 10,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/veteran/veteran_improved_tag_dead_bonus\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_keystone\",\n\tpredicted = false,\n\trefresh_duration_on_stack = true,\n\tbuff_category = buff_categories.talents_secondary,\n\tmax_stacks = tag_max_stacks,\n\tstat_buffs = {\n\t\t[stat_buffs.damage] = 0.025,\n\t},\n\trelated_talents = {\n\t\t\"veteran_improved_tag_dead_coherency_bonus\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 72,
+   "talent": "veteran_improved_tag_more_damage",
+   "type": "keystone_modifier",
+   "x": 1055.0,
+   "y": 2465.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_improved_tag_more_damage",
+   "parents": [
+    69
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "3 - Focused Fire",
+   "name_source": "loc",
+   "en_desc": "• +2 Maximum Focus Target Stacks. Increases from 4 to 6.",
+   "display_name_key": "loc_talent_veteran_improved_tag_more_damage",
+   "description_key": "loc_talent_veteran_improved_tag_more_damage_description",
+   "format_values": {
+    "max_stacks": "6"
+   },
+   "special_rule": "veteran_improved_tag_more_damage",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_improved_tag_debuff"
+   ],
+   "lua_snippet": "templates.veteran_improved_tag_debuff = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tmax_stacks = talent_settings.veteran_tag.max_stacks_talent,\n\tstat_buffs = {\n\t\t[stat_buffs.damage_taken_multiplier] = 1 + talent_settings.veteran_tag.damage,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 73,
+   "talent": "veteran_increase_suppression",
+   "type": "default",
+   "x": 695.0,
+   "y": 2405.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_increase_suppression",
+   "parents": [
+    24,
+    26
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Keep Their Heads Down!",
+   "name_source": "loc",
+   "en_desc": "• +75% Ranged Attack Suppression.",
+   "display_name_key": "loc_talent_veteran_increase_suppression",
+   "description_key": "loc_talent_veteran_increase_suppression_desc",
+   "format_values": {
+    "suppression": "+75%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_increase_suppression"
+   ],
+   "lua_snippet": "templates.veteran_increase_suppression = {\n\tclass_name = \"buff\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.suppression_dealt] = 0.75,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 74,
+   "talent": "veteran_increased_damage_when_flanking",
+   "type": "default",
+   "x": 1145.0,
+   "y": 1295.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_increased_damage_when_flanking",
+   "parents": [
+    17,
+    40
+   ],
+   "children": [
+    17,
+    22
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Covert Operative",
+   "name_source": "loc",
+   "en_desc": "• +30% Damage to Ranged Backstab Attacks.",
+   "display_name_key": "loc_talent_veteran_2_tier_1_name_3",
+   "description_key": "loc_talent_zealot_increased_flanking_damage_description",
+   "format_values": {
+    "damage": "+30%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "veteran_flanking_damage"
+   ],
+   "lua_snippet": "templates.veteran_flanking_damage = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tkeywords = {\n\t\tkeywords.allow_flanking,\n\t},\n\tstat_buffs = {\n\t\t[stat_buffs.flanking_damage] = 0.3,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 75,
+   "talent": "base_melee_damage_node_buff_high_2",
+   "type": "stat",
+   "x": 1174.0,
+   "y": 1654.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/frames/talents/nodes/circular_small_frame",
+   "parents": [
+    14,
+    20
+   ],
+   "children": [
+    10,
+    20
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Medium",
+   "name_source": "loc",
+   "en_desc": "• {melee_damage:%s} Melee Damage.",
+   "display_name_key": "loc_talent_melee_damage_boost_medium",
+   "description_key": "loc_talent_melee_damage_boost_medium_desc",
+   "format_values": {},
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "player_melee_damage_node_buff_high_2"
+   ],
+   "lua_snippet": null,
+   "suggested_pairs": [
+    [
+     "always_on",
+     "damage_bonus",
+     "• {melee_damage:%s} Melee Damage.",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": 76,
+   "talent": "base_toughness_damage_reduction_node_buff_medium_1",
+   "type": "stat",
+   "x": 934.0,
+   "y": 1654.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/frames/talents/nodes/circular_small_frame",
+   "parents": [
+    20,
+    53
+   ],
+   "children": [
+    20,
+    25
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Toughness Damage Reduction Medium",
+   "name_source": "loc",
+   "en_desc": "• {toughness:%s} Toughness Damage Reduction.",
+   "display_name_key": "loc_talent_toughness_damage_reduction_medium",
+   "description_key": "loc_talent_toughness_damage_reduction_medium_desc",
+   "format_values": {},
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "player_toughness_damage_reduction_node_buff_medium_1"
+   ],
+   "lua_snippet": null,
+   "suggested_pairs": [
+    [
+     "always_on",
+     "tdr",
+     "• {toughness:%s} Toughness Damage Reduction.",
+     null,
+     null
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,10776 @@
+{
+ "meta": {
+  "archetype": "broker",
+  "displayName": "Hive Scum",
+  "patch": "1.14.1",
+  "treeVersion": 15,
+  "pointBudget": 30,
+  "nodeCount": 80,
+  "edgeCount": 142,
+  "bounds": {
+   "minX": 485.0,
+   "maxX": 1685.0,
+   "minY": 345.0,
+   "maxY": 2225.0
+  },
+  "baseStats": {
+   "health": 150,
+   "toughness": 100,
+   "stamina": 3,
+   "critChance": 10,
+   "wounds": 3
+  },
+  "branchLabels": [
+   {
+    "label": "VULTURE'S MARK",
+    "x": 650,
+    "y": 2290
+   },
+   {
+    "label": "ADRENALINE FRENZY",
+    "x": 1040,
+    "y": 2290
+   },
+   {
+    "label": "CHEMICAL DEPENDENCY",
+    "x": 1430,
+    "y": 2290
+   }
+  ]
+ },
+ "quadrants": {
+  "active_trigger": {
+   "label": "Active Triggers",
+   "finish": "metallic",
+   "side": "trigger",
+   "desc": "Deliberate combat / ability actions"
+  },
+  "reactive_trigger": {
+   "label": "Reactive Triggers",
+   "finish": "pastel_gloss",
+   "side": "trigger",
+   "desc": "Incoming events, thresholds & ambient states"
+  },
+  "active_effect": {
+   "label": "Active Effects",
+   "finish": "neon_glow",
+   "side": "effect",
+   "desc": "Offense, debuffs & proactive power"
+  },
+  "reactive_effect": {
+   "label": "Reactive Effects",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "desc": "Mitigation, healing, immunities & resource return"
+  }
+ },
+ "keywords": [
+  {
+   "id": "melee_hit",
+   "label": "Melee Hit",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Copper",
+   "hex": "#B87333",
+   "definition": "proc_events.on_hit with melee attack_type.",
+   "caveats": [],
+   "nodes": [
+    2,
+    4,
+    25,
+    28,
+    64,
+    65,
+    66,
+    79
+   ],
+   "linkedEffects": {
+    "attack_speed": [
+     25
+    ],
+    "cleave_impact": [
+     79
+    ],
+    "cooldown_reduction": [
+     28
+    ],
+    "damage_bonus": [
+     2,
+     25,
+     64,
+     66
+    ],
+    "toughness_replenish": [
+     4,
+     65
+    ]
+   },
+   "fedBy": [
+    "attack_speed",
+    "cleave_impact"
+   ]
+  },
+  {
+   "id": "heavy_attack",
+   "label": "Heavy Attack",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Burnished Bronze",
+   "hex": "#A97142",
+   "definition": "Heavy melee attack (charged) hits, kills, or wind-up.",
+   "caveats": [],
+   "nodes": [
+    69
+   ],
+   "linkedEffects": {
+    "rending": [
+     69
+    ]
+   },
+   "fedBy": [
+    "attack_speed"
+   ]
+  },
+  {
+   "id": "melee_kill",
+   "label": "Melee Kill",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Crimson Steel",
+   "hex": "#9E2B35",
+   "definition": "proc_events.on_kill with melee damage.",
+   "caveats": [],
+   "nodes": [
+    10,
+    29,
+    38,
+    39,
+    61,
+    67
+   ],
+   "linkedEffects": {
+    "cleave_impact": [
+     38
+    ],
+    "cooldown_reduction": [
+     10
+    ],
+    "corruption_defense": [
+     61
+    ],
+    "damage_bonus": [
+     39,
+     67
+    ],
+    "stimm_utility": [
+     29
+    ]
+   },
+   "fedBy": [
+    "chem_toxin",
+    "crit_chance",
+    "damage_bonus",
+    "rending",
+    "strength"
+   ]
+  },
+  {
+   "id": "ranged_hit",
+   "label": "Ranged Hit",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Rose Titanium",
+   "hex": "#C98C9A",
+   "definition": "proc_events.on_hit with ranged attack_type.",
+   "caveats": [],
+   "nodes": [
+    3
+   ],
+   "linkedEffects": {
+    "damage_bonus": [
+     3
+    ]
+   },
+   "fedBy": [
+    "ammo_reload",
+    "attack_speed"
+   ]
+  },
+  {
+   "id": "ranged_kill",
+   "label": "Ranged Kill",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Ruby Chrome",
+   "hex": "#B3123F",
+   "definition": "Ranged killing blow (DoT ticks generally do not count as ranged).",
+   "caveats": [],
+   "nodes": [
+    5,
+    7,
+    10,
+    21,
+    26,
+    29,
+    39,
+    61,
+    74
+   ],
+   "linkedEffects": {
+    "ammo_reload": [
+     7
+    ],
+    "cooldown_reduction": [
+     10,
+     21
+    ],
+    "corruption_defense": [
+     61
+    ],
+    "damage_bonus": [
+     26,
+     39,
+     74
+    ],
+    "stimm_utility": [
+     29
+    ],
+    "toughness_replenish": [
+     5
+    ]
+   },
+   "fedBy": [
+    "ammo_reload",
+    "chem_toxin",
+    "crit_chance",
+    "damage_bonus",
+    "rending",
+    "strength"
+   ]
+  },
+  {
+   "id": "weakspot",
+   "label": "Weakspot",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Magenta Alloy",
+   "hex": "#B0337F",
+   "definition": "Weakspot hit or kill (melee and/or ranged).",
+   "caveats": [],
+   "nodes": [
+    4,
+    53,
+    63
+   ],
+   "linkedEffects": {
+    "damage_bonus": [
+     53,
+     63
+    ],
+    "toughness_replenish": [
+     4
+    ]
+   },
+   "fedBy": []
+  },
+  {
+   "id": "crit",
+   "label": "Critical Hit / Kill",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Gilded Brass",
+   "hex": "#E0B038",
+   "definition": "Critical strike hit or kill (melee and/or ranged).",
+   "caveats": [],
+   "nodes": [
+    4,
+    25,
+    44,
+    51,
+    59
+   ],
+   "linkedEffects": {
+    "chem_toxin": [
+     44
+    ],
+    "damage_bonus": [
+     25,
+     51
+    ],
+    "immunities": [
+     59
+    ],
+    "toughness_replenish": [
+     4
+    ]
+   },
+   "fedBy": [
+    "crit_chance"
+   ]
+  },
+  {
+   "id": "elite_special_kill",
+   "label": "Elite / Specialist / Boss",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Crimson Titanium",
+   "hex": "#C43A50",
+   "definition": "Hitting or killing Elites, Specialists, Monstrosities, or Captains.",
+   "caveats": [],
+   "nodes": [
+    5,
+    26,
+    42,
+    52,
+    57,
+    58,
+    67,
+    71,
+    72
+   ],
+   "linkedEffects": {
+    "ammo_reload": [
+     72
+    ],
+    "chem_toxin": [
+     42
+    ],
+    "cooldown_reduction": [
+     71
+    ],
+    "crit_chance": [
+     26
+    ],
+    "damage_bonus": [
+     26,
+     52,
+     67
+    ],
+    "mobility_utility": [
+     26,
+     58
+    ],
+    "stagger_suppress": [
+     57
+    ],
+    "toughness_replenish": [
+     5,
+     26
+    ]
+   },
+   "fedBy": [
+    "damage_bonus",
+    "rending",
+    "strength"
+   ]
+  },
+  {
+   "id": "block",
+   "label": "Block",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Teal Steel",
+   "hex": "#3F8A8C",
+   "definition": "proc_events.on_block (melee blocks and shield-blocked gunfire).",
+   "caveats": [],
+   "nodes": [
+    6
+   ],
+   "linkedEffects": {
+    "crit_chance": [
+     6
+    ]
+   },
+   "fedBy": [
+    "block_stamina"
+   ]
+  },
+  {
+   "id": "stagger_push",
+   "label": "Stagger / Push",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Brass Gold",
+   "hex": "#C9A43A",
+   "definition": "on_staggering_hit or weapon push — fires per enemy staggered.",
+   "caveats": [],
+   "nodes": [
+    50
+   ],
+   "linkedEffects": {
+    "damage_bonus": [
+     50
+    ]
+   },
+   "fedBy": [
+    "cleave_impact",
+    "stagger_suppress"
+   ]
+  },
+  {
+   "id": "dodge",
+   "label": "Dodge",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Ice Chrome",
+   "hex": "#A9C7D6",
+   "definition": "Successful dodge, slide, or dodge-count window.",
+   "caveats": [],
+   "nodes": [
+    1,
+    6,
+    17
+   ],
+   "linkedEffects": {
+    "block_stamina": [
+     17
+    ],
+    "crit_chance": [
+     6
+    ],
+    "damage_bonus": [
+     1
+    ]
+   },
+   "fedBy": [
+    "block_stamina",
+    "mobility_utility"
+   ]
+  },
+  {
+   "id": "sprint",
+   "label": "Sprint",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Aqua Steel",
+   "hex": "#4FA3A8",
+   "definition": "While sprinting or sliding.",
+   "caveats": [],
+   "nodes": [
+    18
+   ],
+   "linkedEffects": {
+    "immunities": [
+     18
+    ]
+   },
+   "fedBy": [
+    "mobility_utility"
+   ]
+  },
+  {
+   "id": "spend_stamina",
+   "label": "Spend Stamina",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Mint Bronze",
+   "hex": "#7FA67A",
+   "definition": "Spending Stamina (block, push, sprint, dodge, deadshot) or low/high stamina.",
+   "caveats": [],
+   "nodes": [
+    22,
+    30,
+    62
+   ],
+   "linkedEffects": {
+    "all_dr": [
+     62
+    ],
+    "attack_speed": [
+     22
+    ],
+    "block_stamina": [
+     30
+    ],
+    "damage_bonus": [
+     62
+    ]
+   },
+   "fedBy": [
+    "block_stamina",
+    "max_stats"
+   ]
+  },
+  {
+   "id": "reload_swap",
+   "label": "Reload / Weapon Swap",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Gunmetal Chrome",
+   "hex": "#8B9BB0",
+   "definition": "Reloading, emptying a clip, or swapping between melee and ranged weapons.",
+   "caveats": [],
+   "nodes": [
+    20,
+    35
+   ],
+   "linkedEffects": {
+    "damage_bonus": [
+     20
+    ],
+    "tdr": [
+     35
+    ]
+   },
+   "fedBy": [
+    "ammo_reload"
+   ]
+  },
+  {
+   "id": "combat_ability",
+   "label": "Combat Ability",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Anodized Indigo",
+   "hex": "#4B4FB8",
+   "definition": "Activating or sustaining your Combat Ability (F).",
+   "caveats": [],
+   "nodes": [
+    21,
+    27,
+    28,
+    68,
+    69,
+    70,
+    73,
+    74,
+    76,
+    77
+   ],
+   "linkedEffects": {
+    "all_dr": [
+     28
+    ],
+    "ammo_reload": [
+     21
+    ],
+    "attack_speed": [
+     28
+    ],
+    "chem_toxin": [
+     77
+    ],
+    "cleave_impact": [
+     68
+    ],
+    "cooldown_reduction": [
+     73
+    ],
+    "corruption_defense": [
+     27
+    ],
+    "immunities": [
+     21,
+     28
+    ],
+    "mobility_utility": [
+     21
+    ],
+    "rending": [
+     69,
+     74
+    ],
+    "stagger_suppress": [
+     70
+    ],
+    "strength": [
+     28,
+     68
+    ],
+    "team_utility": [
+     27,
+     76
+    ],
+    "toughness_replenish": [
+     21,
+     28
+    ]
+   },
+   "fedBy": [
+    "cooldown_reduction",
+    "stimm_utility"
+   ]
+  },
+  {
+   "id": "blitz_grenade",
+   "label": "Blitz / Grenade",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Amber Steel",
+   "hex": "#D4863B",
+   "definition": "Using, hitting, or killing with your Blitz / Grenade ability (G).",
+   "caveats": [],
+   "nodes": [
+    10,
+    11,
+    12,
+    45
+   ],
+   "linkedEffects": {
+    "chem_toxin": [
+     12,
+     45
+    ],
+    "cleave_impact": [
+     12
+    ],
+    "damage_bonus": [
+     11
+    ],
+    "stagger_suppress": [
+     10,
+     11
+    ]
+   },
+   "fedBy": [
+    "cooldown_reduction"
+   ]
+  },
+  {
+   "id": "damage_taken",
+   "label": "Damage Taken",
+   "quadrant": "reactive_trigger",
+   "finish": "pastel_gloss",
+   "side": "trigger",
+   "material": "Pastel Coral Gloss",
+   "hex": "#F4A28C",
+   "definition": "proc_events.on_damage_taken / on_player_hit_received or toughness break.",
+   "caveats": [],
+   "nodes": [
+    8,
+    19,
+    36
+   ],
+   "linkedEffects": {
+    "immunities": [
+     8
+    ],
+    "mobility_utility": [
+     36
+    ],
+    "stagger_suppress": [
+     36
+    ],
+    "toughness_replenish": [
+     8,
+     19
+    ]
+   },
+   "fedBy": []
+  },
+  {
+   "id": "target_burning",
+   "label": "Target Burning / DoT",
+   "quadrant": "reactive_trigger",
+   "finish": "pastel_gloss",
+   "side": "trigger",
+   "material": "Pastel Peach-Gold Gloss",
+   "hex": "#F6C99A",
+   "definition": "Target afflicted by Burn, Bleed, Soulblaze, or similar DoT status.",
+   "caveats": [],
+   "nodes": [
+    29,
+    40,
+    41,
+    46,
+    47
+   ],
+   "linkedEffects": {
+    "all_dr": [
+     46
+    ],
+    "damage_bonus": [
+     40,
+     41
+    ],
+    "stimm_utility": [
+     29
+    ],
+    "toughness_replenish": [
+     47
+    ]
+   },
+   "fedBy": [
+    "chem_toxin"
+   ]
+  },
+  {
+   "id": "coherency",
+   "label": "Coherency",
+   "quadrant": "reactive_trigger",
+   "finish": "pastel_gloss",
+   "side": "trigger",
+   "material": "Pastel Mint-Aqua Gloss",
+   "hex": "#9FE3D2",
+   "definition": "Allies within Coherency range (or Coherency aura active).",
+   "caveats": [],
+   "nodes": [
+    13,
+    14,
+    15
+   ],
+   "linkedEffects": {
+    "ammo_reload": [
+     13
+    ],
+    "crit_chance": [
+     15
+    ],
+    "damage_bonus": [
+     14
+    ]
+   },
+   "fedBy": [
+    "team_utility"
+   ]
+  },
+  {
+   "id": "always_on",
+   "label": "Always-On",
+   "quadrant": "reactive_trigger",
+   "finish": "pastel_gloss",
+   "side": "trigger",
+   "material": "Pearl Silver Gloss",
+   "hex": "#D9DDE3",
+   "definition": "Permanent / passive stat (no trigger required).",
+   "caveats": [],
+   "nodes": [
+    9,
+    16,
+    24,
+    31,
+    32,
+    33,
+    34,
+    37,
+    43,
+    49,
+    78
+   ],
+   "linkedEffects": {
+    "ammo_reload": [
+     34,
+     49
+    ],
+    "block_stamina": [
+     16,
+     24,
+     78
+    ],
+    "chem_toxin": [
+     33
+    ],
+    "cooldown_reduction": [
+     43
+    ],
+    "crit_chance": [
+     31
+    ],
+    "damage_bonus": [
+     32,
+     37
+    ],
+    "max_stats": [
+     9
+    ]
+   },
+   "fedBy": []
+  },
+  {
+   "id": "stagger_suppress",
+   "label": "Stagger / Suppression",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Amber",
+   "hex": "#FFB000",
+   "definition": "Stagger, push, knockdown, or suppression applied to enemies.",
+   "caveats": [],
+   "nodes": [
+    10,
+    11,
+    36,
+    57,
+    70
+   ],
+   "linkedTriggers": {
+    "blitz_grenade": [
+     10,
+     11
+    ],
+    "combat_ability": [
+     70
+    ],
+    "damage_taken": [
+     36
+    ],
+    "elite_special_kill": [
+     57
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "stagger_push"
+   ]
+  },
+  {
+   "id": "strength",
+   "label": "Strength (Power)",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Molten Red-Gold",
+   "hex": "#FF6A3D",
+   "definition": "power_level_modifier: scales damage + impact + cleave together.",
+   "caveats": [],
+   "nodes": [
+    23,
+    28,
+    68
+   ],
+   "linkedTriggers": {
+    "backstab": [
+     23
+    ],
+    "combat_ability": [
+     28,
+     68
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "melee_kill",
+    "ranged_kill",
+    "elite_special_kill"
+   ]
+  },
+  {
+   "id": "damage_bonus",
+   "label": "Damage Bonus",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Ruby",
+   "hex": "#FF3366",
+   "definition": "Additive damage-bucket bonuses (+X% Damage / Weakspot / Finesse / Backstab).",
+   "caveats": [],
+   "nodes": [
+    1,
+    2,
+    3,
+    11,
+    14,
+    20,
+    25,
+    26,
+    32,
+    37,
+    39,
+    40,
+    41,
+    50,
+    51,
+    52,
+    53,
+    62,
+    63,
+    64,
+    66,
+    67,
+    74
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     32,
+     37
+    ],
+    "blitz_grenade": [
+     11
+    ],
+    "coherency": [
+     14
+    ],
+    "crit": [
+     25,
+     51
+    ],
+    "dodge": [
+     1
+    ],
+    "elite_special_kill": [
+     26,
+     52,
+     67
+    ],
+    "melee_hit": [
+     2,
+     25,
+     64,
+     66
+    ],
+    "melee_kill": [
+     39,
+     67
+    ],
+    "ranged_hit": [
+     3
+    ],
+    "ranged_kill": [
+     26,
+     39,
+     74
+    ],
+    "reload_swap": [
+     20
+    ],
+    "spend_stamina": [
+     62
+    ],
+    "stagger_push": [
+     50
+    ],
+    "target_burning": [
+     40,
+     41
+    ],
+    "weakspot": [
+     53,
+     63
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "melee_kill",
+    "ranged_kill",
+    "elite_special_kill"
+   ]
+  },
+  {
+   "id": "crit_chance",
+   "label": "Crit Chance & Damage",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Solar Gold",
+   "hex": "#FFE042",
+   "definition": "Critical strike chance, guaranteed crits, and critical strike damage.",
+   "caveats": [],
+   "nodes": [
+    6,
+    15,
+    26,
+    31,
+    54
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     31
+    ],
+    "block": [
+     6
+    ],
+    "coherency": [
+     15
+    ],
+    "dodge": [
+     6
+    ],
+    "elite_special_kill": [
+     26
+    ],
+    "stimm_use": [
+     54
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "crit",
+    "melee_kill",
+    "ranged_kill"
+   ]
+  },
+  {
+   "id": "attack_speed",
+   "label": "Attack Speed",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Volt-Cyan",
+   "hex": "#3DF5FF",
+   "definition": "stat_buffs.attack_speed / melee_attack_speed / ranged_attack_speed.",
+   "caveats": [],
+   "nodes": [
+    22,
+    25,
+    28
+   ],
+   "linkedTriggers": {
+    "combat_ability": [
+     28
+    ],
+    "melee_hit": [
+     25
+    ],
+    "spend_stamina": [
+     22
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "melee_hit",
+    "ranged_hit",
+    "heavy_attack"
+   ]
+  },
+  {
+   "id": "rending",
+   "label": "Rending",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Ultraviolet",
+   "hex": "#A64DFF",
+   "definition": "Personal rending_multiplier (armor penetration).",
+   "caveats": [],
+   "nodes": [
+    69,
+    74
+   ],
+   "linkedTriggers": {
+    "combat_ability": [
+     69,
+     74
+    ],
+    "heavy_attack": [
+     69
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "melee_kill",
+    "ranged_kill",
+    "elite_special_kill"
+   ]
+  },
+  {
+   "id": "cleave_impact",
+   "label": "Cleave & Impact",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Sunburst",
+   "hex": "#FFC83D",
+   "definition": "Hit-mass cleave and impact (stagger strength) modifiers.",
+   "caveats": [],
+   "nodes": [
+    12,
+    38,
+    68,
+    79
+   ],
+   "linkedTriggers": {
+    "blitz_grenade": [
+     12
+    ],
+    "combat_ability": [
+     68
+    ],
+    "melee_hit": [
+     79
+    ],
+    "melee_kill": [
+     38
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "stagger_push",
+    "melee_hit"
+   ]
+  },
+  {
+   "id": "ammo_reload",
+   "label": "Ammo / Reload / Recoil",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Brass",
+   "hex": "#E3B65A",
+   "definition": "Ammo reserve, clip refill, reload speed, recoil/sway/spread.",
+   "caveats": [],
+   "nodes": [
+    7,
+    13,
+    21,
+    34,
+    49,
+    72
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     34,
+     49
+    ],
+    "coherency": [
+     13
+    ],
+    "combat_ability": [
+     21
+    ],
+    "elite_special_kill": [
+     72
+    ],
+    "ranged_kill": [
+     7
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "ranged_hit",
+    "ranged_kill",
+    "reload_swap"
+   ]
+  },
+  {
+   "id": "mobility_utility",
+   "label": "Move Speed / Stealth / Utility",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Seafoam",
+   "hex": "#4DFFC3",
+   "definition": "Movement speed, sprint speed, dashes, stealth, smoke, threat reduction.",
+   "caveats": [],
+   "nodes": [
+    21,
+    26,
+    36,
+    58
+   ],
+   "linkedTriggers": {
+    "combat_ability": [
+     21
+    ],
+    "damage_taken": [
+     36
+    ],
+    "elite_special_kill": [
+     26,
+     58
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "sprint",
+    "dodge"
+   ]
+  },
+  {
+   "id": "all_dr",
+   "label": "All-Damage Resistance",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Sapphire Sparkle",
+   "hex": "#1F4FD8",
+   "definition": "damage_taken_multiplier — reduces Toughness AND Health damage. Separate sources multiply: 1 − Π(1 − x).",
+   "caveats": [
+    "Separate damage_taken_multiplier sources combine multiplicatively: 1 − Π(1 − x)."
+   ],
+   "nodes": [
+    28,
+    46,
+    62
+   ],
+   "linkedTriggers": {
+    "combat_ability": [
+     28
+    ],
+    "spend_stamina": [
+     62
+    ],
+    "target_burning": [
+     46
+    ]
+   },
+   "stackMode": "multiplicative",
+   "feeds": []
+  },
+  {
+   "id": "tdr",
+   "label": "Toughness DR",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Cyan Sparkle",
+   "hex": "#18A8D8",
+   "definition": "toughness_damage_taken_multiplier — multiplicative across sources.",
+   "caveats": [
+    "Separate toughness_damage_taken_multiplier sources combine multiplicatively: 1 − Π(1 − x)."
+   ],
+   "nodes": [
+    35,
+    55
+   ],
+   "linkedTriggers": {
+    "reload_swap": [
+     35
+    ],
+    "stimm_use": [
+     55
+    ]
+   },
+   "stackMode": "multiplicative",
+   "feeds": []
+  },
+  {
+   "id": "toughness_replenish",
+   "label": "Toughness Replenishment",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Emerald Sparkle",
+   "hex": "#12A150",
+   "definition": "Instant Toughness replenishment or Toughness regeneration over time.",
+   "caveats": [],
+   "nodes": [
+    4,
+    5,
+    8,
+    19,
+    21,
+    26,
+    28,
+    47,
+    55,
+    65
+   ],
+   "linkedTriggers": {
+    "combat_ability": [
+     21,
+     28
+    ],
+    "crit": [
+     4
+    ],
+    "damage_taken": [
+     8,
+     19
+    ],
+    "elite_special_kill": [
+     5,
+     26
+    ],
+    "melee_hit": [
+     4,
+     65
+    ],
+    "ranged_kill": [
+     5
+    ],
+    "stimm_use": [
+     55
+    ],
+    "target_burning": [
+     47
+    ],
+    "weakspot": [
+     4
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": []
+  },
+  {
+   "id": "max_stats",
+   "label": "Max HP / Toughness / Stamina",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Silver-Jade Sparkle",
+   "hex": "#5AD4B4",
+   "definition": "Flat or percentage increases to Max Health, Max Toughness, or Max Stamina.",
+   "caveats": [],
+   "nodes": [
+    9
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     9
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "spend_stamina"
+   ]
+  },
+  {
+   "id": "immunities",
+   "label": "Immunities (Stun/Suppress/Slow)",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Ice-Blue Sparkle",
+   "hex": "#7CC4F2",
+   "definition": "stun_immune, suppression_immune, uninterruptible, slow resistance.",
+   "caveats": [],
+   "nodes": [
+    8,
+    18,
+    21,
+    28,
+    59
+   ],
+   "linkedTriggers": {
+    "combat_ability": [
+     21,
+     28
+    ],
+    "crit": [
+     59
+    ],
+    "damage_taken": [
+     8
+    ],
+    "sprint": [
+     18
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": []
+  },
+  {
+   "id": "corruption_defense",
+   "label": "Corruption Resist & Cleanse",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Jade-Mint Sparkle",
+   "hex": "#2FBF8F",
+   "definition": "Corruption resistance and Corruption healing / cleansing.",
+   "caveats": [],
+   "nodes": [
+    27,
+    61
+   ],
+   "linkedTriggers": {
+    "combat_ability": [
+     27
+    ],
+    "melee_kill": [
+     61
+    ],
+    "ranged_kill": [
+     61
+    ],
+    "stimm_use": [
+     61
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": []
+  },
+  {
+   "id": "block_stamina",
+   "label": "Block / Stamina / Dodge",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Teal Sparkle",
+   "hex": "#1A9C9C",
+   "definition": "Block cost reduction, stamina regen/restore, extra dodges, sprint cost.",
+   "caveats": [],
+   "nodes": [
+    16,
+    17,
+    24,
+    30,
+    78
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     16,
+     24,
+     78
+    ],
+    "dodge": [
+     17
+    ],
+    "spend_stamina": [
+     30
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "block",
+    "dodge",
+    "spend_stamina"
+   ]
+  },
+  {
+   "id": "cooldown_reduction",
+   "label": "Ability CDR / Blitz Regen",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Amethyst Sparkle",
+   "hex": "#8A3FD1",
+   "definition": "Combat Ability cooldown reduction, extra charges, and Blitz/Grenade regen.",
+   "caveats": [],
+   "nodes": [
+    10,
+    21,
+    28,
+    43,
+    48,
+    56,
+    71,
+    73,
+    75
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     43
+    ],
+    "combat_ability": [
+     73
+    ],
+    "elite_special_kill": [
+     71
+    ],
+    "melee_hit": [
+     28
+    ],
+    "melee_kill": [
+     10
+    ],
+    "ranged_kill": [
+     10,
+     21
+    ],
+    "stimm_use": [
+     48,
+     56,
+     75
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "combat_ability",
+    "blitz_grenade"
+   ]
+  },
+  {
+   "id": "team_utility",
+   "label": "Team Utility / Coherency / Wounds",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Rose-Gold Sparkle",
+   "hex": "#E2848A",
+   "definition": "Team-wide aura sharing, revive speed, coherency radius, +Wounds, ally buffs.",
+   "caveats": [],
+   "nodes": [
+    27,
+    76
+   ],
+   "linkedTriggers": {
+    "combat_ability": [
+     27,
+     76
+    ],
+    "stimm_use": [
+     27
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "coherency"
+   ]
+  },
+  {
+   "id": "stimm_use",
+   "label": "Stimm / Cartel Special",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Alchemical Brass",
+   "hex": "#84CC16",
+   "definition": "Using a Stimm, Cartel Special Stimm, or holding an active Stimm buff.",
+   "caveats": [],
+   "nodes": [
+    27,
+    48,
+    54,
+    55,
+    56,
+    60,
+    61,
+    75
+   ],
+   "linkedEffects": {
+    "cooldown_reduction": [
+     48,
+     56,
+     75
+    ],
+    "corruption_defense": [
+     61
+    ],
+    "crit_chance": [
+     54
+    ],
+    "stimm_utility": [
+     56,
+     60
+    ],
+    "tdr": [
+     55
+    ],
+    "team_utility": [
+     27
+    ],
+    "toughness_replenish": [
+     55
+    ]
+   },
+   "fedBy": [
+    "stimm_utility"
+   ]
+  },
+  {
+   "id": "backstab",
+   "label": "Backstab",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Obsidian Copper",
+   "hex": "#8E4162",
+   "definition": "Melee backstab hits or kills from behind an enemy.",
+   "caveats": [],
+   "nodes": [
+    23
+   ],
+   "linkedEffects": {
+    "strength": [
+     23
+    ]
+   },
+   "fedBy": []
+  },
+  {
+   "id": "chem_toxin",
+   "label": "Chem Toxin",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Bio-Lime",
+   "hex": "#4ADE80",
+   "definition": "Chem Toxin (neurotoxin_interval_buff3) DoT stacks & toxic explosion on enemies.",
+   "caveats": [],
+   "nodes": [
+    12,
+    33,
+    42,
+    44,
+    45,
+    77
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     33
+    ],
+    "blitz_grenade": [
+     12,
+     45
+    ],
+    "combat_ability": [
+     77
+    ],
+    "crit": [
+     44
+    ],
+    "elite_special_kill": [
+     42
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "melee_kill",
+    "ranged_kill",
+    "target_burning"
+   ]
+  },
+  {
+   "id": "stimm_utility",
+   "label": "Stimm Duration / Cooldown",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Chartreuse Sparkle",
+   "hex": "#A3E635",
+   "definition": "Stimm duration extension, Cartel Special cooldown reduction, or Stimm Supply reset.",
+   "caveats": [],
+   "nodes": [
+    29,
+    56,
+    60
+   ],
+   "linkedTriggers": {
+    "melee_kill": [
+     29
+    ],
+    "ranged_kill": [
+     29
+    ],
+    "stimm_use": [
+     56,
+     60
+    ],
+    "target_burning": [
+     29
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "combat_ability",
+    "stimm_use"
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "id": 0,
+   "talent": null,
+   "name": "Node 0",
+   "type": "start",
+   "branch": "root",
+   "icon": "content/ui/materials/frames/talents/starting_points/starting_point_broker",
+   "x": 1035.0,
+   "y": 345.0,
+   "nx": 0.45833,
+   "ny": 0.0,
+   "desc": "",
+   "parents": [],
+   "children": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 0,
+    "all_parents_chosen": false
+   },
+   "cost": 0,
+   "faithCost": null,
+   "triggers": [],
+   "effects": [],
+   "pairs": [],
+   "effectStats": {},
+   "alerts": [],
+   "codex": null,
+   "neighbors": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "synergyOut": [],
+   "synergy": []
+  },
+  {
+   "id": 1,
+   "talent": "broker_passive_close_range_damage_on_dodge",
+   "name": "Quick and Deadly",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/broker/broker_close_range_damage_on_dodge",
+   "x": 1055.0,
+   "y": 545.0,
+   "nx": 0.475,
+   "ny": 0.10638,
+   "desc": "After a Successful Dodge, gain +15% Damage against targets within 12.5m for 3s (scales linearly down to 0% at 30m).",
+   "parents": [
+    0
+   ],
+   "children": [
+    8
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "dodge"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "dodge",
+     "effect": "damage_bonus",
+     "condition": "+15% Close-Range Damage (<=12.5m) for 3s on Dodge",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 15,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_close_range_damage_on_dodge`: +15% `damage_near` (<=12.5m, linear falloff to 30m) for 3s on successful dodge."
+   },
+   "neighbors": [
+    0,
+    8
+   ],
+   "synergyOut": [
+    5,
+    7,
+    10,
+    21,
+    26,
+    29,
+    38,
+    39,
+    42,
+    52,
+    57,
+    58,
+    61,
+    67,
+    71,
+    72,
+    74
+   ],
+   "synergy": [
+    5,
+    7,
+    10,
+    16,
+    17,
+    21,
+    24,
+    26,
+    29,
+    30,
+    36,
+    38,
+    39,
+    42,
+    52,
+    57,
+    58,
+    61,
+    67,
+    71,
+    72,
+    74,
+    78
+   ]
+  },
+  {
+   "id": 2,
+   "talent": "broker_passive_first_target_damage",
+   "name": "A Tertium Welcome",
+   "type": "default",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/broker/broker_passive_repeated_melee_hits_increases_damage",
+   "x": 1295.0,
+   "y": 665.0,
+   "nx": 0.675,
+   "ny": 0.17021,
+   "desc": "+15% Melee Damage on the first enemy hit with each melee attack.",
+   "parents": [
+    0,
+    34
+   ],
+   "children": [
+    6,
+    34
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "melee_hit"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "melee_hit",
+     "effect": "damage_bonus",
+     "condition": "+15% Melee Damage on first target hit",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 15,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_first_target_damage`: +15% `first_target_melee_damage_modifier` on the first target struck by each melee swing."
+   },
+   "neighbors": [
+    0,
+    6,
+    34
+   ],
+   "synergyOut": [
+    5,
+    7,
+    10,
+    21,
+    26,
+    29,
+    38,
+    39,
+    42,
+    52,
+    57,
+    58,
+    61,
+    67,
+    71,
+    72,
+    74
+   ],
+   "synergy": [
+    5,
+    7,
+    10,
+    12,
+    21,
+    22,
+    25,
+    26,
+    28,
+    29,
+    38,
+    39,
+    42,
+    52,
+    57,
+    58,
+    61,
+    67,
+    68,
+    71,
+    72,
+    74,
+    79
+   ]
+  },
+  {
+   "id": 3,
+   "talent": "broker_passive_close_ranged_damage",
+   "name": "In Your Face",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/broker/broker_passive_close_ranged_damage",
+   "x": 815.0,
+   "y": 665.0,
+   "nx": 0.275,
+   "ny": 0.17021,
+   "desc": "+25% Ranged Damage against targets within 12.5m, scaling down to +10% at 30m and beyond.",
+   "parents": [
+    0,
+    35
+   ],
+   "children": [
+    7,
+    35
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "ranged_hit"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "ranged_hit",
+     "effect": "damage_bonus",
+     "condition": "+25% Close Damage (<=12.5m, min +10% at 30m) while wielding Ranged weapon",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 25,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "hidden",
+     "text": "Checks `wielded_slot == 'slot_secondary'` and grants generic `damage_near` (+25%) / `damage_far` (+10%), amplifying ticking Chem Toxin, Bleed, and Grenade damage while holding your Ranged weapon."
+    }
+   ],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_close_ranged_damage`: While `wielded_slot == 'slot_secondary'`, grants +25% `damage_near` (<=12.5m) scaling down to +10% `damage_far` (>=30m)."
+   },
+   "neighbors": [
+    0,
+    7,
+    35
+   ],
+   "synergyOut": [
+    5,
+    7,
+    10,
+    21,
+    26,
+    29,
+    38,
+    39,
+    42,
+    52,
+    57,
+    58,
+    61,
+    67,
+    71,
+    72,
+    74
+   ],
+   "synergy": [
+    5,
+    7,
+    10,
+    13,
+    21,
+    22,
+    25,
+    26,
+    28,
+    29,
+    34,
+    38,
+    39,
+    42,
+    49,
+    52,
+    57,
+    58,
+    61,
+    67,
+    71,
+    72,
+    74
+   ]
+  },
+  {
+   "id": 4,
+   "talent": "broker_passive_restore_toughness_on_weakspot_kill",
+   "name": "Precision Violence",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/broker/broker_passive_backstabs_grant_crit_chance",
+   "x": 1145.0,
+   "y": 575.0,
+   "nx": 0.55,
+   "ny": 0.12234,
+   "desc": "Melee hits replenish 4% Toughness; Melee Critical Strikes or Weakspot hits replenish 8% Toughness; Critical Weakspot hits replenish 12% Toughness. Procs once per melee attack.",
+   "parents": [
+    0
+   ],
+   "children": [
+    8,
+    34
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "crit",
+    "melee_hit",
+    "weakspot"
+   ],
+   "effects": [
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "melee_hit",
+     "effect": "toughness_replenish",
+     "condition": "4% Toughness on Melee hit",
+     "statDelta": {
+      "value": 4,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "weakspot",
+     "effect": "toughness_replenish",
+     "condition": "8% Toughness on Melee Weakspot hit",
+     "statDelta": {
+      "value": 8,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "crit",
+     "effect": "toughness_replenish",
+     "condition": "8% Toughness on Melee Crit (12% on Crit Weakspot)",
+     "statDelta": {
+      "value": 12,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "toughness_replenish": {
+     "value": 12,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "bug",
+     "text": "`broker_passive_restore_toughness_on_weakspot_kill` computes `toughness_to_grant` when upgrading tier mid-swing, but passes full `toughness_percentage` to `Toughness.replenish_percentage`—cleaving body (4%) -> weakspot (8%) -> crit-weakspot (12%) grants 24% Toughness in one swing. Ignores `is_instakill` procs."
+    }
+   ],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_restore_toughness_on_weakspot_kill`: On melee hit (ignores `is_instakill`), restores 4% base / 8% weakspot or crit / 12% crit-weakspot Toughness; upgrading tier mid-swing re-grants full tier value."
+   },
+   "neighbors": [
+    0,
+    8,
+    34
+   ],
+   "synergyOut": [],
+   "synergy": [
+    6,
+    12,
+    15,
+    22,
+    25,
+    26,
+    28,
+    31,
+    38,
+    54,
+    68,
+    79
+   ]
+  },
+  {
+   "id": 5,
+   "talent": "broker_passive_restore_toughness_on_close_ranged_kill",
+   "name": "Voice of Tertium",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/broker/broker_passive_restore_toughness_on_close_ranged_kill",
+   "x": 965.0,
+   "y": 575.0,
+   "nx": 0.4,
+   "ny": 0.12234,
+   "desc": "Ranged kills within 12.5m replenish +8% Toughness (+15% for Elites and Specialists).",
+   "parents": [
+    0
+   ],
+   "children": [
+    8,
+    35
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "elite_special_kill",
+    "ranged_kill"
+   ],
+   "effects": [
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "ranged_kill",
+     "effect": "toughness_replenish",
+     "condition": "8% Toughness on close Ranged kill (<=12.5m)",
+     "statDelta": {
+      "value": 8,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "elite_special_kill",
+     "effect": "toughness_replenish",
+     "condition": "15% Toughness on close Elite/Special Ranged kill",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "toughness_replenish": {
+     "value": 15,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "hidden",
+     "text": "Unlike Speedloader (7), Enhanced Desperado (21), and Vulture's Mark (26), `broker_passive_restore_toughness_on_close_ranged_kill` omits `BrokerBuffUtils` Needle Pistol toxin-death hooks; only direct ranged projectile kills restore Toughness."
+    }
+   ],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_restore_toughness_on_close_ranged_kill`: Direct close ranged kills (`on_ranged_close_kill`, <=12.5m) restore 8% Toughness (15% for Elites/Specials)."
+   },
+   "neighbors": [
+    0,
+    8,
+    35
+   ],
+   "synergyOut": [],
+   "synergy": [
+    1,
+    2,
+    3,
+    6,
+    7,
+    11,
+    12,
+    13,
+    14,
+    15,
+    20,
+    21,
+    23,
+    25,
+    26,
+    28,
+    31,
+    32,
+    33,
+    34,
+    37,
+    39,
+    40,
+    41,
+    42,
+    44,
+    45,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    62,
+    63,
+    64,
+    66,
+    67,
+    68,
+    69,
+    72,
+    74,
+    77
+   ]
+  },
+  {
+   "id": 6,
+   "talent": "broker_passive_ninja_grants_crit_chance",
+   "name": "Float Like a Butterfly",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/broker/broker_passive_parries_grant_crit_chance",
+   "x": 1175.0,
+   "y": 785.0,
+   "nx": 0.575,
+   "ny": 0.23404,
+   "desc": "Perfect Blocks and Successful Dodges grant +20% Critical Strike Chance for 3s.",
+   "parents": [
+    2,
+    9,
+    34
+   ],
+   "children": [
+    9,
+    12
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "block",
+    "dodge"
+   ],
+   "effects": [
+    "crit_chance"
+   ],
+   "pairs": [
+    {
+     "trigger": "dodge",
+     "effect": "crit_chance",
+     "condition": "+20% Crit Chance for 3s on Successful Dodge",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "block",
+     "effect": "crit_chance",
+     "condition": "+20% Crit Chance for 3s on Perfect Block",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "crit_chance": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_ninja_grants_crit_chance`: +20% `critical_strike_chance` for 3s on successful dodge or perfect block (`max_stacks = 1`, refreshable)."
+   },
+   "neighbors": [
+    2,
+    9,
+    12,
+    34
+   ],
+   "synergyOut": [
+    4,
+    5,
+    7,
+    10,
+    21,
+    25,
+    26,
+    29,
+    38,
+    39,
+    44,
+    51,
+    59,
+    61,
+    67,
+    74
+   ],
+   "synergy": [
+    4,
+    5,
+    7,
+    10,
+    16,
+    17,
+    21,
+    24,
+    25,
+    26,
+    29,
+    30,
+    36,
+    38,
+    39,
+    44,
+    51,
+    58,
+    59,
+    61,
+    67,
+    74,
+    78
+   ]
+  },
+  {
+   "id": 7,
+   "talent": "broker_passive_reload_speed_on_close_kill",
+   "name": "Speedloader",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/broker/broker_passive_reload_speed_on_close_kill",
+   "x": 935.0,
+   "y": 785.0,
+   "nx": 0.375,
+   "ny": 0.23404,
+   "desc": "Ranged kills within 12.5m grant +30% Reload Speed for 8s.",
+   "parents": [
+    3,
+    9,
+    35
+   ],
+   "children": [
+    9,
+    10
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "ranged_kill"
+   ],
+   "effects": [
+    "ammo_reload"
+   ],
+   "pairs": [
+    {
+     "trigger": "ranged_kill",
+     "effect": "ammo_reload",
+     "condition": "+30% Reload Speed for 8s on close Ranged kill",
+     "statDelta": {
+      "value": 30,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "ammo_reload": {
+     "value": 30,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "hidden",
+     "text": "Explicitly wires `BrokerBuffUtils.bespoke_needlepistol_close_range_kill` so delayed Needle Pistol toxin deaths within 12.5m still trigger +30% Reload Speed."
+    }
+   ],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_reload_speed_on_close_kill`: +30% `reload_speed` for 8s on close ranged kill (<=12.5m); includes `BrokerBuffUtils` Needle Pistol close toxin-death tracking."
+   },
+   "neighbors": [
+    3,
+    9,
+    10,
+    35
+   ],
+   "synergyOut": [
+    3,
+    5,
+    10,
+    20,
+    21,
+    26,
+    29,
+    35,
+    39,
+    61,
+    74
+   ],
+   "synergy": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    20,
+    21,
+    23,
+    25,
+    26,
+    28,
+    29,
+    31,
+    32,
+    33,
+    34,
+    35,
+    37,
+    39,
+    40,
+    41,
+    42,
+    44,
+    45,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    61,
+    62,
+    63,
+    64,
+    66,
+    67,
+    68,
+    69,
+    72,
+    74,
+    77
+   ]
+  },
+  {
+   "id": 8,
+   "talent": "broker_passive_stun_immunity_on_toughness_broken",
+   "name": "Burst of Energy",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/broker/broker_stun_immunity_on_toughness_broken",
+   "x": 1055.0,
+   "y": 665.0,
+   "nx": 0.475,
+   "ny": 0.17021,
+   "desc": "When Toughness is broken, replenish +50% Toughness and gain Stun Immunity for 6s (10s cooldown).",
+   "parents": [
+    1,
+    4,
+    5,
+    34,
+    35
+   ],
+   "children": [
+    9,
+    34,
+    35
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "damage_taken"
+   ],
+   "effects": [
+    "immunities",
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "damage_taken",
+     "effect": "toughness_replenish",
+     "condition": "+50% Toughness on Toughness Break (10s CD)",
+     "statDelta": {
+      "value": 50,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "damage_taken",
+     "effect": "immunities",
+     "condition": "6s Stun Immunity on Toughness Break (10s CD)",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "toughness_replenish": {
+     "value": 50,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_stun_immunity_on_toughness_broken`: On Toughness break, restores 50% Toughness and grants 6s `stun_immune` (10s ICD)."
+   },
+   "neighbors": [
+    1,
+    4,
+    5,
+    9,
+    34,
+    35
+   ],
+   "synergyOut": [],
+   "synergy": []
+  },
+  {
+   "id": 9,
+   "talent": "base_toughness_node_buff_medium_1",
+   "name": "Toughness Boost Medium",
+   "type": "stat",
+   "branch": "middle",
+   "icon": "content/ui/textures/frames/talents/nodes/circular_small_frame",
+   "x": 1054.0,
+   "y": 784.0,
+   "nx": 0.47417,
+   "ny": 0.23351,
+   "desc": "+25 Max Toughness.",
+   "parents": [
+    6,
+    7,
+    8,
+    34,
+    35
+   ],
+   "children": [
+    6,
+    7,
+    10,
+    11,
+    12
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "max_stats"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "max_stats",
+     "condition": "+25 Max Toughness",
+     "statDelta": {
+      "value": 25,
+      "unit": "flat",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "max_stats": {
+     "value": 25,
+     "unit": "flat",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`base_toughness_node_buff_medium_4`: Permanent +25 `toughness`."
+   },
+   "neighbors": [
+    6,
+    7,
+    8,
+    10,
+    11,
+    12,
+    34,
+    35
+   ],
+   "synergyOut": [
+    22,
+    30,
+    62
+   ],
+   "synergy": [
+    22,
+    30,
+    62
+   ]
+  },
+  {
+   "id": 10,
+   "talent": "broker_blitz_flash_grenade_improved",
+   "name": "Blackout",
+   "type": "tactical",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/broker/broker_talent_blitz_flash_grenade",
+   "x": 800.0,
+   "y": 890.0,
+   "nx": 0.2625,
+   "ny": 0.28989,
+   "desc": "Quick-throw Stagger Grenade (max 5 charges; 3.5m radius). Generates +1 Grenade every 20 kills within 12.5m.",
+   "parents": [
+    7,
+    9
+   ],
+   "children": [
+    17,
+    19
+   ],
+   "exclusiveGroup": "blitz_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "blitz_grenade",
+    "melee_kill",
+    "ranged_kill"
+   ],
+   "effects": [
+    "cooldown_reduction",
+    "stagger_suppress"
+   ],
+   "pairs": [
+    {
+     "trigger": "blitz_grenade",
+     "effect": "stagger_suppress",
+     "condition": "Quick-throw Stagger Grenade (5 max, 3.5m radius)",
+     "statDelta": null
+    },
+    {
+     "trigger": "melee_kill",
+     "effect": "cooldown_reduction",
+     "condition": "+1 Blackout Grenade every 20 close kills",
+     "statDelta": null
+    },
+    {
+     "trigger": "ranged_kill",
+     "effect": "cooldown_reduction",
+     "condition": "+1 Blackout Grenade every 20 close kills",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_blitz_flash_grenade_improved`: Upgraded Blackout (5 max charges, 3.5m stagger blast); +1 charge every 20 kills within 12.5m."
+   },
+   "neighbors": [
+    7,
+    9,
+    17,
+    19
+   ],
+   "synergyOut": [
+    11,
+    12,
+    21,
+    27,
+    28,
+    45,
+    50,
+    68,
+    69,
+    70,
+    73,
+    74,
+    76,
+    77
+   ],
+   "synergy": [
+    1,
+    2,
+    3,
+    6,
+    7,
+    11,
+    12,
+    13,
+    14,
+    15,
+    20,
+    21,
+    23,
+    25,
+    26,
+    27,
+    28,
+    31,
+    32,
+    33,
+    34,
+    37,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    56,
+    62,
+    63,
+    64,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77
+   ]
+  },
+  {
+   "id": 11,
+   "talent": "broker_blitz_missile_launcher",
+   "name": "Boom Bringer",
+   "type": "tactical",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/broker/broker_missile_launcher",
+   "x": 1040.0,
+   "y": 890.0,
+   "nx": 0.4625,
+   "ny": 0.28989,
+   "desc": "High-powered missile launcher (max 2 charges; 7m explosion radius; 1800 impact / 2800-1300 blast base damage; ignores Bulwark shields; very high stagger).",
+   "parents": [
+    9
+   ],
+   "children": [
+    19
+   ],
+   "exclusiveGroup": "blitz_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "blitz_grenade"
+   ],
+   "effects": [
+    "damage_bonus",
+    "stagger_suppress"
+   ],
+   "pairs": [
+    {
+     "trigger": "blitz_grenade",
+     "effect": "damage_bonus",
+     "condition": "Boom Bringer Missile Launcher (2 max, high armor blast)",
+     "statDelta": null
+    },
+    {
+     "trigger": "blitz_grenade",
+     "effect": "stagger_suppress",
+     "condition": "7m high-stagger missile blast",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_blitz_missile_launcher`: Boom Bringer (2 max charges, 7m blast, ignores Bulwark shields, cannot crit)."
+   },
+   "neighbors": [
+    9,
+    19
+   ],
+   "synergyOut": [
+    5,
+    7,
+    10,
+    12,
+    21,
+    26,
+    29,
+    38,
+    39,
+    42,
+    45,
+    50,
+    52,
+    57,
+    58,
+    61,
+    67,
+    71,
+    72,
+    74
+   ],
+   "synergy": [
+    5,
+    7,
+    10,
+    12,
+    21,
+    26,
+    28,
+    29,
+    38,
+    39,
+    42,
+    43,
+    45,
+    48,
+    50,
+    52,
+    56,
+    57,
+    58,
+    61,
+    67,
+    71,
+    72,
+    73,
+    74,
+    75
+   ]
+  },
+  {
+   "id": 12,
+   "talent": "broker_blitz_tox_grenade",
+   "name": "Chem Grenade",
+   "type": "tactical",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/broker/broker_talent_blitz_tox_grenade",
+   "x": 1280.0,
+   "y": 890.0,
+   "nx": 0.6625,
+   "ny": 0.28989,
+   "desc": "Thrown Chem Toxin canister (max 2 charges; 10m toxic pool for 15s). Applies 1 Chem Toxin stack every 0.35s (up to 6, +1 on leaving), debuffs enemy Hit Mass by -50% vs Melee, and explodes on death within 12s.",
+   "parents": [
+    6,
+    9
+   ],
+   "children": [
+    18,
+    19
+   ],
+   "exclusiveGroup": "blitz_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "blitz_grenade"
+   ],
+   "effects": [
+    "chem_toxin",
+    "cleave_impact"
+   ],
+   "pairs": [
+    {
+     "trigger": "blitz_grenade",
+     "effect": "chem_toxin",
+     "condition": "10m Chem pool (15s): up to 6 Chem Toxin stacks + death blast",
+     "statDelta": null
+    },
+    {
+     "trigger": "blitz_grenade",
+     "effect": "cleave_impact",
+     "condition": "-50% enemy Hit Mass vs Melee in toxic pool",
+     "statDelta": {
+      "value": 50,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "cleave_impact": {
+     "value": 50,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "note",
+     "text": "Ground pool caps `neurotoxin_interval_buff3` application at 6 stacks (+1 on exit), whereas Pocket Toxin (+10), Booby Trap (+7), and Coated Weaponry can stack higher; targets dying within 12s of their last stack trigger a 2.5m toxic blast (200-100 base damage)."
+    }
+   ],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_blitz_tox_grenade`: Chem Grenade (2 max, 10m pool for 15s); ticks `neurotoxin_interval_buff3` every 0.35s (max 6) and applies -50% melee hit-mass debuff."
+   },
+   "neighbors": [
+    6,
+    9,
+    18,
+    19
+   ],
+   "synergyOut": [
+    2,
+    4,
+    5,
+    7,
+    10,
+    11,
+    21,
+    25,
+    26,
+    28,
+    29,
+    38,
+    39,
+    40,
+    41,
+    45,
+    46,
+    47,
+    50,
+    61,
+    64,
+    65,
+    66,
+    67,
+    74,
+    79
+   ],
+   "synergy": [
+    2,
+    4,
+    5,
+    7,
+    10,
+    11,
+    21,
+    25,
+    26,
+    28,
+    29,
+    38,
+    39,
+    40,
+    41,
+    43,
+    45,
+    46,
+    47,
+    48,
+    50,
+    56,
+    61,
+    64,
+    65,
+    66,
+    67,
+    71,
+    73,
+    74,
+    75,
+    79
+   ]
+  },
+  {
+   "id": 13,
+   "talent": "broker_aura_gunslinger_improved",
+   "name": "Gunslinger",
+   "type": "aura",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/broker/broker_talent_aura_gunslinger",
+   "x": 800.0,
+   "y": 1310.0,
+   "nx": 0.2625,
+   "ny": 0.5133,
+   "desc": "10% of the Ammo from any pickup collected by you or Allies in Coherency is replenished to each of you (upgraded from 5% base).",
+   "parents": [
+    23,
+    29
+   ],
+   "children": [
+    60
+   ],
+   "exclusiveGroup": "aura_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "coherency"
+   ],
+   "effects": [
+    "ammo_reload"
+   ],
+   "pairs": [
+    {
+     "trigger": "coherency",
+     "effect": "ammo_reload",
+     "condition": "Share 10% of Ammo pickups with Allies in Coherency",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "ammo_reload": {
+     "value": 10,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_aura_gunslinger_improved`: Coherency aura sharing `ammo_share = 0.1` (10%) of collected ammo pickups to allies in Coherency."
+   },
+   "neighbors": [
+    23,
+    29,
+    60
+   ],
+   "synergyOut": [
+    3,
+    5,
+    7,
+    10,
+    20,
+    21,
+    26,
+    29,
+    35,
+    39,
+    61,
+    74
+   ],
+   "synergy": [
+    3,
+    5,
+    7,
+    10,
+    20,
+    21,
+    26,
+    27,
+    29,
+    35,
+    39,
+    61,
+    74,
+    76
+   ]
+  },
+  {
+   "id": 14,
+   "talent": "broker_coherency_melee_damage",
+   "name": "Ruffian",
+   "type": "aura",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/broker/broker_talent_aura_ruffian",
+   "x": 1040.0,
+   "y": 1310.0,
+   "nx": 0.4625,
+   "ny": 0.5133,
+   "desc": "+10% Melee Damage for you and Allies in Coherency.",
+   "parents": [
+    29
+   ],
+   "children": [
+    60,
+    61
+   ],
+   "exclusiveGroup": "aura_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "coherency"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "coherency",
+     "effect": "damage_bonus",
+     "condition": "+10% Melee Damage for team in Coherency",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 10,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_coherency_melee_damage`: Coherency aura granting +10% `melee_damage`."
+   },
+   "neighbors": [
+    29,
+    60,
+    61
+   ],
+   "synergyOut": [
+    5,
+    7,
+    10,
+    21,
+    26,
+    29,
+    38,
+    39,
+    42,
+    52,
+    57,
+    58,
+    61,
+    67,
+    71,
+    72,
+    74
+   ],
+   "synergy": [
+    5,
+    7,
+    10,
+    21,
+    26,
+    27,
+    29,
+    38,
+    39,
+    42,
+    52,
+    57,
+    58,
+    61,
+    67,
+    71,
+    72,
+    74,
+    76
+   ]
+  },
+  {
+   "id": 15,
+   "talent": "broker_coherency_anarchist",
+   "name": "Anarchist",
+   "type": "aura",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/broker/broker_talent_aura_anarchist",
+   "x": 1280.0,
+   "y": 1310.0,
+   "nx": 0.6625,
+   "ny": 0.5133,
+   "desc": "+5% Critical Strike Chance for you and Allies in Coherency.",
+   "parents": [
+    29,
+    30
+   ],
+   "children": [
+    61
+   ],
+   "exclusiveGroup": "aura_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "coherency"
+   ],
+   "effects": [
+    "crit_chance"
+   ],
+   "pairs": [
+    {
+     "trigger": "coherency",
+     "effect": "crit_chance",
+     "condition": "+5% Crit Chance for team in Coherency",
+     "statDelta": {
+      "value": 5,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "crit_chance": {
+     "value": 5,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_coherency_critical_chance`: Coherency aura granting +5% `critical_strike_chance`."
+   },
+   "neighbors": [
+    29,
+    30,
+    61
+   ],
+   "synergyOut": [
+    4,
+    5,
+    7,
+    10,
+    21,
+    25,
+    26,
+    29,
+    38,
+    39,
+    44,
+    51,
+    59,
+    61,
+    67,
+    74
+   ],
+   "synergy": [
+    4,
+    5,
+    7,
+    10,
+    21,
+    25,
+    26,
+    27,
+    29,
+    38,
+    39,
+    44,
+    51,
+    59,
+    61,
+    67,
+    74,
+    76
+   ]
+  },
+  {
+   "id": 16,
+   "talent": "broker_passive_improved_dodges",
+   "name": "Nimble",
+   "type": "keystone_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/broker/broker_passive_improved_dodges",
+   "x": 1115.0,
+   "y": 1115.0,
+   "nx": 0.525,
+   "ny": 0.40957,
+   "desc": "+25% Dodge Speed and +0.15s Dodge Linger Time.",
+   "parents": [
+    18,
+    19
+   ],
+   "children": [
+    29,
+    30
+   ],
+   "exclusiveGroup": "dodge_upgrade",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "block_stamina"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "block_stamina",
+     "condition": "+25% Dodge Speed & +0.15s Dodge Linger Time",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "block_stamina": {
+     "value": 25,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [
+    {
+     "level": "note",
+     "text": "Mutually exclusive with Alley Rat (exclusive_group 'dodge_upgrade')."
+    }
+   ],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_improved_dodges` (exclusive `dodge_upgrade`): `dodge_speed_multiplier = 1.25` (+25%) and `dodge_linger_time = 0.15s`."
+   },
+   "neighbors": [
+    18,
+    19,
+    29,
+    30
+   ],
+   "synergyOut": [
+    1,
+    6,
+    17,
+    22,
+    30,
+    62
+   ],
+   "synergy": [
+    1,
+    6,
+    17,
+    22,
+    30,
+    62
+   ]
+  },
+  {
+   "id": 17,
+   "talent": "broker_passive_stamina_on_successful_dodge",
+   "name": "Regained Posture",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/broker/broker_passive_stamina_on_successful_dodge",
+   "x": 935.0,
+   "y": 1025.0,
+   "nx": 0.375,
+   "ny": 0.3617,
+   "desc": "+10% Stamina restored on Successful Dodge.",
+   "parents": [
+    10,
+    19
+   ],
+   "children": [
+    19,
+    23,
+    78
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "dodge"
+   ],
+   "effects": [
+    "block_stamina"
+   ],
+   "pairs": [
+    {
+     "trigger": "dodge",
+     "effect": "block_stamina",
+     "condition": "+10% Stamina restored on Successful Dodge",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "block_stamina": {
+     "value": 10,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_stamina_on_successful_dodge`: Restores 10% Stamina on successful dodge."
+   },
+   "neighbors": [
+    10,
+    19,
+    23,
+    78
+   ],
+   "synergyOut": [
+    1,
+    6,
+    22,
+    30,
+    62
+   ],
+   "synergy": [
+    1,
+    6,
+    16,
+    21,
+    22,
+    24,
+    26,
+    30,
+    36,
+    58,
+    62,
+    78
+   ]
+  },
+  {
+   "id": 18,
+   "talent": "broker_passive_dodge_melee_on_slide",
+   "name": "Slippery Customer",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/broker/broker_dodge_melee_on_slide",
+   "x": 1175.0,
+   "y": 1025.0,
+   "nx": 0.575,
+   "ny": 0.3617,
+   "desc": "While Sliding, you count as Dodging against Melee attacks.",
+   "parents": [
+    12,
+    19
+   ],
+   "children": [
+    16,
+    19,
+    30
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "sprint"
+   ],
+   "effects": [
+    "immunities"
+   ],
+   "pairs": [
+    {
+     "trigger": "sprint",
+     "effect": "immunities",
+     "condition": "Count as Dodging vs Melee attacks while Sliding",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [
+    {
+     "level": "note",
+     "text": "Lua `broker_passive_dodge_melee_on_slide` grants `keywords.count_as_dodge_vs_melee` while sliding (enhanced-description mod mistakenly displays Ramping Backstabs text)."
+    }
+   ],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_dodge_melee_on_slide`: Grants `keywords.count_as_dodge_vs_melee` while `movement_state_component.method == 'sliding'`."
+   },
+   "neighbors": [
+    12,
+    16,
+    19,
+    30
+   ],
+   "synergyOut": [],
+   "synergy": [
+    21,
+    26,
+    36,
+    58
+   ]
+  },
+  {
+   "id": 19,
+   "talent": "broker_passive_replenish_toughness_on_ranged_toughness_damage",
+   "name": "Tis but a Scratch",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/broker/broker_replenish_toughness_on_ranged_toughness_damage",
+   "x": 1055.0,
+   "y": 1025.0,
+   "nx": 0.475,
+   "ny": 0.3617,
+   "desc": "Taking Ranged Toughness damage while Toughness is above 0 replenishes 10% Toughness per second for 3s (up to 30%). Losing all Toughness cancels the effect.",
+   "parents": [
+    10,
+    11,
+    12,
+    17,
+    18
+   ],
+   "children": [
+    16,
+    17,
+    18,
+    29,
+    78
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "damage_taken"
+   ],
+   "effects": [
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "damage_taken",
+     "effect": "toughness_replenish",
+     "condition": "10% Toughness/s for 3s (30% total) on Ranged Toughness hit",
+     "statDelta": {
+      "value": 30,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "toughness_replenish": {
+     "value": 30,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_replenish_toughness_on_ranged_toughness_damage`: 10% Toughness/s for 3s (30% total) after taking ranged Toughness damage while Toughness > 0; cancelled if Toughness breaks."
+   },
+   "neighbors": [
+    10,
+    11,
+    12,
+    16,
+    17,
+    18,
+    29,
+    78
+   ],
+   "synergyOut": [],
+   "synergy": []
+  },
+  {
+   "id": 20,
+   "talent": "broker_passive_damage_on_reload",
+   "name": "Unload",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/broker/broker_damage_on_reload",
+   "x": 845.0,
+   "y": 1985.0,
+   "nx": 0.3,
+   "ny": 0.87234,
+   "desc": "Reloading your Ranged weapon grants +2% Ranged Damage for 7s, plus +2% additional Ranged Damage per 10% of magazine spent (up to +22% on empty reload).",
+   "parents": [
+    31,
+    53
+   ],
+   "children": [
+    37,
+    53
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "reload_swap"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "reload_swap",
+     "effect": "damage_bonus",
+     "condition": "+2% to +22% Ranged Damage for 7s after Reload",
+     "statDelta": {
+      "value": 22,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 22,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "bug",
+     "text": "`broker_passive_damage_on_reload_buff` resets `ammo_spent = 0` on every reload and increments it via `on_ammo_consumed` AFTER reloading: every reload starts at +2% Ranged Damage and ramps +2% per 10% of clip fired during the 7s buff window (unclamped if free reloads/ammo refunds fire >100% clip in 7s)."
+    }
+   ],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_damage_on_reload_buff`: 7s ranged damage buff on `on_reload`; resets `ammo_spent = 0` on reload (+2% initial) and adds +2% `ranged_damage` per 10% of clip consumed during the 7s window."
+   },
+   "neighbors": [
+    31,
+    37,
+    53
+   ],
+   "synergyOut": [
+    5,
+    7,
+    10,
+    21,
+    26,
+    29,
+    38,
+    39,
+    42,
+    52,
+    57,
+    58,
+    61,
+    67,
+    71,
+    72,
+    74
+   ],
+   "synergy": [
+    5,
+    7,
+    10,
+    13,
+    21,
+    26,
+    29,
+    34,
+    38,
+    39,
+    42,
+    49,
+    52,
+    57,
+    58,
+    61,
+    67,
+    71,
+    72,
+    74
+   ]
+  },
+  {
+   "id": 21,
+   "talent": "broker_ability_focus_improved",
+   "name": "Enhanced Desperado",
+   "type": "ability",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/broker/broker_talent_ability_focus_improved",
+   "x": 639.0,
+   "y": 1569.0,
+   "nx": 0.12833,
+   "ny": 0.65106,
+   "desc": "Replenish all Toughness, swap to and reload your Ranged weapon, and enter Enhanced Desperado for 10s (45s CD): +20% Sprint Speed, 0 Sprint Stamina cost, Ranged Attack Immunity, Suppression Immunity, and reloading consumes no reserve ammo. Highlights enemies within 12.5m; Ranged kills on highlighted enemies extend duration by +1s (diminishing after 20s).",
+   "parents": [
+    60
+   ],
+   "children": [
+    31,
+    32,
+    73,
+    74
+   ],
+   "exclusiveGroup": "ability_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability",
+    "ranged_kill"
+   ],
+   "effects": [
+    "ammo_reload",
+    "cooldown_reduction",
+    "immunities",
+    "mobility_utility",
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "toughness_replenish",
+     "condition": "100% Toughness on Enhanced Desperado activation",
+     "statDelta": {
+      "value": 100,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "mobility_utility",
+     "condition": "+20% Sprint Speed & 0 Sprint Stamina cost (10s)",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "immunities",
+     "condition": "Ranged Attack & Suppression Immunity during Desperado",
+     "statDelta": null
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "ammo_reload",
+     "condition": "Instant reload & free reserve reloads during Desperado",
+     "statDelta": null
+    },
+    {
+     "trigger": "ranged_kill",
+     "effect": "cooldown_reduction",
+     "condition": "+1s Desperado duration per highlighted Ranged kill",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "toughness_replenish": {
+     "value": 100,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "mobility_utility": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "hidden",
+     "text": "Activation fires `proc_events.on_reload` (activating Unload) and enables `free_ammunition_transfer`. `_extend_ability_duration` divides the +1s close-ranged kill extension by `5^floor(elapsed / 20)` and clamps remaining duration to <=10s."
+    }
+   ],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_focus_stance` (45s CD, 10s base): Full Toughness, fires `on_reload`, `free_ammunition_transfer`, +20% sprint speed, 0 sprint stamina cost, `suppression_immune`, `count_as_dodge_vs_ranged`; `+1s / 5^floor(elapsed/20)` per close ranged kill (capped at 10s remaining)."
+   },
+   "neighbors": [
+    31,
+    32,
+    60,
+    73,
+    74
+   ],
+   "synergyOut": [
+    1,
+    3,
+    5,
+    6,
+    7,
+    10,
+    11,
+    12,
+    17,
+    18,
+    20,
+    26,
+    27,
+    28,
+    29,
+    35,
+    39,
+    45,
+    61,
+    68,
+    69,
+    70,
+    73,
+    74,
+    76,
+    77
+   ],
+   "synergy": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    17,
+    18,
+    20,
+    23,
+    25,
+    26,
+    27,
+    28,
+    29,
+    31,
+    32,
+    33,
+    34,
+    35,
+    37,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    56,
+    60,
+    61,
+    62,
+    63,
+    64,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77
+   ]
+  },
+  {
+   "id": 22,
+   "talent": "broker_passive_stamina_grants_atk_speed",
+   "name": "Swift Endurance",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/broker/broker_stamina_grants_atk_speed",
+   "x": 665.0,
+   "y": 1865.0,
+   "nx": 0.15,
+   "ny": 0.80851,
+   "desc": "+2% Melee Attack Speed per current Stamina (up to 15 stacks / +30%).",
+   "parents": [
+    31
+   ],
+   "children": [
+    51,
+    53,
+    72
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "spend_stamina"
+   ],
+   "effects": [
+    "attack_speed"
+   ],
+   "pairs": [
+    {
+     "trigger": "spend_stamina",
+     "effect": "attack_speed",
+     "condition": "+2% Melee Attack Speed per current Stamina (up to +30%)",
+     "statDelta": {
+      "value": 30,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "attack_speed": {
+     "value": 30,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_stamina_grants_atk_speed`: +2% `melee_attack_speed` per current Stamina bar (capped at 15 stacks = +30%)."
+   },
+   "neighbors": [
+    31,
+    51,
+    53,
+    72
+   ],
+   "synergyOut": [
+    2,
+    3,
+    4,
+    25,
+    28,
+    64,
+    65,
+    66,
+    69,
+    79
+   ],
+   "synergy": [
+    2,
+    3,
+    4,
+    9,
+    16,
+    17,
+    24,
+    25,
+    28,
+    30,
+    64,
+    65,
+    66,
+    69,
+    78,
+    79
+   ]
+  },
+  {
+   "id": 23,
+   "talent": "broker_passive_ramping_backstabs",
+   "name": "Ramping Backstabs",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/broker/broker_ramping_backstabs",
+   "x": 815.0,
+   "y": 1205.0,
+   "nx": 0.275,
+   "ny": 0.45745,
+   "desc": "Melee Backstabs grant +10% Melee Strength per stack (max 5 stacks, up to +50%). Regular non-backstab Melee hits remove all stacks.",
+   "parents": [
+    17,
+    29,
+    78
+   ],
+   "children": [
+    13,
+    29
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "backstab"
+   ],
+   "effects": [
+    "strength"
+   ],
+   "pairs": [
+    {
+     "trigger": "backstab",
+     "effect": "strength",
+     "condition": "+10% Melee Strength per Backstab (max 5 = +50%)",
+     "statDelta": {
+      "value": 50,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "strength": {
+     "value": 50,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_ramping_backstabs`: +10% `melee_power_level_modifier` per melee backstab (max 5 = +50%); cleared on any non-backstab melee hit."
+   },
+   "neighbors": [
+    13,
+    17,
+    29,
+    78
+   ],
+   "synergyOut": [
+    5,
+    7,
+    10,
+    21,
+    26,
+    29,
+    38,
+    39,
+    42,
+    52,
+    57,
+    58,
+    61,
+    67,
+    71,
+    72,
+    74
+   ],
+   "synergy": [
+    5,
+    7,
+    10,
+    21,
+    26,
+    29,
+    38,
+    39,
+    42,
+    52,
+    57,
+    58,
+    61,
+    67,
+    71,
+    72,
+    74
+   ]
+  },
+  {
+   "id": 24,
+   "talent": "broker_passive_increased_ranged_dodges",
+   "name": "Moving Target",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/broker/broker_increased_ranged_dodges",
+   "x": 575.0,
+   "y": 2105.0,
+   "nx": 0.075,
+   "ny": 0.93617,
+   "desc": "+1 Effective Consecutive Dodge while wielding your Ranged weapon.",
+   "parents": [
+    26,
+    49,
+    72
+   ],
+   "children": [
+    26
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "block_stamina"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "block_stamina",
+     "condition": "+1 Effective Dodge while wielding Ranged weapon",
+     "statDelta": {
+      "value": 1,
+      "unit": "flat",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "block_stamina": {
+     "value": 1,
+     "unit": "flat",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_increased_ranged_dodges`: +1 `extra_consecutive_dodges` while wielding ranged weapon."
+   },
+   "neighbors": [
+    26,
+    49,
+    72
+   ],
+   "synergyOut": [
+    1,
+    6,
+    17,
+    22,
+    30,
+    62
+   ],
+   "synergy": [
+    1,
+    6,
+    17,
+    22,
+    30,
+    62
+   ]
+  },
+  {
+   "id": 25,
+   "talent": "broker_keystone_adrenaline_junkie",
+   "name": "Adrenaline Frenzy",
+   "type": "keystone",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/broker/broker_keystone_adrenaline_junkie",
+   "x": 1040.0,
+   "y": 2090.0,
+   "nx": 0.4625,
+   "ny": 0.92819,
+   "desc": "Melee hits grant 1 stack of Adrenaline (+1 extra on Crit; max 30 stacks; 2s duration, dropped one by one). At 30 stacks, consume all stacks to gain Adrenaline Frenzy for 10s: +25% Melee Damage and +10% Melee Attack Speed.",
+   "parents": [
+    36,
+    39,
+    79
+   ],
+   "children": [
+    63,
+    64,
+    65,
+    66,
+    67
+   ],
+   "exclusiveGroup": "keystone_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "crit",
+    "melee_hit"
+   ],
+   "effects": [
+    "attack_speed",
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "melee_hit",
+     "effect": "damage_bonus",
+     "condition": "+25% Melee Damage for 10s at 30 Adrenaline stacks",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "melee_hit",
+     "effect": "attack_speed",
+     "condition": "+10% Melee Attack Speed for 10s at 30 Adrenaline stacks",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "crit",
+     "effect": "damage_bonus",
+     "condition": "Melee Crits grant +1 extra Adrenaline stack",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 25,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "attack_speed": {
+     "value": 10,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_keystone_adrenaline_junkie`: 30 Adrenaline stacks (2s decay, +1/hit, +1 extra/crit) trigger 10s Adrenaline Frenzy (+25% `melee_damage`, +10% `melee_attack_speed`)."
+   },
+   "neighbors": [
+    36,
+    39,
+    63,
+    64,
+    65,
+    66,
+    67,
+    79
+   ],
+   "synergyOut": [
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    21,
+    26,
+    28,
+    29,
+    38,
+    39,
+    42,
+    52,
+    57,
+    58,
+    61,
+    64,
+    65,
+    66,
+    67,
+    69,
+    71,
+    72,
+    74,
+    79
+   ],
+   "synergy": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    10,
+    12,
+    15,
+    21,
+    22,
+    26,
+    28,
+    29,
+    31,
+    38,
+    39,
+    42,
+    52,
+    54,
+    57,
+    58,
+    61,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    71,
+    72,
+    74,
+    79
+   ]
+  },
+  {
+   "id": 26,
+   "talent": "broker_keystone_vultures_mark_on_kill",
+   "name": "Vulture's Mark",
+   "type": "keystone",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/broker/broker_keystone_vultures_mark_on_kill",
+   "x": 650.0,
+   "y": 2090.0,
+   "nx": 0.1375,
+   "ny": 0.92819,
+   "desc": "Ranged kills on Elites or Specialists grant 1 stack of Vulture's Mark for 8s (max 3 stacks): +5% Ranged Damage, +5% Movement Speed, and +5% Ranged Crit Chance per stack. At max stacks, Elite/Special Ranged kills replenish 15% Toughness to you and Allies in Coherency.",
+   "parents": [
+    24,
+    37,
+    51,
+    53,
+    72
+   ],
+   "children": [
+    24,
+    37,
+    57,
+    58,
+    59
+   ],
+   "exclusiveGroup": "keystone_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "elite_special_kill",
+    "ranged_kill"
+   ],
+   "effects": [
+    "crit_chance",
+    "damage_bonus",
+    "mobility_utility",
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "elite_special_kill",
+     "effect": "damage_bonus",
+     "condition": "+5% Ranged Damage per Vulture's Mark stack (max 3 = +15%)",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "elite_special_kill",
+     "effect": "crit_chance",
+     "condition": "+5% Ranged Crit Chance per stack (max 3 = +15%)",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "elite_special_kill",
+     "effect": "mobility_utility",
+     "condition": "+5% Move Speed per stack (max 3 = +15%)",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "elite_special_kill",
+     "effect": "toughness_replenish",
+     "condition": "15% team Toughness on Elite/Special Ranged kill at max stacks",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "ranged_kill",
+     "effect": "damage_bonus",
+     "condition": "Requires Ranged killing blow on Elite/Special",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 15,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "crit_chance": {
+     "value": 15,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "mobility_utility": {
+     "value": 15,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "toughness_replenish": {
+     "value": 15,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "hidden",
+     "text": "Stack generation includes Needle Pistol close-range toxin deaths, but `templates.vultures_mark` max-stack 15% Coherency Toughness proc checks `CheckProcFunctions.on_ranged_kill` only (ignoring Needle Pistol DoT ticks)."
+    }
+   ],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_keystone_vultures_mark_on_kill`: Ranged Elite/Special kills grant 8s stacks (max 3): +5% `ranged_damage`, +5% `movement_speed`, +5% `ranged_critical_strike_chance`; at max stacks restores 15% Toughness in Coherency."
+   },
+   "neighbors": [
+    24,
+    37,
+    51,
+    53,
+    57,
+    58,
+    59,
+    72
+   ],
+   "synergyOut": [
+    1,
+    4,
+    5,
+    6,
+    7,
+    10,
+    17,
+    18,
+    21,
+    25,
+    29,
+    38,
+    39,
+    42,
+    44,
+    51,
+    52,
+    57,
+    58,
+    59,
+    61,
+    67,
+    71,
+    72,
+    74
+   ],
+   "synergy": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    17,
+    18,
+    20,
+    21,
+    23,
+    25,
+    28,
+    29,
+    31,
+    32,
+    33,
+    34,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    44,
+    45,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    57,
+    58,
+    59,
+    61,
+    62,
+    63,
+    64,
+    66,
+    67,
+    68,
+    69,
+    71,
+    72,
+    74,
+    77
+   ]
+  },
+  {
+   "id": 27,
+   "talent": "broker_ability_stimm_field",
+   "name": "Stimm Supply",
+   "type": "ability",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/broker/broker_talent_ability_stimm_field",
+   "x": 1419.0,
+   "y": 1569.0,
+   "nx": 0.77833,
+   "ny": 0.65106,
+   "desc": "Deploy a refitted Medi-Pack (3m radius, 20s duration, 60s CD, paused while active) that heals 0.5 Corruption every 0.25s (up to 40, capped at current wound) and grants Corruption Immunity. Copies and disperses your equipped Stimm's effects to nearby Allies.",
+   "parents": [
+    61
+   ],
+   "children": [
+    32,
+    33,
+    75,
+    76,
+    77
+   ],
+   "exclusiveGroup": "ability_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability",
+    "stimm_use"
+   ],
+   "effects": [
+    "corruption_defense",
+    "team_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "corruption_defense",
+     "condition": "Heal up to 40 Corruption & grant Corruption Immunity (3m, 20s)",
+     "statDelta": {
+      "value": 40,
+      "unit": "flat",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "team_utility",
+     "condition": "Disperse equipped Stimm effects to all nearby Allies",
+     "statDelta": null
+    },
+    {
+     "trigger": "stimm_use",
+     "effect": "team_utility",
+     "condition": "Copies active/equipped Stimm into Stimm Supply cloud",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "corruption_defense": {
+     "value": 40,
+     "unit": "flat",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "note",
+     "text": "Cooldown is paused (`disable_ability_for_duration = true`) for the full 20s (or 5s with Fast Acting Stimms) while Stimm Supply is deployed."
+    }
+   ],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_ability_stimm_field` (60s CD, paused while active): 20s 3m field healing 0.5 Corruption/0.25s (40 max), granting Corruption Immunity, and dispersing your equipped Stimm to allies."
+   },
+   "neighbors": [
+    32,
+    33,
+    61,
+    75,
+    76,
+    77
+   ],
+   "synergyOut": [
+    13,
+    14,
+    15,
+    21,
+    28,
+    68,
+    69,
+    70,
+    73,
+    74,
+    76,
+    77
+   ],
+   "synergy": [
+    10,
+    13,
+    14,
+    15,
+    21,
+    28,
+    29,
+    43,
+    48,
+    56,
+    60,
+    68,
+    69,
+    70,
+    71,
+    73,
+    74,
+    75,
+    76,
+    77
+   ]
+  },
+  {
+   "id": 28,
+   "talent": "broker_ability_punk_rage",
+   "name": "Rampage!",
+   "type": "ability",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/broker/broker_talent_ability_punk_rage",
+   "x": 1029.0,
+   "y": 1569.0,
+   "nx": 0.45333,
+   "ny": 0.65106,
+   "desc": "Replenish all Toughness and enter Rampage! for 10s (30s CD, paused while active): +35% Melee Strength, +20% Melee Attack Speed, +25% All-Damage Reduction, Stun Immunity, and Slowdown Immunity. Melee strikes extend duration by +0.3s (diminishing after 20s).",
+   "parents": [
+    60,
+    61
+   ],
+   "children": [
+    32,
+    68,
+    69,
+    70,
+    71
+   ],
+   "exclusiveGroup": "ability_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability",
+    "melee_hit"
+   ],
+   "effects": [
+    "all_dr",
+    "attack_speed",
+    "cooldown_reduction",
+    "immunities",
+    "strength",
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "toughness_replenish",
+     "condition": "100% Toughness on Rampage! activation",
+     "statDelta": {
+      "value": 100,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "strength",
+     "condition": "+35% Melee Strength during Rampage! (10s base)",
+     "statDelta": {
+      "value": 35,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "attack_speed",
+     "condition": "+20% Melee Attack Speed during Rampage!",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "all_dr",
+     "condition": "+25% All-Damage Reduction during Rampage!",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "immunities",
+     "condition": "Stun & Slowdown Immunity during Rampage!",
+     "statDelta": null
+    },
+    {
+     "trigger": "melee_hit",
+     "effect": "cooldown_reduction",
+     "condition": "+0.3s Rampage! duration per Melee strike",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "toughness_replenish": {
+     "value": 100,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "strength": {
+     "value": 35,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "attack_speed": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "all_dr": {
+     "value": 25,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "note",
+     "text": "Rampage! uses `damage_taken_multiplier = 0.75` (25% All-DR), pauses cooldown regen while active, and disables post-stance Exhaustion (`use_exhaust = false`). Extensions (+0.3s) proc per enemy hit in melee (`on_hit`), dividing by `2^floor(elapsed / 20)` and clamping remaining time to <=10s."
+    }
+   ],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_punk_rage_stance` (30s CD, paused while active, `use_exhaust = false`): 10s Rampage! (+35% melee power, +20% melee AS, `damage_taken_multiplier = 0.75` = 25% All-DR, `stun_immune`, `slowdown_immune`); `+0.3s / 2^floor(elapsed/20)` per enemy struck in melee."
+   },
+   "neighbors": [
+    32,
+    60,
+    61,
+    68,
+    69,
+    70,
+    71
+   ],
+   "synergyOut": [
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    11,
+    12,
+    21,
+    25,
+    26,
+    27,
+    29,
+    38,
+    39,
+    42,
+    45,
+    52,
+    57,
+    58,
+    61,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    76,
+    77,
+    79
+   ],
+   "synergy": [
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    11,
+    12,
+    21,
+    22,
+    25,
+    26,
+    27,
+    29,
+    38,
+    39,
+    42,
+    43,
+    45,
+    48,
+    52,
+    56,
+    57,
+    58,
+    60,
+    61,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    79
+   ]
+  },
+  {
+   "id": 29,
+   "talent": "broker_passive_stimm_cd_on_kill",
+   "name": "Sample Collector",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/broker/broker_stimm_cd_on_kill",
+   "x": 1055.0,
+   "y": 1205.0,
+   "nx": 0.475,
+   "ny": 0.45745,
+   "desc": "Killing an enemy reduces the remaining Cooldown of your Cartel Special Stimm by 0.5s (1s if killed by a Chem Toxin tick).",
+   "parents": [
+    16,
+    19,
+    23,
+    30,
+    78
+   ],
+   "children": [
+    13,
+    14,
+    15,
+    23,
+    30
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "melee_kill",
+    "ranged_kill",
+    "target_burning"
+   ],
+   "effects": [
+    "stimm_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "melee_kill",
+     "effect": "stimm_utility",
+     "condition": "-0.5s Cartel Special Stimm CD per kill (-1s on Toxin kill)",
+     "statDelta": null
+    },
+    {
+     "trigger": "ranged_kill",
+     "effect": "stimm_utility",
+     "condition": "-0.5s Cartel Special Stimm CD per kill",
+     "statDelta": null
+    },
+    {
+     "trigger": "target_burning",
+     "effect": "stimm_utility",
+     "condition": "-1s Cartel Special Stimm CD on Chem Toxin kill",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [
+    {
+     "level": "hidden",
+     "text": "`broker_passive_stimm_cd_on_kill` grants the full 1.0s cooldown refund on ANY kill against a target currently carrying `keywords.toxin` (not just kills dealt by a Chem Toxin DoT tick)."
+    }
+   ],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_stimm_cd_on_kill`: Reduces Cartel Special Stimm (`pocketable_ability`) cooldown by 0.5s on kill (1s if target had `keywords.toxin`)."
+   },
+   "neighbors": [
+    13,
+    14,
+    15,
+    16,
+    19,
+    23,
+    30,
+    78
+   ],
+   "synergyOut": [
+    21,
+    27,
+    28,
+    48,
+    54,
+    55,
+    56,
+    60,
+    61,
+    68,
+    69,
+    70,
+    73,
+    74,
+    75,
+    76,
+    77
+   ],
+   "synergy": [
+    1,
+    2,
+    3,
+    6,
+    7,
+    11,
+    12,
+    13,
+    14,
+    15,
+    20,
+    21,
+    23,
+    25,
+    26,
+    27,
+    28,
+    31,
+    32,
+    33,
+    34,
+    37,
+    39,
+    40,
+    41,
+    42,
+    44,
+    45,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    60,
+    61,
+    62,
+    63,
+    64,
+    66,
+    67,
+    68,
+    69,
+    70,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77
+   ]
+  },
+  {
+   "id": 30,
+   "talent": "broker_passive_improved_dodges_at_full_stamina",
+   "name": "Jittery",
+   "type": "default",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/broker/broker_improved_dodges_at_full_stamina",
+   "x": 1295.0,
+   "y": 1205.0,
+   "nx": 0.675,
+   "ny": 0.45745,
+   "desc": "While above 75% Stamina, gain +40% Dodge Recovery Speed (applies after regular Dodge, not Dodge-slide).",
+   "parents": [
+    16,
+    18,
+    29
+   ],
+   "children": [
+    15,
+    29
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "spend_stamina"
+   ],
+   "effects": [
+    "block_stamina"
+   ],
+   "pairs": [
+    {
+     "trigger": "spend_stamina",
+     "effect": "block_stamina",
+     "condition": "+40% Dodge Recovery Speed while >75% Stamina",
+     "statDelta": {
+      "value": 40,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "block_stamina": {
+     "value": 40,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_improved_dodges_at_full_stamina`: While >=75% Stamina, `dodge_cooldown_reset_modifier = -0.4` (+40% faster dodge recovery; regular dodge only)."
+   },
+   "neighbors": [
+    15,
+    16,
+    18,
+    29
+   ],
+   "synergyOut": [
+    1,
+    6,
+    17,
+    22,
+    62
+   ],
+   "synergy": [
+    1,
+    6,
+    9,
+    16,
+    17,
+    22,
+    24,
+    62,
+    78
+   ]
+  },
+  {
+   "id": 31,
+   "talent": "base_crit_chance_node_buff_low_1",
+   "name": "Critical Chance Boost",
+   "type": "stat",
+   "branch": "left",
+   "icon": "content/ui/textures/frames/talents/nodes/circular_small_frame",
+   "x": 664.0,
+   "y": 1744.0,
+   "nx": 0.14917,
+   "ny": 0.74415,
+   "desc": "+5% Critical Hit Chance.",
+   "parents": [
+    21,
+    32
+   ],
+   "children": [
+    20,
+    22,
+    32,
+    49
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "crit_chance"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "crit_chance",
+     "condition": "+5% Critical Hit Chance",
+     "statDelta": {
+      "value": 5,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "crit_chance": {
+     "value": 5,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`base_crit_chance_node_buff_low_1`: Permanent +5% `critical_strike_chance`."
+   },
+   "neighbors": [
+    20,
+    21,
+    22,
+    32,
+    49
+   ],
+   "synergyOut": [
+    4,
+    5,
+    7,
+    10,
+    21,
+    25,
+    26,
+    29,
+    38,
+    39,
+    44,
+    51,
+    59,
+    61,
+    67,
+    74
+   ],
+   "synergy": [
+    4,
+    5,
+    7,
+    10,
+    21,
+    25,
+    26,
+    29,
+    38,
+    39,
+    44,
+    51,
+    59,
+    61,
+    67,
+    74
+   ]
+  },
+  {
+   "id": 32,
+   "talent": "base_melee_damage_node_buff_medium_1",
+   "name": "Melee Damage Boost Medium",
+   "type": "stat",
+   "branch": "middle",
+   "icon": "content/ui/textures/frames/talents/nodes/circular_small_frame",
+   "x": 1054.0,
+   "y": 1744.0,
+   "nx": 0.47417,
+   "ny": 0.74415,
+   "desc": "+10% Melee Damage.",
+   "parents": [
+    21,
+    27,
+    28,
+    31,
+    33
+   ],
+   "children": [
+    31,
+    33,
+    38,
+    50,
+    52,
+    62
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "damage_bonus",
+     "condition": "+10% Melee Damage",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 10,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`base_melee_damage_node_buff_medium_1`: Permanent +10% `melee_damage`."
+   },
+   "neighbors": [
+    21,
+    27,
+    28,
+    31,
+    33,
+    38,
+    50,
+    52,
+    62
+   ],
+   "synergyOut": [
+    5,
+    7,
+    10,
+    21,
+    26,
+    29,
+    38,
+    39,
+    42,
+    52,
+    57,
+    58,
+    61,
+    67,
+    71,
+    72,
+    74
+   ],
+   "synergy": [
+    5,
+    7,
+    10,
+    21,
+    26,
+    29,
+    38,
+    39,
+    42,
+    52,
+    57,
+    58,
+    61,
+    67,
+    71,
+    72,
+    74
+   ]
+  },
+  {
+   "id": 33,
+   "talent": "base_toxin_power_boost_1",
+   "name": "Potent Tox",
+   "type": "stat",
+   "branch": "right",
+   "icon": "content/ui/textures/frames/talents/nodes/circular_small_frame",
+   "x": 1444.0,
+   "y": 1744.0,
+   "nx": 0.79917,
+   "ny": 0.74415,
+   "desc": "+10% Chem Toxin Power.",
+   "parents": [
+    27,
+    32
+   ],
+   "children": [
+    32,
+    41,
+    43,
+    44
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "chem_toxin"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "chem_toxin",
+     "condition": "+10% Chem Toxin Power",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "chem_toxin": {
+     "value": 10,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`base_toxin_power_boost_1`: Permanent +10% Chem Toxin power."
+   },
+   "neighbors": [
+    27,
+    32,
+    41,
+    43,
+    44
+   ],
+   "synergyOut": [
+    5,
+    7,
+    10,
+    21,
+    26,
+    29,
+    38,
+    39,
+    40,
+    41,
+    46,
+    47,
+    61,
+    67,
+    74
+   ],
+   "synergy": [
+    5,
+    7,
+    10,
+    21,
+    26,
+    29,
+    38,
+    39,
+    40,
+    41,
+    46,
+    47,
+    61,
+    67,
+    74
+   ]
+  },
+  {
+   "id": 34,
+   "talent": "broker_passive_reduce_swap_time",
+   "name": "Sticky Hands",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/broker/broker_passive_reduce_swap_time",
+   "x": 1175.0,
+   "y": 665.0,
+   "nx": 0.575,
+   "ny": 0.17021,
+   "desc": "+40% Weapon Swap Speed. While firing from the hip or bracing, gain -10% Recoil and -30% Spread.",
+   "parents": [
+    2,
+    4,
+    8
+   ],
+   "children": [
+    2,
+    6,
+    8,
+    9
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "ammo_reload"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "ammo_reload",
+     "condition": "+40% Swap Speed; -10% Recoil & -30% Spread hipfire/braced",
+     "statDelta": {
+      "value": 40,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "ammo_reload": {
+     "value": 40,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_reduce_swap_time`: +40% `wield_speed`; -10% recoil and -30% spread when hipfiring or braced."
+   },
+   "neighbors": [
+    2,
+    4,
+    6,
+    8,
+    9
+   ],
+   "synergyOut": [
+    3,
+    5,
+    7,
+    10,
+    20,
+    21,
+    26,
+    29,
+    35,
+    39,
+    61,
+    74
+   ],
+   "synergy": [
+    3,
+    5,
+    7,
+    10,
+    20,
+    21,
+    26,
+    29,
+    35,
+    39,
+    61,
+    74
+   ]
+  },
+  {
+   "id": 35,
+   "talent": "broker_passive_reduced_toughness_damage_during_reload",
+   "name": "Calling for a Time Out",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/broker/broker_passive_reduced_toughness_damage_during_reload",
+   "x": 935.0,
+   "y": 665.0,
+   "nx": 0.375,
+   "ny": 0.17021,
+   "desc": "While Reloading and for 4s after finishing a Reload, gain +25% Toughness Damage Reduction.",
+   "parents": [
+    3,
+    5,
+    8
+   ],
+   "children": [
+    3,
+    7,
+    8,
+    9
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "reload_swap"
+   ],
+   "effects": [
+    "tdr"
+   ],
+   "pairs": [
+    {
+     "trigger": "reload_swap",
+     "effect": "tdr",
+     "condition": "+25% TDR while Reloading and for 4s after",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "tdr": {
+     "value": 25,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_reduced_toughness_damage_during_reload`: `toughness_damage_taken_modifier = -0.25` (+25% TDR) while reloading and for 4s afterward."
+   },
+   "neighbors": [
+    3,
+    5,
+    7,
+    8,
+    9
+   ],
+   "synergyOut": [],
+   "synergy": [
+    7,
+    13,
+    21,
+    34,
+    49,
+    72
+   ]
+  },
+  {
+   "id": 36,
+   "talent": "broker_passive_knockback_on_taking_melee_damage",
+   "name": "Street Tough",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/broker/broker_knockback_push",
+   "x": 1055.0,
+   "y": 1985.0,
+   "nx": 0.475,
+   "ny": 0.87234,
+   "desc": "When taking Melee damage, knock nearby enemies backwards and gain +10% Movement Speed for 3s (8s cooldown).",
+   "parents": [
+    39,
+    50,
+    62,
+    79
+   ],
+   "children": [
+    25,
+    39,
+    79
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "damage_taken"
+   ],
+   "effects": [
+    "mobility_utility",
+    "stagger_suppress"
+   ],
+   "pairs": [
+    {
+     "trigger": "damage_taken",
+     "effect": "stagger_suppress",
+     "condition": "AoE knockback on taking Melee damage (8s CD)",
+     "statDelta": null
+    },
+    {
+     "trigger": "damage_taken",
+     "effect": "mobility_utility",
+     "condition": "+10% Move Speed for 3s on taking Melee damage",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "mobility_utility": {
+     "value": 10,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "hidden",
+     "text": "Triggers on `on_player_hit_received` (including blocked melee attacks and Toughness hits without HP loss); excludes attacks from `disabler` breeds."
+    }
+   ],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_knockback_on_taking_melee_damage`: Taking melee damage triggers AoE knockback and +10% `movement_speed` for 3s (8s ICD)."
+   },
+   "neighbors": [
+    25,
+    39,
+    50,
+    62,
+    79
+   ],
+   "synergyOut": [
+    1,
+    6,
+    17,
+    18,
+    50
+   ],
+   "synergy": [
+    1,
+    6,
+    17,
+    18,
+    50
+   ]
+  },
+  {
+   "id": 37,
+   "talent": "broker_passive_crit_grants_damage",
+   "name": "Channelled Devastation",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/broker/broker_crit_damage",
+   "x": 755.0,
+   "y": 2105.0,
+   "nx": 0.225,
+   "ny": 0.93617,
+   "desc": "Each 1% of your current Critical Hit Chance grants +0.5% Melee Damage (max 30 stacks, up to +15% Melee Damage).",
+   "parents": [
+    20,
+    26,
+    53
+   ],
+   "children": [
+    26
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "damage_bonus",
+     "condition": "+0.5% Melee Damage per 1% Crit Chance (up to +15%)",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 15,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_crit_grants_damage`: +0.5% `melee_damage` per 1% current Crit Chance (max 30 stacks = +15%)."
+   },
+   "neighbors": [
+    20,
+    26,
+    53
+   ],
+   "synergyOut": [
+    5,
+    7,
+    10,
+    21,
+    26,
+    29,
+    38,
+    39,
+    42,
+    52,
+    57,
+    58,
+    61,
+    67,
+    71,
+    72,
+    74
+   ],
+   "synergy": [
+    5,
+    7,
+    10,
+    21,
+    26,
+    29,
+    38,
+    39,
+    42,
+    52,
+    57,
+    58,
+    61,
+    67,
+    71,
+    72,
+    74
+   ]
+  },
+  {
+   "id": 38,
+   "talent": "broker_passive_melee_cleave_on_melee_kill",
+   "name": "Battering Strikes",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/broker/broker_melee_cleave_on_melee_kill",
+   "x": 1235.0,
+   "y": 1865.0,
+   "nx": 0.625,
+   "ny": 0.80851,
+   "desc": "Melee kills grant +10% Melee Cleave for 5s (max 5 stacks, up to +50%).",
+   "parents": [
+    32
+   ],
+   "children": [
+    79
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "melee_kill"
+   ],
+   "effects": [
+    "cleave_impact"
+   ],
+   "pairs": [
+    {
+     "trigger": "melee_kill",
+     "effect": "cleave_impact",
+     "condition": "+10% Melee Cleave for 5s (max 5 = +50%)",
+     "statDelta": {
+      "value": 50,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "cleave_impact": {
+     "value": 50,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_melee_cleave_on_melee_kill`: +10% Melee Cleave for 5s on melee kill (max 5 = +50%)."
+   },
+   "neighbors": [
+    32,
+    79
+   ],
+   "synergyOut": [
+    2,
+    4,
+    25,
+    28,
+    50,
+    64,
+    65,
+    66,
+    79
+   ],
+   "synergy": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    11,
+    12,
+    14,
+    15,
+    20,
+    23,
+    25,
+    26,
+    28,
+    31,
+    32,
+    33,
+    37,
+    39,
+    40,
+    41,
+    42,
+    44,
+    45,
+    50,
+    51,
+    52,
+    53,
+    54,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    74,
+    77,
+    79
+   ]
+  },
+  {
+   "id": 39,
+   "talent": "broker_passive_melee_damage_carry_over",
+   "name": "Hyper-Violence",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/broker/broker_passive_melee_damage_carry_over",
+   "x": 965.0,
+   "y": 1985.0,
+   "nx": 0.4,
+   "ny": 0.87234,
+   "desc": "On Kill, store +25% of your Overkill Damage for 1s as flat bonus Damage on your next Melee attack.",
+   "parents": [
+    36,
+    52,
+    62
+   ],
+   "children": [
+    25,
+    36
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "melee_kill",
+    "ranged_kill"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "melee_kill",
+     "effect": "damage_bonus",
+     "condition": "+25% of Overkill Damage added to next Melee hit (1s)",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "ranged_kill",
+     "effect": "damage_bonus",
+     "condition": "+25% of Overkill Damage added to next Melee hit (1s)",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 25,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "hidden",
+     "text": "Ignores `is_instakill` kills, subtracts active `bonus_damage` when computing successive overkill (`0.25 * (overkill - bonus_damage)`), and only refreshes the 1s buff if the new carry-over exceeds current `bonus_damage`."
+    }
+   ],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_melee_damage_carry_over`: Stores 25% of Overkill damage for 1s as flat bonus damage on next melee hit (only refreshes if new overkill is larger)."
+   },
+   "neighbors": [
+    25,
+    36,
+    52,
+    62
+   ],
+   "synergyOut": [
+    5,
+    7,
+    10,
+    21,
+    26,
+    29,
+    38,
+    42,
+    52,
+    57,
+    58,
+    61,
+    67,
+    71,
+    72,
+    74
+   ],
+   "synergy": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    20,
+    21,
+    23,
+    25,
+    26,
+    28,
+    29,
+    31,
+    32,
+    33,
+    34,
+    37,
+    38,
+    40,
+    41,
+    42,
+    44,
+    45,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    57,
+    58,
+    61,
+    62,
+    63,
+    64,
+    66,
+    67,
+    68,
+    69,
+    71,
+    72,
+    74,
+    77
+   ]
+  },
+  {
+   "id": 40,
+   "talent": "broker_passive_toxin_infected_enemies_take_increased_damage",
+   "name": "Virulent Strain",
+   "type": "default",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/broker/broker_tox_dmg_debuff",
+   "x": 1355.0,
+   "y": 2105.0,
+   "nx": 0.725,
+   "ny": 0.93617,
+   "desc": "Enemies you infect with Chem Toxin take +10% Damage from all sources for 5s.",
+   "parents": [
+    43,
+    45,
+    48
+   ],
+   "children": [
+    48
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "target_burning"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "target_burning",
+     "effect": "damage_bonus",
+     "condition": "Chem Toxin enemies take +10% Damage from all sources (5s)",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 10,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "hidden",
+     "text": "Listens globally to `on_buff_added` / `on_buff_stack_added` without checking `owner_unit`: ANY ally's `keywords.toxin` application applies your +10% `damage_taken_modifier` debuff, which persists until `keywords.toxin` expires rather than a fixed 5s timer."
+    }
+   ],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_toxin_infected_enemies_take_increased_damage`: Any enemy receiving `keywords.toxin` gains +10% `damage_taken_modifier` until `keywords.toxin` expires."
+   },
+   "neighbors": [
+    43,
+    45,
+    48
+   ],
+   "synergyOut": [
+    5,
+    7,
+    10,
+    21,
+    26,
+    29,
+    38,
+    39,
+    42,
+    52,
+    57,
+    58,
+    61,
+    67,
+    71,
+    72,
+    74
+   ],
+   "synergy": [
+    5,
+    7,
+    10,
+    12,
+    21,
+    26,
+    29,
+    33,
+    38,
+    39,
+    42,
+    44,
+    45,
+    52,
+    57,
+    58,
+    61,
+    67,
+    71,
+    72,
+    74,
+    77
+   ]
+  },
+  {
+   "id": 41,
+   "talent": "broker_passive_damage_after_toxined_enemies",
+   "name": "Toxin Mania",
+   "type": "default",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/broker/broker_damage_after_toxined_enemies",
+   "x": 1625.0,
+   "y": 1985.0,
+   "nx": 0.95,
+   "ny": 0.87234,
+   "desc": "+5% base Damage per Chem Toxin-infected enemy within 12.5m (max 3 stacks, up to +15%).",
+   "parents": [
+    33,
+    47
+   ],
+   "children": [
+    46,
+    47
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "target_burning"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "target_burning",
+     "effect": "damage_bonus",
+     "condition": "+5% Damage per Toxin enemy within 12.5m (max 3 = +15%)",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 15,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_damage_after_toxined_enemies`: 0.2s proximity check granting +5% base `damage` per `keywords.toxin` enemy within 12.5m (max 3 = +15%)."
+   },
+   "neighbors": [
+    33,
+    46,
+    47
+   ],
+   "synergyOut": [
+    5,
+    7,
+    10,
+    21,
+    26,
+    29,
+    38,
+    39,
+    42,
+    52,
+    57,
+    58,
+    61,
+    67,
+    71,
+    72,
+    74
+   ],
+   "synergy": [
+    5,
+    7,
+    10,
+    12,
+    21,
+    26,
+    29,
+    33,
+    38,
+    39,
+    42,
+    44,
+    45,
+    52,
+    57,
+    58,
+    61,
+    67,
+    71,
+    72,
+    74,
+    77
+   ]
+  },
+  {
+   "id": 42,
+   "talent": "broker_passive_toxin_spread_on_kills",
+   "name": "Splash Damage",
+   "type": "default",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/broker/broker_tox_spread",
+   "x": 1445.0,
+   "y": 1985.0,
+   "nx": 0.8,
+   "ny": 0.87234,
+   "desc": "Killing an Elite with a Melee attack infects up to 10 enemies within 4m with 2 stacks of Chem Toxin.",
+   "parents": [
+    44,
+    45,
+    47
+   ],
+   "children": [
+    45,
+    47,
+    48
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "elite_special_kill"
+   ],
+   "effects": [
+    "chem_toxin"
+   ],
+   "pairs": [
+    {
+     "trigger": "elite_special_kill",
+     "effect": "chem_toxin",
+     "condition": "Melee Elite kill spreads 2 Chem Toxin stacks within 4m (10 max)",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [
+    {
+     "level": "hidden",
+     "text": "`max_stacks_to_add = 2` prevents Splash Damage from pushing enemies above 2 total `neurotoxin_interval_buff3` stacks; targets already at >=2 stacks only get their toxin duration refreshed."
+    }
+   ],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_toxin_spread_on_kills`: Melee Elite kills apply up to 2 stacks of `neurotoxin_interval_buff3` (`max_stacks_to_add = 2`) to up to 10 enemies within 4m."
+   },
+   "neighbors": [
+    44,
+    45,
+    47,
+    48
+   ],
+   "synergyOut": [
+    5,
+    7,
+    10,
+    21,
+    26,
+    29,
+    38,
+    39,
+    40,
+    41,
+    46,
+    47,
+    61,
+    67,
+    74
+   ],
+   "synergy": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    10,
+    11,
+    14,
+    20,
+    21,
+    23,
+    25,
+    26,
+    28,
+    29,
+    32,
+    37,
+    38,
+    39,
+    40,
+    41,
+    46,
+    47,
+    50,
+    51,
+    52,
+    53,
+    61,
+    62,
+    63,
+    64,
+    66,
+    67,
+    68,
+    69,
+    74
+   ]
+  },
+  {
+   "id": 43,
+   "talent": "broker_passive_increased_blitz_ammo",
+   "name": "Extra Pouches",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/broker/broker_increased_blitz_ammo",
+   "x": 1265.0,
+   "y": 1985.0,
+   "nx": 0.65,
+   "ny": 0.87234,
+   "desc": "+1 Max Blitz Charge.",
+   "parents": [
+    33,
+    45
+   ],
+   "children": [
+    40,
+    45
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "cooldown_reduction"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "cooldown_reduction",
+     "condition": "+1 Max Blitz Charge",
+     "statDelta": {
+      "value": 1,
+      "unit": "flat",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "cooldown_reduction": {
+     "value": 1,
+     "unit": "flat",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_increased_blitz_ammo`: +1 max Blitz charge."
+   },
+   "neighbors": [
+    33,
+    40,
+    45
+   ],
+   "synergyOut": [
+    10,
+    11,
+    12,
+    21,
+    27,
+    28,
+    45,
+    68,
+    69,
+    70,
+    73,
+    74,
+    76,
+    77
+   ],
+   "synergy": [
+    10,
+    11,
+    12,
+    21,
+    27,
+    28,
+    45,
+    68,
+    69,
+    70,
+    73,
+    74,
+    76,
+    77
+   ]
+  },
+  {
+   "id": 44,
+   "talent": "broker_passive_melee_attacks_apply_toxin",
+   "name": "Coated Weaponry",
+   "type": "default",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/broker/broker_passive_melee_attacks_apply_toxin",
+   "x": 1445.0,
+   "y": 1865.0,
+   "nx": 0.8,
+   "ny": 0.80851,
+   "desc": "Melee Critical Strikes apply 1 stack of Chem Toxin.",
+   "parents": [
+    33
+   ],
+   "children": [
+    42,
+    45,
+    47
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "crit"
+   ],
+   "effects": [
+    "chem_toxin"
+   ],
+   "pairs": [
+    {
+     "trigger": "crit",
+     "effect": "chem_toxin",
+     "condition": "Melee Crits apply 1 stack of Chem Toxin",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_melee_attacks_apply_toxin`: Melee Critical Strikes apply 1 stack of `neurotoxin_interval_buff3`."
+   },
+   "neighbors": [
+    33,
+    42,
+    45,
+    47
+   ],
+   "synergyOut": [
+    5,
+    7,
+    10,
+    21,
+    26,
+    29,
+    38,
+    39,
+    40,
+    41,
+    46,
+    47,
+    61,
+    67,
+    74
+   ],
+   "synergy": [
+    5,
+    6,
+    7,
+    10,
+    15,
+    21,
+    26,
+    29,
+    31,
+    38,
+    39,
+    40,
+    41,
+    46,
+    47,
+    54,
+    61,
+    67,
+    74
+   ]
+  },
+  {
+   "id": 45,
+   "talent": "broker_passive_blitz_inflicts_toxin",
+   "name": "Pocket Toxin",
+   "type": "default",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/broker/broker_passive_blitz_inflict_toxin",
+   "x": 1355.0,
+   "y": 1985.0,
+   "nx": 0.725,
+   "ny": 0.87234,
+   "desc": "Blitz explosions apply Chem Toxin stacks: Blackout applies 3 stacks (3.5m), Boom Bringer applies 6 stacks (7m), and Chem Grenade applies 10 stacks (4m).",
+   "parents": [
+    42,
+    43,
+    44
+   ],
+   "children": [
+    40,
+    42,
+    43,
+    48
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "blitz_grenade"
+   ],
+   "effects": [
+    "chem_toxin"
+   ],
+   "pairs": [
+    {
+     "trigger": "blitz_grenade",
+     "effect": "chem_toxin",
+     "condition": "Blitz blasts apply 3/6/10 Chem Toxin stacks",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_blitz_inflicts_toxin`: Blitz explosions apply Chem Toxin (Blackout: 3 stacks / 3.5m; Boom Bringer: 6 / 7m; Chem Grenade: 10 / 4m)."
+   },
+   "neighbors": [
+    40,
+    42,
+    43,
+    44,
+    48
+   ],
+   "synergyOut": [
+    5,
+    7,
+    10,
+    21,
+    26,
+    29,
+    38,
+    39,
+    40,
+    41,
+    46,
+    47,
+    61,
+    67,
+    74
+   ],
+   "synergy": [
+    5,
+    7,
+    10,
+    11,
+    12,
+    21,
+    26,
+    28,
+    29,
+    38,
+    39,
+    40,
+    41,
+    43,
+    46,
+    47,
+    48,
+    56,
+    61,
+    67,
+    71,
+    73,
+    74,
+    75
+   ]
+  },
+  {
+   "id": 46,
+   "talent": "broker_passive_reduced_damage_by_toxined",
+   "name": "Targeted Toxin",
+   "type": "default",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/broker/broker_passive_reduced_damage_by_toxined",
+   "x": 1535.0,
+   "y": 2105.0,
+   "nx": 0.875,
+   "ny": 0.93617,
+   "desc": "Enemies you infect with Chem Toxin deal -15% Damage (-30% for Monstrosities).",
+   "parents": [
+    41,
+    47,
+    48
+   ],
+   "children": [
+    48
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "target_burning"
+   ],
+   "effects": [
+    "all_dr"
+   ],
+   "pairs": [
+    {
+     "trigger": "target_burning",
+     "effect": "all_dr",
+     "condition": "Toxin-infected enemies deal -15% Damage (-30% Monstrosities)",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "all_dr": {
+     "value": 15,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "hidden",
+     "text": "Applies on any player's `keywords.toxin` (`on_buff_added` without `owner_unit` check) as an enemy outgoing `stat_buffs.damage` debuff (-15%, or -30% against `monster`, `captain`, and `cultist_captain` breeds) lasting until `keywords.toxin` expires."
+    }
+   ],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_reduced_damage_by_toxined`: Any enemy receiving `keywords.toxin` gets `toxin_damage_debuff` (-15% `damage`; -30% for `monster`/`captain`/`cultist_captain`) while toxin persists."
+   },
+   "neighbors": [
+    41,
+    47,
+    48
+   ],
+   "synergyOut": [],
+   "synergy": [
+    12,
+    33,
+    42,
+    44,
+    45,
+    77
+   ]
+  },
+  {
+   "id": 47,
+   "talent": "broker_passive_replenish_toughness_while_toxined_enemies_in_proximity",
+   "name": "Toxic Renewal",
+   "type": "default",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/broker/broker_passive_toughness_on_toxined_kill",
+   "x": 1535.0,
+   "y": 1985.0,
+   "nx": 0.875,
+   "ny": 0.87234,
+   "desc": "Replenish +1% Toughness per second for each Chem Toxin-infected enemy within 15m (up to 10 enemies / +10% Toughness per second).",
+   "parents": [
+    41,
+    42,
+    44
+   ],
+   "children": [
+    41,
+    42,
+    46,
+    48
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "target_burning"
+   ],
+   "effects": [
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "target_burning",
+     "effect": "toughness_replenish",
+     "condition": "+1% Toughness/s per Toxin enemy within 15m (max 10%/s)",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "toughness_replenish": {
+     "value": 10,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_replenish_toughness_while_toxined_enemies_in_proximity`: +1% Toughness/s per `keywords.toxin` enemy within 15m (capped at 10 enemies = 10%/s)."
+   },
+   "neighbors": [
+    41,
+    42,
+    44,
+    46,
+    48
+   ],
+   "synergyOut": [],
+   "synergy": [
+    12,
+    33,
+    42,
+    44,
+    45,
+    77
+   ]
+  },
+  {
+   "id": 48,
+   "talent": "broker_keystone_chemical_dependency",
+   "name": "Chemical Dependency",
+   "type": "keystone",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/broker/broker_keystone_chemical_dependency",
+   "x": 1430.0,
+   "y": 2090.0,
+   "nx": 0.7875,
+   "ny": 0.92819,
+   "desc": "Using a Stimm grants 1 stack of Chemical Dependency for 90s (max 3 stacks): +10% Combat Ability Cooldown Regeneration per stack.",
+   "parents": [
+    40,
+    42,
+    45,
+    46,
+    47
+   ],
+   "children": [
+    40,
+    46,
+    54,
+    55,
+    56
+   ],
+   "exclusiveGroup": "keystone_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "stimm_use"
+   ],
+   "effects": [
+    "cooldown_reduction"
+   ],
+   "pairs": [
+    {
+     "trigger": "stimm_use",
+     "effect": "cooldown_reduction",
+     "condition": "+10% Ability CDR per Chemical Dependency stack (max 3 = +30%)",
+     "statDelta": {
+      "value": 30,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "cooldown_reduction": {
+     "value": 30,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_keystone_chemical_dependency`: `on_syringe_used` grants 90s stacks (max 3) of +10% `combat_ability_resource_regen_modifier`."
+   },
+   "neighbors": [
+    40,
+    42,
+    45,
+    46,
+    47,
+    54,
+    55,
+    56
+   ],
+   "synergyOut": [
+    10,
+    11,
+    12,
+    21,
+    27,
+    28,
+    45,
+    68,
+    69,
+    70,
+    73,
+    74,
+    76,
+    77
+   ],
+   "synergy": [
+    10,
+    11,
+    12,
+    21,
+    27,
+    28,
+    29,
+    45,
+    56,
+    60,
+    68,
+    69,
+    70,
+    73,
+    74,
+    76,
+    77
+   ]
+  },
+  {
+   "id": 49,
+   "talent": "broker_passive_extended_mag",
+   "name": "Ammo Jack",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/broker/broker_extended_mag",
+   "x": 485.0,
+   "y": 1985.0,
+   "nx": 0.0,
+   "ny": 0.87234,
+   "desc": "+15% Magazine Clip Size (rounded up).",
+   "parents": [
+    31,
+    72
+   ],
+   "children": [
+    24,
+    72
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "ammo_reload"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "ammo_reload",
+     "condition": "+15% Magazine Clip Size",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "ammo_reload": {
+     "value": 15,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_extended_mag`: +15% `clip_size_modifier` (rounded up)."
+   },
+   "neighbors": [
+    24,
+    31,
+    72
+   ],
+   "synergyOut": [
+    3,
+    5,
+    7,
+    10,
+    20,
+    21,
+    26,
+    29,
+    35,
+    39,
+    61,
+    74
+   ],
+   "synergy": [
+    3,
+    5,
+    7,
+    10,
+    20,
+    21,
+    26,
+    29,
+    35,
+    39,
+    61,
+    74
+   ]
+  },
+  {
+   "id": 50,
+   "talent": "broker_passive_damage_vs_heavy_staggered",
+   "name": "Cheap Shots",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/broker/broker_passive_damage_vs_heavy_staggered",
+   "x": 1115.0,
+   "y": 1865.0,
+   "nx": 0.525,
+   "ny": 0.80851,
+   "desc": "+10% Damage against Staggered enemies (+15% against Medium and Heavy Staggered enemies).",
+   "parents": [
+    32
+   ],
+   "children": [
+    36,
+    79
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "stagger_push"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "stagger_push",
+     "effect": "damage_bonus",
+     "condition": "+10% Damage vs Staggered (+15% vs Medium/Heavy Staggered)",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 15,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "note",
+     "text": "Despite the tooltip stating Strength, `broker_passive_damage_vs_heavy_staggered` grants additive `damage_vs_staggered` (+10%) + `damage_vs_medium_staggered` (+5%, +15% total Damage) with no Impact or Cleave bonus."
+    }
+   ],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_damage_vs_heavy_staggered`: Grants additive `damage_vs_staggered = +0.10` plus `damage_vs_medium_staggered = +0.05` (+15% total vs medium/heavy stagger)."
+   },
+   "neighbors": [
+    32,
+    36,
+    79
+   ],
+   "synergyOut": [
+    5,
+    7,
+    10,
+    21,
+    26,
+    29,
+    38,
+    39,
+    42,
+    52,
+    57,
+    58,
+    61,
+    67,
+    71,
+    72,
+    74
+   ],
+   "synergy": [
+    5,
+    7,
+    10,
+    11,
+    12,
+    21,
+    26,
+    29,
+    36,
+    38,
+    39,
+    42,
+    52,
+    57,
+    58,
+    61,
+    67,
+    68,
+    70,
+    71,
+    72,
+    74,
+    79
+   ]
+  },
+  {
+   "id": 51,
+   "talent": "broker_passive_melee_crit_instakill",
+   "name": "Hyper-Critical",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/broker/broker_melee_crit_instakill",
+   "x": 665.0,
+   "y": 1985.0,
+   "nx": 0.15,
+   "ny": 0.87234,
+   "desc": "Melee Critical Strikes instantly kill human-sized enemies (excluding Captains) if their remaining Health is below the execute threshold.",
+   "parents": [
+    22,
+    53,
+    72
+   ],
+   "children": [
+    26,
+    53,
+    72
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "crit"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "crit",
+     "effect": "damage_bonus",
+     "condition": "Melee Crits instantly execute human-sized enemies below 1x Crit Damage",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [
+    {
+     "level": "bug",
+     "text": "Restricted to Melee Crits (`on_crit_melee`, excluding Captains), multiplies `health_by_damage_threshold` (2) by `0.5` so it only executes below 1x actual damage dealt (not 2x), overwrites `triggered_proc_events` at scratch index 5, and `is_instakill` suppresses Precision Violence (4) & Hyper-Violence (39)."
+    }
+   ],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_melee_crit_instakill`: `on_crit_melee` executes human-sized non-Captain enemies whose remaining HP is `< actual_damage_dealt * 1.0` (`health_by_damage_threshold = 2` halved by `* 0.5`)."
+   },
+   "neighbors": [
+    22,
+    26,
+    53,
+    72
+   ],
+   "synergyOut": [
+    5,
+    7,
+    10,
+    21,
+    26,
+    29,
+    38,
+    39,
+    42,
+    52,
+    57,
+    58,
+    61,
+    67,
+    71,
+    72,
+    74
+   ],
+   "synergy": [
+    5,
+    6,
+    7,
+    10,
+    15,
+    21,
+    26,
+    29,
+    31,
+    38,
+    39,
+    42,
+    52,
+    54,
+    57,
+    58,
+    61,
+    67,
+    71,
+    72,
+    74
+   ]
+  },
+  {
+   "id": 52,
+   "talent": "broker_passive_damage_vs_elites_monsters",
+   "name": "Punching Above One's Weight",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/broker/broker_damage_vs_elites_monsters",
+   "x": 875.0,
+   "y": 1865.0,
+   "nx": 0.325,
+   "ny": 0.80851,
+   "desc": "+15% Damage against Elites and Monstrosities.",
+   "parents": [
+    32
+   ],
+   "children": [
+    39
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "elite_special_kill"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "elite_special_kill",
+     "effect": "damage_bonus",
+     "condition": "+15% Damage vs Elites & Monstrosities",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 15,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_damage_vs_elites_monsters`: +15% Damage vs Elites and Monstrosities."
+   },
+   "neighbors": [
+    32,
+    39
+   ],
+   "synergyOut": [
+    5,
+    7,
+    10,
+    21,
+    26,
+    29,
+    38,
+    39,
+    42,
+    57,
+    58,
+    61,
+    67,
+    71,
+    72,
+    74
+   ],
+   "synergy": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    10,
+    11,
+    14,
+    20,
+    21,
+    23,
+    25,
+    26,
+    28,
+    29,
+    32,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    50,
+    51,
+    53,
+    57,
+    58,
+    61,
+    62,
+    63,
+    64,
+    66,
+    67,
+    68,
+    69,
+    71,
+    72,
+    74
+   ]
+  },
+  {
+   "id": 53,
+   "talent": "broker_passive_increased_weakspot_damage",
+   "name": "The Sweet Spot",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/broker/broker_passive_increased_weakspot_damage",
+   "x": 755.0,
+   "y": 1985.0,
+   "nx": 0.225,
+   "ny": 0.87234,
+   "desc": "+25% Weakspot Damage.",
+   "parents": [
+    20,
+    22,
+    51
+   ],
+   "children": [
+    20,
+    26,
+    37,
+    51
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "weakspot"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "weakspot",
+     "effect": "damage_bonus",
+     "condition": "+25% Weakspot Damage",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 25,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_increased_weakspot_damage`: +25% `weakspot_damage`."
+   },
+   "neighbors": [
+    20,
+    22,
+    26,
+    37,
+    51
+   ],
+   "synergyOut": [
+    5,
+    7,
+    10,
+    21,
+    26,
+    29,
+    38,
+    39,
+    42,
+    52,
+    57,
+    58,
+    61,
+    67,
+    71,
+    72,
+    74
+   ],
+   "synergy": [
+    5,
+    7,
+    10,
+    21,
+    26,
+    29,
+    38,
+    39,
+    42,
+    52,
+    57,
+    58,
+    61,
+    67,
+    71,
+    72,
+    74
+   ]
+  },
+  {
+   "id": 54,
+   "talent": "broker_keystone_chemical_dependency_sub_1",
+   "name": "Chem Enhanced",
+   "type": "keystone_modifier",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/broker/broker_keystone_chemical_dependency_sub_1",
+   "x": 1355.0,
+   "y": 2195.0,
+   "nx": 0.725,
+   "ny": 0.98404,
+   "desc": "+5% Critical Hit Chance per stack of Chemical Dependency.",
+   "parents": [
+    48
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "stimm_use"
+   ],
+   "effects": [
+    "crit_chance"
+   ],
+   "pairs": [
+    {
+     "trigger": "stimm_use",
+     "effect": "crit_chance",
+     "condition": "+5% Crit Chance per Chemical Dependency stack (up to +15%/+20%)",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "crit_chance": {
+     "value": 15,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_keystone_chemical_dependency_sub_1`: +5% `critical_strike_chance` per Chemical Dependency stack."
+   },
+   "neighbors": [
+    48
+   ],
+   "synergyOut": [
+    4,
+    5,
+    7,
+    10,
+    21,
+    25,
+    26,
+    29,
+    38,
+    39,
+    44,
+    51,
+    59,
+    61,
+    67,
+    74
+   ],
+   "synergy": [
+    4,
+    5,
+    7,
+    10,
+    21,
+    25,
+    26,
+    29,
+    38,
+    39,
+    44,
+    51,
+    56,
+    59,
+    60,
+    61,
+    67,
+    74
+   ]
+  },
+  {
+   "id": 55,
+   "talent": "broker_keystone_chemical_dependency_sub_2",
+   "name": "Chem Fortified",
+   "type": "keystone_modifier",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/broker/broker_keystone_chemical_dependency_sub_2",
+   "x": 1445.0,
+   "y": 2225.0,
+   "nx": 0.8,
+   "ny": 1.0,
+   "desc": "Using a Stimm replenishes 50% Toughness. Gain +5% Toughness Damage Reduction per stack of Chemical Dependency.",
+   "parents": [
+    48
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "stimm_use"
+   ],
+   "effects": [
+    "tdr",
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "stimm_use",
+     "effect": "toughness_replenish",
+     "condition": "50% Toughness on Stimm use",
+     "statDelta": {
+      "value": 50,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "stimm_use",
+     "effect": "tdr",
+     "condition": "+5% mult. TDR per Chemical Dependency stack (14.3% at 3, 18.5% at 4)",
+     "statDelta": {
+      "value": 14.3,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "toughness_replenish": {
+     "value": 50,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "tdr": {
+     "value": 14.3,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "note",
+     "text": "`toughness_damage_taken_multiplier = 0.95` compounds multiplicatively per stack: 14.3% TDR at 3 stacks, or 18.5% TDR at 4 stacks with Maxed Out Chems (56)."
+    }
+   ],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_keystone_chemical_dependency_sub_2`: Restores 50% Toughness on Stimm use and adds `toughness_damage_taken_multiplier = 0.95` (+5% TDR) per stack."
+   },
+   "neighbors": [
+    48
+   ],
+   "synergyOut": [],
+   "synergy": [
+    29,
+    56,
+    60
+   ]
+  },
+  {
+   "id": 56,
+   "talent": "broker_keystone_chemical_dependency_sub_3",
+   "name": "Maxed Out Chems",
+   "type": "keystone_modifier",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/broker/broker_keystone_chemical_dependency_sub_3",
+   "x": 1535.0,
+   "y": 2195.0,
+   "nx": 0.875,
+   "ny": 0.98404,
+   "desc": "Chemical Dependency max stacks increased from 3 to 4, while stack duration is reduced from 90s to 60s.",
+   "parents": [
+    48
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "stimm_use"
+   ],
+   "effects": [
+    "cooldown_reduction",
+    "stimm_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "stimm_use",
+     "effect": "stimm_utility",
+     "condition": "Chemical Dependency max stacks 3 -> 4 (duration 90s -> 60s)",
+     "statDelta": null
+    },
+    {
+     "trigger": "stimm_use",
+     "effect": "cooldown_reduction",
+     "condition": "+10% extra Ability CDR at 4th Chemical Dependency stack",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "cooldown_reduction": {
+     "value": 10,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_keystone_chemical_dependency_sub_3`: Increases max stacks from 3 to 4; reduces stack duration from 90s to 60s."
+   },
+   "neighbors": [
+    48
+   ],
+   "synergyOut": [
+    10,
+    11,
+    12,
+    21,
+    27,
+    28,
+    45,
+    48,
+    54,
+    55,
+    60,
+    61,
+    68,
+    69,
+    70,
+    73,
+    74,
+    75,
+    76,
+    77
+   ],
+   "synergy": [
+    10,
+    11,
+    12,
+    21,
+    27,
+    28,
+    29,
+    45,
+    48,
+    54,
+    55,
+    60,
+    61,
+    68,
+    69,
+    70,
+    73,
+    74,
+    75,
+    76,
+    77
+   ]
+  },
+  {
+   "id": 57,
+   "talent": "broker_keystone_vultures_mark_aoe_stagger",
+   "name": "Vulture's Push",
+   "type": "keystone_modifier",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/broker/broker_keystone_vultures_mark_aoe_stagger",
+   "x": 575.0,
+   "y": 2195.0,
+   "nx": 0.075,
+   "ny": 0.98404,
+   "desc": "Ranged kills on Elites or Specialists create a 3m non-damaging stagger pulse at your location.",
+   "parents": [
+    26
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "elite_special_kill"
+   ],
+   "effects": [
+    "stagger_suppress"
+   ],
+   "pairs": [
+    {
+     "trigger": "elite_special_kill",
+     "effect": "stagger_suppress",
+     "condition": "3m stagger pulse on Ranged Elite/Special kill",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_keystone_vultures_mark_aoe_stagger`: 3m non-damaging stagger pulse around you on Ranged Elite/Special kill."
+   },
+   "neighbors": [
+    26
+   ],
+   "synergyOut": [
+    50
+   ],
+   "synergy": [
+    1,
+    2,
+    3,
+    11,
+    14,
+    20,
+    23,
+    25,
+    26,
+    28,
+    32,
+    37,
+    39,
+    40,
+    41,
+    50,
+    51,
+    52,
+    53,
+    62,
+    63,
+    64,
+    66,
+    67,
+    68,
+    69,
+    74
+   ]
+  },
+  {
+   "id": 58,
+   "talent": "broker_keystone_vultures_mark_increased_duration",
+   "name": "Patient Hunter",
+   "type": "keystone_modifier",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/broker/broker_keystone_vultures_mark_increased_duration",
+   "x": 755.0,
+   "y": 2195.0,
+   "nx": 0.225,
+   "ny": 0.98404,
+   "desc": "Increases Vulture's Mark duration from 8s to 12s.",
+   "parents": [
+    26
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "elite_special_kill"
+   ],
+   "effects": [
+    "mobility_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "elite_special_kill",
+     "effect": "mobility_utility",
+     "condition": "Vulture's Mark duration 8s -> 12s",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_keystone_vultures_mark_increased_duration`: Extends Vulture's Mark duration from 8s to 12s."
+   },
+   "neighbors": [
+    26
+   ],
+   "synergyOut": [
+    1,
+    6,
+    17,
+    18
+   ],
+   "synergy": [
+    1,
+    2,
+    3,
+    6,
+    11,
+    14,
+    17,
+    18,
+    20,
+    23,
+    25,
+    26,
+    28,
+    32,
+    37,
+    39,
+    40,
+    41,
+    50,
+    51,
+    52,
+    53,
+    62,
+    63,
+    64,
+    66,
+    67,
+    68,
+    69,
+    74
+   ]
+  },
+  {
+   "id": 59,
+   "talent": "broker_keystone_vultures_mark_dodge_on_ranged_crit",
+   "name": "Vulture's Dodge",
+   "type": "keystone_modifier",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/broker/broker_keystone_vultures_mark_dodge_on_ranged_crit",
+   "x": 665.0,
+   "y": 2225.0,
+   "nx": 0.15,
+   "ny": 1.0,
+   "desc": "Ranged Critical Strikes grant 1s of Dodge-All immunity against enemy attacks.",
+   "parents": [
+    26
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "crit"
+   ],
+   "effects": [
+    "immunities"
+   ],
+   "pairs": [
+    {
+     "trigger": "crit",
+     "effect": "immunities",
+     "condition": "1s Dodge-All immunity on Ranged Critical Strike",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_keystone_vultures_mark_dodge_on_ranged_crit`: `on_crit_ranged` applies 1s `broker_vultures_mark_dodge_on_ranged_crit_dodge_buff` (dodge-all)."
+   },
+   "neighbors": [
+    26
+   ],
+   "synergyOut": [],
+   "synergy": [
+    6,
+    15,
+    26,
+    31,
+    54
+   ]
+  },
+  {
+   "id": 60,
+   "talent": "broker_passive_stimm_increased_duration",
+   "name": "Long Lasting",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/broker/broker_stimm_increased_duration",
+   "x": 935.0,
+   "y": 1445.0,
+   "nx": 0.375,
+   "ny": 0.58511,
+   "desc": "+5s base duration to Celerity, Combat, Concentration, and Cartel Special Stimms applied to you (15s to 20s; excludes Med Stimm).",
+   "parents": [
+    13,
+    14,
+    61
+   ],
+   "children": [
+    21,
+    28,
+    61
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "stimm_use"
+   ],
+   "effects": [
+    "stimm_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "stimm_use",
+     "effect": "stimm_utility",
+     "condition": "+5s Stimm duration (15s -> 20s; excludes Med Stimm)",
+     "statDelta": {
+      "value": 5,
+      "unit": "s",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "stimm_utility": {
+     "value": 5,
+     "unit": "s",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_stimm_increased_duration`: +5s `syringe_duration` (15s -> 20s) on Stimms applied to you (excludes Med Stimm)."
+   },
+   "neighbors": [
+    13,
+    14,
+    21,
+    28,
+    61
+   ],
+   "synergyOut": [
+    21,
+    27,
+    28,
+    48,
+    54,
+    55,
+    56,
+    61,
+    68,
+    69,
+    70,
+    73,
+    74,
+    75,
+    76,
+    77
+   ],
+   "synergy": [
+    21,
+    27,
+    28,
+    29,
+    48,
+    54,
+    55,
+    56,
+    61,
+    68,
+    69,
+    70,
+    73,
+    74,
+    75,
+    76,
+    77
+   ]
+  },
+  {
+   "id": 61,
+   "talent": "broker_passive_stimm_cleanse_on_kill",
+   "name": "Blessed Stimms",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/broker/broker_stimm_cleanse_on_kill",
+   "x": 1175.0,
+   "y": 1445.0,
+   "nx": 0.575,
+   "ny": 0.58511,
+   "desc": "While Stimmed, kills cleanse 1% Corruption (up to 50% of Max Health per Stimm, capped at the current Health segment).",
+   "parents": [
+    14,
+    15,
+    60
+   ],
+   "children": [
+    27,
+    28,
+    60
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "melee_kill",
+    "ranged_kill",
+    "stimm_use"
+   ],
+   "effects": [
+    "corruption_defense"
+   ],
+   "pairs": [
+    {
+     "trigger": "stimm_use",
+     "effect": "corruption_defense",
+     "condition": "Kills while Stimmed cleanse 1% Corruption (up to 50% max HP)",
+     "statDelta": null
+    },
+    {
+     "trigger": "melee_kill",
+     "effect": "corruption_defense",
+     "condition": "Cleanse 1% Corruption per kill while Stimmed",
+     "statDelta": null
+    },
+    {
+     "trigger": "ranged_kill",
+     "effect": "corruption_defense",
+     "condition": "Cleanse 1% Corruption per kill while Stimmed",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_stimm_cleanse_on_kill`: While `keywords.syringe` is active, kills cleanse 1% max HP Corruption (capped at 50% max HP per Stimm)."
+   },
+   "neighbors": [
+    14,
+    15,
+    27,
+    28,
+    60
+   ],
+   "synergyOut": [],
+   "synergy": [
+    1,
+    2,
+    3,
+    6,
+    7,
+    11,
+    12,
+    13,
+    14,
+    15,
+    20,
+    21,
+    23,
+    25,
+    26,
+    28,
+    29,
+    31,
+    32,
+    33,
+    34,
+    37,
+    39,
+    40,
+    41,
+    42,
+    44,
+    45,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    56,
+    60,
+    62,
+    63,
+    64,
+    66,
+    67,
+    68,
+    69,
+    72,
+    74,
+    77
+   ]
+  },
+  {
+   "id": 62,
+   "talent": "broker_passive_dr_damage_tradeoff_on_stamina",
+   "name": "Hive City Brawler",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/broker/broker_dr_damage_tradeoff_on_stamina",
+   "x": 995.0,
+   "y": 1865.0,
+   "nx": 0.425,
+   "ny": 0.80851,
+   "desc": "Gain up to +20% Melee Damage based on spent Stamina, and up to +20% Damage Reduction based on available Stamina.",
+   "parents": [
+    32
+   ],
+   "children": [
+    36,
+    39
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "spend_stamina"
+   ],
+   "effects": [
+    "all_dr",
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "spend_stamina",
+     "effect": "damage_bonus",
+     "condition": "Up to +20% Melee Damage based on spent Stamina",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "spend_stamina",
+     "effect": "all_dr",
+     "condition": "Up to +20% All-DR based on available Stamina",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "all_dr": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "note",
+     "text": "Uses true Stage-1 `damage_taken_multiplier` (20% All-DR at 100% Stamina) and `melee_damage` (+20% at 0% Stamina); because both lerp inversely off `current_stamina / max_stamina`, you cannot hold max Damage and max All-DR simultaneously."
+    }
+   ],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_dr_damage_tradeoff_on_stamina`: Lerps `melee_damage` (`0 -> +20%` with spent Stamina) and `damage_taken_multiplier` (`1.0 -> 0.80` = 20% All-DR with available Stamina)."
+   },
+   "neighbors": [
+    32,
+    36,
+    39
+   ],
+   "synergyOut": [
+    5,
+    7,
+    10,
+    21,
+    26,
+    29,
+    38,
+    39,
+    42,
+    52,
+    57,
+    58,
+    61,
+    67,
+    71,
+    72,
+    74
+   ],
+   "synergy": [
+    5,
+    7,
+    9,
+    10,
+    16,
+    17,
+    21,
+    24,
+    26,
+    29,
+    30,
+    38,
+    39,
+    42,
+    52,
+    57,
+    58,
+    61,
+    67,
+    71,
+    72,
+    74,
+    78
+   ]
+  },
+  {
+   "id": 63,
+   "talent": "broker_keystone_adrenaline_junkie_sub_1",
+   "name": "Adrenaline Assassin",
+   "type": "keystone_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/broker/broker_keystone_adrenaline_junkie_sub_1",
+   "x": 965.0,
+   "y": 2105.0,
+   "nx": 0.4,
+   "ny": 0.93617,
+   "desc": "Weakspot hits grant +2 additional Adrenaline stacks (3 total, 4 on Weakspot Crit; non-weakspot Crits grant 1), while regular non-weakspot Melee hits grant none.",
+   "parents": [
+    25
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "weakspot"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "weakspot",
+     "effect": "damage_bonus",
+     "condition": "Weakspot hits grant 3 Adrenaline stacks (regular hits grant 0)",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_keystone_adrenaline_junkie_sub_1`: Weakspot hits grant 3 Adrenaline stacks (4 on Weakspot Crit; non-weakspot Crits grant 1); regular non-weakspot hits grant 0."
+   },
+   "neighbors": [
+    25
+   ],
+   "synergyOut": [
+    5,
+    7,
+    10,
+    21,
+    26,
+    29,
+    38,
+    39,
+    42,
+    52,
+    57,
+    58,
+    61,
+    67,
+    71,
+    72,
+    74
+   ],
+   "synergy": [
+    5,
+    7,
+    10,
+    21,
+    26,
+    29,
+    38,
+    39,
+    42,
+    52,
+    57,
+    58,
+    61,
+    67,
+    71,
+    72,
+    74
+   ]
+  },
+  {
+   "id": 64,
+   "talent": "broker_keystone_adrenaline_junkie_sub_3",
+   "name": "Stoked Rage",
+   "type": "keystone_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/broker/broker_keystone_adrenaline_junkie_sub_3",
+   "x": 965.0,
+   "y": 2195.0,
+   "nx": 0.4,
+   "ny": 0.98404,
+   "desc": "Increases Adrenaline Frenzy duration from 10s to 20s.",
+   "parents": [
+    25
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "melee_hit"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "melee_hit",
+     "effect": "damage_bonus",
+     "condition": "Adrenaline Frenzy duration 10s -> 20s",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_keystone_adrenaline_junkie_sub_3`: Extends Adrenaline Frenzy duration from 10s to 20s."
+   },
+   "neighbors": [
+    25
+   ],
+   "synergyOut": [
+    5,
+    7,
+    10,
+    21,
+    26,
+    29,
+    38,
+    39,
+    42,
+    52,
+    57,
+    58,
+    61,
+    67,
+    71,
+    72,
+    74
+   ],
+   "synergy": [
+    5,
+    7,
+    10,
+    12,
+    21,
+    22,
+    25,
+    26,
+    28,
+    29,
+    38,
+    39,
+    42,
+    52,
+    57,
+    58,
+    61,
+    67,
+    68,
+    71,
+    72,
+    74,
+    79
+   ]
+  },
+  {
+   "id": 65,
+   "talent": "broker_keystone_adrenaline_junkie_sub_5",
+   "name": "Adrenaline Unbound",
+   "type": "keystone_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/broker/broker_keystone_adrenaline_junkie_sub_5",
+   "x": 1055.0,
+   "y": 2225.0,
+   "nx": 0.475,
+   "ny": 1.0,
+   "desc": "While Adrenaline Frenzy is active, replenish 5% Toughness per second.",
+   "parents": [
+    25
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "melee_hit"
+   ],
+   "effects": [
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "melee_hit",
+     "effect": "toughness_replenish",
+     "condition": "5% Toughness/s during Adrenaline Frenzy",
+     "statDelta": {
+      "value": 5,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "toughness_replenish": {
+     "value": 5,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_keystone_adrenaline_junkie_sub_5`: Replenishes 5% Toughness/s while Adrenaline Frenzy is active."
+   },
+   "neighbors": [
+    25
+   ],
+   "synergyOut": [],
+   "synergy": [
+    12,
+    22,
+    25,
+    28,
+    38,
+    68,
+    79
+   ]
+  },
+  {
+   "id": 66,
+   "talent": "broker_keystone_adrenaline_junkie_sub_4",
+   "name": "Uncontrolled Aggression",
+   "type": "keystone_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/broker/broker_keystone_adrenaline_junkie_sub_4",
+   "x": 1145.0,
+   "y": 2195.0,
+   "nx": 0.55,
+   "ny": 0.98404,
+   "desc": "Increases Adrenaline stack duration from 2s to 4s.",
+   "parents": [
+    25
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "melee_hit"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "melee_hit",
+     "effect": "damage_bonus",
+     "condition": "Adrenaline stack duration 2s -> 4s",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_keystone_adrenaline_junkie_sub_4`: Extends Adrenaline stack decay duration from 2s to 4s."
+   },
+   "neighbors": [
+    25
+   ],
+   "synergyOut": [
+    5,
+    7,
+    10,
+    21,
+    26,
+    29,
+    38,
+    39,
+    42,
+    52,
+    57,
+    58,
+    61,
+    67,
+    71,
+    72,
+    74
+   ],
+   "synergy": [
+    5,
+    7,
+    10,
+    12,
+    21,
+    22,
+    25,
+    26,
+    28,
+    29,
+    38,
+    39,
+    42,
+    52,
+    57,
+    58,
+    61,
+    67,
+    68,
+    71,
+    72,
+    74,
+    79
+   ]
+  },
+  {
+   "id": 67,
+   "talent": "broker_keystone_adrenaline_junkie_sub_2",
+   "name": "Adrenaline Smiter",
+   "type": "keystone_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/broker/broker_keystone_adrenaline_junkie_sub_2",
+   "x": 1145.0,
+   "y": 2105.0,
+   "nx": 0.55,
+   "ny": 0.93617,
+   "desc": "Melee Killing Blows grant +4 additional Adrenaline stacks (5 total; 15 on Elite kills; +1 extra on Crit), while non-killing blows grant none.",
+   "parents": [
+    25
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "elite_special_kill",
+    "melee_kill"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "melee_kill",
+     "effect": "damage_bonus",
+     "condition": "Melee kills grant 5 Adrenaline stacks (15 on Elite; non-kills grant 0)",
+     "statDelta": null
+    },
+    {
+     "trigger": "elite_special_kill",
+     "effect": "damage_bonus",
+     "condition": "15 Adrenaline stacks on Melee Elite kill",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_keystone_adrenaline_junkie_sub_2`: Melee kills grant 5 Adrenaline stacks (15 on Elite kills, +1 on Crit); non-killing hits grant 0."
+   },
+   "neighbors": [
+    25
+   ],
+   "synergyOut": [
+    5,
+    7,
+    10,
+    21,
+    26,
+    29,
+    38,
+    39,
+    42,
+    52,
+    57,
+    58,
+    61,
+    71,
+    72,
+    74
+   ],
+   "synergy": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    10,
+    11,
+    12,
+    14,
+    15,
+    20,
+    21,
+    23,
+    25,
+    26,
+    28,
+    29,
+    31,
+    32,
+    33,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    44,
+    45,
+    50,
+    51,
+    52,
+    53,
+    54,
+    57,
+    58,
+    61,
+    62,
+    63,
+    64,
+    66,
+    68,
+    69,
+    71,
+    72,
+    74,
+    77
+   ]
+  },
+  {
+   "id": 68,
+   "talent": "broker_ability_punk_rage_sub_2",
+   "name": "Pulverising Strikes",
+   "type": "ability_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/broker/broker_ability_punk_rage_sub_2",
+   "x": 1205.0,
+   "y": 1595.0,
+   "nx": 0.6,
+   "ny": 0.66489,
+   "desc": "While Rampage! is active, gain +50% Cleave and +2.5% Melee Strength per second (max 10 stacks, up to +25%).",
+   "parents": [
+    28
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "cleave_impact",
+    "strength"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "cleave_impact",
+     "condition": "+50% Cleave during Rampage!",
+     "statDelta": {
+      "value": 50,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "strength",
+     "condition": "+2.5% Melee Strength/s during Rampage! (max 10 = +25%)",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "cleave_impact": {
+     "value": 50,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "strength": {
+     "value": 25,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_ability_punk_rage_sub_2`: +50% Attack & Impact Hit-Mass Cleave during Rampage! plus +2.5% melee power/s (`broker_punk_rage_ramping_melee_power`, max 10 stacks = +25%)."
+   },
+   "neighbors": [
+    28
+   ],
+   "synergyOut": [
+    2,
+    4,
+    5,
+    7,
+    10,
+    21,
+    25,
+    26,
+    28,
+    29,
+    38,
+    39,
+    42,
+    50,
+    52,
+    57,
+    58,
+    61,
+    64,
+    65,
+    66,
+    67,
+    71,
+    72,
+    74,
+    79
+   ],
+   "synergy": [
+    2,
+    4,
+    5,
+    7,
+    10,
+    21,
+    25,
+    26,
+    27,
+    28,
+    29,
+    38,
+    39,
+    42,
+    43,
+    48,
+    50,
+    52,
+    56,
+    57,
+    58,
+    60,
+    61,
+    64,
+    65,
+    66,
+    67,
+    71,
+    72,
+    73,
+    74,
+    75,
+    79
+   ]
+  },
+  {
+   "id": 69,
+   "talent": "broker_ability_punk_rage_sub_1",
+   "name": "Channelled Aggression",
+   "type": "ability_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/broker/broker_ability_punk_rage_sub_1",
+   "x": 905.0,
+   "y": 1595.0,
+   "nx": 0.35,
+   "ny": 0.66489,
+   "desc": "While Rampage! is active, Heavy Attacks gain +25% Melee Rending.",
+   "parents": [
+    28
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability",
+    "heavy_attack"
+   ],
+   "effects": [
+    "rending"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "rending",
+     "condition": "+25% Melee Rending on Heavy Attacks during Rampage!",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "heavy_attack",
+     "effect": "rending",
+     "condition": "+25% Melee Rending during Rampage!",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "rending": {
+     "value": 25,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_ability_punk_rage_sub_1`: Heavy Attacks gain +25% `melee_heavy_rending_multiplier` during Rampage!."
+   },
+   "neighbors": [
+    28
+   ],
+   "synergyOut": [
+    5,
+    7,
+    10,
+    21,
+    26,
+    29,
+    38,
+    39,
+    42,
+    52,
+    57,
+    58,
+    61,
+    67,
+    71,
+    72,
+    74
+   ],
+   "synergy": [
+    5,
+    7,
+    10,
+    21,
+    22,
+    25,
+    26,
+    27,
+    28,
+    29,
+    38,
+    39,
+    42,
+    43,
+    48,
+    52,
+    56,
+    57,
+    58,
+    60,
+    61,
+    67,
+    71,
+    72,
+    73,
+    74,
+    75
+   ]
+  },
+  {
+   "id": 70,
+   "talent": "broker_ability_punk_rage_sub_3",
+   "name": "Forge's Bellow",
+   "type": "ability_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/broker/broker_ability_punk_rage_sub_3",
+   "x": 1145.0,
+   "y": 1655.0,
+   "nx": 0.55,
+   "ny": 0.69681,
+   "desc": "Rampage! releases a 4.5m staggering Shout on activation and again on expiration, slowing affected enemies' melee attack speed by 50% for 5s.",
+   "parents": [
+    28
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "stagger_suppress"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "stagger_suppress",
+     "condition": "4.5m staggering Shout on Rampage! start & end (-50% enemy melee AS, 5s)",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_ability_punk_rage_sub_3`: 4.5m staggering Shout on Rampage! start and end (-50% enemy melee attack speed for 5s)."
+   },
+   "neighbors": [
+    28
+   ],
+   "synergyOut": [
+    50
+   ],
+   "synergy": [
+    10,
+    21,
+    27,
+    28,
+    29,
+    43,
+    48,
+    50,
+    56,
+    60,
+    71,
+    73,
+    75
+   ]
+  },
+  {
+   "id": 71,
+   "talent": "broker_ability_punk_rage_sub_4",
+   "name": "Boiling Blood",
+   "type": "ability_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/broker/broker_ability_punk_rage_sub_4",
+   "x": 965.0,
+   "y": 1655.0,
+   "nx": 0.4,
+   "ny": 0.69681,
+   "desc": "Melee strikes against Elites, Specials, and Monstrosities extend Rampage! by +1s (instead of +0.3s), and diminishing returns begin at 30s (instead of 20s).",
+   "parents": [
+    28
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "elite_special_kill"
+   ],
+   "effects": [
+    "cooldown_reduction"
+   ],
+   "pairs": [
+    {
+     "trigger": "elite_special_kill",
+     "effect": "cooldown_reduction",
+     "condition": "+1s Rampage! extension vs Elites/Specials/Bosses (30s cap)",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [
+    {
+     "level": "hidden",
+     "text": "The upgraded 30s diminishing-returns threshold and +1.0s extension only apply on melee hits striking `elite`, `special`, `monster`, `captain`, or `cultist_captain` targets; hits on normal horde enemies between 20s-30s still use the 20s divisor (+0.15s)."
+    }
+   ],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_ability_punk_rage_sub_4`: Melee hits on Elites/Specials/Monsters/Captains extend Rampage! by +1s (instead of +0.3s) and use a 30s diminishing-returns threshold on those hits."
+   },
+   "neighbors": [
+    28
+   ],
+   "synergyOut": [
+    10,
+    11,
+    12,
+    21,
+    27,
+    28,
+    45,
+    68,
+    69,
+    70,
+    73,
+    74,
+    76,
+    77
+   ],
+   "synergy": [
+    1,
+    2,
+    3,
+    10,
+    11,
+    12,
+    14,
+    20,
+    21,
+    23,
+    25,
+    26,
+    27,
+    28,
+    32,
+    37,
+    39,
+    40,
+    41,
+    45,
+    50,
+    51,
+    52,
+    53,
+    62,
+    63,
+    64,
+    66,
+    67,
+    68,
+    69,
+    70,
+    73,
+    74,
+    76,
+    77
+   ]
+  },
+  {
+   "id": 72,
+   "talent": "broker_passive_low_ammo_regen",
+   "name": "Pickpocket",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/broker/broker_passive_low_ammo_regen",
+   "x": 575.0,
+   "y": 1985.0,
+   "nx": 0.075,
+   "ny": 0.87234,
+   "desc": "While reserve Ammo is below 20%, Melee kills on Elites or Specialists refill reserve Ammo to 20% of Max Ammo.",
+   "parents": [
+    22,
+    49,
+    51
+   ],
+   "children": [
+    24,
+    26,
+    49,
+    51
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "elite_special_kill"
+   ],
+   "effects": [
+    "ammo_reload"
+   ],
+   "pairs": [
+    {
+     "trigger": "elite_special_kill",
+     "effect": "ammo_reload",
+     "condition": "Refill reserve Ammo to 20% on Melee Elite/Special kill when <20%",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "ammo_reload": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_low_ammo_regen`: When reserve Ammo <20%, Melee Elite/Special kills set reserve Ammo to 20% of Max Ammo."
+   },
+   "neighbors": [
+    22,
+    24,
+    26,
+    49,
+    51
+   ],
+   "synergyOut": [
+    3,
+    5,
+    7,
+    10,
+    20,
+    21,
+    26,
+    29,
+    35,
+    39,
+    61,
+    74
+   ],
+   "synergy": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    10,
+    11,
+    14,
+    20,
+    21,
+    23,
+    25,
+    26,
+    28,
+    29,
+    32,
+    35,
+    37,
+    39,
+    40,
+    41,
+    50,
+    51,
+    52,
+    53,
+    61,
+    62,
+    63,
+    64,
+    66,
+    67,
+    68,
+    69,
+    74
+   ]
+  },
+  {
+   "id": 73,
+   "talent": "broker_ability_focus_sub_3",
+   "name": "Focused Resolve",
+   "type": "ability_modifier",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/broker/broker_ability_focus_sub_3",
+   "x": 575.0,
+   "y": 1655.0,
+   "nx": 0.075,
+   "ny": 0.69681,
+   "desc": "Killing a highlighted enemy during Enhanced Desperado restores Combat Ability Cooldown: 0.5s for regular enemies, 1s for Elites/Specials (max 5s).",
+   "parents": [
+    21
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "cooldown_reduction"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "cooldown_reduction",
+     "condition": "0.5s/1s Ability CDR per highlighted kill during Desperado (max 5s)",
+     "statDelta": {
+      "value": 5,
+      "unit": "s",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "cooldown_reduction": {
+     "value": 5,
+     "unit": "s",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_ability_focus_sub_3`: Killing highlighted enemies restores 0.5s (1s Elite/Special) Ability CD, capped at 5s."
+   },
+   "neighbors": [
+    21
+   ],
+   "synergyOut": [
+    10,
+    11,
+    12,
+    21,
+    27,
+    28,
+    45,
+    68,
+    69,
+    70,
+    74,
+    76,
+    77
+   ],
+   "synergy": [
+    10,
+    11,
+    12,
+    21,
+    27,
+    28,
+    29,
+    43,
+    45,
+    48,
+    56,
+    60,
+    68,
+    69,
+    70,
+    71,
+    74,
+    75,
+    76,
+    77
+   ]
+  },
+  {
+   "id": 74,
+   "talent": "broker_ability_focus_sub_2",
+   "name": "Pick Your Targets",
+   "type": "ability_modifier",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/broker/broker_ability_focus_sub_2",
+   "x": 515.0,
+   "y": 1595.0,
+   "nx": 0.025,
+   "ny": 0.66489,
+   "desc": "While Enhanced Desperado is active, gain +15% Ranged Rending. Killing highlighted enemies grants +3% Ranged Damage for 3s (max 5 stacks, up to +15%).",
+   "parents": [
+    21
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability",
+    "ranged_kill"
+   ],
+   "effects": [
+    "damage_bonus",
+    "rending"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "rending",
+     "condition": "+15% Ranged Rending during Enhanced Desperado",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "ranged_kill",
+     "effect": "damage_bonus",
+     "condition": "+3% Ranged Damage per highlighted kill (max 5 = +15%, 3s)",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "rending": {
+     "value": 15,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "damage_bonus": {
+     "value": 15,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_ability_focus_sub_2`: +15% `ranged_rending_multiplier` during Desperado + `broker_focus_sub_2_damage` (+3% ranged damage, max 5 stacks, 3s)."
+   },
+   "neighbors": [
+    21
+   ],
+   "synergyOut": [
+    5,
+    7,
+    10,
+    21,
+    26,
+    29,
+    38,
+    39,
+    42,
+    52,
+    57,
+    58,
+    61,
+    67,
+    71,
+    72
+   ],
+   "synergy": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    20,
+    21,
+    23,
+    25,
+    26,
+    27,
+    28,
+    29,
+    31,
+    32,
+    33,
+    34,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    56,
+    57,
+    58,
+    60,
+    61,
+    62,
+    63,
+    64,
+    66,
+    67,
+    68,
+    69,
+    71,
+    72,
+    73,
+    75,
+    77
+   ]
+  },
+  {
+   "id": 75,
+   "talent": "broker_ability_stimm_field_sub_3",
+   "name": "Practiced Deployment",
+   "type": "ability_modifier",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/broker/broker_ability_stimm_field_sub_3",
+   "x": 1535.0,
+   "y": 1685.0,
+   "nx": 0.875,
+   "ny": 0.71277,
+   "desc": "Resets Stimm Supply cooldown when you pick up a Stimm, receive one from an Ally, or when Cartel Special Stimm comes off cooldown (blocked while Stimm Supply is active).",
+   "parents": [
+    27
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "stimm_use"
+   ],
+   "effects": [
+    "cooldown_reduction"
+   ],
+   "pairs": [
+    {
+     "trigger": "stimm_use",
+     "effect": "cooldown_reduction",
+     "condition": "Reset Stimm Supply CD on Stimm pickup/receipt or Cartel Stimm ready",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [
+    {
+     "level": "hidden",
+     "text": "`broker_ability_stimm_field_sub_3` runs as a 0.5s `interval_buff` checking syringe slot / pocketable charge changes; swapping one syringe directly for another does not trigger a reset."
+    }
+   ],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_ability_stimm_field_sub_3`: Polls every 0.5s; resets Stimm Supply CD when gaining a Stimm or when Cartel Special Stimm comes off CD."
+   },
+   "neighbors": [
+    27
+   ],
+   "synergyOut": [
+    10,
+    11,
+    12,
+    21,
+    27,
+    28,
+    45,
+    68,
+    69,
+    70,
+    73,
+    74,
+    76,
+    77
+   ],
+   "synergy": [
+    10,
+    11,
+    12,
+    21,
+    27,
+    28,
+    29,
+    45,
+    56,
+    60,
+    68,
+    69,
+    70,
+    73,
+    74,
+    76,
+    77
+   ]
+  },
+  {
+   "id": 76,
+   "talent": "broker_ability_stimm_field_sub_1",
+   "name": "Fast Acting Stimms",
+   "type": "ability_modifier",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/broker/broker_ability_stimm_field_sub_1",
+   "x": 1685.0,
+   "y": 1595.0,
+   "nx": 1.0,
+   "ny": 0.66489,
+   "desc": "Stimm Supply ground duration reduced from 20s to 5s, but its effects linger for 15s after leaving the area.",
+   "parents": [
+    27
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "team_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "team_utility",
+     "condition": "Stimm Supply lasts 5s on ground, lingers 15s after leaving",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_ability_stimm_field_sub_1`: Stimm Supply ground duration 20s -> 5s, with 15s linger after leaving the zone."
+   },
+   "neighbors": [
+    27
+   ],
+   "synergyOut": [
+    13,
+    14,
+    15
+   ],
+   "synergy": [
+    10,
+    13,
+    14,
+    15,
+    21,
+    27,
+    28,
+    29,
+    43,
+    48,
+    56,
+    60,
+    71,
+    73,
+    75
+   ]
+  },
+  {
+   "id": 77,
+   "talent": "broker_ability_stimm_field_sub_2",
+   "name": "Booby Trap",
+   "type": "ability_modifier",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/broker/broker_ability_stimm_field_sub_2",
+   "x": 1625.0,
+   "y": 1655.0,
+   "nx": 0.95,
+   "ny": 0.69681,
+   "desc": "When Stimm Supply expires, it explodes (3m radius, 200 base damage), infecting nearby enemies with 7 stacks of Chem Toxin.",
+   "parents": [
+    27
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "chem_toxin"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "chem_toxin",
+     "condition": "Stimm Supply explodes on expiry (3m, 200 dmg, 7 Chem Toxin stacks)",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_ability_stimm_field_sub_2`: Stimm Supply explodes on expiry (3m, 200 base damage) applying 7 stacks of `neurotoxin_interval_buff3`."
+   },
+   "neighbors": [
+    27
+   ],
+   "synergyOut": [
+    5,
+    7,
+    10,
+    21,
+    26,
+    29,
+    38,
+    39,
+    40,
+    41,
+    46,
+    47,
+    61,
+    67,
+    74
+   ],
+   "synergy": [
+    5,
+    7,
+    10,
+    21,
+    26,
+    27,
+    28,
+    29,
+    38,
+    39,
+    40,
+    41,
+    43,
+    46,
+    47,
+    48,
+    56,
+    60,
+    61,
+    67,
+    71,
+    73,
+    74,
+    75
+   ]
+  },
+  {
+   "id": 78,
+   "talent": "broker_passive_longer_dodges",
+   "name": "Alley Rat",
+   "type": "keystone_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/broker/broker_longer_dodges",
+   "x": 995.0,
+   "y": 1115.0,
+   "nx": 0.425,
+   "ny": 0.40957,
+   "desc": "+50% Dodge Distance.",
+   "parents": [
+    17,
+    19
+   ],
+   "children": [
+    23,
+    29
+   ],
+   "exclusiveGroup": "dodge_upgrade",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "block_stamina"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "block_stamina",
+     "condition": "+50% Dodge Distance",
+     "statDelta": {
+      "value": 50,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "block_stamina": {
+     "value": 50,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [
+    {
+     "level": "note",
+     "text": "Mutually exclusive with Nimble (exclusive_group 'dodge_upgrade')."
+    }
+   ],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_longer_dodges` (exclusive `dodge_upgrade`): +50% `dodge_distance_modifier`."
+   },
+   "neighbors": [
+    17,
+    19,
+    23,
+    29
+   ],
+   "synergyOut": [
+    1,
+    6,
+    17,
+    22,
+    30,
+    62
+   ],
+   "synergy": [
+    1,
+    6,
+    17,
+    22,
+    30,
+    62
+   ]
+  },
+  {
+   "id": 79,
+   "talent": "broker_passive_cleave_on_cleave",
+   "name": "Battering Momentum",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/broker/broker_passive_cleave_on_cleave",
+   "x": 1145.0,
+   "y": 1985.0,
+   "nx": 0.55,
+   "ny": 0.87234,
+   "desc": "Hitting 3 or more enemies with a single Melee attack grants +50% Attack and Impact Hit-Mass Cleave for your next Melee attack.",
+   "parents": [
+    36,
+    38,
+    50
+   ],
+   "children": [
+    25,
+    36
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "melee_hit"
+   ],
+   "effects": [
+    "cleave_impact"
+   ],
+   "pairs": [
+    {
+     "trigger": "melee_hit",
+     "effect": "cleave_impact",
+     "condition": "+50% Attack & Impact Cleave on next Melee attack after hitting 3+ enemies",
+     "statDelta": {
+      "value": 50,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "cleave_impact": {
+     "value": 50,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "bug",
+     "text": "`broker_passive_cleave_on_cleave_buff` buffs both Attack and Impact hit-mass cleave (+50%), but `remove_on_proc = true` fires on generic `on_hit` whenever `target_number < 3` (not gated to melee), so a ranged shot or target #1 of the next swing removes it."
+    }
+   ],
+   "codex": {
+    "source": "broker_spec.py",
+    "md": "`broker_passive_cleave_on_cleave`: Hitting 3+ enemies in one melee swing grants +50% `max_hit_mass_attack_modifier` and +50% `max_hit_mass_impact_modifier` (`remove_on_proc` on next hit with `target_number < 3`)."
+   },
+   "neighbors": [
+    25,
+    36,
+    38,
+    50
+   ],
+   "synergyOut": [
+    2,
+    4,
+    25,
+    28,
+    50,
+    64,
+    65,
+    66
+   ],
+   "synergy": [
+    2,
+    4,
+    12,
+    22,
+    25,
+    28,
+    38,
+    50,
+    64,
+    65,
+    66,
+    68
+   ]
+  }
+ ],
+ "edges": [
+  [
+   0,
+   1
+  ],
+  [
+   0,
+   2
+  ],
+  [
+   0,
+   3
+  ],
+  [
+   0,
+   4
+  ],
+  [
+   0,
+   5
+  ],
+  [
+   1,
+   8
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   2,
+   34
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   3,
+   35
+  ],
+  [
+   4,
+   8
+  ],
+  [
+   4,
+   34
+  ],
+  [
+   5,
+   8
+  ],
+  [
+   5,
+   35
+  ],
+  [
+   6,
+   9
+  ],
+  [
+   6,
+   12
+  ],
+  [
+   6,
+   34
+  ],
+  [
+   7,
+   9
+  ],
+  [
+   7,
+   10
+  ],
+  [
+   7,
+   35
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   8,
+   34
+  ],
+  [
+   8,
+   35
+  ],
+  [
+   9,
+   10
+  ],
+  [
+   9,
+   11
+  ],
+  [
+   9,
+   12
+  ],
+  [
+   9,
+   34
+  ],
+  [
+   9,
+   35
+  ],
+  [
+   10,
+   17
+  ],
+  [
+   10,
+   19
+  ],
+  [
+   11,
+   19
+  ],
+  [
+   12,
+   18
+  ],
+  [
+   12,
+   19
+  ],
+  [
+   13,
+   23
+  ],
+  [
+   13,
+   29
+  ],
+  [
+   13,
+   60
+  ],
+  [
+   14,
+   29
+  ],
+  [
+   14,
+   60
+  ],
+  [
+   14,
+   61
+  ],
+  [
+   15,
+   29
+  ],
+  [
+   15,
+   30
+  ],
+  [
+   15,
+   61
+  ],
+  [
+   16,
+   18
+  ],
+  [
+   16,
+   19
+  ],
+  [
+   16,
+   29
+  ],
+  [
+   16,
+   30
+  ],
+  [
+   17,
+   19
+  ],
+  [
+   17,
+   23
+  ],
+  [
+   17,
+   78
+  ],
+  [
+   18,
+   19
+  ],
+  [
+   18,
+   30
+  ],
+  [
+   19,
+   29
+  ],
+  [
+   19,
+   78
+  ],
+  [
+   20,
+   31
+  ],
+  [
+   20,
+   37
+  ],
+  [
+   20,
+   53
+  ],
+  [
+   21,
+   31
+  ],
+  [
+   21,
+   32
+  ],
+  [
+   21,
+   60
+  ],
+  [
+   21,
+   73
+  ],
+  [
+   21,
+   74
+  ],
+  [
+   22,
+   31
+  ],
+  [
+   22,
+   51
+  ],
+  [
+   22,
+   53
+  ],
+  [
+   22,
+   72
+  ],
+  [
+   23,
+   29
+  ],
+  [
+   23,
+   78
+  ],
+  [
+   24,
+   26
+  ],
+  [
+   24,
+   49
+  ],
+  [
+   24,
+   72
+  ],
+  [
+   25,
+   36
+  ],
+  [
+   25,
+   39
+  ],
+  [
+   25,
+   63
+  ],
+  [
+   25,
+   64
+  ],
+  [
+   25,
+   65
+  ],
+  [
+   25,
+   66
+  ],
+  [
+   25,
+   67
+  ],
+  [
+   25,
+   79
+  ],
+  [
+   26,
+   37
+  ],
+  [
+   26,
+   51
+  ],
+  [
+   26,
+   53
+  ],
+  [
+   26,
+   57
+  ],
+  [
+   26,
+   58
+  ],
+  [
+   26,
+   59
+  ],
+  [
+   26,
+   72
+  ],
+  [
+   27,
+   32
+  ],
+  [
+   27,
+   33
+  ],
+  [
+   27,
+   61
+  ],
+  [
+   27,
+   75
+  ],
+  [
+   27,
+   76
+  ],
+  [
+   27,
+   77
+  ],
+  [
+   28,
+   32
+  ],
+  [
+   28,
+   60
+  ],
+  [
+   28,
+   61
+  ],
+  [
+   28,
+   68
+  ],
+  [
+   28,
+   69
+  ],
+  [
+   28,
+   70
+  ],
+  [
+   28,
+   71
+  ],
+  [
+   29,
+   30
+  ],
+  [
+   29,
+   78
+  ],
+  [
+   31,
+   32
+  ],
+  [
+   31,
+   49
+  ],
+  [
+   32,
+   33
+  ],
+  [
+   32,
+   38
+  ],
+  [
+   32,
+   50
+  ],
+  [
+   32,
+   52
+  ],
+  [
+   32,
+   62
+  ],
+  [
+   33,
+   41
+  ],
+  [
+   33,
+   43
+  ],
+  [
+   33,
+   44
+  ],
+  [
+   36,
+   39
+  ],
+  [
+   36,
+   50
+  ],
+  [
+   36,
+   62
+  ],
+  [
+   36,
+   79
+  ],
+  [
+   37,
+   53
+  ],
+  [
+   38,
+   79
+  ],
+  [
+   39,
+   52
+  ],
+  [
+   39,
+   62
+  ],
+  [
+   40,
+   43
+  ],
+  [
+   40,
+   45
+  ],
+  [
+   40,
+   48
+  ],
+  [
+   41,
+   46
+  ],
+  [
+   41,
+   47
+  ],
+  [
+   42,
+   44
+  ],
+  [
+   42,
+   45
+  ],
+  [
+   42,
+   47
+  ],
+  [
+   42,
+   48
+  ],
+  [
+   43,
+   45
+  ],
+  [
+   44,
+   45
+  ],
+  [
+   44,
+   47
+  ],
+  [
+   45,
+   48
+  ],
+  [
+   46,
+   47
+  ],
+  [
+   46,
+   48
+  ],
+  [
+   47,
+   48
+  ],
+  [
+   48,
+   54
+  ],
+  [
+   48,
+   55
+  ],
+  [
+   48,
+   56
+  ],
+  [
+   49,
+   72
+  ],
+  [
+   50,
+   79
+  ],
+  [
+   51,
+   53
+  ],
+  [
+   51,
+   72
+  ],
+  [
+   60,
+   61
+  ]
+ ],
+ "exclusiveGroups": {
+  "ability_1": {
+   "max": 1,
+   "nodes": [
+    21,
+    27,
+    28
+   ]
+  },
+  "aura_1": {
+   "max": 1,
+   "nodes": [
+    13,
+    14,
+    15
+   ]
+  },
+  "blitz_1": {
+   "max": 1,
+   "nodes": [
+    10,
+    11,
+    12
+   ]
+  },
+  "dodge_upgrade": {
+   "max": 1,
+   "nodes": [
+    16,
+    78
+   ]
+  },
+  "keystone_1": {
+   "max": 1,
+   "nodes": [
+    25,
+    26,
+    48
+   ]
+  }
+ }
+}

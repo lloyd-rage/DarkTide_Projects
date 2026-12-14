@@ -1,0 +1,9715 @@
+{
+ "meta": {
+  "archetype": "veteran",
+  "displayName": "Veteran",
+  "patch": "1.14.1",
+  "treeVersion": 35,
+  "pointBudget": 30,
+  "nodeCount": 77,
+  "edgeCount": 138,
+  "bounds": {
+   "minX": 545.0,
+   "maxX": 1565.0,
+   "minY": 285.0,
+   "maxY": 2465.0
+  },
+  "baseStats": {
+   "health": 150,
+   "toughness": 100,
+   "stamina": 2,
+   "critChance": 10,
+   "wounds": 3
+  },
+  "branchLabels": [
+   {
+    "label": "Marksman's Focus",
+    "x": 680,
+    "y": 2535
+   },
+   {
+    "label": "Focus Target!",
+    "x": 1055,
+    "y": 2535
+   },
+   {
+    "label": "Weapons Specialist",
+    "x": 1400,
+    "y": 2535
+   }
+  ]
+ },
+ "quadrants": {
+  "active_trigger": {
+   "label": "Active Triggers",
+   "finish": "metallic",
+   "side": "trigger",
+   "desc": "Deliberate combat / ability actions"
+  },
+  "reactive_trigger": {
+   "label": "Reactive Triggers",
+   "finish": "pastel_gloss",
+   "side": "trigger",
+   "desc": "Incoming events, thresholds & ambient states"
+  },
+  "active_effect": {
+   "label": "Active Effects",
+   "finish": "neon_glow",
+   "side": "effect",
+   "desc": "Offense, debuffs & proactive power"
+  },
+  "reactive_effect": {
+   "label": "Reactive Effects",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "desc": "Mitigation, healing, immunities & resource return"
+  }
+ },
+ "keywords": [
+  {
+   "id": "melee_hit",
+   "label": "Melee Hit",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Copper",
+   "hex": "#B87333",
+   "definition": "proc_events.on_hit with melee attack_type.",
+   "caveats": [],
+   "nodes": [
+    17,
+    19
+   ],
+   "linkedEffects": {
+    "bleed": [
+     17
+    ],
+    "brittleness": [
+     19
+    ]
+   },
+   "fedBy": [
+    "attack_speed",
+    "cleave_impact"
+   ]
+  },
+  {
+   "id": "melee_kill",
+   "label": "Melee Kill",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Crimson Steel",
+   "hex": "#9E2B35",
+   "definition": "proc_events.on_kill with melee damage.",
+   "caveats": [],
+   "nodes": [
+    6,
+    16,
+    65
+   ],
+   "linkedEffects": {
+    "ammo_reload": [
+     65
+    ],
+    "attack_speed": [
+     65
+    ],
+    "crit_chance": [
+     65
+    ],
+    "damage_bonus": [
+     16
+    ],
+    "toughness_replenish": [
+     6
+    ]
+   },
+   "fedBy": [
+    "bleed",
+    "brittleness",
+    "crit_chance",
+    "damage_bonus",
+    "rending",
+    "strength"
+   ]
+  },
+  {
+   "id": "ranged_hit",
+   "label": "Ranged Hit",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Rose Titanium",
+   "hex": "#C98C9A",
+   "definition": "proc_events.on_hit with ranged attack_type.",
+   "caveats": [],
+   "nodes": [
+    19,
+    49,
+    74
+   ],
+   "linkedEffects": {
+    "brittleness": [
+     19
+    ],
+    "damage_bonus": [
+     49,
+     74
+    ]
+   },
+   "fedBy": [
+    "ammo_reload",
+    "attack_speed"
+   ]
+  },
+  {
+   "id": "ranged_kill",
+   "label": "Ranged Kill",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Ruby Chrome",
+   "hex": "#B3123F",
+   "definition": "Ranged killing blow (DoT ticks generally do not count as ranged).",
+   "caveats": [],
+   "nodes": [
+    6,
+    16,
+    43,
+    65
+   ],
+   "linkedEffects": {
+    "attack_speed": [
+     65
+    ],
+    "damage_bonus": [
+     16
+    ],
+    "mobility_utility": [
+     65
+    ],
+    "team_utility": [
+     43
+    ],
+    "toughness_replenish": [
+     6,
+     43
+    ]
+   },
+   "fedBy": [
+    "ammo_reload",
+    "brittleness",
+    "crit_chance",
+    "damage_bonus",
+    "rending",
+    "strength"
+   ]
+  },
+  {
+   "id": "weakspot",
+   "label": "Weakspot",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Magenta Alloy",
+   "hex": "#B0337F",
+   "definition": "Weakspot hit or kill (melee and/or ranged).",
+   "caveats": [],
+   "nodes": [
+    4,
+    30,
+    61,
+    62,
+    63,
+    64
+   ],
+   "linkedEffects": {
+    "ammo_reload": [
+     61
+    ],
+    "block_stamina": [
+     63
+    ],
+    "damage_bonus": [
+     4
+    ],
+    "rending": [
+     62
+    ],
+    "strength": [
+     61,
+     64
+    ],
+    "tdr": [
+     30
+    ],
+    "toughness_replenish": [
+     30,
+     63
+    ]
+   },
+   "fedBy": []
+  },
+  {
+   "id": "crit",
+   "label": "Critical Hit / Kill",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Gilded Brass",
+   "hex": "#E0B038",
+   "definition": "Critical strike hit or kill (melee and/or ranged).",
+   "caveats": [],
+   "nodes": [
+    8,
+    26
+   ],
+   "linkedEffects": {
+    "ammo_reload": [
+     26
+    ],
+    "damage_bonus": [
+     8
+    ]
+   },
+   "fedBy": [
+    "crit_chance"
+   ]
+  },
+  {
+   "id": "elite_special_kill",
+   "label": "Elite / Specialist / Boss",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Crimson Titanium",
+   "hex": "#C43A50",
+   "definition": "Hitting or killing Elites, Specialists, Monstrosities, or Captains.",
+   "caveats": [],
+   "nodes": [
+    1,
+    3,
+    25,
+    35,
+    45,
+    53
+   ],
+   "linkedEffects": {
+    "ammo_reload": [
+     3,
+     53
+    ],
+    "cooldown_reduction": [
+     1,
+     25,
+     35
+    ],
+    "toughness_replenish": [
+     45
+    ]
+   },
+   "fedBy": [
+    "brittleness",
+    "damage_bonus",
+    "rending",
+    "strength"
+   ]
+  },
+  {
+   "id": "dodge",
+   "label": "Dodge",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Ice Chrome",
+   "hex": "#A9C7D6",
+   "definition": "Successful dodge, slide, or dodge-count window.",
+   "caveats": [],
+   "nodes": [
+    15,
+    56
+   ],
+   "linkedEffects": {
+    "block_stamina": [
+     56
+    ],
+    "crit_chance": [
+     15
+    ]
+   },
+   "fedBy": [
+    "block_stamina",
+    "mobility_utility"
+   ]
+  },
+  {
+   "id": "sprint",
+   "label": "Sprint",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Aqua Steel",
+   "hex": "#4FA3A8",
+   "definition": "While sprinting or sliding.",
+   "caveats": [],
+   "nodes": [
+    7
+   ],
+   "linkedEffects": {
+    "damage_bonus": [
+     7
+    ]
+   },
+   "fedBy": [
+    "mobility_utility"
+   ]
+  },
+  {
+   "id": "spend_stamina",
+   "label": "Spend Stamina",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Mint Bronze",
+   "hex": "#7FA67A",
+   "definition": "Spending Stamina (block, push, sprint, dodge, deadshot) or low/high stamina.",
+   "caveats": [],
+   "nodes": [
+    51
+   ],
+   "linkedEffects": {
+    "ammo_reload": [
+     51
+    ],
+    "crit_chance": [
+     51
+    ]
+   },
+   "fedBy": [
+    "block_stamina",
+    "max_stats"
+   ]
+  },
+  {
+   "id": "reload_swap",
+   "label": "Reload / Weapon Swap",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Gunmetal Chrome",
+   "hex": "#8B9BB0",
+   "definition": "Reloading, emptying a clip, or swapping between melee and ranged weapons.",
+   "caveats": [],
+   "nodes": [
+    2,
+    23,
+    65,
+    66,
+    67,
+    68
+   ],
+   "linkedEffects": {
+    "ammo_reload": [
+     2,
+     67
+    ],
+    "block_stamina": [
+     68
+    ],
+    "crit_chance": [
+     23,
+     65
+    ],
+    "toughness_replenish": [
+     66
+    ]
+   },
+   "fedBy": [
+    "ammo_reload"
+   ]
+  },
+  {
+   "id": "combat_ability",
+   "label": "Combat Ability",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Anodized Indigo",
+   "hex": "#4B4FB8",
+   "definition": "Activating or sustaining your Combat Ability (F).",
+   "caveats": [],
+   "nodes": [
+    10,
+    21,
+    25,
+    27,
+    29,
+    31,
+    37,
+    38,
+    42,
+    46,
+    47,
+    58,
+    60
+   ],
+   "linkedEffects": {
+    "ammo_reload": [
+     25
+    ],
+    "cooldown_reduction": [
+     29,
+     47
+    ],
+    "damage_bonus": [
+     10,
+     25,
+     58,
+     60
+    ],
+    "immunities": [
+     25
+    ],
+    "mobility_utility": [
+     10,
+     21
+    ],
+    "stagger_suppress": [
+     10,
+     25,
+     37
+    ],
+    "strength": [
+     42
+    ],
+    "tdr": [
+     31
+    ],
+    "team_utility": [
+     27,
+     38,
+     46
+    ],
+    "toughness_replenish": [
+     10,
+     25,
+     37
+    ],
+    "yellow_toughness": [
+     46
+    ]
+   },
+   "fedBy": [
+    "cooldown_reduction"
+   ]
+  },
+  {
+   "id": "blitz_grenade",
+   "label": "Blitz / Grenade",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Amber Steel",
+   "hex": "#D4863B",
+   "definition": "Using, hitting, or killing with your Blitz / Grenade ability (G).",
+   "caveats": [],
+   "nodes": [
+    9,
+    12,
+    34,
+    36,
+    54
+   ],
+   "linkedEffects": {
+    "bleed": [
+     54
+    ],
+    "cooldown_reduction": [
+     12
+    ],
+    "damage_bonus": [
+     34,
+     36
+    ],
+    "mobility_utility": [
+     9
+    ],
+    "stagger_suppress": [
+     36,
+     54
+    ]
+   },
+   "fedBy": [
+    "cooldown_reduction"
+   ]
+  },
+  {
+   "id": "tag_ping",
+   "label": "Tag / Mark Enemy",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Cobalt Steel",
+   "hex": "#3557A8",
+   "definition": "Tagging/marking an enemy or hitting/killing a marked target.",
+   "caveats": [],
+   "nodes": [
+    69,
+    70,
+    71,
+    72
+   ],
+   "linkedEffects": {
+    "block_stamina": [
+     70
+    ],
+    "damage_bonus": [
+     69,
+     71,
+     72
+    ],
+    "team_utility": [
+     69,
+     71
+    ],
+    "toughness_replenish": [
+     70
+    ]
+   },
+   "fedBy": []
+  },
+  {
+   "id": "revive_assist",
+   "label": "Revive / Assist",
+   "quadrant": "reactive_trigger",
+   "finish": "pastel_gloss",
+   "side": "trigger",
+   "material": "Pastel Sky Gloss",
+   "hex": "#9FD3F2",
+   "definition": "Reviving, rescuing, or assisting a downed/disabled ally.",
+   "caveats": [],
+   "nodes": [
+    11
+   ],
+   "linkedEffects": {
+    "immunities": [
+     11
+    ],
+    "mobility_utility": [
+     11
+    ],
+    "team_utility": [
+     11
+    ]
+   },
+   "fedBy": [
+    "team_utility"
+   ]
+  },
+  {
+   "id": "coherency",
+   "label": "Coherency",
+   "quadrant": "reactive_trigger",
+   "finish": "pastel_gloss",
+   "side": "trigger",
+   "material": "Pastel Mint-Aqua Gloss",
+   "hex": "#9FE3D2",
+   "definition": "Allies within Coherency range (or Coherency aura active).",
+   "caveats": [],
+   "nodes": [
+    1,
+    14,
+    33,
+    41,
+    44,
+    48,
+    53
+   ],
+   "linkedEffects": {
+    "cleave_impact": [
+     44
+    ],
+    "cooldown_reduction": [
+     1
+    ],
+    "damage_bonus": [
+     41,
+     44
+    ],
+    "mobility_utility": [
+     14
+    ],
+    "tdr": [
+     48
+    ],
+    "team_utility": [
+     14,
+     33,
+     41,
+     53
+    ],
+    "toughness_replenish": [
+     33
+    ]
+   },
+   "fedBy": [
+    "team_utility"
+   ]
+  },
+  {
+   "id": "always_on",
+   "label": "Always-On",
+   "quadrant": "reactive_trigger",
+   "finish": "pastel_gloss",
+   "side": "trigger",
+   "material": "Pearl Silver Gloss",
+   "hex": "#D9DDE3",
+   "definition": "Permanent / passive stat (no trigger required).",
+   "caveats": [],
+   "nodes": [
+    5,
+    12,
+    13,
+    18,
+    20,
+    22,
+    24,
+    28,
+    32,
+    39,
+    40,
+    50,
+    52,
+    55,
+    56,
+    57,
+    59,
+    73,
+    75,
+    76
+   ],
+   "linkedEffects": {
+    "ammo_reload": [
+     32,
+     50,
+     59
+    ],
+    "attack_speed": [
+     18
+    ],
+    "cleave_impact": [
+     28
+    ],
+    "cooldown_reduction": [
+     12,
+     39
+    ],
+    "corruption_defense": [
+     40
+    ],
+    "crit_chance": [
+     5
+    ],
+    "damage_bonus": [
+     5,
+     24,
+     52,
+     55,
+     75
+    ],
+    "max_stats": [
+     20
+    ],
+    "mobility_utility": [
+     56
+    ],
+    "rending": [
+     13
+    ],
+    "stagger_suppress": [
+     73
+    ],
+    "tdr": [
+     57,
+     76
+    ],
+    "team_utility": [
+     40
+    ],
+    "toughness_replenish": [
+     22
+    ]
+   },
+   "fedBy": []
+  },
+  {
+   "id": "bleed",
+   "label": "Bleed",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Blood Red",
+   "hex": "#FF2D3D",
+   "definition": "Bleed DoT stacks applied to enemies.",
+   "caveats": [],
+   "nodes": [
+    17,
+    54
+   ],
+   "linkedTriggers": {
+    "blitz_grenade": [
+     54
+    ],
+    "melee_hit": [
+     17
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "melee_kill"
+   ]
+  },
+  {
+   "id": "brittleness",
+   "label": "Brittleness",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Acid Lime",
+   "hex": "#A8FF2E",
+   "definition": "rending_debuff on target: 2.5% armor reduction per stack, 16 max (40%), benefits whole team.",
+   "caveats": [],
+   "nodes": [
+    19
+   ],
+   "linkedTriggers": {
+    "melee_hit": [
+     19
+    ],
+    "ranged_hit": [
+     19
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "melee_kill",
+    "ranged_kill",
+    "elite_special_kill"
+   ]
+  },
+  {
+   "id": "stagger_suppress",
+   "label": "Stagger / Suppression",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Amber",
+   "hex": "#FFB000",
+   "definition": "Stagger, push, knockdown, or suppression applied to enemies.",
+   "caveats": [],
+   "nodes": [
+    10,
+    25,
+    36,
+    37,
+    54,
+    73
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     73
+    ],
+    "blitz_grenade": [
+     36,
+     54
+    ],
+    "combat_ability": [
+     10,
+     25,
+     37
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": []
+  },
+  {
+   "id": "strength",
+   "label": "Strength (Power)",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Molten Red-Gold",
+   "hex": "#FF6A3D",
+   "definition": "power_level_modifier: scales damage + impact + cleave together.",
+   "caveats": [],
+   "nodes": [
+    42,
+    61,
+    64
+   ],
+   "linkedTriggers": {
+    "combat_ability": [
+     42
+    ],
+    "weakspot": [
+     61,
+     64
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "melee_kill",
+    "ranged_kill",
+    "elite_special_kill"
+   ]
+  },
+  {
+   "id": "damage_bonus",
+   "label": "Damage Bonus",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Ruby",
+   "hex": "#FF3366",
+   "definition": "Additive damage-bucket bonuses (+X% Damage / Weakspot / Finesse / Backstab).",
+   "caveats": [],
+   "nodes": [
+    4,
+    5,
+    7,
+    8,
+    10,
+    16,
+    24,
+    25,
+    34,
+    36,
+    41,
+    44,
+    49,
+    52,
+    55,
+    58,
+    60,
+    69,
+    71,
+    72,
+    74,
+    75
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     5,
+     24,
+     52,
+     55,
+     75
+    ],
+    "blitz_grenade": [
+     34,
+     36
+    ],
+    "coherency": [
+     41,
+     44
+    ],
+    "combat_ability": [
+     10,
+     25,
+     58,
+     60
+    ],
+    "crit": [
+     8
+    ],
+    "melee_kill": [
+     16
+    ],
+    "ranged_hit": [
+     49,
+     74
+    ],
+    "ranged_kill": [
+     16
+    ],
+    "sprint": [
+     7
+    ],
+    "tag_ping": [
+     69,
+     71,
+     72
+    ],
+    "weakspot": [
+     4
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "melee_kill",
+    "ranged_kill",
+    "elite_special_kill"
+   ]
+  },
+  {
+   "id": "crit_chance",
+   "label": "Crit Chance & Damage",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Solar Gold",
+   "hex": "#FFE042",
+   "definition": "Critical strike chance, guaranteed crits, and critical strike damage.",
+   "caveats": [],
+   "nodes": [
+    5,
+    15,
+    23,
+    51,
+    65
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     5
+    ],
+    "dodge": [
+     15
+    ],
+    "melee_kill": [
+     65
+    ],
+    "reload_swap": [
+     23,
+     65
+    ],
+    "spend_stamina": [
+     51
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "crit",
+    "melee_kill",
+    "ranged_kill"
+   ]
+  },
+  {
+   "id": "attack_speed",
+   "label": "Attack Speed",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Volt-Cyan",
+   "hex": "#3DF5FF",
+   "definition": "stat_buffs.attack_speed / melee_attack_speed / ranged_attack_speed.",
+   "caveats": [],
+   "nodes": [
+    18,
+    65
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     18
+    ],
+    "melee_kill": [
+     65
+    ],
+    "ranged_kill": [
+     65
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "melee_hit",
+    "ranged_hit"
+   ]
+  },
+  {
+   "id": "rending",
+   "label": "Rending",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Ultraviolet",
+   "hex": "#A64DFF",
+   "definition": "Personal rending_multiplier (armor penetration).",
+   "caveats": [],
+   "nodes": [
+    13,
+    62
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     13
+    ],
+    "weakspot": [
+     62
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "melee_kill",
+    "ranged_kill",
+    "elite_special_kill"
+   ]
+  },
+  {
+   "id": "cleave_impact",
+   "label": "Cleave & Impact",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Sunburst",
+   "hex": "#FFC83D",
+   "definition": "Hit-mass cleave and impact (stagger strength) modifiers.",
+   "caveats": [],
+   "nodes": [
+    28,
+    44
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     28
+    ],
+    "coherency": [
+     44
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "melee_hit"
+   ]
+  },
+  {
+   "id": "ammo_reload",
+   "label": "Ammo / Reload / Recoil",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Brass",
+   "hex": "#E3B65A",
+   "definition": "Ammo reserve, clip refill, reload speed, recoil/sway/spread.",
+   "caveats": [],
+   "nodes": [
+    2,
+    3,
+    25,
+    26,
+    32,
+    50,
+    51,
+    53,
+    59,
+    61,
+    65,
+    67
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     32,
+     50,
+     59
+    ],
+    "combat_ability": [
+     25
+    ],
+    "crit": [
+     26
+    ],
+    "elite_special_kill": [
+     3,
+     53
+    ],
+    "melee_kill": [
+     65
+    ],
+    "reload_swap": [
+     2,
+     67
+    ],
+    "spend_stamina": [
+     51
+    ],
+    "weakspot": [
+     61
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "ranged_hit",
+    "ranged_kill",
+    "reload_swap"
+   ]
+  },
+  {
+   "id": "mobility_utility",
+   "label": "Move Speed / Stealth / Utility",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Seafoam",
+   "hex": "#4DFFC3",
+   "definition": "Movement speed, sprint speed, dashes, stealth, smoke, threat reduction.",
+   "caveats": [],
+   "nodes": [
+    9,
+    10,
+    11,
+    14,
+    21,
+    56,
+    65
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     56
+    ],
+    "blitz_grenade": [
+     9
+    ],
+    "coherency": [
+     14
+    ],
+    "combat_ability": [
+     10,
+     21
+    ],
+    "ranged_kill": [
+     65
+    ],
+    "revive_assist": [
+     11
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "sprint",
+    "dodge"
+   ]
+  },
+  {
+   "id": "tdr",
+   "label": "Toughness DR",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Cyan Sparkle",
+   "hex": "#18A8D8",
+   "definition": "toughness_damage_taken_multiplier — multiplicative across sources.",
+   "caveats": [
+    "Separate toughness_damage_taken_multiplier sources combine multiplicatively: 1 − Π(1 − x)."
+   ],
+   "nodes": [
+    30,
+    31,
+    48,
+    57,
+    76
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     57,
+     76
+    ],
+    "coherency": [
+     48
+    ],
+    "combat_ability": [
+     31
+    ],
+    "weakspot": [
+     30
+    ]
+   },
+   "stackMode": "multiplicative",
+   "feeds": []
+  },
+  {
+   "id": "toughness_replenish",
+   "label": "Toughness Replenishment",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Emerald Sparkle",
+   "hex": "#12A150",
+   "definition": "Instant Toughness replenishment or Toughness regeneration over time.",
+   "caveats": [],
+   "nodes": [
+    6,
+    10,
+    22,
+    25,
+    30,
+    33,
+    37,
+    43,
+    45,
+    63,
+    66,
+    70
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     22
+    ],
+    "coherency": [
+     33
+    ],
+    "combat_ability": [
+     10,
+     25,
+     37
+    ],
+    "elite_special_kill": [
+     45
+    ],
+    "melee_kill": [
+     6
+    ],
+    "ranged_kill": [
+     6,
+     43
+    ],
+    "reload_swap": [
+     66
+    ],
+    "tag_ping": [
+     70
+    ],
+    "weakspot": [
+     30,
+     63
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": []
+  },
+  {
+   "id": "yellow_toughness",
+   "label": "Yellow Toughness",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Imperial Gold Sparkle",
+   "hex": "#E8B10E",
+   "definition": "Bonus Toughness above maximum (overshield).",
+   "caveats": [],
+   "nodes": [
+    46
+   ],
+   "linkedTriggers": {
+    "combat_ability": [
+     46
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": []
+  },
+  {
+   "id": "max_stats",
+   "label": "Max HP / Toughness / Stamina",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Silver-Jade Sparkle",
+   "hex": "#5AD4B4",
+   "definition": "Flat or percentage increases to Max Health, Max Toughness, or Max Stamina.",
+   "caveats": [],
+   "nodes": [
+    20
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     20
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "spend_stamina"
+   ]
+  },
+  {
+   "id": "immunities",
+   "label": "Immunities (Stun/Suppress/Slow)",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Ice-Blue Sparkle",
+   "hex": "#7CC4F2",
+   "definition": "stun_immune, suppression_immune, uninterruptible, slow resistance.",
+   "caveats": [],
+   "nodes": [
+    11,
+    25
+   ],
+   "linkedTriggers": {
+    "combat_ability": [
+     25
+    ],
+    "revive_assist": [
+     11
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": []
+  },
+  {
+   "id": "corruption_defense",
+   "label": "Corruption Resist & Cleanse",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Jade-Mint Sparkle",
+   "hex": "#2FBF8F",
+   "definition": "Corruption resistance and Corruption healing / cleansing.",
+   "caveats": [],
+   "nodes": [
+    40
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     40
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": []
+  },
+  {
+   "id": "block_stamina",
+   "label": "Block / Stamina / Dodge",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Teal Sparkle",
+   "hex": "#1A9C9C",
+   "definition": "Block cost reduction, stamina regen/restore, extra dodges, sprint cost.",
+   "caveats": [],
+   "nodes": [
+    56,
+    63,
+    68,
+    70
+   ],
+   "linkedTriggers": {
+    "dodge": [
+     56
+    ],
+    "reload_swap": [
+     68
+    ],
+    "tag_ping": [
+     70
+    ],
+    "weakspot": [
+     63
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "dodge",
+    "spend_stamina"
+   ]
+  },
+  {
+   "id": "cooldown_reduction",
+   "label": "Ability CDR / Blitz Regen",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Amethyst Sparkle",
+   "hex": "#8A3FD1",
+   "definition": "Combat Ability cooldown reduction, extra charges, and Blitz/Grenade regen.",
+   "caveats": [],
+   "nodes": [
+    1,
+    12,
+    25,
+    29,
+    35,
+    39,
+    47
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     12,
+     39
+    ],
+    "blitz_grenade": [
+     12
+    ],
+    "coherency": [
+     1
+    ],
+    "combat_ability": [
+     29,
+     47
+    ],
+    "elite_special_kill": [
+     1,
+     25,
+     35
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "combat_ability",
+    "blitz_grenade"
+   ]
+  },
+  {
+   "id": "team_utility",
+   "label": "Team Utility / Coherency / Wounds",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Rose-Gold Sparkle",
+   "hex": "#E2848A",
+   "definition": "Team-wide aura sharing, revive speed, coherency radius, +Wounds, ally buffs.",
+   "caveats": [],
+   "nodes": [
+    11,
+    14,
+    27,
+    33,
+    38,
+    40,
+    41,
+    43,
+    46,
+    53,
+    69,
+    71
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     40
+    ],
+    "coherency": [
+     14,
+     33,
+     41,
+     53
+    ],
+    "combat_ability": [
+     27,
+     38,
+     46
+    ],
+    "ranged_kill": [
+     43
+    ],
+    "revive_assist": [
+     11
+    ],
+    "tag_ping": [
+     69,
+     71
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "coherency",
+    "revive_assist"
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "id": 0,
+   "talent": "veteran_combat_ability_stance",
+   "name": "Veteran Base Kit (Volley Fire)",
+   "type": "start",
+   "branch": "root",
+   "icon": "content/ui/materials/frames/talents/starting_points/starting_point_veteran",
+   "x": 1035.0,
+   "y": 285.0,
+   "nx": 0.48039,
+   "ny": 0.0,
+   "desc": "Base Veteran Combat Ability (Volley Fire, 25s cooldown): Enter Ranged Stance for 6s, instantly equipping your Ranged weapon with +25% Ranged Damage, +25% Ranged Weakspot Damage, +50% Ranged Stagger, reduced Sway/Spread/Recoil, and Suppression Immunity. Base Stats: 150 Health · 100 Toughness · 2 Stamina · 10% Base Crit Chance.",
+   "parents": [],
+   "children": [
+    6,
+    30,
+    45
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 0,
+    "all_parents_chosen": false
+   },
+   "cost": 0,
+   "faithCost": null,
+   "triggers": [],
+   "effects": [],
+   "pairs": [],
+   "effectStats": {},
+   "alerts": [],
+   "codex": null,
+   "neighbors": [
+    6,
+    30,
+    45
+   ],
+   "synergyOut": [],
+   "synergy": []
+  },
+  {
+   "id": 1,
+   "talent": "veteran_aura_elite_kills_restore_grenade",
+   "name": "Demolition Team",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_aura_elite_kills_restore_grenade",
+   "x": 1175.0,
+   "y": 2045.0,
+   "nx": 0.61765,
+   "ny": 0.80734,
+   "desc": "• 5% chance to replenish a Grenade when you or an Ally in Coherency kills an Elite or Specialist Enemy.\n\n• Procs regardless of whether you are in Coherency with Allies or not.",
+   "parents": [
+    35,
+    58
+   ],
+   "children": [
+    5,
+    11,
+    15
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "coherency",
+    "elite_special_kill"
+   ],
+   "effects": [
+    "cooldown_reduction"
+   ],
+   "pairs": [
+    {
+     "trigger": "elite_special_kill",
+     "effect": "cooldown_reduction",
+     "condition": "5% chance to replenish 1 Grenade on Elite/Special kill (self or Coherency ally)",
+     "statDelta": {
+      "value": 5,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "coherency",
+     "effect": "cooldown_reduction",
+     "condition": "Triggers from allies in Coherency killing Elites/Specials",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "cooldown_reduction": {
+     "value": 5,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_aura_gain_grenade_on_elite_kill`: 5% proc chance on `on_minion_death` for Elite/Special kills by self or Coherency allies (works solo too)."
+   },
+   "neighbors": [
+    5,
+    11,
+    15,
+    35,
+    58
+   ],
+   "synergyOut": [
+    9,
+    10,
+    12,
+    21,
+    25,
+    27,
+    29,
+    31,
+    34,
+    36,
+    37,
+    38,
+    42,
+    46,
+    47,
+    54,
+    58,
+    60
+   ],
+   "synergy": [
+    4,
+    5,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    19,
+    21,
+    24,
+    25,
+    27,
+    29,
+    31,
+    33,
+    34,
+    36,
+    37,
+    38,
+    40,
+    41,
+    42,
+    43,
+    44,
+    46,
+    47,
+    49,
+    52,
+    53,
+    54,
+    55,
+    58,
+    60,
+    61,
+    62,
+    64,
+    69,
+    71,
+    72,
+    74,
+    75
+   ]
+  },
+  {
+   "id": 2,
+   "talent": "veteran_faster_reload_on_non_empty_clips",
+   "name": "Tactical Reload",
+   "type": "default",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_faster_reload_on_non_empty_clips",
+   "x": 1325.0,
+   "y": 605.0,
+   "nx": 0.76471,
+   "ny": 0.14679,
+   "desc": "• +25% Reload Speed if your Weapon contains Ammo.\n\n• This also increases the speed of the loading special action of Combat Shotguns.",
+   "parents": [
+    6,
+    50
+   ],
+   "children": [
+    48,
+    50
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "reload_swap"
+   ],
+   "effects": [
+    "ammo_reload"
+   ],
+   "pairs": [
+    {
+     "trigger": "reload_swap",
+     "effect": "ammo_reload",
+     "condition": "+25% Reload Speed when reloading a non-empty clip",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "ammo_reload": {
+     "value": 25,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_reload_speed_on_non_empty_clip`: +25% `reload_speed` while magazine > 0; also speeds up Combat Shotgun special-shell loading."
+   },
+   "neighbors": [
+    6,
+    48,
+    50
+   ],
+   "synergyOut": [
+    6,
+    16,
+    19,
+    23,
+    43,
+    49,
+    65,
+    66,
+    67,
+    68,
+    74
+   ],
+   "synergy": [
+    3,
+    6,
+    16,
+    19,
+    23,
+    25,
+    26,
+    32,
+    43,
+    49,
+    50,
+    51,
+    53,
+    59,
+    61,
+    65,
+    66,
+    67,
+    68,
+    74
+   ]
+  },
+  {
+   "id": 3,
+   "talent": "veteran_reload_speed_on_elite_kill",
+   "name": "Volley Adept",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_reload_speed_on_elite_kill",
+   "x": 785.0,
+   "y": 605.0,
+   "nx": 0.23529,
+   "ny": 0.14679,
+   "desc": "• +30% Reload Speed on Elite and Specialist Enemy Kill.\n\n• Consumed on Reload.\n• This also increases the speed of the loading special action of Combat Shotguns.",
+   "parents": [
+    30,
+    49
+   ],
+   "children": [
+    48,
+    49
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "elite_special_kill"
+   ],
+   "effects": [
+    "ammo_reload"
+   ],
+   "pairs": [
+    {
+     "trigger": "elite_special_kill",
+     "effect": "ammo_reload",
+     "condition": "+30% Reload Speed on next reload after Elite/Special kill",
+     "statDelta": {
+      "value": 30,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "ammo_reload": {
+     "value": 30,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_reload_speed_on_elite_kill`: Grants +30% `reload_speed` on Elite/Special kill; consumed upon completing a reload."
+   },
+   "neighbors": [
+    30,
+    48,
+    49
+   ],
+   "synergyOut": [
+    2,
+    6,
+    16,
+    19,
+    23,
+    43,
+    49,
+    65,
+    66,
+    67,
+    68,
+    74
+   ],
+   "synergy": [
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    13,
+    16,
+    19,
+    23,
+    24,
+    25,
+    34,
+    36,
+    41,
+    42,
+    43,
+    44,
+    49,
+    52,
+    55,
+    58,
+    60,
+    61,
+    62,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    71,
+    72,
+    74,
+    75
+   ]
+  },
+  {
+   "id": 4,
+   "talent": "veteran_increased_weakspot_damage",
+   "name": "Precision Strikes",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_increased_weakspot_damage",
+   "x": 935.0,
+   "y": 2045.0,
+   "nx": 0.38235,
+   "ny": 0.80734,
+   "desc": "• +30% Weakspot Damage of Melee and Ranged attacks.",
+   "parents": [
+    35,
+    42
+   ],
+   "children": [
+    32,
+    33,
+    51
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "weakspot"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "weakspot",
+     "effect": "damage_bonus",
+     "condition": "+30% Melee & Ranged Weakspot Damage",
+     "statDelta": {
+      "value": 30,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 30,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_increased_weakspot_damage`: Unconditional +30% `weakspot_damage` for both melee and ranged attacks."
+   },
+   "neighbors": [
+    32,
+    33,
+    35,
+    42,
+    51
+   ],
+   "synergyOut": [
+    1,
+    3,
+    6,
+    16,
+    25,
+    35,
+    43,
+    45,
+    53,
+    65
+   ],
+   "synergy": [
+    1,
+    3,
+    6,
+    16,
+    25,
+    35,
+    43,
+    45,
+    53,
+    65
+   ]
+  },
+  {
+   "id": 5,
+   "talent": "veteran_increased_melee_crit_chance_and_melee_finesse",
+   "name": "Desperado",
+   "type": "default",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_increased_melee_crit_chance_and_melee_finesse",
+   "x": 1295.0,
+   "y": 2165.0,
+   "nx": 0.73529,
+   "ny": 0.86239,
+   "desc": "• +10% Melee Critical Hit Chance.\n• +25% Melee Finesse Bonus.",
+   "parents": [
+    1,
+    11,
+    15
+   ],
+   "children": [
+    7,
+    8,
+    11,
+    65
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "crit_chance",
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "crit_chance",
+     "condition": "+10% Melee Critical Hit Chance",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "base"
+     }
+    },
+    {
+     "trigger": "always_on",
+     "effect": "damage_bonus",
+     "condition": "+25% Melee Finesse Bonus",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "crit_chance": {
+     "value": 10,
+     "unit": "%",
+     "kind": "base"
+    },
+    "damage_bonus": {
+     "value": 25,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_increased_melee_crit_chance_and_melee_finesse`: Unconditional +10% `melee_critical_strike_chance` and +25% `melee_finesse_modifier_bonus`."
+   },
+   "neighbors": [
+    1,
+    7,
+    8,
+    11,
+    15,
+    65
+   ],
+   "synergyOut": [
+    1,
+    3,
+    6,
+    8,
+    16,
+    25,
+    26,
+    35,
+    43,
+    45,
+    53,
+    65
+   ],
+   "synergy": [
+    1,
+    3,
+    6,
+    8,
+    16,
+    25,
+    26,
+    35,
+    43,
+    45,
+    53,
+    65
+   ]
+  },
+  {
+   "id": 6,
+   "talent": "veteran_all_kills_replenish_toughness",
+   "name": "Out for Blood",
+   "type": "default",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_all_kills_replenish_toughness",
+   "x": 1295.0,
+   "y": 455.0,
+   "nx": 0.73529,
+   "ny": 0.07798,
+   "desc": "• +5% Maximum Toughness replenished on any Kill.\n• Procs on Melee, Ranged, Explosion, and DoT kills.",
+   "parents": [
+    0
+   ],
+   "children": [
+    2,
+    50
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "melee_kill",
+    "ranged_kill"
+   ],
+   "effects": [
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "melee_kill",
+     "effect": "toughness_replenish",
+     "condition": "+5% Max Toughness on any Kill (melee, ranged, explosion, DoT)",
+     "statDelta": {
+      "value": 5,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "ranged_kill",
+     "effect": "toughness_replenish",
+     "condition": "+5% Max Toughness on Ranged Kill",
+     "statDelta": {
+      "value": 5,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "toughness_replenish": {
+     "value": 5,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_all_kills_replenish_bonus_toughness`: `proc_events.on_kill` restores 5% max Toughness on any kill source (melee, ranged, explosion, DoT)."
+   },
+   "neighbors": [
+    0,
+    2,
+    50
+   ],
+   "synergyOut": [],
+   "synergy": [
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    10,
+    13,
+    15,
+    16,
+    17,
+    19,
+    23,
+    24,
+    25,
+    26,
+    32,
+    34,
+    36,
+    41,
+    42,
+    44,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    58,
+    59,
+    60,
+    61,
+    62,
+    64,
+    65,
+    67,
+    69,
+    71,
+    72,
+    74,
+    75
+   ]
+  },
+  {
+   "id": 7,
+   "talent": "veteran_increase_damage_after_sprinting",
+   "name": "Skirmisher",
+   "type": "default",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_increase_damage_after_sprinting",
+   "x": 1295.0,
+   "y": 2285.0,
+   "nx": 0.73529,
+   "ny": 0.91743,
+   "desc": "• +6.25% to all Base Damage for 10 seconds after Sprinting or Sliding.\n• Stacks 4 times.",
+   "parents": [
+    5,
+    11,
+    19
+   ],
+   "children": [
+    16,
+    19,
+    56,
+    65
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "sprint"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "sprint",
+     "effect": "damage_bonus",
+     "condition": "+6.25% Base Damage per stack (4 stacks = +25% for 10s) after Sprint/Slide",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 25,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_damage_after_sprinting_buff`: Up to 4 stacks (+6.25% each = +25% base damage, 10s duration) built while sprinting or sliding."
+   },
+   "neighbors": [
+    5,
+    11,
+    16,
+    19,
+    56,
+    65
+   ],
+   "synergyOut": [
+    1,
+    3,
+    6,
+    16,
+    25,
+    35,
+    43,
+    45,
+    53,
+    65
+   ],
+   "synergy": [
+    1,
+    3,
+    6,
+    9,
+    10,
+    11,
+    14,
+    16,
+    21,
+    25,
+    35,
+    43,
+    45,
+    53,
+    56,
+    65
+   ]
+  },
+  {
+   "id": 8,
+   "talent": "veteran_crits_apply_rending",
+   "name": "Exploit Weakness",
+   "type": "default",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_crits_apply_rending",
+   "x": 1415.0,
+   "y": 2165.0,
+   "nx": 0.85294,
+   "ny": 0.86239,
+   "desc": "• +20% Damage for 6 seconds on Melee Critical Hits.",
+   "parents": [
+    5,
+    15
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "crit"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "crit",
+     "effect": "damage_bonus",
+     "condition": "+20% Damage for 6s on Melee Critical Hit",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_melee_crits_increase_damage`: +20% `damage` for 6s on melee critical strike."
+   },
+   "neighbors": [
+    5,
+    15
+   ],
+   "synergyOut": [
+    1,
+    3,
+    6,
+    16,
+    25,
+    35,
+    43,
+    45,
+    53,
+    65
+   ],
+   "synergy": [
+    1,
+    3,
+    5,
+    6,
+    15,
+    16,
+    23,
+    25,
+    35,
+    43,
+    45,
+    51,
+    53,
+    65
+   ]
+  },
+  {
+   "id": 9,
+   "talent": "veteran_smoke_grenade",
+   "name": "Smoke Grenade",
+   "type": "tactical",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_blitz_smoke_grenade",
+   "x": 1280.0,
+   "y": 830.0,
+   "nx": 0.72059,
+   "ny": 0.25,
+   "desc": "Throw a Smoke Grenade (3 charges) that explodes after 1.5s and creates a lingering 5.5m Smoke cloud for 15s, blocking enemy line of sight and reducing sight range of enemies inside.\n• Has no effect on Bombers, Mutants, or Poxbursters.",
+   "parents": [
+    48
+   ],
+   "children": [
+    34,
+    39
+   ],
+   "exclusiveGroup": "blitz",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "blitz_grenade"
+   ],
+   "effects": [
+    "mobility_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "blitz_grenade",
+     "effect": "mobility_utility",
+     "condition": "Smoke cloud (15s, 5.5m) blocks enemy line of sight & suppresses shooters",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_smoke_grenade`: 3 base charges; 1.5s fuse spawns 5.5m smoke cloud for 15s (30s with Grenade Tinkerer) blocking enemy LoS."
+   },
+   "neighbors": [
+    34,
+    39,
+    48
+   ],
+   "synergyOut": [
+    7,
+    12,
+    15,
+    34,
+    36,
+    54,
+    56
+   ],
+   "synergy": [
+    1,
+    7,
+    12,
+    15,
+    25,
+    29,
+    34,
+    35,
+    36,
+    39,
+    47,
+    54,
+    56
+   ]
+  },
+  {
+   "id": 10,
+   "talent": "veteran_invisibility_on_combat_ability",
+   "name": "Infiltrate",
+   "type": "ability",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_ability_undercover",
+   "x": 1299.0,
+   "y": 1749.0,
+   "nx": 0.73922,
+   "ny": 0.67156,
+   "desc": "Enter Stealth for 8s (40s cooldown): restore 100% Toughness, gain +25% Movement Speed, and +30% Damage (damage bonus lingers for 8s after leaving Stealth). Exiting Stealth suppresses nearby enemies; attacking ends Stealth.",
+   "parents": [
+    20,
+    75
+   ],
+   "children": [
+    21,
+    31,
+    35,
+    47,
+    58
+   ],
+   "exclusiveGroup": "combat",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "damage_bonus",
+    "mobility_utility",
+    "stagger_suppress",
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "mobility_utility",
+     "condition": "8s Stealth + 25% Movement Speed (40s CD)",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "damage_bonus",
+     "condition": "+30% Damage during Stealth and for 8s after leaving",
+     "statDelta": {
+      "value": 30,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "toughness_replenish",
+     "condition": "100% Toughness restored on Stealth activation",
+     "statDelta": {
+      "value": 100,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "stagger_suppress",
+     "condition": "Exiting Stealth suppresses nearby enemies",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "mobility_utility": {
+     "value": 25,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "damage_bonus": {
+     "value": 30,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "toughness_replenish": {
+     "value": 100,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_invisibility`: 40s CD, 8s Stealth, 100% Toughness restore, +25% move speed, +30% damage lingering 8s post-Stealth (`veteran_damage_bonus_leaving_invisibility`)."
+   },
+   "neighbors": [
+    20,
+    21,
+    31,
+    35,
+    47,
+    58,
+    75
+   ],
+   "synergyOut": [
+    1,
+    3,
+    6,
+    7,
+    15,
+    16,
+    21,
+    25,
+    27,
+    29,
+    31,
+    35,
+    37,
+    38,
+    42,
+    43,
+    45,
+    46,
+    47,
+    53,
+    56,
+    58,
+    60,
+    65
+   ],
+   "synergy": [
+    1,
+    3,
+    6,
+    7,
+    12,
+    15,
+    16,
+    21,
+    25,
+    27,
+    29,
+    31,
+    35,
+    37,
+    38,
+    39,
+    42,
+    43,
+    45,
+    46,
+    47,
+    53,
+    56,
+    58,
+    60,
+    65
+   ]
+  },
+  {
+   "id": 11,
+   "talent": "veteran_movement_speed_towards_downed",
+   "name": "Leave No One Behind",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_movement_speed_towards_downed",
+   "x": 1175.0,
+   "y": 2165.0,
+   "nx": 0.61765,
+   "ny": 0.86239,
+   "desc": "When moving towards a Knocked Down or Incapacitated Ally, you gain:\n• +20% Assist Speed,\n• +20% Revive Speed,\n• +20% Movement Speed, and\n• Stun Immunity.\n\nWhenever you Revive a Knocked Down Ally, they receive for 5 seconds:\n• +33% Damage Reduction.",
+   "parents": [
+    1,
+    5,
+    52
+   ],
+   "children": [
+    5,
+    7,
+    19,
+    69
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "revive_assist"
+   ],
+   "effects": [
+    "immunities",
+    "mobility_utility",
+    "team_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "revive_assist",
+     "effect": "mobility_utility",
+     "condition": "+20% Movement Speed when moving toward downed/disabled ally",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "revive_assist",
+     "effect": "team_utility",
+     "condition": "+20% Revive & Assist Speed; revived ally gains +33% DR for 5s",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "revive_assist",
+     "effect": "immunities",
+     "condition": "Stun Immunity while moving toward downed/disabled ally",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "mobility_utility": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "team_utility": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_increased_move_speed_when_moving_towards_disabled_allies`: +20% move/revive/assist speed + stun immunity toward downed allies; revived ally gets 33% DR for 5s."
+   },
+   "neighbors": [
+    1,
+    5,
+    7,
+    19,
+    52,
+    69
+   ],
+   "synergyOut": [
+    1,
+    7,
+    14,
+    15,
+    33,
+    41,
+    44,
+    48,
+    53,
+    56
+   ],
+   "synergy": [
+    1,
+    7,
+    14,
+    15,
+    27,
+    33,
+    38,
+    40,
+    41,
+    43,
+    44,
+    46,
+    48,
+    53,
+    56,
+    69,
+    71
+   ]
+  },
+  {
+   "id": 12,
+   "talent": "veteran_extra_grenade",
+   "name": "Grenadier",
+   "type": "tactical_modifier",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_extra_grenade",
+   "x": 877.5,
+   "y": 967.5,
+   "nx": 0.32598,
+   "ny": 0.31307,
+   "desc": "• +1 extra Grenade.\n\n• 20% chance to throw an additional Grenade. Consumes only 1 Grenade.",
+   "parents": [
+    39,
+    54
+   ],
+   "children": [
+    55
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on",
+    "blitz_grenade"
+   ],
+   "effects": [
+    "cooldown_reduction"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "cooldown_reduction",
+     "condition": "+1 Max Grenade capacity",
+     "statDelta": {
+      "value": 1,
+      "unit": "grenade",
+      "kind": "base"
+     }
+    },
+    {
+     "trigger": "blitz_grenade",
+     "effect": "cooldown_reduction",
+     "condition": "20% chance to throw a bonus Grenade for free",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "cooldown_reduction": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_extra_grenade` + `veteran_extra_grenade_throw_chance`: +1 max grenade charge and 20% chance to toss a free second grenade."
+   },
+   "neighbors": [
+    39,
+    54,
+    55
+   ],
+   "synergyOut": [
+    9,
+    10,
+    21,
+    25,
+    27,
+    29,
+    31,
+    34,
+    36,
+    37,
+    38,
+    42,
+    46,
+    47,
+    54,
+    58,
+    60
+   ],
+   "synergy": [
+    1,
+    9,
+    10,
+    21,
+    25,
+    27,
+    29,
+    31,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    42,
+    46,
+    47,
+    54,
+    58,
+    60
+   ]
+  },
+  {
+   "id": 13,
+   "talent": "veteran_rending_bonus",
+   "name": "Rending Strikes",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_rending_bonus",
+   "x": 1055.0,
+   "y": 2165.0,
+   "nx": 0.5,
+   "ny": 0.86239,
+   "desc": "• +10% Rending to all weapons.",
+   "parents": [
+    52
+   ],
+   "children": [
+    69
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "rending"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "rending",
+     "condition": "+10% Rending to all weapons",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "rending": {
+     "value": 10,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_rending_bonus`: Unconditional +10% `rending_multiplier` across all weapons."
+   },
+   "neighbors": [
+    52,
+    69
+   ],
+   "synergyOut": [
+    1,
+    3,
+    6,
+    16,
+    25,
+    35,
+    43,
+    45,
+    53,
+    65
+   ],
+   "synergy": [
+    1,
+    3,
+    6,
+    16,
+    25,
+    35,
+    43,
+    45,
+    53,
+    65
+   ]
+  },
+  {
+   "id": 14,
+   "talent": "veteran_movement_speed_coherency",
+   "name": "Close and Kill",
+   "type": "aura",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_aura_assault_unit",
+   "x": 1280.0,
+   "y": 1520.0,
+   "nx": 0.72059,
+   "ny": 0.56651,
+   "desc": "• +7.5% Movement Speed for your and Allies in Coherency.\n\n• Does not stack with the same Aura from another Veteran.",
+   "parents": [
+    22
+   ],
+   "children": [
+    20,
+    75
+   ],
+   "exclusiveGroup": "aura",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "coherency"
+   ],
+   "effects": [
+    "mobility_utility",
+    "team_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "coherency",
+     "effect": "mobility_utility",
+     "condition": "+7.5% Movement Speed Aura for self & Coherency allies",
+     "statDelta": {
+      "value": 7.5,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "coherency",
+     "effect": "team_utility",
+     "condition": "Coherency Movement Speed Aura",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "mobility_utility": {
+     "value": 7.5,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_movement_speed_coherency`: Aura granting +7.5% `movement_speed` in Coherency (non-stacking with other Veterans)."
+   },
+   "neighbors": [
+    20,
+    22,
+    75
+   ],
+   "synergyOut": [
+    1,
+    7,
+    11,
+    15,
+    33,
+    41,
+    44,
+    48,
+    53,
+    56
+   ],
+   "synergy": [
+    1,
+    7,
+    11,
+    15,
+    27,
+    33,
+    38,
+    40,
+    41,
+    43,
+    44,
+    46,
+    48,
+    53,
+    56,
+    69,
+    71
+   ]
+  },
+  {
+   "id": 15,
+   "talent": "veteran_dodging_grants_crit",
+   "name": "Reciprocity",
+   "type": "default",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_dodging_grants_crit",
+   "x": 1295.0,
+   "y": 2045.0,
+   "nx": 0.73529,
+   "ny": 0.80734,
+   "desc": "• +5% Critical Hit Chance for 8 seconds on successful Dodge.\n• Stacks 5 times.\n\n Effect triggers on dodging:\n   • Melee attacks,\n   • Ranged attacks,\n   • Pox Hound jump,\n   • Trapper net and\n   • Mutant grab.\n\n Effect does not trigger on dodging:\n   • Gunner's burst fire,\n   • Reaper's shooting, and\n   • Sniper's shot.",
+   "parents": [
+    1,
+    58
+   ],
+   "children": [
+    5,
+    8
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "dodge"
+   ],
+   "effects": [
+    "crit_chance"
+   ],
+   "pairs": [
+    {
+     "trigger": "dodge",
+     "effect": "crit_chance",
+     "condition": "+5% Crit Chance per stack (5 stacks = +25% for 8s) on successful Dodge",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "crit_chance": {
+     "value": 25,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_dodging_crit_buff`: +5% `critical_strike_chance` per stack (max 5 = +25%, 8s) on successful dodge."
+   },
+   "neighbors": [
+    1,
+    5,
+    8,
+    58
+   ],
+   "synergyOut": [
+    6,
+    8,
+    16,
+    26,
+    43,
+    65
+   ],
+   "synergy": [
+    6,
+    8,
+    9,
+    10,
+    11,
+    14,
+    16,
+    21,
+    26,
+    43,
+    56,
+    63,
+    65,
+    68,
+    70
+   ]
+  },
+  {
+   "id": 16,
+   "talent": "veteran_kill_grants_damage_to_other_slot",
+   "name": "Agile Engagement",
+   "type": "default",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_kill_grants_damage_to_other_slot",
+   "x": 1295.0,
+   "y": 2405.0,
+   "nx": 0.73529,
+   "ny": 0.97248,
+   "desc": "• +25% Ranged Damage on killing an enemy with a Melee attack.\n• Lasts 6 seconds.\n\n• +25% Melee Damage on killing an enemy with a Ranged attack.\n• Lasts 6 seconds.",
+   "parents": [
+    7,
+    19
+   ],
+   "children": [
+    56
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "melee_kill",
+    "ranged_kill"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "melee_kill",
+     "effect": "damage_bonus",
+     "condition": "+25% Ranged Damage for 6s on Melee Kill",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "ranged_kill",
+     "effect": "damage_bonus",
+     "condition": "+25% Melee Damage for 6s on Ranged Kill",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 25,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_melee_kills_grant_range_damage` / `veteran_ranged_kills_grant_melee_damage`: +25% opposite-slot damage for 6s on melee or ranged kill."
+   },
+   "neighbors": [
+    7,
+    19,
+    56
+   ],
+   "synergyOut": [
+    1,
+    3,
+    6,
+    25,
+    35,
+    43,
+    45,
+    53,
+    65
+   ],
+   "synergy": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    13,
+    15,
+    17,
+    19,
+    23,
+    24,
+    25,
+    26,
+    32,
+    34,
+    35,
+    36,
+    41,
+    42,
+    43,
+    44,
+    45,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    58,
+    59,
+    60,
+    61,
+    62,
+    64,
+    65,
+    67,
+    69,
+    71,
+    72,
+    74,
+    75
+   ]
+  },
+  {
+   "id": 17,
+   "talent": "veteran_hits_cause_bleed",
+   "name": "Serrated Blade",
+   "type": "default",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_hits_cause_bleed",
+   "x": 1295.0,
+   "y": 1295.0,
+   "nx": 0.73529,
+   "ny": 0.4633,
+   "desc": "2 Stacks of Bleed to the target on Melee Hit.\n• Up to 16 Stacks.\n• Lasts 1.5 seconds.\n• Ticks every 0.5 seconds.\n\n• Above average armor Damage.\n• Low armor Damage vs Carapace.",
+   "parents": [
+    18,
+    40,
+    74
+   ],
+   "children": [
+    22,
+    74
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "melee_hit"
+   ],
+   "effects": [
+    "bleed"
+   ],
+   "pairs": [
+    {
+     "trigger": "melee_hit",
+     "effect": "bleed",
+     "condition": "2 Bleed stacks on Melee Hit (max 16 stacks)",
+     "statDelta": {
+      "value": 2,
+      "unit": "stacks",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "bleed": {
+     "value": 2,
+     "unit": "stacks",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_hits_cause_bleed`: Applies 2 Bleed stacks on melee hit (capped at 16 stacks, 1.5s duration, 0.5s tick)."
+   },
+   "neighbors": [
+    18,
+    22,
+    40,
+    74
+   ],
+   "synergyOut": [
+    6,
+    16,
+    65
+   ],
+   "synergy": [
+    6,
+    16,
+    18,
+    28,
+    44,
+    65
+   ]
+  },
+  {
+   "id": 18,
+   "talent": "veteran_attack_speed",
+   "name": "Trench Fighter Drill",
+   "type": "default",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_attack_speed",
+   "x": 1295.0,
+   "y": 1085.0,
+   "nx": 0.73529,
+   "ny": 0.36697,
+   "desc": "• +10% Melee Attack Speed.",
+   "parents": [
+    34,
+    39,
+    57
+   ],
+   "children": [
+    17,
+    40,
+    57
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "attack_speed"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "attack_speed",
+     "condition": "+10% Melee Attack Speed",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "attack_speed": {
+     "value": 10,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_attack_speed`: Unconditional +10% `melee_attack_speed`."
+   },
+   "neighbors": [
+    17,
+    34,
+    39,
+    40,
+    57
+   ],
+   "synergyOut": [
+    17,
+    19,
+    49,
+    74
+   ],
+   "synergy": [
+    17,
+    19,
+    49,
+    74
+   ]
+  },
+  {
+   "id": 19,
+   "talent": "veteran_continous_hits_apply_rending",
+   "name": "Onslaught",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_continous_hits_apply_rending",
+   "x": 1175.0,
+   "y": 2285.0,
+   "nx": 0.61765,
+   "ny": 0.91743,
+   "desc": "Repeated hits on the same target apply 1 stack of Brittleness (+2.5% armor reduction per stack) for 5s, stacking up to 16 times (+40% team-wide armor reduction).",
+   "parents": [
+    7,
+    11,
+    69
+   ],
+   "children": [
+    7,
+    16,
+    69
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "melee_hit",
+    "ranged_hit"
+   ],
+   "effects": [
+    "brittleness"
+   ],
+   "pairs": [
+    {
+     "trigger": "melee_hit",
+     "effect": "brittleness",
+     "condition": "1 stack (+2.5%) Brittleness per consecutive hit (max 16 = +40% for 5s)",
+     "statDelta": {
+      "value": 40,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "ranged_hit",
+     "effect": "brittleness",
+     "condition": "1 stack (+2.5%) Brittleness per consecutive shot (max 16 = +40% for 5s)",
+     "statDelta": {
+      "value": 40,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "brittleness": {
+     "value": 40,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_consecutive_hits_apply_rending`: Consecutive hits on the same living target apply `rending_debuff` (+2.5% Brittleness/stack, max 16 = +40%, 5s). Ignores DoT/buff damage."
+   },
+   "neighbors": [
+    7,
+    11,
+    16,
+    69
+   ],
+   "synergyOut": [
+    1,
+    3,
+    6,
+    16,
+    25,
+    35,
+    43,
+    45,
+    53,
+    65
+   ],
+   "synergy": [
+    1,
+    2,
+    3,
+    6,
+    16,
+    18,
+    25,
+    26,
+    28,
+    32,
+    35,
+    43,
+    44,
+    45,
+    50,
+    51,
+    53,
+    59,
+    61,
+    65,
+    67
+   ]
+  },
+  {
+   "id": 20,
+   "talent": "base_toughness_node_buff_medium_2",
+   "name": "Toughness Boost",
+   "type": "stat",
+   "branch": "middle",
+   "icon": "content/ui/textures/frames/talents/nodes/circular_small_frame",
+   "x": 1054.0,
+   "y": 1654.0,
+   "nx": 0.49902,
+   "ny": 0.62798,
+   "desc": "• +25 Maximum Toughness.",
+   "parents": [
+    14,
+    41,
+    53,
+    75,
+    76
+   ],
+   "children": [
+    10,
+    25,
+    37,
+    75,
+    76
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "max_stats"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "max_stats",
+     "condition": "+25 Maximum Toughness",
+     "statDelta": {
+      "value": 25,
+      "unit": "Toughness",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "max_stats": {
+     "value": 25,
+     "unit": "Toughness",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": null,
+   "neighbors": [
+    10,
+    14,
+    25,
+    37,
+    41,
+    53,
+    75,
+    76
+   ],
+   "synergyOut": [
+    51
+   ],
+   "synergy": [
+    51
+   ]
+  },
+  {
+   "id": 21,
+   "talent": "veteran_reduced_threat_after_combat_ability",
+   "name": "Low Profile",
+   "type": "ability_modifier",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_reduced_threat_when_still",
+   "x": 1415.0,
+   "y": 1865.0,
+   "nx": 0.85294,
+   "ny": 0.72477,
+   "desc": "• -90% Threat for 10 seconds on leaving Stealth.\n• Less likely to be targeted by enemies.",
+   "parents": [
+    10
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "mobility_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "mobility_utility",
+     "condition": "-90% Threat generation for 10s on leaving Stealth",
+     "statDelta": {
+      "value": 90,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "mobility_utility": {
+     "value": 90,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_reduced_threat_generation`: -90% threat multiplier for 10s after exiting Infiltrate Stealth."
+   },
+   "neighbors": [
+    10
+   ],
+   "synergyOut": [
+    7,
+    15,
+    56
+   ],
+   "synergy": [
+    1,
+    7,
+    10,
+    12,
+    15,
+    25,
+    29,
+    35,
+    37,
+    39,
+    47,
+    56
+   ]
+  },
+  {
+   "id": 22,
+   "talent": "veteran_replenish_toughness_outside_melee",
+   "name": "Catch a Breath",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_replenish_toughness_outside_melee",
+   "x": 1055.0,
+   "y": 1415.0,
+   "nx": 0.5,
+   "ny": 0.51835,
+   "desc": "• 5% Toughness replenished per second when not targeted by Melee Attacks for 5 seconds.\n\n• This Talent goes on Cooldown for 5 seconds after Blocking or receiving Melee damage.",
+   "parents": [
+    17,
+    23,
+    28,
+    40,
+    74
+   ],
+   "children": [
+    14,
+    41,
+    53
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "toughness_replenish",
+     "condition": "+5% Toughness/s while avoiding melee hits/blocks for 5s",
+     "statDelta": {
+      "value": 5,
+      "unit": "%/s",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "toughness_replenish": {
+     "value": 5,
+     "unit": "%/s",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_toughness_regen_out_of_melee`: Restores 5% Toughness/s when no melee hit has been taken or blocked in the last 5s."
+   },
+   "neighbors": [
+    14,
+    17,
+    23,
+    28,
+    40,
+    41,
+    53,
+    74
+   ],
+   "synergyOut": [],
+   "synergy": []
+  },
+  {
+   "id": 23,
+   "talent": "veteran_bonus_crit_chance_on_ammo",
+   "name": "Opening Salvo",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_bonus_crit_chance_on_ammo",
+   "x": 965.0,
+   "y": 1295.0,
+   "nx": 0.41176,
+   "ny": 0.4633,
+   "desc": "• +10% Ranged Critical Hit Chance for the first 20% of Ammo after a Reload.",
+   "parents": [
+    28,
+    40
+   ],
+   "children": [
+    22,
+    28
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "reload_swap"
+   ],
+   "effects": [
+    "crit_chance"
+   ],
+   "pairs": [
+    {
+     "trigger": "reload_swap",
+     "effect": "crit_chance",
+     "condition": "+10% Ranged Crit Chance for the first 20% of magazine after Reload",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "crit_chance": {
+     "value": 10,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_bonus_crit_chance_on_ammo`: +10% `ranged_critical_strike_chance` while magazine is in the top 20% after reload."
+   },
+   "neighbors": [
+    22,
+    28,
+    40
+   ],
+   "synergyOut": [
+    6,
+    8,
+    16,
+    26,
+    43,
+    65
+   ],
+   "synergy": [
+    2,
+    3,
+    6,
+    8,
+    16,
+    25,
+    26,
+    32,
+    43,
+    50,
+    51,
+    53,
+    59,
+    61,
+    65,
+    67
+   ]
+  },
+  {
+   "id": 24,
+   "talent": "veteran_ranged_power_out_of_melee",
+   "name": "Kill Zone",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_ranged_power_out_of_melee",
+   "x": 815.0,
+   "y": 2285.0,
+   "nx": 0.26471,
+   "ny": 0.91743,
+   "desc": "+15% Base Ranged Damage when you have avoided Melee Attacks for 8 seconds.\n\n• This Talent goes on Cooldown for 8 seconds after Blocking or receiving Melee damage.",
+   "parents": [
+    32,
+    33,
+    44
+   ],
+   "children": [
+    26,
+    44,
+    61,
+    73
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "damage_bonus",
+     "condition": "+15% Base Ranged Damage while avoiding melee hits/blocks for 8s",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 15,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_ranged_power_out_of_melee`: +15% base ranged damage when no melee hit has been taken or blocked in the last 8s."
+   },
+   "neighbors": [
+    26,
+    32,
+    33,
+    44,
+    61,
+    73
+   ],
+   "synergyOut": [
+    1,
+    3,
+    6,
+    16,
+    25,
+    35,
+    43,
+    45,
+    53,
+    65
+   ],
+   "synergy": [
+    1,
+    3,
+    6,
+    16,
+    25,
+    35,
+    43,
+    45,
+    53,
+    65
+   ]
+  },
+  {
+   "id": 25,
+   "talent": "veteran_combat_ability_elite_and_special_outlines",
+   "name": "Executioner's Stance",
+   "type": "ability",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_ability_volley_fire",
+   "x": 759.0,
+   "y": 1749.0,
+   "nx": 0.2098,
+   "ny": 0.67156,
+   "desc": "Augmented Volley Fire (25s cooldown): Enter Ranged Stance for 6s, instantly equipping your Ranged weapon with +25% Ranged Damage, +25% Ranged Weakspot Damage, +100% Ranged Stagger, -60% Sway, -38% Spread, -24% Recoil, 10% Toughness/s, and Suppression Immunity. Highlights human-sized Elites & Specialists within 50m; killing an outlined enemy refreshes duration by 6s.",
+   "parents": [
+    20,
+    76
+   ],
+   "children": [
+    27,
+    29,
+    35,
+    42,
+    60
+   ],
+   "exclusiveGroup": "combat",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability",
+    "elite_special_kill"
+   ],
+   "effects": [
+    "ammo_reload",
+    "cooldown_reduction",
+    "damage_bonus",
+    "immunities",
+    "stagger_suppress",
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "damage_bonus",
+     "condition": "+25% Ranged Damage & +25% Ranged Weakspot Damage for 6s (25s CD)",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "stagger_suppress",
+     "condition": "+100% Ranged Stagger strength during Stance",
+     "statDelta": {
+      "value": 100,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "ammo_reload",
+     "condition": "-60% Sway, -38% Spread, -24% Recoil & instant Ranged equip",
+     "statDelta": null
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "toughness_replenish",
+     "condition": "10% Toughness/s during Executioner's Stance",
+     "statDelta": {
+      "value": 10,
+      "unit": "%/s",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "immunities",
+     "condition": "Suppression Immunity during Executioner's Stance",
+     "statDelta": null
+    },
+    {
+     "trigger": "elite_special_kill",
+     "effect": "cooldown_reduction",
+     "condition": "Killing an outlined enemy refreshes Stance duration by 6s",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 25,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "stagger_suppress": {
+     "value": 100,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "toughness_replenish": {
+     "value": 10,
+     "unit": "%/s",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_combat_ability_increased_ranged_and_weakspot_damage_outlines`: 25s CD, 6s Ranged Stance (+25% ranged & weakspot dmg, +100% stagger, 10% Toughness/s, suppression immune). Outlined kills refresh 6s."
+   },
+   "neighbors": [
+    20,
+    27,
+    29,
+    35,
+    42,
+    60,
+    76
+   ],
+   "synergyOut": [
+    1,
+    2,
+    3,
+    6,
+    9,
+    10,
+    12,
+    16,
+    19,
+    21,
+    23,
+    27,
+    29,
+    31,
+    34,
+    35,
+    36,
+    37,
+    38,
+    42,
+    43,
+    45,
+    46,
+    47,
+    49,
+    53,
+    54,
+    58,
+    60,
+    65,
+    66,
+    67,
+    68,
+    74
+   ],
+   "synergy": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13,
+    16,
+    19,
+    21,
+    23,
+    24,
+    27,
+    29,
+    31,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    49,
+    52,
+    53,
+    54,
+    55,
+    58,
+    60,
+    61,
+    62,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    71,
+    72,
+    74,
+    75
+   ]
+  },
+  {
+   "id": 26,
+   "talent": "veteran_no_ammo_consumption_on_lasweapon_crit",
+   "name": "Shock Trooper",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_no_ammo_consumption_on_lasweapon_crit",
+   "x": 815.0,
+   "y": 2405.0,
+   "nx": 0.26471,
+   "ny": 0.97248,
+   "desc": "• Critical Shots with Las-weapons consume no Ammo.",
+   "parents": [
+    24,
+    44
+   ],
+   "children": [
+    73
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "crit"
+   ],
+   "effects": [
+    "ammo_reload"
+   ],
+   "pairs": [
+    {
+     "trigger": "crit",
+     "effect": "ammo_reload",
+     "condition": "Critical shots with Las weapons consume 0 Ammo",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_no_ammo_consumption_on_lasweapon_crit`: Critical hits with Las-family weapons consume 0 ammo."
+   },
+   "neighbors": [
+    24,
+    44,
+    73
+   ],
+   "synergyOut": [
+    2,
+    6,
+    16,
+    19,
+    23,
+    43,
+    49,
+    65,
+    66,
+    67,
+    68,
+    74
+   ],
+   "synergy": [
+    2,
+    5,
+    6,
+    15,
+    16,
+    19,
+    23,
+    43,
+    49,
+    51,
+    65,
+    66,
+    67,
+    68,
+    74
+   ]
+  },
+  {
+   "id": 27,
+   "talent": "veteran_combat_ability_coherency_outlines",
+   "name": "Enhanced Target Priority",
+   "type": "ability_modifier",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_combat_ability_coherency_outlines",
+   "x": 665.0,
+   "y": 1775.0,
+   "nx": 0.11765,
+   "ny": 0.68349,
+   "desc": "• Executioner's Stance outlines all Specials and human-sized Elites for Allies in Coherency for 6 seconds.",
+   "parents": [
+    25
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "team_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "team_utility",
+     "condition": "Shares Executioner's Stance Elite/Special outlines with Coherency allies for 6s",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "Special rule `veteran_combat_ability_coherency_outlines`: Shares Executioner's Stance outlines with allies in Coherency for 6s."
+   },
+   "neighbors": [
+    25
+   ],
+   "synergyOut": [
+    1,
+    11,
+    14,
+    33,
+    41,
+    44,
+    48,
+    53
+   ],
+   "synergy": [
+    1,
+    10,
+    11,
+    12,
+    14,
+    25,
+    29,
+    33,
+    35,
+    37,
+    39,
+    41,
+    44,
+    47,
+    48,
+    53
+   ]
+  },
+  {
+   "id": 28,
+   "talent": "veteran_increased_ranged_cleave",
+   "name": "Withering Fire",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_combat_ability_increased_ranged_and_weakspot_damage",
+   "x": 815.0,
+   "y": 1295.0,
+   "nx": 0.26471,
+   "ny": 0.4633,
+   "desc": "+50% Ranged Cleave.",
+   "parents": [
+    23,
+    40,
+    55
+   ],
+   "children": [
+    22,
+    23
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "cleave_impact"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "cleave_impact",
+     "condition": "+50% Ranged Cleave",
+     "statDelta": {
+      "value": 50,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "cleave_impact": {
+     "value": 50,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_increased_ranged_cleave`: Unconditional +50% ranged hit-mass cleave."
+   },
+   "neighbors": [
+    22,
+    23,
+    40,
+    55
+   ],
+   "synergyOut": [
+    17,
+    19
+   ],
+   "synergy": [
+    17,
+    19
+   ]
+  },
+  {
+   "id": 29,
+   "talent": "veteran_combat_ability_ranged_roamer_outlines",
+   "name": "Counter-Fire",
+   "type": "ability_modifier",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_combat_ability_ranged_enemies_outlines_ranged_weakspot_damage_bonus",
+   "x": 695.0,
+   "y": 1865.0,
+   "nx": 0.14706,
+   "ny": 0.72477,
+   "desc": "• Executioner's Stance also outlines Scab/Dreg Stalkers and Scab Shooters.",
+   "parents": [
+    25
+   ],
+   "children": [],
+   "exclusiveGroup": "stance_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "cooldown_reduction"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "cooldown_reduction",
+     "condition": "Adds Scab/Dreg Stalkers & Shooters to Executioner's Stance outline/refresh pool",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "Special rule `veteran_combat_ability_ranged_roamer_outlines`: Adds Scab/Dreg Stalkers & Shooters to Executioner's Stance outline targets (mutually exclusive with The Bigger They Are)."
+   },
+   "neighbors": [
+    25
+   ],
+   "synergyOut": [
+    9,
+    10,
+    12,
+    21,
+    25,
+    27,
+    31,
+    34,
+    36,
+    37,
+    38,
+    42,
+    46,
+    47,
+    54,
+    58,
+    60
+   ],
+   "synergy": [
+    1,
+    9,
+    10,
+    12,
+    21,
+    25,
+    27,
+    31,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    42,
+    46,
+    47,
+    54,
+    58,
+    60
+   ]
+  },
+  {
+   "id": 30,
+   "talent": "veteran_replenish_toughness_on_weakspot_kill",
+   "name": "Exhilarating Takedown",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_replenish_toughness_on_weakspot_kill",
+   "x": 815.0,
+   "y": 455.0,
+   "nx": 0.26471,
+   "ny": 0.07798,
+   "desc": "On Ranged Weakspot Kill:\n• Replenish 15% Toughness.\n• Gain +10% Toughness Damage Reduction for 8 seconds (stacks up to 3 times).",
+   "parents": [
+    0
+   ],
+   "children": [
+    3,
+    49
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "weakspot"
+   ],
+   "effects": [
+    "tdr",
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "weakspot",
+     "effect": "toughness_replenish",
+     "condition": "+15% Toughness on Ranged Weakspot Kill",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "weakspot",
+     "effect": "tdr",
+     "condition": "+10% Toughness DR per stack for 8s on Ranged Weakspot Kill (3 stacks ≈ 27.1%)",
+     "statDelta": {
+      "value": 27.1,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "toughness_replenish": {
+     "value": 15,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "tdr": {
+     "value": 27.1,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "note",
+     "text": "10% TDR per stack (multiplicative) — Lua `toughness_damage_taken_multiplier = 0.9` grants 10% TDR per stack (up to 3 stacks ≈ 27.1% TDR), not +90%."
+    }
+   ],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_ranged_weakspot_toughness_recovery` + `veteran_ranged_weakspot_toughenss_buff`: 15% Toughness + 10% TDR (`toughness_damage_taken_multiplier = 0.9`, 3 stacks, 8s) on ranged weakspot kill."
+   },
+   "neighbors": [
+    0,
+    3,
+    49
+   ],
+   "synergyOut": [],
+   "synergy": []
+  },
+  {
+   "id": 31,
+   "talent": "veteran_toughness_bonus_leaving_invisibility",
+   "name": "Hunter's Resolve",
+   "type": "ability_modifier",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_toughness_damage_reduction_during_ability",
+   "x": 1325.0,
+   "y": 1895.0,
+   "nx": 0.76471,
+   "ny": 0.73853,
+   "desc": "• +50% Toughness Damage Reduction for 10 seconds upon leaving Stealth.",
+   "parents": [
+    10
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "tdr"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "tdr",
+     "condition": "+50% Toughness Damage Reduction for 10s on leaving Stealth",
+     "statDelta": {
+      "value": 50,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "tdr": {
+     "value": 50,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_toughness_bonus_leaving_invisibility`: +50% TDR for 10s after leaving Infiltrate Stealth."
+   },
+   "neighbors": [
+    10
+   ],
+   "synergyOut": [],
+   "synergy": [
+    1,
+    10,
+    12,
+    25,
+    29,
+    35,
+    37,
+    39,
+    47
+   ]
+  },
+  {
+   "id": 32,
+   "talent": "veteran_ammo_increase",
+   "name": "Fully Loaded",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_ammo_increase",
+   "x": 815.0,
+   "y": 2165.0,
+   "nx": 0.26471,
+   "ny": 0.86239,
+   "desc": "• +25% Maximum Ammo in reserve.\n\n• Rounds down.",
+   "parents": [
+    4,
+    33,
+    51
+   ],
+   "children": [
+    24,
+    33,
+    59,
+    61
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "ammo_reload"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "ammo_reload",
+     "condition": "+25% Maximum Reserve Ammo",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "ammo_reload": {
+     "value": 25,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_ammo_increase`: +25% max reserve ammo (rounded down)."
+   },
+   "neighbors": [
+    4,
+    24,
+    33,
+    51,
+    59,
+    61
+   ],
+   "synergyOut": [
+    2,
+    6,
+    16,
+    19,
+    23,
+    43,
+    49,
+    65,
+    66,
+    67,
+    68,
+    74
+   ],
+   "synergy": [
+    2,
+    6,
+    16,
+    19,
+    23,
+    43,
+    49,
+    65,
+    66,
+    67,
+    68,
+    74
+   ]
+  },
+  {
+   "id": 33,
+   "talent": "veteran_allies_in_coherency_share_toughness_gain",
+   "name": "Born Leader",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_allies_in_coherency_share_toughness_gain",
+   "x": 935.0,
+   "y": 2165.0,
+   "nx": 0.38235,
+   "ny": 0.86239,
+   "desc": "• +50% Coherency radius.\n\n• 20% of any Toughness you replenish is also granted to Allies in Coherency.",
+   "parents": [
+    4,
+    32,
+    52
+   ],
+   "children": [
+    24,
+    32,
+    44,
+    69
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "coherency"
+   ],
+   "effects": [
+    "team_utility",
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "coherency",
+     "effect": "team_utility",
+     "condition": "+50% Coherency Radius; 20% of your Toughness replenished is shared with Allies",
+     "statDelta": {
+      "value": 50,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "coherency",
+     "effect": "toughness_replenish",
+     "condition": "Shares 20% of all Toughness replenishment with Coherency allies",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "team_utility": {
+     "value": 50,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "toughness_replenish": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_share_toughness_gained`: +50% Coherency radius and shares 20% of all Toughness you replenish to allies in Coherency."
+   },
+   "neighbors": [
+    4,
+    24,
+    32,
+    44,
+    52,
+    69
+   ],
+   "synergyOut": [
+    1,
+    11,
+    14,
+    41,
+    44,
+    48,
+    53
+   ],
+   "synergy": [
+    1,
+    11,
+    14,
+    27,
+    38,
+    40,
+    41,
+    43,
+    44,
+    46,
+    48,
+    53,
+    69,
+    71
+   ]
+  },
+  {
+   "id": 34,
+   "talent": "veteran_improved_grenades",
+   "name": "Grenade Tinkerer",
+   "type": "tactical_modifier",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_improved_grenades",
+   "x": 1237.5,
+   "y": 967.5,
+   "nx": 0.67892,
+   "ny": 0.31307,
+   "desc": "• Krak Grenade: +75% explosion Damage.\n• Shredder Frag Grenade: +25% explosion Damage and +25% Radius (does not buff Bleed).\n• Smoke Grenade: +100% Duration (15s → 30s).",
+   "parents": [
+    9,
+    39
+   ],
+   "children": [
+    18
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "blitz_grenade"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "blitz_grenade",
+     "effect": "damage_bonus",
+     "condition": "+75% Krak Damage / +25% Frag Damage & Radius / +100% Smoke Duration",
+     "statDelta": {
+      "value": 75,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 75,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_improved_grenades`: Buffs Krak (+75% dmg), Shredder Frag (+25% dmg & radius, not Bleed), and Smoke (+100% duration to 30s)."
+   },
+   "neighbors": [
+    9,
+    18,
+    39
+   ],
+   "synergyOut": [
+    1,
+    3,
+    6,
+    16,
+    25,
+    35,
+    43,
+    45,
+    53,
+    65
+   ],
+   "synergy": [
+    1,
+    3,
+    6,
+    9,
+    12,
+    16,
+    25,
+    29,
+    35,
+    36,
+    39,
+    43,
+    45,
+    47,
+    53,
+    54,
+    65
+   ]
+  },
+  {
+   "id": 35,
+   "talent": "veteran_elite_kills_reduce_cooldown",
+   "name": "Tactical Awareness",
+   "type": "ability_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_elite_kills_reduce_cooldown",
+   "x": 1055.0,
+   "y": 1925.0,
+   "nx": 0.5,
+   "ny": 0.75229,
+   "desc": "On Specialist Kill:\n• +100% Combat Ability Cooldown Regeneration for 3 seconds.",
+   "parents": [
+    10,
+    25,
+    37,
+    42,
+    58
+   ],
+   "children": [
+    1,
+    4,
+    42,
+    52,
+    58
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "elite_special_kill"
+   ],
+   "effects": [
+    "cooldown_reduction"
+   ],
+   "pairs": [
+    {
+     "trigger": "elite_special_kill",
+     "effect": "cooldown_reduction",
+     "condition": "+100% Combat Ability Cooldown Regen for 3s on Specialist Kill",
+     "statDelta": {
+      "value": 100,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "cooldown_reduction": {
+     "value": 100,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "note",
+     "text": "Specialists only (despite internal name) — Internal template `veteran_combat_ability_cooldown_reduction_on_elite_kills` triggers on Specialist kills only."
+    }
+   ],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_combat_ability_cooldown_reduction_on_elite_kills`: Despite internal name, triggers on Specialist kills for +100% ability cooldown regen for 3s."
+   },
+   "neighbors": [
+    1,
+    4,
+    10,
+    25,
+    37,
+    42,
+    52,
+    58
+   ],
+   "synergyOut": [
+    9,
+    10,
+    12,
+    21,
+    25,
+    27,
+    29,
+    31,
+    34,
+    36,
+    37,
+    38,
+    42,
+    46,
+    47,
+    54,
+    58,
+    60
+   ],
+   "synergy": [
+    4,
+    5,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13,
+    16,
+    19,
+    21,
+    24,
+    25,
+    27,
+    29,
+    31,
+    34,
+    36,
+    37,
+    38,
+    41,
+    42,
+    44,
+    46,
+    47,
+    49,
+    52,
+    54,
+    55,
+    58,
+    60,
+    61,
+    62,
+    64,
+    69,
+    71,
+    72,
+    74,
+    75
+   ]
+  },
+  {
+   "id": 36,
+   "talent": "veteran_krak_grenade",
+   "name": "Krak Grenade",
+   "type": "tactical",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_blitz_krak_grenade",
+   "x": 1040.0,
+   "y": 830.0,
+   "nx": 0.48529,
+   "ny": 0.25,
+   "desc": "Throw a grenade that explodes after 1 second and deals devastating Damage. Sticks to Flak Armoured, Carapace Armoured and Unyielding Enemies.\n\n• Base Damage: [2400-500].\n\n• Deals high Stagger against all enemies including Monstrosities.\n• Max explosion radius: 5 meters.",
+   "parents": [
+    48
+   ],
+   "children": [
+    39
+   ],
+   "exclusiveGroup": "blitz",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "blitz_grenade"
+   ],
+   "effects": [
+    "damage_bonus",
+    "stagger_suppress"
+   ],
+   "pairs": [
+    {
+     "trigger": "blitz_grenade",
+     "effect": "damage_bonus",
+     "condition": "Anti-armor sticky Krak Grenade (3 charges, 2400–500 base dmg, sticks to Flak/Carapace/Unyielding)",
+     "statDelta": null
+    },
+    {
+     "trigger": "blitz_grenade",
+     "effect": "stagger_suppress",
+     "condition": "High Stagger vs all enemies including Monstrosities",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_krak_grenade`: 3 base charges; 1s fuse sticky anti-armor grenade (2400–500 base damage, 5m radius, high stagger)."
+   },
+   "neighbors": [
+    39,
+    48
+   ],
+   "synergyOut": [
+    1,
+    3,
+    6,
+    9,
+    12,
+    16,
+    25,
+    34,
+    35,
+    43,
+    45,
+    53,
+    54,
+    65
+   ],
+   "synergy": [
+    1,
+    3,
+    6,
+    9,
+    12,
+    16,
+    25,
+    29,
+    34,
+    35,
+    39,
+    43,
+    45,
+    47,
+    53,
+    54,
+    65
+   ]
+  },
+  {
+   "id": 37,
+   "talent": "veteran_combat_ability_stagger_nearby_enemies",
+   "name": "Voice of Command",
+   "type": "ability",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_ability_voice_of_command",
+   "x": 1029.0,
+   "y": 1749.0,
+   "nx": 0.47451,
+   "ny": 0.67156,
+   "desc": "Restore 100% Toughness and stagger all enemies within 9m (40s cooldown).\n• Holding the ability button previews range; cancel by blocking.",
+   "parents": [
+    20
+   ],
+   "children": [
+    35,
+    38,
+    46
+   ],
+   "exclusiveGroup": "combat",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "stagger_suppress",
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "toughness_replenish",
+     "condition": "100% Toughness restored on Voice of Command activation (40s CD)",
+     "statDelta": {
+      "value": 100,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "stagger_suppress",
+     "condition": "Staggers all enemies within 9m",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "toughness_replenish": {
+     "value": 100,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_combat_ability_shout`: 40s CD; restores 100% Toughness and staggers all enemies within 9m."
+   },
+   "neighbors": [
+    20,
+    35,
+    38,
+    46
+   ],
+   "synergyOut": [
+    10,
+    21,
+    25,
+    27,
+    29,
+    31,
+    38,
+    42,
+    46,
+    47,
+    58,
+    60
+   ],
+   "synergy": [
+    1,
+    10,
+    12,
+    21,
+    25,
+    27,
+    29,
+    31,
+    35,
+    38,
+    39,
+    42,
+    46,
+    47,
+    58,
+    60
+   ]
+  },
+  {
+   "id": 38,
+   "talent": "veteran_combat_ability_revive_nearby_allies",
+   "name": "Only In Death Does Duty End",
+   "type": "ability_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_combat_ability_revive_nearby_allies",
+   "x": 1175.0,
+   "y": 1775.0,
+   "nx": 0.61765,
+   "ny": 0.68349,
+   "desc": "• Voice of Command revives Knocked Down Allies within its radius (+50% Cooldown, -33% Radius).",
+   "parents": [
+    37
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "team_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "team_utility",
+     "condition": "Voice of Command revives Knocked Down allies in radius (+50% CD, -33% radius)",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_combat_ability_revive_nearby_allies`: Voice of Command revives downed allies in range at the cost of +50% cooldown and -33% radius."
+   },
+   "neighbors": [
+    37
+   ],
+   "synergyOut": [
+    1,
+    11,
+    14,
+    33,
+    41,
+    44,
+    48,
+    53
+   ],
+   "synergy": [
+    1,
+    10,
+    11,
+    12,
+    14,
+    25,
+    29,
+    33,
+    35,
+    37,
+    39,
+    41,
+    44,
+    47,
+    48,
+    53
+   ]
+  },
+  {
+   "id": 39,
+   "talent": "veteran_replenish_grenades",
+   "name": "Demolition Stockpile",
+   "type": "tactical_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_replenish_grenades",
+   "x": 1057.5,
+   "y": 967.5,
+   "nx": 0.50245,
+   "ny": 0.31307,
+   "desc": "• Replenish 1 Grenade every 60 seconds (Shredder Frag / Smoke) or every 90 seconds (Krak Grenade).",
+   "parents": [
+    9,
+    36,
+    54
+   ],
+   "children": [
+    12,
+    18,
+    34,
+    55,
+    57
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "cooldown_reduction"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "cooldown_reduction",
+     "condition": "Passively replenishes 1 Grenade every 60s (Frag/Smoke) or 90s (Krak)",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_grenade_replenishment`: Passively regenerates 1 grenade every 60s (Frag/Smoke) or 90s (Krak)."
+   },
+   "neighbors": [
+    9,
+    12,
+    18,
+    34,
+    36,
+    54,
+    55,
+    57
+   ],
+   "synergyOut": [
+    9,
+    10,
+    12,
+    21,
+    25,
+    27,
+    29,
+    31,
+    34,
+    36,
+    37,
+    38,
+    42,
+    46,
+    47,
+    54,
+    58,
+    60
+   ],
+   "synergy": [
+    9,
+    10,
+    12,
+    21,
+    25,
+    27,
+    29,
+    31,
+    34,
+    36,
+    37,
+    38,
+    42,
+    46,
+    47,
+    54,
+    58,
+    60
+   ]
+  },
+  {
+   "id": 40,
+   "talent": "veteran_better_deployables",
+   "name": "Field Improvisation",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_better_deployables",
+   "x": 1055.0,
+   "y": 1205.0,
+   "nx": 0.5,
+   "ny": 0.42202,
+   "desc": "• Medi-Packs gain +100% Healing Speed, replenish 10% Toughness/s, and cleanse Corruption up to the next Wound.\n• Ammo Crates also restore Grenades.",
+   "parents": [
+    18,
+    55,
+    57
+   ],
+   "children": [
+    17,
+    22,
+    23,
+    28,
+    74
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "corruption_defense",
+    "team_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "team_utility",
+     "condition": "Upgrades Medi-Packs (+100% heal speed, 10% Toughness/s, Corruption cleanse) & Ammo Crates (restore Grenades)",
+     "statDelta": null
+    },
+    {
+     "trigger": "always_on",
+     "effect": "corruption_defense",
+     "condition": "Medi-Packs cleanse Corruption up to the next Wound",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_better_deployables`: Upgrades deployed Medi-Packs (+100% heal speed, 10% Toughness/s, Corruption cleanse to next wound) and Ammo Crates (refill grenades)."
+   },
+   "neighbors": [
+    17,
+    18,
+    22,
+    23,
+    28,
+    55,
+    57,
+    74
+   ],
+   "synergyOut": [
+    1,
+    11,
+    14,
+    33,
+    41,
+    44,
+    48,
+    53
+   ],
+   "synergy": [
+    1,
+    11,
+    14,
+    33,
+    41,
+    44,
+    48,
+    53
+   ]
+  },
+  {
+   "id": 41,
+   "talent": "veteran_increased_damage_coherency",
+   "name": "Fire Team",
+   "type": "aura",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_aura_commanding_presence",
+   "x": 1040.0,
+   "y": 1520.0,
+   "nx": 0.48529,
+   "ny": 0.56651,
+   "desc": "• +7.5% Damage for you and Allies in Coherency.\n\n• Does not stack with the same Aura from another Veteran.",
+   "parents": [
+    22
+   ],
+   "children": [
+    20
+   ],
+   "exclusiveGroup": "aura",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "coherency"
+   ],
+   "effects": [
+    "damage_bonus",
+    "team_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "coherency",
+     "effect": "damage_bonus",
+     "condition": "+7.5% Damage Aura for self & Coherency allies",
+     "statDelta": {
+      "value": 7.5,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "coherency",
+     "effect": "team_utility",
+     "condition": "Coherency Damage Aura",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 7.5,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_damage_coherency`: Aura granting +7.5% damage in Coherency (non-stacking with other Veterans)."
+   },
+   "neighbors": [
+    20,
+    22
+   ],
+   "synergyOut": [
+    1,
+    3,
+    6,
+    11,
+    14,
+    16,
+    25,
+    33,
+    35,
+    43,
+    44,
+    45,
+    48,
+    53,
+    65
+   ],
+   "synergy": [
+    1,
+    3,
+    6,
+    11,
+    14,
+    16,
+    25,
+    27,
+    33,
+    35,
+    38,
+    40,
+    43,
+    44,
+    45,
+    46,
+    48,
+    53,
+    65,
+    69,
+    71
+   ]
+  },
+  {
+   "id": 42,
+   "talent": "veteran_increased_weakspot_power_after_combat_ability",
+   "name": "Marksman",
+   "type": "ability_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_ability_marksman",
+   "x": 935.0,
+   "y": 1925.0,
+   "nx": 0.38235,
+   "ny": 0.75229,
+   "desc": "• +20% Weakspot Strength (Power) for 10s on Combat Ability use (triggers on leaving Stealth with Infiltrate).",
+   "parents": [
+    25,
+    35
+   ],
+   "children": [
+    4,
+    35,
+    51
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "strength"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "strength",
+     "condition": "+20% Weakspot Strength (Power) for 10s on Combat Ability use",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "strength": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_increased_weakspot_power_after_combat_ability`: +20% weakspot strength (power) for 10s on Combat Ability activation (post-Stealth for Infiltrate)."
+   },
+   "neighbors": [
+    4,
+    25,
+    35,
+    51
+   ],
+   "synergyOut": [
+    1,
+    3,
+    6,
+    16,
+    25,
+    35,
+    43,
+    45,
+    53,
+    65
+   ],
+   "synergy": [
+    1,
+    3,
+    6,
+    10,
+    12,
+    16,
+    25,
+    29,
+    35,
+    37,
+    39,
+    43,
+    45,
+    47,
+    53,
+    65
+   ]
+  },
+  {
+   "id": 43,
+   "talent": "veteran_replenish_toughness_and_boost_allies",
+   "name": "Covering Fire",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_replenish_toughness_and_boost_allies",
+   "x": 1055.0,
+   "y": 605.0,
+   "nx": 0.5,
+   "ny": 0.14679,
+   "desc": "When you Kill an Enemy with a Ranged Attack, Allies within 8 meters of the target gain:\n• 15% Toughness,\n• +15% to all Base Damage for 6 seconds.",
+   "parents": [
+    45
+   ],
+   "children": [
+    48
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "ranged_kill"
+   ],
+   "effects": [
+    "team_utility",
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "ranged_kill",
+     "effect": "team_utility",
+     "condition": "Allies within 8m of Ranged Kill victim gain 15% Toughness & +15% Base Damage for 6s",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "ranged_kill",
+     "effect": "toughness_replenish",
+     "condition": "Replenishes 15% Toughness to allies within 8m of Ranged Kill",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "team_utility": {
+     "value": 15,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "toughness_replenish": {
+     "value": 15,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "note",
+     "text": "Only ONE Ally Benefits — `veteran_replenish_toughness_of_ally_close_to_victim` proc_func loops `side.valid_player_units` and picks only the single NEAREST ally within 8m of the victim (excluding you); the tooltip's plural \"Allies\" is misleading. Requires `on_ranged_kill`."
+    }
+   ],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_replenish_toughness_of_ally_close_to_victim`: Ranged kills grant allies within 8m of the victim 15% Toughness and +15% base damage for 6s."
+   },
+   "neighbors": [
+    45,
+    48
+   ],
+   "synergyOut": [
+    1,
+    11,
+    14,
+    33,
+    41,
+    44,
+    48,
+    53
+   ],
+   "synergy": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    10,
+    11,
+    13,
+    14,
+    15,
+    16,
+    19,
+    23,
+    24,
+    25,
+    26,
+    32,
+    33,
+    34,
+    36,
+    41,
+    42,
+    44,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    55,
+    58,
+    59,
+    60,
+    61,
+    62,
+    64,
+    65,
+    67,
+    69,
+    71,
+    72,
+    74,
+    75
+   ]
+  },
+  {
+   "id": 44,
+   "talent": "veteran_ally_kills_increase_damage",
+   "name": "Competitive Urge",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_ally_kills_increase_damage",
+   "x": 935.0,
+   "y": 2285.0,
+   "nx": 0.38235,
+   "ny": 0.91743,
+   "desc": "Whenever an Ally kills an Enemy you have a 2.5% chance to gain for 8 seconds:\n• +20% Base Damage,\n• +20% Melee Impact,\n• +20% Suppression dealt.",
+   "parents": [
+    24,
+    33,
+    69
+   ],
+   "children": [
+    24,
+    26,
+    69
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "coherency"
+   ],
+   "effects": [
+    "cleave_impact",
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "coherency",
+     "effect": "damage_bonus",
+     "condition": "2.5% chance on Ally Kill for +20% Base Damage for 8s",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "coherency",
+     "effect": "cleave_impact",
+     "condition": "2.5% chance on Ally Kill for +20% Melee Impact & Suppression for 8s",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "cleave_impact": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "hidden",
+     "text": "Procs on ANY Kill Not Made By You — `veteran_allies_kills_chance_to_trigger_increased_damage` listens to `on_minion_death` and only checks `attacking_unit ~= self`, so ally DoTs, explosive barrels, bots, and environmental deaths all roll the 2.5% chance. Buff refreshes (`max_stacks = 1`, `refresh_duration_on_stack`)."
+    }
+   ],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_allies_kills_damage_buff`: 2.5% chance on ally kill for +20% base damage, melee impact, and suppression for 8s."
+   },
+   "neighbors": [
+    24,
+    26,
+    33,
+    69
+   ],
+   "synergyOut": [
+    1,
+    3,
+    6,
+    16,
+    17,
+    19,
+    25,
+    35,
+    43,
+    45,
+    53,
+    65
+   ],
+   "synergy": [
+    1,
+    3,
+    6,
+    11,
+    14,
+    16,
+    17,
+    19,
+    25,
+    27,
+    33,
+    35,
+    38,
+    40,
+    41,
+    43,
+    45,
+    46,
+    53,
+    65,
+    69,
+    71
+   ]
+  },
+  {
+   "id": 45,
+   "talent": "veteran_elite_kills_replenish_toughness",
+   "name": "Confirmed Kill",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_elite_kills_replenish_toughness",
+   "x": 1055.0,
+   "y": 455.0,
+   "nx": 0.5,
+   "ny": 0.07798,
+   "desc": "On Elite or Specialist Kill:\n• 10% Toughness restored instantly,\n• 2% Toughness per second, up to 20% over 10 seconds.",
+   "parents": [
+    0
+   ],
+   "children": [
+    43,
+    49,
+    50
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "elite_special_kill"
+   ],
+   "effects": [
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "elite_special_kill",
+     "effect": "toughness_replenish",
+     "condition": "10% instant Toughness + 20% over 10s (30% total) on Elite/Special Kill",
+     "statDelta": {
+      "value": 30,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "toughness_replenish": {
+     "value": 30,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_toughness_on_elite_kill`: Elite/Special kill restores 10% Toughness instantly plus 2%/s over 10s (30% total)."
+   },
+   "neighbors": [
+    0,
+    43,
+    49,
+    50
+   ],
+   "synergyOut": [],
+   "synergy": [
+    4,
+    5,
+    7,
+    8,
+    10,
+    13,
+    16,
+    19,
+    24,
+    25,
+    34,
+    36,
+    41,
+    42,
+    44,
+    49,
+    52,
+    55,
+    58,
+    60,
+    61,
+    62,
+    64,
+    69,
+    71,
+    72,
+    74,
+    75
+   ]
+  },
+  {
+   "id": 46,
+   "talent": "veteran_combat_ability_increase_and_restore_toughness_to_coherency",
+   "name": "Duty and Honour",
+   "type": "ability_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_combat_ability_increase_and_restore_toughness_to_coherency",
+   "x": 935.0,
+   "y": 1775.0,
+   "nx": 0.38235,
+   "ny": 0.68349,
+   "desc": "• Voice of Command also grants +75 Yellow Toughness (overshield) to you and Allies in Coherency for 10 seconds.",
+   "parents": [
+    37
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "team_utility",
+    "yellow_toughness"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "yellow_toughness",
+     "condition": "+75 Yellow Toughness (overshield) for 10s to self & Coherency allies",
+     "statDelta": {
+      "value": 75,
+      "unit": "Toughness",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "team_utility",
+     "condition": "Grants +75 Yellow Toughness to Coherency allies",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "yellow_toughness": {
+     "value": 75,
+     "unit": "Toughness",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_combat_ability_increase_toughness_to_coherency`: Voice of Command adds +75 Yellow Toughness (overshield) for 10s to self and Coherency allies."
+   },
+   "neighbors": [
+    37
+   ],
+   "synergyOut": [
+    1,
+    11,
+    14,
+    33,
+    41,
+    44,
+    48,
+    53
+   ],
+   "synergy": [
+    1,
+    10,
+    11,
+    12,
+    14,
+    25,
+    29,
+    33,
+    35,
+    37,
+    39,
+    41,
+    44,
+    47,
+    48,
+    53
+   ]
+  },
+  {
+   "id": 47,
+   "talent": "veteran_combat_ability_extra_charge",
+   "name": "Overwatch",
+   "type": "ability_modifier",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_combat_ability_extra_charge",
+   "x": 1445.0,
+   "y": 1775.0,
+   "nx": 0.88235,
+   "ny": 0.68349,
+   "desc": "• +1 Combat Ability charge.\n• +33% Cooldown.\n\n• The Cooldown of the Second charge only starts after the First charge finished its Cooldown.",
+   "parents": [
+    10
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "cooldown_reduction"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "cooldown_reduction",
+     "condition": "+1 Combat Ability charge (+33% Cooldown)",
+     "statDelta": {
+      "value": 1,
+      "unit": "charge",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "cooldown_reduction": {
+     "value": 1,
+     "unit": "charge",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_combat_ability_extra_charge`: +1 Combat Ability charge with +33% cooldown (charges recharge sequentially)."
+   },
+   "neighbors": [
+    10
+   ],
+   "synergyOut": [
+    9,
+    10,
+    12,
+    21,
+    25,
+    27,
+    29,
+    31,
+    34,
+    36,
+    37,
+    38,
+    42,
+    46,
+    54,
+    58,
+    60
+   ],
+   "synergy": [
+    1,
+    9,
+    10,
+    12,
+    21,
+    25,
+    27,
+    29,
+    31,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    42,
+    46,
+    54,
+    58,
+    60
+   ]
+  },
+  {
+   "id": 48,
+   "talent": "veteran_reduced_toughness_damage_in_coherency",
+   "name": "Close Order Drill",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_reduced_toughness_damage_in_coherency",
+   "x": 1055.0,
+   "y": 725.0,
+   "nx": 0.5,
+   "ny": 0.20183,
+   "desc": "• +11% Toughness Damage Reduction per Ally in Coherency. Stacks up to +33%.",
+   "parents": [
+    2,
+    3,
+    43,
+    49,
+    50
+   ],
+   "children": [
+    9,
+    36,
+    54
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "coherency"
+   ],
+   "effects": [
+    "tdr"
+   ],
+   "pairs": [
+    {
+     "trigger": "coherency",
+     "effect": "tdr",
+     "condition": "+11% Toughness DR per Ally in Coherency (up to +33% at 3 allies)",
+     "statDelta": {
+      "value": 33,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "tdr": {
+     "value": 33,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_toughness_damage_reduction_per_ally_in_coherency`: +11% TDR per ally in Coherency (max +33% with 3 allies)."
+   },
+   "neighbors": [
+    2,
+    3,
+    9,
+    36,
+    43,
+    49,
+    50,
+    54
+   ],
+   "synergyOut": [],
+   "synergy": [
+    11,
+    14,
+    27,
+    33,
+    38,
+    40,
+    41,
+    43,
+    46,
+    53,
+    69,
+    71
+   ]
+  },
+  {
+   "id": 49,
+   "talent": "veteran_increased_damage_based_on_range",
+   "name": "Longshot",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_increased_damage_based_on_range",
+   "x": 935.0,
+   "y": 605.0,
+   "nx": 0.38235,
+   "ny": 0.14679,
+   "desc": "• +10% Ranged Damage within 12.5m, scaling linearly up to +25% Ranged Damage at 30m+.",
+   "parents": [
+    3,
+    30,
+    45
+   ],
+   "children": [
+    3,
+    48
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "ranged_hit"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "ranged_hit",
+     "effect": "damage_bonus",
+     "condition": "+10% Ranged Damage within 12.5m, scaling linearly to +25% at 30m+",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 25,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_increase_ranged_far_damage`: +10% ranged damage within 12.5m, scaling linearly up to +25% at 30m+."
+   },
+   "neighbors": [
+    3,
+    30,
+    45,
+    48
+   ],
+   "synergyOut": [
+    1,
+    3,
+    6,
+    16,
+    25,
+    35,
+    43,
+    45,
+    53,
+    65
+   ],
+   "synergy": [
+    1,
+    2,
+    3,
+    6,
+    16,
+    18,
+    25,
+    26,
+    32,
+    35,
+    43,
+    45,
+    50,
+    51,
+    53,
+    59,
+    61,
+    65,
+    67
+   ]
+  },
+  {
+   "id": 50,
+   "talent": "veteran_reduce_swap_time",
+   "name": "One Motion",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_default_utility_talent",
+   "x": 1175.0,
+   "y": 605.0,
+   "nx": 0.61765,
+   "ny": 0.14679,
+   "desc": "• +50% Weapon & Item Swap Speed.",
+   "parents": [
+    2,
+    6,
+    45
+   ],
+   "children": [
+    2,
+    48
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "ammo_reload"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "ammo_reload",
+     "condition": "+50% Weapon & Item Swap Speed",
+     "statDelta": {
+      "value": 50,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "ammo_reload": {
+     "value": 50,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_reduce_swap_time`: +50% wield/swap speed across weapons, grenades, stimms, and deployables."
+   },
+   "neighbors": [
+    2,
+    6,
+    45,
+    48
+   ],
+   "synergyOut": [
+    2,
+    6,
+    16,
+    19,
+    23,
+    43,
+    49,
+    65,
+    66,
+    67,
+    68,
+    74
+   ],
+   "synergy": [
+    2,
+    6,
+    16,
+    19,
+    23,
+    43,
+    49,
+    65,
+    66,
+    67,
+    68,
+    74
+   ]
+  },
+  {
+   "id": 51,
+   "talent": "veteran_ads_drain_stamina",
+   "name": "Deadshot",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_ads_drain_stamina",
+   "x": 815.0,
+   "y": 2045.0,
+   "nx": 0.26471,
+   "ny": 0.80734,
+   "desc": "While Aiming with Stamina > 0: +25% Critical Hit Chance, -60% Sway, -19% Spread, -12% Recoil.\n• Drains 0.33 Stamina/s and 0.1 Stamina per shot. Has no effect on Plasma Gun.",
+   "parents": [
+    4,
+    42
+   ],
+   "children": [
+    32,
+    59
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "spend_stamina"
+   ],
+   "effects": [
+    "ammo_reload",
+    "crit_chance"
+   ],
+   "pairs": [
+    {
+     "trigger": "spend_stamina",
+     "effect": "crit_chance",
+     "condition": "+25% Ranged Crit Chance while ADS with Stamina > 0 (drains 0.33/s + 0.1/shot)",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "spend_stamina",
+     "effect": "ammo_reload",
+     "condition": "-60% Sway, -19% Spread, -12% Recoil while ADS with Stamina > 0",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "crit_chance": {
+     "value": 25,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "note",
+     "text": "No effect on Plasma Gun — Deadshot's ADS crit and handling bonuses do not apply to the Plasma Gun (no true ADS state)."
+    }
+   ],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_ads_stamina_boost`: While ADS with Stamina > 0: +25% crit chance, -60% sway, -19% spread, -12% recoil; drains 0.33 Stamina/s + 0.1/shot (no effect on Plasma Gun)."
+   },
+   "neighbors": [
+    4,
+    32,
+    42,
+    59
+   ],
+   "synergyOut": [
+    2,
+    6,
+    8,
+    16,
+    19,
+    23,
+    26,
+    43,
+    49,
+    65,
+    66,
+    67,
+    68,
+    74
+   ],
+   "synergy": [
+    2,
+    6,
+    8,
+    16,
+    19,
+    20,
+    23,
+    26,
+    43,
+    49,
+    56,
+    63,
+    65,
+    66,
+    67,
+    68,
+    70,
+    74
+   ]
+  },
+  {
+   "id": 52,
+   "talent": "veteran_big_game_hunter",
+   "name": "Bring it Down!",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_big_game_hunter",
+   "x": 1055.0,
+   "y": 2045.0,
+   "nx": 0.5,
+   "ny": 0.80734,
+   "desc": "• +20% Damage to Ogryns and Monstrosities.\n\n• Does not buff Damage against Captains/Twins.",
+   "parents": [
+    35
+   ],
+   "children": [
+    11,
+    13,
+    33
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "damage_bonus",
+     "condition": "+20% Damage vs Ogryns and Monstrosities",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 20,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_big_game_hunter`: +20% damage vs Ogryns and Monstrosities (does not apply to Captains/Twins)."
+   },
+   "neighbors": [
+    11,
+    13,
+    33,
+    35
+   ],
+   "synergyOut": [
+    1,
+    3,
+    6,
+    16,
+    25,
+    35,
+    43,
+    45,
+    53,
+    65
+   ],
+   "synergy": [
+    1,
+    3,
+    6,
+    16,
+    25,
+    35,
+    43,
+    45,
+    53,
+    65
+   ]
+  },
+  {
+   "id": 53,
+   "talent": "veteran_aura_gain_ammo_on_elite_kill_improved",
+   "name": "Survivalist",
+   "type": "aura",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_aura_scavengers",
+   "x": 800.0,
+   "y": 1520.0,
+   "nx": 0.25,
+   "ny": 0.56651,
+   "desc": "• Replenish 0.5% Ammo for you and Allies in Coherency when any of you kill an Elite or Specialist (5s cooldown).\n• Does not stack with another Veteran's Survivalist aura.",
+   "parents": [
+    22
+   ],
+   "children": [
+    20,
+    76
+   ],
+   "exclusiveGroup": "aura",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "coherency",
+    "elite_special_kill"
+   ],
+   "effects": [
+    "ammo_reload",
+    "team_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "elite_special_kill",
+     "effect": "ammo_reload",
+     "condition": "0.5% Ammo restored to self & Coherency allies on Elite/Special Kill (5s CD)",
+     "statDelta": {
+      "value": 0.5,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "coherency",
+     "effect": "team_utility",
+     "condition": "Team-wide Ammo restoration Aura on Elite/Special Kill",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "ammo_reload": {
+     "value": 0.5,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_aura_gain_ammo_on_elite_kill_improved`: Coherency aura restoring 0.5% reserve ammo on Elite/Special kill by any ally in Coherency (5s global ICD)."
+   },
+   "neighbors": [
+    20,
+    22,
+    76
+   ],
+   "synergyOut": [
+    1,
+    2,
+    6,
+    11,
+    14,
+    16,
+    19,
+    23,
+    33,
+    41,
+    43,
+    44,
+    48,
+    49,
+    65,
+    66,
+    67,
+    68,
+    74
+   ],
+   "synergy": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    13,
+    14,
+    16,
+    19,
+    23,
+    24,
+    25,
+    27,
+    33,
+    34,
+    36,
+    38,
+    40,
+    41,
+    42,
+    43,
+    44,
+    46,
+    48,
+    49,
+    52,
+    55,
+    58,
+    60,
+    61,
+    62,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    71,
+    72,
+    74,
+    75
+   ]
+  },
+  {
+   "id": 54,
+   "talent": "veteran_grenade_apply_bleed",
+   "name": "Shredder Frag Grenade",
+   "type": "tactical",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_blitz_frag_grenade_bleed",
+   "x": 800.0,
+   "y": 830.0,
+   "nx": 0.25,
+   "ny": 0.25,
+   "desc": "Throw a Shredder Frag Grenade (3 charges, 1.7s fuse, 10m radius) that deals high Stagger and applies 6 stacks of Bleed to all enemies hit (up to 16 max Bleed stacks).",
+   "parents": [
+    48
+   ],
+   "children": [
+    12,
+    39
+   ],
+   "exclusiveGroup": "blitz",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "blitz_grenade"
+   ],
+   "effects": [
+    "bleed",
+    "stagger_suppress"
+   ],
+   "pairs": [
+    {
+     "trigger": "blitz_grenade",
+     "effect": "bleed",
+     "condition": "Applies 6 Bleed stacks in 10m blast radius (3 charges)",
+     "statDelta": {
+      "value": 6,
+      "unit": "stacks",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "blitz_grenade",
+     "effect": "stagger_suppress",
+     "condition": "High Stagger explosion across 10m radius",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "bleed": {
+     "value": 6,
+     "unit": "stacks",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_frag_grenade_bleed`: 3 base charges; 1.7s fuse, 10m radius, high stagger, applies 6 Bleed stacks to all targets hit."
+   },
+   "neighbors": [
+    12,
+    39,
+    48
+   ],
+   "synergyOut": [
+    6,
+    9,
+    12,
+    16,
+    34,
+    36,
+    65
+   ],
+   "synergy": [
+    1,
+    6,
+    9,
+    12,
+    16,
+    25,
+    29,
+    34,
+    35,
+    36,
+    39,
+    47,
+    65
+   ]
+  },
+  {
+   "id": 55,
+   "talent": "veteran_increase_damage_vs_elites",
+   "name": "Superiority Complex",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_increased_damage_vs_elites",
+   "x": 815.0,
+   "y": 1085.0,
+   "nx": 0.26471,
+   "ny": 0.36697,
+   "desc": "• +15% Base Damage to Elite Enemies.",
+   "parents": [
+    12,
+    39,
+    57
+   ],
+   "children": [
+    28,
+    40,
+    57
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "damage_bonus",
+     "condition": "+15% Base Damage vs Elite Enemies",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 15,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_increase_elite_damage`: Unconditional +15% base damage vs Elite enemies."
+   },
+   "neighbors": [
+    12,
+    28,
+    39,
+    40,
+    57
+   ],
+   "synergyOut": [
+    1,
+    3,
+    6,
+    16,
+    25,
+    35,
+    43,
+    45,
+    53,
+    65
+   ],
+   "synergy": [
+    1,
+    3,
+    6,
+    16,
+    25,
+    35,
+    43,
+    45,
+    53,
+    65
+   ]
+  },
+  {
+   "id": 56,
+   "talent": "veteran_dodging_grants_stamina",
+   "name": "Duck and Dive",
+   "type": "default",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_dodging_grants_stamina",
+   "x": 1415.0,
+   "y": 2405.0,
+   "nx": 0.85294,
+   "ny": 0.97248,
+   "desc": "• +5% Movement Speed.\n• Dodging, Sprinting, or Sliding to avoid a ranged attack restores +30% Stamina (3s cooldown).",
+   "parents": [
+    7,
+    16
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on",
+    "dodge"
+   ],
+   "effects": [
+    "block_stamina",
+    "mobility_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "mobility_utility",
+     "condition": "+5% Movement Speed",
+     "statDelta": {
+      "value": 5,
+      "unit": "%",
+      "kind": "base"
+     }
+    },
+    {
+     "trigger": "dodge",
+     "effect": "block_stamina",
+     "condition": "+30% Stamina restored when dodging/sprinting/sliding ranged attacks (3s CD)",
+     "statDelta": {
+      "value": 30,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "mobility_utility": {
+     "value": 5,
+     "unit": "%",
+     "kind": "base"
+    },
+    "block_stamina": {
+     "value": 30,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "hidden",
+     "text": "Hidden 3s Internal Cooldown — `veteran_stamina_on_ranged_dodges` has `cooldown_duration = 3` in Lua, which is not mentioned in the in-game tooltip."
+    }
+   ],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_stamina_on_ranged_dodges`: Passive +5% move speed; dodging/sprinting/sliding ranged fire restores 30% Stamina (3s ICD)."
+   },
+   "neighbors": [
+    7,
+    16
+   ],
+   "synergyOut": [
+    7,
+    15,
+    51
+   ],
+   "synergy": [
+    7,
+    9,
+    10,
+    11,
+    14,
+    15,
+    21,
+    51,
+    63,
+    65,
+    68,
+    70
+   ]
+  },
+  {
+   "id": 57,
+   "talent": "veteran_tdr_on_high_toughness",
+   "name": "Iron Will",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_block_break_gives_tdr",
+   "x": 1055.0,
+   "y": 1085.0,
+   "nx": 0.5,
+   "ny": 0.36697,
+   "desc": "• +50% Toughness Damage Reduction if above 75% Toughness.",
+   "parents": [
+    18,
+    39,
+    55
+   ],
+   "children": [
+    18,
+    40,
+    55
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "tdr"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "tdr",
+     "condition": "+50% Toughness Damage Reduction while above 75% Toughness",
+     "statDelta": {
+      "value": 50,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "tdr": {
+     "value": 50,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_tdr_on_high_toughness`: +50% Toughness Damage Reduction while current Toughness is above 75%."
+   },
+   "neighbors": [
+    18,
+    39,
+    40,
+    55
+   ],
+   "synergyOut": [],
+   "synergy": []
+  },
+  {
+   "id": 58,
+   "talent": "veteran_increased_close_damage_after_combat_ability",
+   "name": "Close Quarters Killzone",
+   "type": "ability_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_increased_close_damage_after_combat_ability",
+   "x": 1175.0,
+   "y": 1925.0,
+   "nx": 0.61765,
+   "ny": 0.75229,
+   "desc": "• +15% Damage for 10s to enemies within 12.5m on Combat Ability use (scales down linearly to 0% at 30m; triggers on leaving Stealth with Infiltrate). Applies to explosions and DoTs.",
+   "parents": [
+    10,
+    35
+   ],
+   "children": [
+    1,
+    15,
+    35
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "damage_bonus",
+     "condition": "+15% Damage within 12.5m for 10s on Combat Ability use (scales to 0% at 30m)",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 15,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_increased_close_damage_after_combat_ability`: +15% damage within 12.5m (tapers to 0% at 30m) for 10s on Combat Ability use (applies to DoTs & explosions)."
+   },
+   "neighbors": [
+    1,
+    10,
+    15,
+    35
+   ],
+   "synergyOut": [
+    1,
+    3,
+    6,
+    16,
+    25,
+    35,
+    43,
+    45,
+    53,
+    65
+   ],
+   "synergy": [
+    1,
+    3,
+    6,
+    10,
+    12,
+    16,
+    25,
+    29,
+    35,
+    37,
+    39,
+    43,
+    45,
+    47,
+    53,
+    65
+   ]
+  },
+  {
+   "id": 59,
+   "talent": "veteran_clip_size",
+   "name": "Lock and Load",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/ogryn/ogryn_increased_ammo_reserve",
+   "x": 695.0,
+   "y": 2165.0,
+   "nx": 0.14706,
+   "ny": 0.86239,
+   "desc": "• +25% Magazine / Clip Size.",
+   "parents": [
+    32,
+    51
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "ammo_reload"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "ammo_reload",
+     "condition": "+25% Magazine / Clip Size",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "ammo_reload": {
+     "value": 25,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_clip_size`: Unconditional +25% `clip_size_modifier`."
+   },
+   "neighbors": [
+    32,
+    51
+   ],
+   "synergyOut": [
+    2,
+    6,
+    16,
+    19,
+    23,
+    43,
+    49,
+    65,
+    66,
+    67,
+    68,
+    74
+   ],
+   "synergy": [
+    2,
+    6,
+    16,
+    19,
+    23,
+    43,
+    49,
+    65,
+    66,
+    67,
+    68,
+    74
+   ]
+  },
+  {
+   "id": 60,
+   "talent": "veteran_combat_ability_ogryn_outlines",
+   "name": "The Bigger They Are...",
+   "type": "ability_modifier",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_big_game_hunter",
+   "x": 785.0,
+   "y": 1895.0,
+   "nx": 0.23529,
+   "ny": 0.73853,
+   "desc": "• Executioner's Stance also outlines Ogryns (Bulwarks, Crushers, Reapers), Captains, and Monstrosities, increases base duration to 9s, and grants +25% Damage vs Ogryns & Monstrosities.",
+   "parents": [
+    25
+   ],
+   "children": [],
+   "exclusiveGroup": "stance_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "damage_bonus",
+     "condition": "+25% Damage vs Ogryns & Monstrosities; outlines them & extends Stance to 9s",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 25,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_combat_ability_increased_damage_vs_ogryn_and_monsters`: Adds Ogryns, Captains & Monstrosities to Executioner's Stance outlines, extends duration to 9s, +25% dmg vs Ogryns/Monstrosities (exclusive with Counter-Fire)."
+   },
+   "neighbors": [
+    25
+   ],
+   "synergyOut": [
+    1,
+    3,
+    6,
+    16,
+    25,
+    35,
+    43,
+    45,
+    53,
+    65
+   ],
+   "synergy": [
+    1,
+    3,
+    6,
+    10,
+    12,
+    16,
+    25,
+    29,
+    35,
+    37,
+    39,
+    43,
+    45,
+    47,
+    53,
+    65
+   ]
+  },
+  {
+   "id": 61,
+   "talent": "veteran_snipers_focus",
+   "name": "Marksman's Focus",
+   "type": "keystone",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_snipers_focus",
+   "x": 680.0,
+   "y": 2270.0,
+   "nx": 0.13235,
+   "ny": 0.91055,
+   "desc": "Ranged Weakspot kills grant 3 stacks of Focus (max 10, lasts 5s, refreshed on Weakspot hit, decays 1 at a time).\nEach stack grants +7.5% Ranged Finesse Strength and +1% Reload Speed (up to +75% Finesse / +10% Reload).",
+   "parents": [
+    24,
+    32
+   ],
+   "children": [
+    62,
+    63,
+    64
+   ],
+   "exclusiveGroup": "keystone",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "weakspot"
+   ],
+   "effects": [
+    "ammo_reload",
+    "strength"
+   ],
+   "pairs": [
+    {
+     "trigger": "weakspot",
+     "effect": "strength",
+     "condition": "3 Focus stacks on Ranged Weakspot Kill (max 10): +7.5% Ranged Finesse/stack (+75% at 10)",
+     "statDelta": {
+      "value": 75,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "weakspot",
+     "effect": "ammo_reload",
+     "condition": "+1% Reload Speed per Focus stack (up to +10% at 10 stacks)",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "strength": {
+     "value": 75,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "ammo_reload": {
+     "value": 10,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_snipers_focus`: Ranged weakspot kills grant 3 Focus stacks (max 10, 5s duration, refreshes on weakspot hit, decays 1 at a time): +7.5% ranged finesse & +1% reload per stack."
+   },
+   "neighbors": [
+    24,
+    32,
+    62,
+    63,
+    64
+   ],
+   "synergyOut": [
+    1,
+    2,
+    3,
+    6,
+    16,
+    19,
+    23,
+    25,
+    35,
+    43,
+    45,
+    49,
+    53,
+    65,
+    66,
+    67,
+    68,
+    74
+   ],
+   "synergy": [
+    1,
+    2,
+    3,
+    6,
+    16,
+    19,
+    23,
+    25,
+    35,
+    43,
+    45,
+    49,
+    53,
+    65,
+    66,
+    67,
+    68,
+    74
+   ]
+  },
+  {
+   "id": 62,
+   "talent": "veteran_snipers_focus_rending_bonus",
+   "name": "Chink in their Armour",
+   "type": "keystone_modifier",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_snipers_focus_rending_bonus",
+   "x": 575.0,
+   "y": 2195.0,
+   "nx": 0.02941,
+   "ny": 0.87615,
+   "desc": "• +15% Rending when at, or over, 10 Stacks of Focus.",
+   "parents": [
+    61
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "weakspot"
+   ],
+   "effects": [
+    "rending"
+   ],
+   "pairs": [
+    {
+     "trigger": "weakspot",
+     "effect": "rending",
+     "condition": "+15% Rending while at 10+ Focus stacks",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "rending": {
+     "value": 15,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_snipers_focus_rending_buff`: Grants +15% `rending_multiplier` while at 10 or more Focus stacks."
+   },
+   "neighbors": [
+    61
+   ],
+   "synergyOut": [
+    1,
+    3,
+    6,
+    16,
+    25,
+    35,
+    43,
+    45,
+    53,
+    65
+   ],
+   "synergy": [
+    1,
+    3,
+    6,
+    16,
+    25,
+    35,
+    43,
+    45,
+    53,
+    65
+   ]
+  },
+  {
+   "id": 63,
+   "talent": "veteran_snipers_focus_toughness_bonus",
+   "name": "Tunnel Vision",
+   "type": "keystone_modifier",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_snipers_focus_toughness_bonus",
+   "x": 545.0,
+   "y": 2285.0,
+   "nx": 0.0,
+   "ny": 0.91743,
+   "desc": "• +4% Toughness Replenishment per Focus Stack.\n\n• 10% Stamina restored on Ranged Weakspot kills.",
+   "parents": [
+    61
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "weakspot"
+   ],
+   "effects": [
+    "block_stamina",
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "weakspot",
+     "effect": "toughness_replenish",
+     "condition": "+4% Toughness Replenishment per Focus stack (+40% at 10, +60% at 15)",
+     "statDelta": {
+      "value": 40,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "weakspot",
+     "effect": "block_stamina",
+     "condition": "+10% Stamina restored on Ranged Weakspot Kill",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "toughness_replenish": {
+     "value": 40,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "block_stamina": {
+     "value": 10,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "Special rule `veteran_snipers_focus_toughness_bonus`: +4% Toughness replenishment per Focus stack and +10% Stamina restored on ranged weakspot kills."
+   },
+   "neighbors": [
+    61
+   ],
+   "synergyOut": [
+    15,
+    51,
+    56
+   ],
+   "synergy": [
+    15,
+    51,
+    56
+   ]
+  },
+  {
+   "id": 64,
+   "talent": "veteran_snipers_focus_increased_stacks",
+   "name": "Long Range Assassin",
+   "type": "keystone_modifier",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_snipers_focus_increased_stacks",
+   "x": 575.0,
+   "y": 2375.0,
+   "nx": 0.02941,
+   "ny": 0.95872,
+   "desc": "• +5 Maximum Focus Stacks. Increases from 10 to 15.",
+   "parents": [
+    61
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "weakspot"
+   ],
+   "effects": [
+    "strength"
+   ],
+   "pairs": [
+    {
+     "trigger": "weakspot",
+     "effect": "strength",
+     "condition": "+5 Max Focus stacks (10 → 15, up to +112.5% Ranged Finesse & +15% Reload)",
+     "statDelta": {
+      "value": 37.5,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "strength": {
+     "value": 37.5,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "Special rule `veteran_snipers_focus_increased_stacks`: Raises Focus cap from 10 to 15 stacks (up to +112.5% ranged finesse and +15% reload speed)."
+   },
+   "neighbors": [
+    61
+   ],
+   "synergyOut": [
+    1,
+    3,
+    6,
+    16,
+    25,
+    35,
+    43,
+    45,
+    53,
+    65
+   ],
+   "synergy": [
+    1,
+    3,
+    6,
+    16,
+    25,
+    35,
+    43,
+    45,
+    53,
+    65
+   ]
+  },
+  {
+   "id": 65,
+   "talent": "veteran_weapon_switch_passive",
+   "name": "Weapons Specialist",
+   "type": "keystone",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_weapon_switch_passive",
+   "x": 1400.0,
+   "y": 2270.0,
+   "nx": 0.83824,
+   "ny": 0.91055,
+   "desc": "Melee kills grant Ranged Specialist stacks (max 10); Ranged kills grant Melee Specialist (max 1).\n• Wielding Ranged activates Ranged Specialist for 10s: +2% Reload Speed & +2% Ranged Attack Speed per stack (up to +20%), plus +33% Ranged Crit Chance on next shot (guaranteed crit at 3+ stacks).\n• Wielding Melee activates Melee Specialist for 10s: +15% Melee Attack Speed, +10% Dodge Speed & Distance.",
+   "parents": [
+    5,
+    7
+   ],
+   "children": [
+    66,
+    67,
+    68
+   ],
+   "exclusiveGroup": "keystone",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "melee_kill",
+    "ranged_kill",
+    "reload_swap"
+   ],
+   "effects": [
+    "ammo_reload",
+    "attack_speed",
+    "crit_chance",
+    "mobility_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "melee_kill",
+     "effect": "attack_speed",
+     "condition": "Ranged Specialist on Melee Kill (max 10): +2% Ranged Attack Speed/stack (+20% for 10s)",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "melee_kill",
+     "effect": "ammo_reload",
+     "condition": "+2% Reload Speed per Ranged Specialist stack (up to +20% for 10s)",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "melee_kill",
+     "effect": "crit_chance",
+     "condition": "+33% Ranged Crit Chance per stack on next shot (100% crit at 3+ stacks)",
+     "statDelta": {
+      "value": 100,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "ranged_kill",
+     "effect": "attack_speed",
+     "condition": "Melee Specialist on Ranged Kill: +15% Melee Attack Speed for 10s",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "ranged_kill",
+     "effect": "mobility_utility",
+     "condition": "+10% Dodge Speed & Dodge Distance for 10s during Melee Specialist",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "reload_swap",
+     "effect": "crit_chance",
+     "condition": "Swapping weapons activates stocked Ranged / Melee Specialist buffs",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "attack_speed": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "ammo_reload": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "crit_chance": {
+     "value": 100,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "mobility_utility": {
+     "value": 10,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_weapon_switch_passive_buff`: Melee kills stack Ranged Specialist (max 10: +2% reload & ranged attack speed/stack, +33% crit on next shot for 10s); Ranged kills grant Melee Specialist (+15% melee attack speed, +10% dodge speed/distance for 10s)."
+   },
+   "neighbors": [
+    5,
+    7,
+    66,
+    67,
+    68
+   ],
+   "synergyOut": [
+    2,
+    6,
+    7,
+    8,
+    15,
+    16,
+    17,
+    19,
+    23,
+    26,
+    43,
+    49,
+    56,
+    66,
+    67,
+    68,
+    74
+   ],
+   "synergy": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    13,
+    15,
+    16,
+    17,
+    19,
+    23,
+    24,
+    25,
+    26,
+    32,
+    34,
+    36,
+    41,
+    42,
+    43,
+    44,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    58,
+    59,
+    60,
+    61,
+    62,
+    64,
+    66,
+    67,
+    68,
+    69,
+    71,
+    72,
+    74,
+    75
+   ]
+  },
+  {
+   "id": 66,
+   "talent": "veteran_weapon_switch_replenish_toughness",
+   "name": "On Your Toes",
+   "type": "keystone_modifier",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_weapon_switch_faster_2",
+   "x": 1565.0,
+   "y": 2285.0,
+   "nx": 1.0,
+   "ny": 0.91743,
+   "desc": "Activating Melee Specialist or Ranged Specialist replenishes:\n• 20% Toughness.\n• Cooldown: 3 seconds each.",
+   "parents": [
+    65
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "reload_swap"
+   ],
+   "effects": [
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "reload_swap",
+     "effect": "toughness_replenish",
+     "condition": "20% Toughness restored on activating Melee or Ranged Specialist (3s CD each)",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "toughness_replenish": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "Special rule `veteran_weapon_switch_replenish_toughness`: Restores 20% Toughness on activating Melee or Ranged Specialist (3s ICD each)."
+   },
+   "neighbors": [
+    65
+   ],
+   "synergyOut": [],
+   "synergy": [
+    2,
+    3,
+    25,
+    26,
+    32,
+    50,
+    51,
+    53,
+    59,
+    61,
+    65,
+    67
+   ]
+  },
+  {
+   "id": 67,
+   "talent": "veteran_weapon_switch_replenish_ammo",
+   "name": "Always Prepared",
+   "type": "keystone_modifier",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_weapon_switch_crit_bonus",
+   "x": 1535.0,
+   "y": 2375.0,
+   "nx": 0.97059,
+   "ny": 0.95872,
+   "desc": "On activation, Ranged Specialist restores from Reserves per Stack:\n• 3.3% of your missing Clip ammo, up to 33%.\n• Rounded up.",
+   "parents": [
+    65
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "reload_swap"
+   ],
+   "effects": [
+    "ammo_reload"
+   ],
+   "pairs": [
+    {
+     "trigger": "reload_swap",
+     "effect": "ammo_reload",
+     "condition": "Activating Ranged Specialist reloads 3.3% missing clip from reserves per stack (up to 33%)",
+     "statDelta": {
+      "value": 33,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "ammo_reload": {
+     "value": 33,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "Special rule `veteran_weapon_switch_replenish_ammo`: Activating Ranged Specialist auto-reloads 3.3% missing clip per stack from reserves (max 33%, rounded up)."
+   },
+   "neighbors": [
+    65
+   ],
+   "synergyOut": [
+    2,
+    6,
+    16,
+    19,
+    23,
+    43,
+    49,
+    65,
+    66,
+    68,
+    74
+   ],
+   "synergy": [
+    2,
+    3,
+    6,
+    16,
+    19,
+    23,
+    25,
+    26,
+    32,
+    43,
+    49,
+    50,
+    51,
+    53,
+    59,
+    61,
+    65,
+    66,
+    68,
+    74
+   ]
+  },
+  {
+   "id": 68,
+   "talent": "veteran_weapon_switch_replenish_stamina",
+   "name": "Invigorated",
+   "type": "keystone_modifier",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_weapon_switch_cleave_bonus",
+   "x": 1535.0,
+   "y": 2195.0,
+   "nx": 0.97059,
+   "ny": 0.87615,
+   "desc": "• Activating Melee Specialist restores 20% Stamina and grants 25% Stamina Cost Reduction for 3 seconds.",
+   "parents": [
+    65
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "reload_swap"
+   ],
+   "effects": [
+    "block_stamina"
+   ],
+   "pairs": [
+    {
+     "trigger": "reload_swap",
+     "effect": "block_stamina",
+     "condition": "Activating Melee Specialist restores 20% Stamina & grants 25% Stamina Cost Reduction for 3s",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "block_stamina": {
+     "value": 25,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_weapon_switch_melee_stamina_reduction`: Activating Melee Specialist restores 20% Stamina and grants 25% Stamina cost reduction (`stamina_cost_multiplier = 0.75`) for 3s."
+   },
+   "neighbors": [
+    65
+   ],
+   "synergyOut": [
+    15,
+    51,
+    56
+   ],
+   "synergy": [
+    2,
+    3,
+    15,
+    25,
+    26,
+    32,
+    50,
+    51,
+    53,
+    56,
+    59,
+    61,
+    65,
+    67
+   ]
+  },
+  {
+   "id": 69,
+   "talent": "veteran_improved_tag",
+   "name": "Focus Target!",
+   "type": "keystone",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_improved_tag",
+   "x": 1040.0,
+   "y": 2270.0,
+   "nx": 0.48529,
+   "ny": 0.91055,
+   "desc": "Gain 1 Focus Target stack every 1.5s (max 4). Tagging an enemy applies all stacks for 25s and resets you to 1.\n• Tagged enemy takes +5% Damage per stack (up to +20% at 4 stacks, or +30% with Focused Fire).",
+   "parents": [
+    11,
+    13,
+    19,
+    33,
+    44
+   ],
+   "children": [
+    19,
+    44,
+    70,
+    71,
+    72
+   ],
+   "exclusiveGroup": "keystone",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "tag_ping"
+   ],
+   "effects": [
+    "damage_bonus",
+    "team_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "tag_ping",
+     "effect": "damage_bonus",
+     "condition": "Tagged enemy takes +5% Damage per stack for 25s (max 4 stacks = +20%, team-wide)",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "tag_ping",
+     "effect": "team_utility",
+     "condition": "Highlights tagged enemy yellow & amplifies all team damage against them",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_improved_tag` + `veteran_improved_tag_debuff`: Gains 1 stack every 1.5s (max 4); tagging applies all stacks for 25s (+5% team-wide damage taken per stack)."
+   },
+   "neighbors": [
+    11,
+    13,
+    19,
+    33,
+    44,
+    70,
+    71,
+    72
+   ],
+   "synergyOut": [
+    1,
+    3,
+    6,
+    11,
+    14,
+    16,
+    25,
+    33,
+    35,
+    41,
+    43,
+    44,
+    45,
+    48,
+    53,
+    65
+   ],
+   "synergy": [
+    1,
+    3,
+    6,
+    11,
+    14,
+    16,
+    25,
+    33,
+    35,
+    41,
+    43,
+    44,
+    45,
+    48,
+    53,
+    65
+   ]
+  },
+  {
+   "id": 70,
+   "talent": "veteran_improved_tag_dead_bonus",
+   "name": "Target Down!",
+   "type": "keystone_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_improved_tag_dead_coherency_bonus",
+   "x": 965.0,
+   "y": 2405.0,
+   "nx": 0.41176,
+   "ny": 0.97248,
+   "desc": "When an enemy tagged with Focus Target dies, you and Allies in Coherency restore per Stack:\n• 5% Toughness and\n• 5% Stamina.",
+   "parents": [
+    69
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "tag_ping"
+   ],
+   "effects": [
+    "block_stamina",
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "tag_ping",
+     "effect": "toughness_replenish",
+     "condition": "5% Toughness per Focus Target stack to self & Coherency allies on tagged kill",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "tag_ping",
+     "effect": "block_stamina",
+     "condition": "5% Stamina per Focus Target stack to self & Coherency allies on tagged kill",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "toughness_replenish": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "block_stamina": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "Special rule `veteran_improved_tag_dead_bonus`: Killing a Focus-tagged enemy restores 5% Toughness & 5% Stamina per stack to self & Coherency allies."
+   },
+   "neighbors": [
+    69
+   ],
+   "synergyOut": [
+    15,
+    51,
+    56
+   ],
+   "synergy": [
+    15,
+    51,
+    56
+   ]
+  },
+  {
+   "id": 71,
+   "talent": "veteran_improved_tag_dead_coherency_bonus",
+   "name": "Redirect Fire!",
+   "type": "keystone_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_improved_tag_dead_bonus",
+   "x": 1145.0,
+   "y": 2405.0,
+   "nx": 0.58824,
+   "ny": 0.97248,
+   "desc": "When an enemy tagged with Focus Target dies, you and Allies in Coherency gain per Stack:\n• +2.5% Damage.\n• Lasts 10 seconds.",
+   "parents": [
+    69
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "tag_ping"
+   ],
+   "effects": [
+    "damage_bonus",
+    "team_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "tag_ping",
+     "effect": "damage_bonus",
+     "condition": "+2.5% Damage per Focus Target stack for 10s to self & Coherency allies on tagged kill",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "tag_ping",
+     "effect": "team_utility",
+     "condition": "Grants team-wide Coherency damage buff when tagged enemy dies",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 10,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_improved_tag_allied_buff`: Killing a Focus-tagged enemy grants +2.5% damage per stack for 10s to self & Coherency allies."
+   },
+   "neighbors": [
+    69
+   ],
+   "synergyOut": [
+    1,
+    3,
+    6,
+    11,
+    14,
+    16,
+    25,
+    33,
+    35,
+    41,
+    43,
+    44,
+    45,
+    48,
+    53,
+    65
+   ],
+   "synergy": [
+    1,
+    3,
+    6,
+    11,
+    14,
+    16,
+    25,
+    33,
+    35,
+    41,
+    43,
+    44,
+    45,
+    48,
+    53,
+    65
+   ]
+  },
+  {
+   "id": 72,
+   "talent": "veteran_improved_tag_more_damage",
+   "name": "Focused Fire",
+   "type": "keystone_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_improved_tag_more_damage",
+   "x": 1055.0,
+   "y": 2465.0,
+   "nx": 0.5,
+   "ny": 1.0,
+   "desc": "• +2 Maximum Focus Target Stacks. Increases from 4 to 6.",
+   "parents": [
+    69
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "tag_ping"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "tag_ping",
+     "effect": "damage_bonus",
+     "condition": "+2 Max Focus Target stacks (4 → 6, up to +30% damage taken debuff)",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 10,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "Special rule `veteran_improved_tag_more_damage`: Raises Focus Target cap from 4 to 6 stacks (up to +30% damage taken debuff)."
+   },
+   "neighbors": [
+    69
+   ],
+   "synergyOut": [
+    1,
+    3,
+    6,
+    16,
+    25,
+    35,
+    43,
+    45,
+    53,
+    65
+   ],
+   "synergy": [
+    1,
+    3,
+    6,
+    16,
+    25,
+    35,
+    43,
+    45,
+    53,
+    65
+   ]
+  },
+  {
+   "id": 73,
+   "talent": "veteran_increase_suppression",
+   "name": "Keep Their Heads Down!",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/veteran/veteran_increase_suppression",
+   "x": 695.0,
+   "y": 2405.0,
+   "nx": 0.14706,
+   "ny": 0.97248,
+   "desc": "• +75% Ranged Attack Suppression.",
+   "parents": [
+    24,
+    26
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "stagger_suppress"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "stagger_suppress",
+     "condition": "+75% Ranged Attack Suppression",
+     "statDelta": {
+      "value": 75,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "stagger_suppress": {
+     "value": 75,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_increase_suppression`: Unconditional +75% ranged attack suppression."
+   },
+   "neighbors": [
+    24,
+    26
+   ],
+   "synergyOut": [],
+   "synergy": []
+  },
+  {
+   "id": 74,
+   "talent": "veteran_increased_damage_when_flanking",
+   "name": "Covert Operative",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_increased_damage_when_flanking",
+   "x": 1145.0,
+   "y": 1295.0,
+   "nx": 0.58824,
+   "ny": 0.4633,
+   "desc": "• +30% Damage to Ranged Backstab Attacks.",
+   "parents": [
+    17,
+    40
+   ],
+   "children": [
+    17,
+    22
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "ranged_hit"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "ranged_hit",
+     "effect": "damage_bonus",
+     "condition": "+30% Ranged Flanking / Backstab Damage",
+     "statDelta": {
+      "value": 30,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 30,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "veteran_spec.py",
+    "md": "`veteran_flanking_damage`: +30% damage on ranged flanking/backstab attacks."
+   },
+   "neighbors": [
+    17,
+    22,
+    40
+   ],
+   "synergyOut": [
+    1,
+    3,
+    6,
+    16,
+    25,
+    35,
+    43,
+    45,
+    53,
+    65
+   ],
+   "synergy": [
+    1,
+    2,
+    3,
+    6,
+    16,
+    18,
+    25,
+    26,
+    32,
+    35,
+    43,
+    45,
+    50,
+    51,
+    53,
+    59,
+    61,
+    65,
+    67
+   ]
+  },
+  {
+   "id": 75,
+   "talent": "base_melee_damage_node_buff_high_2",
+   "name": "Melee Damage Boost",
+   "type": "stat",
+   "branch": "middle",
+   "icon": "content/ui/textures/frames/talents/nodes/circular_small_frame",
+   "x": 1174.0,
+   "y": 1654.0,
+   "nx": 0.61667,
+   "ny": 0.62798,
+   "desc": "• +10% Melee Damage.",
+   "parents": [
+    14,
+    20
+   ],
+   "children": [
+    10,
+    20
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "damage_bonus",
+     "condition": "+10% Melee Damage",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 10,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": null,
+   "neighbors": [
+    10,
+    14,
+    20
+   ],
+   "synergyOut": [
+    1,
+    3,
+    6,
+    16,
+    25,
+    35,
+    43,
+    45,
+    53,
+    65
+   ],
+   "synergy": [
+    1,
+    3,
+    6,
+    16,
+    25,
+    35,
+    43,
+    45,
+    53,
+    65
+   ]
+  },
+  {
+   "id": 76,
+   "talent": "base_toughness_damage_reduction_node_buff_medium_1",
+   "name": "Toughness Damage Reduction",
+   "type": "stat",
+   "branch": "middle",
+   "icon": "content/ui/textures/frames/talents/nodes/circular_small_frame",
+   "x": 934.0,
+   "y": 1654.0,
+   "nx": 0.38137,
+   "ny": 0.62798,
+   "desc": "• +10% Toughness Damage Reduction.",
+   "parents": [
+    20,
+    53
+   ],
+   "children": [
+    20,
+    25
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "tdr"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "tdr",
+     "condition": "+10% Toughness Damage Reduction",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "tdr": {
+     "value": 10,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": null,
+   "neighbors": [
+    20,
+    25,
+    53
+   ],
+   "synergyOut": [],
+   "synergy": []
+  }
+ ],
+ "edges": [
+  [
+   0,
+   6
+  ],
+  [
+   0,
+   30
+  ],
+  [
+   0,
+   45
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   1,
+   11
+  ],
+  [
+   1,
+   15
+  ],
+  [
+   1,
+   35
+  ],
+  [
+   1,
+   58
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   2,
+   48
+  ],
+  [
+   2,
+   50
+  ],
+  [
+   3,
+   30
+  ],
+  [
+   3,
+   48
+  ],
+  [
+   3,
+   49
+  ],
+  [
+   4,
+   32
+  ],
+  [
+   4,
+   33
+  ],
+  [
+   4,
+   35
+  ],
+  [
+   4,
+   42
+  ],
+  [
+   4,
+   51
+  ],
+  [
+   5,
+   7
+  ],
+  [
+   5,
+   8
+  ],
+  [
+   5,
+   11
+  ],
+  [
+   5,
+   15
+  ],
+  [
+   5,
+   65
+  ],
+  [
+   6,
+   50
+  ],
+  [
+   7,
+   11
+  ],
+  [
+   7,
+   16
+  ],
+  [
+   7,
+   19
+  ],
+  [
+   7,
+   56
+  ],
+  [
+   7,
+   65
+  ],
+  [
+   8,
+   15
+  ],
+  [
+   9,
+   34
+  ],
+  [
+   9,
+   39
+  ],
+  [
+   9,
+   48
+  ],
+  [
+   10,
+   20
+  ],
+  [
+   10,
+   21
+  ],
+  [
+   10,
+   31
+  ],
+  [
+   10,
+   35
+  ],
+  [
+   10,
+   47
+  ],
+  [
+   10,
+   58
+  ],
+  [
+   10,
+   75
+  ],
+  [
+   11,
+   19
+  ],
+  [
+   11,
+   52
+  ],
+  [
+   11,
+   69
+  ],
+  [
+   12,
+   39
+  ],
+  [
+   12,
+   54
+  ],
+  [
+   12,
+   55
+  ],
+  [
+   13,
+   52
+  ],
+  [
+   13,
+   69
+  ],
+  [
+   14,
+   20
+  ],
+  [
+   14,
+   22
+  ],
+  [
+   14,
+   75
+  ],
+  [
+   15,
+   58
+  ],
+  [
+   16,
+   19
+  ],
+  [
+   16,
+   56
+  ],
+  [
+   17,
+   18
+  ],
+  [
+   17,
+   22
+  ],
+  [
+   17,
+   40
+  ],
+  [
+   17,
+   74
+  ],
+  [
+   18,
+   34
+  ],
+  [
+   18,
+   39
+  ],
+  [
+   18,
+   40
+  ],
+  [
+   18,
+   57
+  ],
+  [
+   19,
+   69
+  ],
+  [
+   20,
+   25
+  ],
+  [
+   20,
+   37
+  ],
+  [
+   20,
+   41
+  ],
+  [
+   20,
+   53
+  ],
+  [
+   20,
+   75
+  ],
+  [
+   20,
+   76
+  ],
+  [
+   22,
+   23
+  ],
+  [
+   22,
+   28
+  ],
+  [
+   22,
+   40
+  ],
+  [
+   22,
+   41
+  ],
+  [
+   22,
+   53
+  ],
+  [
+   22,
+   74
+  ],
+  [
+   23,
+   28
+  ],
+  [
+   23,
+   40
+  ],
+  [
+   24,
+   26
+  ],
+  [
+   24,
+   32
+  ],
+  [
+   24,
+   33
+  ],
+  [
+   24,
+   44
+  ],
+  [
+   24,
+   61
+  ],
+  [
+   24,
+   73
+  ],
+  [
+   25,
+   27
+  ],
+  [
+   25,
+   29
+  ],
+  [
+   25,
+   35
+  ],
+  [
+   25,
+   42
+  ],
+  [
+   25,
+   60
+  ],
+  [
+   25,
+   76
+  ],
+  [
+   26,
+   44
+  ],
+  [
+   26,
+   73
+  ],
+  [
+   28,
+   40
+  ],
+  [
+   28,
+   55
+  ],
+  [
+   30,
+   49
+  ],
+  [
+   32,
+   33
+  ],
+  [
+   32,
+   51
+  ],
+  [
+   32,
+   59
+  ],
+  [
+   32,
+   61
+  ],
+  [
+   33,
+   44
+  ],
+  [
+   33,
+   52
+  ],
+  [
+   33,
+   69
+  ],
+  [
+   34,
+   39
+  ],
+  [
+   35,
+   37
+  ],
+  [
+   35,
+   42
+  ],
+  [
+   35,
+   52
+  ],
+  [
+   35,
+   58
+  ],
+  [
+   36,
+   39
+  ],
+  [
+   36,
+   48
+  ],
+  [
+   37,
+   38
+  ],
+  [
+   37,
+   46
+  ],
+  [
+   39,
+   54
+  ],
+  [
+   39,
+   55
+  ],
+  [
+   39,
+   57
+  ],
+  [
+   40,
+   55
+  ],
+  [
+   40,
+   57
+  ],
+  [
+   40,
+   74
+  ],
+  [
+   42,
+   51
+  ],
+  [
+   43,
+   45
+  ],
+  [
+   43,
+   48
+  ],
+  [
+   44,
+   69
+  ],
+  [
+   45,
+   49
+  ],
+  [
+   45,
+   50
+  ],
+  [
+   48,
+   49
+  ],
+  [
+   48,
+   50
+  ],
+  [
+   48,
+   54
+  ],
+  [
+   51,
+   59
+  ],
+  [
+   53,
+   76
+  ],
+  [
+   55,
+   57
+  ],
+  [
+   61,
+   62
+  ],
+  [
+   61,
+   63
+  ],
+  [
+   61,
+   64
+  ],
+  [
+   65,
+   66
+  ],
+  [
+   65,
+   67
+  ],
+  [
+   65,
+   68
+  ],
+  [
+   69,
+   70
+  ],
+  [
+   69,
+   71
+  ],
+  [
+   69,
+   72
+  ]
+ ],
+ "exclusiveGroups": {
+  "aura": {
+   "max": 1,
+   "nodes": [
+    14,
+    41,
+    53
+   ]
+  },
+  "blitz": {
+   "max": 1,
+   "nodes": [
+    9,
+    36,
+    54
+   ]
+  },
+  "combat": {
+   "max": 1,
+   "nodes": [
+    10,
+    25,
+    37
+   ]
+  },
+  "keystone": {
+   "max": 1,
+   "nodes": [
+    61,
+    65,
+    69
+   ]
+  },
+  "stance_1": {
+   "max": 1,
+   "nodes": [
+    29,
+    60
+   ]
+  }
+ }
+}

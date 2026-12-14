@@ -1,16 +1,16 @@
 import { useState } from 'react'
 import {
   FINISH_BADGE_LABELS,
-  KEYWORDS_BY_QUADRANT,
-  KEYWORD_BY_ID,
-  NODE_BY_ID,
   QUADRANT_ORDER,
   getNodeAccentColor,
+  type VaultTaxonomy,
 } from '../design/taxonomy'
-import { VAULT, type KeywordDefinition } from '../types/vault'
+import type { KeywordDefinition, VaultData } from '../types/vault'
 import { KeywordPill } from './KeywordPill'
 
 export interface KeywordDirectoryProps {
+  vault: VaultData
+  taxonomy: VaultTaxonomy
   searchQuery: string
   pickedSet: ReadonlySet<number>
   activeFilters: readonly string[]
@@ -22,6 +22,7 @@ export interface KeywordDirectoryProps {
 }
 
 function BidirectionalKeywordInspector({
+  taxonomy,
   kw,
   pickedSet,
   activeFilters,
@@ -32,6 +33,7 @@ function BidirectionalKeywordInspector({
   onSelectNode,
   onClose,
 }: {
+  taxonomy: VaultTaxonomy
   kw: KeywordDefinition
   pickedSet: ReadonlySet<number>
   activeFilters: readonly string[]
@@ -53,6 +55,7 @@ function BidirectionalKeywordInspector({
           <div className="flex flex-wrap items-center gap-2">
             <KeywordPill
               keywordId={kw.id}
+              taxonomy={taxonomy}
               size="xs"
               active={activeFilters.includes(kw.id)}
               onClick={onToggleFilter}
@@ -84,13 +87,14 @@ function BidirectionalKeywordInspector({
         </div>
         <div className="flex flex-wrap gap-1.5">
           {partnerIds.map((pid) => {
-            const pkw = KEYWORD_BY_ID[pid]
+            const pkw = taxonomy.keywordById[pid]
             if (!pkw) return null
             const nodeIds = partnerMap[pid] ?? []
             return (
               <KeywordPill
                 key={pid}
                 keywordId={pid}
+                taxonomy={taxonomy}
                 size="xs"
                 countText={`${nodeIds.length}`}
                 active={activeFilters.includes(pid)}
@@ -109,7 +113,8 @@ function BidirectionalKeywordInspector({
         </div>
         <div className="flex flex-wrap gap-1.5">
           {kw.nodes.map((nid) => {
-            const node = NODE_BY_ID[nid]
+            const node = taxonomy.nodeById[nid]
+            if (!node) return null
             const inBuild = pickedSet.has(nid)
             const isSelected = selectedNodeId === nid
             return (
@@ -119,7 +124,7 @@ function BidirectionalKeywordInspector({
                 onMouseEnter={() => onHoverNode(nid)}
                 onMouseLeave={() => onHoverNode(null)}
                 onClick={() => onSelectNode(nid)}
-                style={{ color: getNodeAccentColor(node) }}
+                style={{ color: getNodeAccentColor(node, taxonomy) }}
                 className={[
                   'rounded border px-2 py-0.5 text-[11px] font-semibold transition',
                   isSelected
@@ -137,7 +142,7 @@ function BidirectionalKeywordInspector({
         </div>
       </div>
 
-      {/* Patch 1.14.1 Lua Caveats */}
+      {/* Lua Caveats */}
       {kw.caveats.length > 0 && (
         <div className="space-y-1 rounded border border-amber-500/30 bg-amber-950/25 px-2.5 py-1.5 text-[11px] text-amber-200">
           {kw.caveats.map((c, idx) => (
@@ -150,6 +155,8 @@ function BidirectionalKeywordInspector({
 }
 
 export function KeywordDirectory({
+  vault,
+  taxonomy,
   searchQuery,
   pickedSet,
   activeFilters,
@@ -181,7 +188,7 @@ export function KeywordDirectory({
       >
         <div>
           <h2 className="text-xs font-bold tracking-wider text-slate-100 uppercase">
-            Keyword Directory ({VAULT.keywords.length})
+            Keyword Directory ({vault.keywords.length})
           </h2>
           <p className="mt-0.5 text-xs text-slate-400">
             Hover to highlight · Click pill to filter · <strong>ⓘ</strong> to inspect nodes
@@ -193,9 +200,9 @@ export function KeywordDirectory({
       {directoryOpen && (
         <div className="space-y-2.5 border-t border-slate-800/80 p-3">
           {QUADRANT_ORDER.map((qid) => {
-            const qMeta = VAULT.quadrants[qid]
+            const qMeta = vault.quadrants[qid]
             const isOpen = openQuadrants[qid] ?? true
-            const list = KEYWORDS_BY_QUADRANT[qid].filter((kw) => {
+            const list = taxonomy.keywordsByQuadrant[qid].filter((kw) => {
               if (!searchQuery.trim()) return true
               const q = searchQuery.toLowerCase()
               return (
@@ -248,6 +255,7 @@ export function KeywordDirectory({
                           <div key={kw.id} className="inline-flex items-center gap-0.5">
                             <KeywordPill
                               keywordId={kw.id}
+                              taxonomy={taxonomy}
                               size="sm"
                               countText={`${selectedCount}/${kw.nodes.length}`}
                               active={activeFilters.includes(kw.id)}
@@ -286,6 +294,7 @@ export function KeywordDirectory({
 
                     {inspectedInThisQuadrant && (
                       <BidirectionalKeywordInspector
+                        taxonomy={taxonomy}
                         kw={inspectedInThisQuadrant}
                         pickedSet={pickedSet}
                         activeFilters={activeFilters}

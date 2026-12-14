@@ -8,16 +8,27 @@ import {
   type WheelEvent,
 } from 'react'
 import { SvgMaterialDefs } from '../design/SvgMaterialDefs'
-import { buildSplitRingSegments } from '../design/splitRing'
-import { KEYWORD_BY_ID } from '../design/taxonomy'
+import {
+  buildSplitRingSegments,
+  computeTreeRadiusScale,
+  getNodeRadii,
+} from '../design/splitRing'
+import type { VaultTaxonomy } from '../design/taxonomy'
 import {
   ROOT_NODE_ID,
   getNodeSynergyPartners,
   type NodeEvaluation,
 } from '../engine/treeRules'
-import { VAULT, type VaultNode } from '../types/vault'
+import {
+  DAUNTLESS_DEFAULT_BRANCH_LABELS,
+  type ClassId,
+  type VaultData,
+  type VaultNode,
+} from '../types/vault'
 
 export interface SkillTreeSvgProps {
+  vault: VaultData
+  taxonomy: VaultTaxonomy
   pickedSet: ReadonlySet<number>
   evaluations: Record<number, NodeEvaluation>
   selectedNodeId: number | null
@@ -30,36 +41,14 @@ export interface SkillTreeSvgProps {
 }
 
 /**
- * Node base frame radius & split outer-ring radius in native Darktide tree coordinates (`X: 395..1835`, `Y: 369..2945`).
- * Closest node centers are `90.0` units apart (Keystone Modifier rows), so max outer ring radius `<= 40` guarantees
- * zero overlap across all 102 nodes while keeping icons crisp and legible in a fixed full-tree overview!
- */
-function getNodeRadii(node: VaultNode): { bodyR: number; ringR: number; ringStroke: number } {
-  switch (node.type) {
-    case 'start':
-      return { bodyR: 46, ringR: 56, ringStroke: 6 }
-    case 'ability_choice':
-      return { bodyR: 44, ringR: 58, ringStroke: 6.5 }
-    case 'ability_choice_modifier':
-      return { bodyR: 28, ringR: 38, ringStroke: 5.5 }
-    case 'keystone':
-      return { bodyR: 40, ringR: 51, ringStroke: 6.5 }
-    case 'keystone_modifier':
-      return { bodyR: 27, ringR: 36.5, ringStroke: 5.2 }
-    default:
-      return { bodyR: 29, ringR: 39.5, ringStroke: 5.5 }
-  }
-}
-
-/**
  * Crisp engraved vector glyph inside each medallion so every node type & mechanic is visually distinct
  * at full-tree scale without external texture dependencies.
  */
-function renderNodeGlyph(node: VaultNode, color: string) {
+function renderNodeGlyph(node: VaultNode, color: string, archetype: ClassId) {
   const { x, y, type, id, effects, triggers } = node
 
   if (type === 'start') {
-    // Sisters Novitiate Fleur-de-Lis / Ecclesiarchy Sunburst crest
+    // Imperial Sunburst / Class Root Crest
     return (
       <g stroke={color} fill="none" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
         <circle cx={x} cy={y} r={14} strokeOpacity="0.6" />
@@ -69,8 +58,8 @@ function renderNodeGlyph(node: VaultNode, color: string) {
     )
   }
 
-  // Dedicated glyphs for the 6 Acts of Faith
-  if (type === 'ability_choice') {
+  // Dedicated glyphs for Sisters Novitiate's 6 Acts of Faith (`dauntless` only)
+  if (archetype === 'dauntless' && type === 'ability_choice') {
     if (id === 1) {
       // Neural Whip: coiled lightning lash
       return (
@@ -135,12 +124,58 @@ function renderNodeGlyph(node: VaultNode, color: string) {
     }
   }
 
+  // Generic Combat Ability (`ability` or non-Sisters `ability_choice`): Imperial Combat Starburst
+  if (type === 'ability' || type === 'ability_choice') {
+    return (
+      <g stroke={color} strokeWidth="2.6" fill={color} fillOpacity="0.25" strokeLinejoin="round">
+        <polygon
+          points={`${x},${y - 18} ${x + 5},${y - 5} ${x + 18},${y - 5} ${x + 7},${y + 4} ${x + 11},${y + 17} ${x},${y + 9} ${x - 11},${y + 17} ${x - 7},${y + 4} ${x - 18},${y - 5} ${x - 5},${y - 5}`}
+        />
+        <circle cx={x} cy={y} r={3.5} fill={color} />
+      </g>
+    )
+  }
+
+  // Blitz (`tactical`): Lightning / Grenade Burst
+  if (type === 'tactical') {
+    return (
+      <g stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+        <path
+          d={`M ${x + 3} ${y - 16} L ${x - 10} ${y + 1} H ${x - 1} L ${x - 4} ${y + 16} L ${x + 11} ${y - 2} H ${x + 2} Z`}
+          fill={color}
+          fillOpacity="0.28"
+        />
+      </g>
+    )
+  }
+
+  // Coherency Aura (`aura`): Concentric Coherency Halo Crest
+  if (type === 'aura') {
+    return (
+      <g stroke={color} strokeWidth="2.3" fill="none" strokeLinecap="round">
+        <circle cx={x} cy={y} r={14} strokeDasharray="5 3" strokeOpacity="0.85" />
+        <circle cx={x} cy={y} r={7.5} fill={color} fillOpacity="0.24" />
+        <circle cx={x} cy={y} r={2.6} fill={color} />
+        <path d={`M ${x} ${y - 18} V ${y - 13} M ${x} ${y + 13} V ${y + 18} M ${x - 18} ${y} H ${x - 13} M ${x + 13} ${y} H ${x + 18}`} />
+      </g>
+    )
+  }
+
   if (type === 'keystone') {
-    // Ornate 4-point cross / reliquary sigil
+    // Ornate 4-point Imperial keystone diamond sigil
     return (
       <g stroke={color} strokeWidth="2.6" fill={color} fillOpacity="0.26" strokeLinejoin="round">
         <polygon points={`${x},${y - 17} ${x + 6},${y - 6} ${x + 17},${y} ${x + 6},${y + 6} ${x},${y + 17} ${x - 6},${y + 6} ${x - 17},${y} ${x - 6},${y - 6}`} />
         <circle cx={x} cy={y} r={4.5} fill={color} />
+      </g>
+    )
+  }
+
+  // Compact Minor Stat (`stat`): Crisp plus / chevron pip
+  if (type === 'stat') {
+    return (
+      <g stroke={color} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" fill="none">
+        <path d={`M ${x} ${y - 7} V ${y + 7} M ${x - 7} ${y} H ${x + 7}`} />
       </g>
     )
   }
@@ -217,33 +252,68 @@ function renderNodeGlyph(node: VaultNode, color: string) {
 }
 
 /**
- * Renders the authentic Darktide frame geometry per node type matching the Games Lantern / in-game tree:
- *   - Acts of Faith (`ability_choice`): Large Gold 4-lobed quatrefoil + F/G badge when allocated
- *   - Act Modifiers (`ability_choice_modifier`): Small Gold four-petal ring on the outer arch
+ * Renders the authentic Darktide frame geometry per node type across all 12 Darktide `NodeType`s:
+ *   - Combat Abilities / Acts of Faith (`ability`, `ability_choice`): Large Gold 4-lobed quatrefoil + F/G badge when applicable
+ *   - Ability Modifiers (`ability_modifier`, `ability_choice_modifier`): Compact Gold four-petal modifier frame
+ *   - Blitz (`tactical`, `tactical_modifier`): Amber/Copper-Orange frame
+ *   - Coherency Aura (`aura`): Teal/Emerald-Gold double-ring frame
  *   - Root (`start`): Ornate Silver medallion
  *   - Passives (`default`): Cyan medallion inside ornate Silver ring
- *   - Keystones (`keystone`): Large Purple medallion
- *   - Keystone Modifiers (`keystone_modifier`): Medium Purple ring clustered below each Keystone
+ *   - Minor Stats (`stat`): Compact Silver/Slate medallion
+ *   - Keystones (`keystone`, `keystone_modifier`): Large / Medium Purple medallions
  */
+function renderScaledNodeGlyph(
+  node: VaultNode,
+  color: string,
+  archetype: ClassId,
+  glyphScale: number,
+) {
+  const glyph = renderNodeGlyph(node, color, archetype)
+  if (Math.abs(glyphScale - 1) < 0.001) return glyph
+  const { x, y } = node
+  return (
+    <g transform={`translate(${x}, ${y}) scale(${glyphScale}) translate(${-x}, ${-y})`}>
+      {glyph}
+    </g>
+  )
+}
+
 function renderDarktideMedallion(
   node: VaultNode,
   ev: NodeEvaluation,
   isSelected: boolean,
+  archetype: ClassId,
+  treeScale = 1,
 ) {
   const { x, y, type } = node
-  const { bodyR } = getNodeRadii(node)
+  const { bodyR } = getNodeRadii(node, treeScale)
   const allocated = ev.allocated
   const available = ev.canAllocate
   const locked = ev.lockedByExclusive
 
   const pickedGoldFilter = allocated && type !== 'start' ? 'url(#sv-filter-picked-gold)' : undefined
 
-  if (type === 'ability_choice') {
-    const lobeR = 24
-    const off = 20
+  const lockSlash =
+    locked && !isSelected ? (
+      <line
+        x1={x - bodyR * 0.6}
+        y1={y - bodyR * 0.6}
+        x2={x + bodyR * 0.6}
+        y2={y + bodyR * 0.6}
+        stroke="#ef4444"
+        strokeOpacity="0.7"
+        strokeWidth={2.5 * treeScale}
+      />
+    ) : null
+
+  if (type === 'ability_choice' || type === 'ability') {
+    const lobeR = (bodyR * 24) / 44
+    const off = (bodyR * 20) / 44
+    const coreR = (bodyR * 30) / 44
     const strokePaint = allocated ? '#ffe58f' : 'url(#sv-frame-gold)'
-    const strokeW = allocated ? 4.2 : 2.8
+    const strokeW = (allocated ? 4.2 : 2.8) * treeScale
     const glyphColor = allocated ? '#fff6cc' : available ? '#e6bd64' : '#9c7a34'
+    const glyphScale = bodyR / 44
 
     return (
       <g filter={pickedGoldFilter}>
@@ -251,10 +321,10 @@ function renderDarktideMedallion(
         <circle cx={x + off} cy={y} r={lobeR} fill="url(#sv-fill-gold)" stroke={strokePaint} strokeWidth={strokeW} />
         <circle cx={x} cy={y + off} r={lobeR} fill="url(#sv-fill-gold)" stroke={strokePaint} strokeWidth={strokeW} />
         <circle cx={x - off} cy={y} r={lobeR} fill="url(#sv-fill-gold)" stroke={strokePaint} strokeWidth={strokeW} />
-        <circle cx={x} cy={y} r={30} fill="url(#sv-fill-gold)" stroke={strokePaint} strokeWidth={allocated ? 3.2 : 2} />
-        {renderNodeGlyph(node, glyphColor)}
+        <circle cx={x} cy={y} r={coreR} fill="url(#sv-fill-gold)" stroke={strokePaint} strokeWidth={(allocated ? 3.2 : 2) * treeScale} />
+        {renderScaledNodeGlyph(node, glyphColor, archetype, glyphScale)}
 
-        {/* Primary (F) / Secondary (G) slot badge on allocated Acts of Faith */}
+        {/* Primary (F) / Secondary (G) slot badge on allocated Sisters Acts of Faith */}
         {ev.actSlot && (
           <g transform={`translate(${x}, ${y + bodyR + 8})`}>
             <rect
@@ -280,23 +350,88 @@ function renderDarktideMedallion(
             </text>
           </g>
         )}
+        {lockSlash}
       </g>
     )
   }
 
-  if (type === 'ability_choice_modifier') {
-    const lobeR = 14.5
-    const off = 12
+  if (type === 'ability_choice_modifier' || type === 'ability_modifier') {
+    const lobeR = (bodyR * 14.5) / 28
+    const off = (bodyR * 12) / 28
+    const coreR = (bodyR * 19.5) / 28
     const strokePaint = allocated ? '#ffe58f' : 'url(#sv-frame-gold)'
     const glyphColor = allocated ? '#fff6cc' : available ? '#e2b659' : '#8b6c2c'
     return (
       <g filter={pickedGoldFilter}>
-        <circle cx={x} cy={y - off} r={lobeR} fill="url(#sv-fill-gold)" stroke={strokePaint} strokeWidth={allocated ? 3.2 : 2.1} />
-        <circle cx={x + off} cy={y} r={lobeR} fill="url(#sv-fill-gold)" stroke={strokePaint} strokeWidth={allocated ? 3.2 : 2.1} />
-        <circle cx={x} cy={y + off} r={lobeR} fill="url(#sv-fill-gold)" stroke={strokePaint} strokeWidth={allocated ? 3.2 : 2.1} />
-        <circle cx={x - off} cy={y} r={lobeR} fill="url(#sv-fill-gold)" stroke={strokePaint} strokeWidth={allocated ? 3.2 : 2.1} />
-        <circle cx={x} cy={y} r={19.5} fill="url(#sv-fill-gold)" stroke={strokePaint} strokeWidth={allocated ? 2.6 : 1.6} />
-        {renderNodeGlyph(node, glyphColor)}
+        <circle cx={x} cy={y - off} r={lobeR} fill="url(#sv-fill-gold)" stroke={strokePaint} strokeWidth={(allocated ? 3.2 : 2.1) * treeScale} />
+        <circle cx={x + off} cy={y} r={lobeR} fill="url(#sv-fill-gold)" stroke={strokePaint} strokeWidth={(allocated ? 3.2 : 2.1) * treeScale} />
+        <circle cx={x} cy={y + off} r={lobeR} fill="url(#sv-fill-gold)" stroke={strokePaint} strokeWidth={(allocated ? 3.2 : 2.1) * treeScale} />
+        <circle cx={x - off} cy={y} r={lobeR} fill="url(#sv-fill-gold)" stroke={strokePaint} strokeWidth={(allocated ? 3.2 : 2.1) * treeScale} />
+        <circle cx={x} cy={y} r={coreR} fill="url(#sv-fill-gold)" stroke={strokePaint} strokeWidth={(allocated ? 2.6 : 1.6) * treeScale} />
+        {renderScaledNodeGlyph(node, glyphColor, archetype, treeScale)}
+        {lockSlash}
+      </g>
+    )
+  }
+
+  if (type === 'tactical') {
+    const strokePaint = allocated ? '#fde047' : 'url(#sv-frame-amber)'
+    const glyphColor = allocated ? '#fff7ed' : available ? '#fed7aa' : '#c26935'
+    const d = bodyR * 0.96
+    return (
+      <g filter={pickedGoldFilter}>
+        <polygon
+          points={`${x},${y - d} ${x + d},${y} ${x},${y + d} ${x - d},${y}`}
+          fill="url(#sv-fill-amber)"
+          stroke={strokePaint}
+          strokeWidth={(allocated ? 4.2 : 3) * treeScale}
+          strokeLinejoin="round"
+        />
+        <circle
+          cx={x}
+          cy={y}
+          r={bodyR - 8 * treeScale}
+          fill="url(#sv-fill-amber)"
+          stroke={allocated ? '#fde68a' : '#fdba74'}
+          strokeOpacity={allocated ? 0.85 : 0.45}
+          strokeWidth={1.6 * treeScale}
+        />
+        {renderScaledNodeGlyph(node, glyphColor, archetype, treeScale)}
+        {lockSlash}
+      </g>
+    )
+  }
+
+  if (type === 'tactical_modifier') {
+    const strokePaint = allocated ? '#fde047' : 'url(#sv-frame-amber)'
+    const glyphColor = allocated ? '#fff7ed' : available ? '#fed7aa' : '#b86230'
+    return (
+      <g filter={pickedGoldFilter}>
+        <circle cx={x} cy={y} r={bodyR} fill="url(#sv-fill-amber)" stroke={strokePaint} strokeWidth={(allocated ? 3.8 : 2.5) * treeScale} />
+        <circle cx={x} cy={y} r={bodyR - 5.5 * treeScale} fill="none" stroke="#fdba74" strokeOpacity="0.4" strokeWidth={1.2 * treeScale} />
+        {renderScaledNodeGlyph(node, glyphColor, archetype, treeScale)}
+        {lockSlash}
+      </g>
+    )
+  }
+
+  if (type === 'aura') {
+    const strokePaint = allocated ? '#fde047' : 'url(#sv-frame-teal)'
+    const glyphColor = allocated ? '#f0fdfa' : available ? '#ccfbf1' : '#5ea89f'
+    return (
+      <g filter={pickedGoldFilter}>
+        <circle cx={x} cy={y} r={bodyR} fill="url(#sv-fill-teal)" stroke={strokePaint} strokeWidth={(allocated ? 4.2 : 3) * treeScale} />
+        <circle
+          cx={x}
+          cy={y}
+          r={bodyR - 7 * treeScale}
+          fill="none"
+          stroke={allocated ? '#fde68a' : '#99f6e4'}
+          strokeOpacity={allocated ? 0.85 : 0.5}
+          strokeWidth={1.7 * treeScale}
+        />
+        {renderScaledNodeGlyph(node, glyphColor, archetype, treeScale)}
+        {lockSlash}
       </g>
     )
   }
@@ -304,9 +439,9 @@ function renderDarktideMedallion(
   if (type === 'start') {
     return (
       <g>
-        <circle cx={x} cy={y} r={bodyR} fill="#1b2330" stroke="url(#sv-frame-silver)" strokeWidth="4.8" />
-        <circle cx={x} cy={y} r={bodyR - 8} fill="#111722" stroke="#cbd5e1" strokeOpacity="0.6" strokeWidth="1.8" />
-        {renderNodeGlyph(node, '#e2e8f0')}
+        <circle cx={x} cy={y} r={bodyR} fill="#1b2330" stroke="url(#sv-frame-silver)" strokeWidth={4.8 * treeScale} />
+        <circle cx={x} cy={y} r={bodyR - 8 * treeScale} fill="#111722" stroke="#cbd5e1" strokeOpacity="0.6" strokeWidth={1.8 * treeScale} />
+        {renderScaledNodeGlyph(node, '#e2e8f0', archetype, treeScale)}
       </g>
     )
   }
@@ -316,17 +451,18 @@ function renderDarktideMedallion(
     const glyphColor = allocated ? '#fef3c7' : available ? '#f3e8ff' : '#a87ad4'
     return (
       <g filter={pickedGoldFilter}>
-        <circle cx={x} cy={y} r={bodyR} fill="url(#sv-fill-purple)" stroke={strokePaint} strokeWidth={allocated ? 4.4 : 3.2} />
+        <circle cx={x} cy={y} r={bodyR} fill="url(#sv-fill-purple)" stroke={strokePaint} strokeWidth={(allocated ? 4.4 : 3.2) * treeScale} />
         <circle
           cx={x}
           cy={y}
-          r={bodyR - 7}
+          r={bodyR - 7 * treeScale}
           fill="none"
           stroke={allocated ? '#fde68a' : '#e9d5ff'}
           strokeOpacity={allocated ? 0.85 : 0.45}
-          strokeWidth="1.6"
+          strokeWidth={1.6 * treeScale}
         />
-        {renderNodeGlyph(node, glyphColor)}
+        {renderScaledNodeGlyph(node, glyphColor, archetype, treeScale)}
+        {lockSlash}
       </g>
     )
   }
@@ -336,9 +472,31 @@ function renderDarktideMedallion(
     const glyphColor = allocated ? '#fef3c7' : available ? '#e9d5ff' : '#9568bf'
     return (
       <g filter={pickedGoldFilter}>
-        <circle cx={x} cy={y} r={bodyR} fill="url(#sv-fill-purple)" stroke={strokePaint} strokeWidth={allocated ? 3.8 : 2.5} />
-        <circle cx={x} cy={y} r={bodyR - 5.5} fill="none" stroke="#e9d5ff" strokeOpacity="0.35" strokeWidth="1.1" />
-        {renderNodeGlyph(node, glyphColor)}
+        <circle cx={x} cy={y} r={bodyR} fill="url(#sv-fill-purple)" stroke={strokePaint} strokeWidth={(allocated ? 3.8 : 2.5) * treeScale} />
+        <circle cx={x} cy={y} r={bodyR - 5.5 * treeScale} fill="none" stroke="#e9d5ff" strokeOpacity="0.35" strokeWidth={1.1 * treeScale} />
+        {renderScaledNodeGlyph(node, glyphColor, archetype, treeScale)}
+        {lockSlash}
+      </g>
+    )
+  }
+
+  if (type === 'stat') {
+    const strokePaint = allocated ? '#f5cb69' : 'url(#sv-frame-silver)'
+    const glyphColor = allocated ? '#fffbeb' : available ? '#e2e8f0' : '#94a3b8'
+    return (
+      <g filter={pickedGoldFilter}>
+        <circle cx={x} cy={y} r={bodyR} fill="url(#sv-fill-slate)" stroke={strokePaint} strokeWidth={(allocated ? 3.6 : 2.4) * treeScale} />
+        <circle
+          cx={x}
+          cy={y}
+          r={bodyR - 4.5 * treeScale}
+          fill="none"
+          stroke={allocated ? '#fde68a' : '#cbd5e1'}
+          strokeOpacity={allocated ? 0.8 : 0.35}
+          strokeWidth={1.1 * treeScale}
+        />
+        {renderScaledNodeGlyph(node, glyphColor, archetype, treeScale)}
+        {lockSlash}
       </g>
     )
   }
@@ -348,47 +506,62 @@ function renderDarktideMedallion(
   const glyphColor = allocated ? '#fffbeb' : available ? '#e0f2fe' : '#67a5c2'
   return (
     <g filter={pickedGoldFilter}>
-      <circle cx={x} cy={y} r={bodyR} fill="url(#sv-fill-cyan)" stroke={strokePaint} strokeWidth={allocated ? 4.2 : 2.8} />
+      <circle cx={x} cy={y} r={bodyR} fill="url(#sv-fill-cyan)" stroke={strokePaint} strokeWidth={(allocated ? 4.2 : 2.8) * treeScale} />
       <circle
         cx={x}
         cy={y}
-        r={bodyR - 6}
+        r={bodyR - 6 * treeScale}
         fill="none"
         stroke={allocated ? '#fde68a' : '#bae6fd'}
         strokeOpacity={allocated ? 0.85 : 0.42}
-        strokeWidth={allocated ? 1.8 : 1.1}
+        strokeWidth={(allocated ? 1.8 : 1.1) * treeScale}
       />
-      {renderNodeGlyph(node, glyphColor)}
-
-      {/* Subtle lock slash indicator when mutually excluded */}
-      {locked && !isSelected && (
-        <line
-          x1={x - bodyR * 0.6}
-          y1={y - bodyR * 0.6}
-          x2={x + bodyR * 0.6}
-          y2={y + bodyR * 0.6}
-          stroke="#ef4444"
-          strokeOpacity="0.7"
-          strokeWidth="2.5"
-        />
-      )}
+      {renderScaledNodeGlyph(node, glyphColor, archetype, treeScale)}
+      {lockSlash}
     </g>
   )
 }
 
-const BASE_VB = { x: 305, y: 285, w: 1620, h: 2755 }
+interface ViewBoxRect {
+  x: number
+  y: number
+  w: number
+  h: number
+}
+
+const VB_PAD_X = 110
+const VB_PAD_Y = 110
 const MIN_ZOOM = 1
 const MAX_ZOOM = 4.2
 const LOD_ZOOM_THRESHOLD = 1.85
 
-function getNodeKeyPairSummary(node: VaultNode): string | null {
-  if (node.id === ROOT_NODE_ID) return 'Innate Aura · Stirring Rhetoric'
+function computeBaseViewBox(vault: VaultData): ViewBoxRect {
+  const { minX, maxX, minY, maxY } = vault.meta.bounds
+  return {
+    x: minX - VB_PAD_X,
+    y: minY - VB_PAD_Y,
+    w: Math.max(400, maxX - minX + VB_PAD_X * 2),
+    h: Math.max(400, maxY - minY + VB_PAD_Y * 2),
+  }
+}
+
+function getNodeKeyPairSummary(
+  node: VaultNode,
+  vault: VaultData,
+  taxonomy: VaultTaxonomy,
+): string | null {
+  if (node.id === ROOT_NODE_ID) {
+    if (vault.meta.innateAura) {
+      return `Innate Aura · ${vault.meta.innateAura.name}`
+    }
+    return `${vault.meta.displayName ?? 'Class'} Base Kit`
+  }
   if (node.pairs.length === 0) return null
 
   const byTrigger = new Map<string, string[]>()
   for (const pair of node.pairs) {
-    const trigLabel = KEYWORD_BY_ID[pair.trigger]?.label ?? pair.trigger
-    const effLabel = KEYWORD_BY_ID[pair.effect]?.label ?? pair.effect
+    const trigLabel = taxonomy.keywordById[pair.trigger]?.label ?? pair.trigger
+    const effLabel = taxonomy.keywordById[pair.effect]?.label ?? pair.effect
     const list = byTrigger.get(trigLabel) ?? []
     if (!list.includes(effLabel)) list.push(effLabel)
     byTrigger.set(trigLabel, list)
@@ -402,13 +575,13 @@ function getNodeKeyPairSummary(node: VaultNode): string | null {
   return `${trig} → ${effText}${extraCount > 0 ? ` (+${extraCount})` : ''}`
 }
 
-function clampPan(panX: number, panY: number, zoom: number) {
-  const vw = BASE_VB.w / zoom
-  const vh = BASE_VB.h / zoom
-  const minX = BASE_VB.x - vw * 0.15
-  const maxX = BASE_VB.x + BASE_VB.w - vw * 0.85
-  const minY = BASE_VB.y - vh * 0.1
-  const maxY = BASE_VB.y + BASE_VB.h - vh * 0.9
+function clampPan(panX: number, panY: number, zoom: number, baseVb: ViewBoxRect) {
+  const vw = baseVb.w / zoom
+  const vh = baseVb.h / zoom
+  const minX = baseVb.x - vw * 0.15
+  const maxX = baseVb.x + baseVb.w - vw * 0.85
+  const minY = baseVb.y - vh * 0.1
+  const maxY = baseVb.y + baseVb.h - vh * 0.9
   return {
     x: Math.max(minX, Math.min(maxX, panX)),
     y: Math.max(minY, Math.min(maxY, panY)),
@@ -416,6 +589,8 @@ function clampPan(panX: number, panY: number, zoom: number) {
 }
 
 export function SkillTreeSvg({
+  vault,
+  taxonomy,
   pickedSet,
   evaluations,
   selectedNodeId,
@@ -426,8 +601,9 @@ export function SkillTreeSvg({
   onSelectNode,
   onToggleAllocateNode,
 }: SkillTreeSvgProps) {
+  const baseVb = useMemo(() => computeBaseViewBox(vault), [vault])
   const [zoom, setZoom] = useState(1)
-  const [pan, setPan] = useState({ x: BASE_VB.x, y: BASE_VB.y })
+  const [pan, setPan] = useState(() => ({ x: baseVb.x, y: baseVb.y }))
   const [isDragging, setIsDragging] = useState(false)
 
   const svgRef = useRef<SVGSVGElement>(null)
@@ -443,31 +619,31 @@ export function SkillTreeSvg({
     moved: false,
     startClientX: 0,
     startClientY: 0,
-    startPanX: BASE_VB.x,
-    startPanY: BASE_VB.y,
+    startPanX: baseVb.x,
+    startPanY: baseVb.y,
   })
   const suppressNextClickRef = useRef(false)
 
-  const viewW = BASE_VB.w / zoom
-  const viewH = BASE_VB.h / zoom
+  const viewW = baseVb.w / zoom
+  const viewH = baseVb.h / zoom
 
   const applyZoomAtPoint = useCallback(
     (nextZoomRaw: number, clientX?: number, clientY?: number) => {
       const nextZoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, nextZoomRaw))
       if (nextZoom <= MIN_ZOOM + 0.01) {
         setZoom(1)
-        setPan({ x: BASE_VB.x, y: BASE_VB.y })
+        setPan({ x: baseVb.x, y: baseVb.y })
         return
       }
 
       const svg = svgRef.current
       if (!svg || clientX === undefined || clientY === undefined) {
         setPan((prev) => {
-          const cx = prev.x + BASE_VB.w / zoom / 2
-          const cy = prev.y + BASE_VB.h / zoom / 2
-          const nw = BASE_VB.w / nextZoom
-          const nh = BASE_VB.h / nextZoom
-          return clampPan(cx - nw / 2, cy - nh / 2, nextZoom)
+          const cx = prev.x + baseVb.w / zoom / 2
+          const cy = prev.y + baseVb.h / zoom / 2
+          const nw = baseVb.w / nextZoom
+          const nh = baseVb.h / nextZoom
+          return clampPan(cx - nw / 2, cy - nh / 2, nextZoom, baseVb)
         })
         setZoom(nextZoom)
         return
@@ -478,17 +654,17 @@ export function SkillTreeSvg({
       const ry = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height))
 
       setPan((prev) => {
-        const curW = BASE_VB.w / zoom
-        const curH = BASE_VB.h / zoom
+        const curW = baseVb.w / zoom
+        const curH = baseVb.h / zoom
         const worldX = prev.x + rx * curW
         const worldY = prev.y + ry * curH
-        const nw = BASE_VB.w / nextZoom
-        const nh = BASE_VB.h / nextZoom
-        return clampPan(worldX - rx * nw, worldY - ry * nh, nextZoom)
+        const nw = baseVb.w / nextZoom
+        const nh = baseVb.h / nextZoom
+        return clampPan(worldX - rx * nw, worldY - ry * nh, nextZoom, baseVb)
       })
       setZoom(nextZoom)
     },
-    [zoom],
+    [zoom, baseVb],
   )
 
   const handleWheel = useCallback(
@@ -537,10 +713,11 @@ export function SkillTreeSvg({
           ds.startPanX - dx * scale,
           ds.startPanY - dy * scale,
           zoom,
+          baseVb,
         ),
       )
     },
-    [viewW, viewH, zoom],
+    [viewW, viewH, zoom, baseVb],
   )
 
   const handlePointerUp = useCallback(() => {
@@ -556,8 +733,8 @@ export function SkillTreeSvg({
 
   const resetView = useCallback(() => {
     setZoom(1)
-    setPan({ x: BASE_VB.x, y: BASE_VB.y })
-  }, [])
+    setPan({ x: baseVb.x, y: baseVb.y })
+  }, [baseVb])
 
   /**
    * 4-Tier Split Outer Ring & Highlight Priority Engine:
@@ -570,12 +747,12 @@ export function SkillTreeSvg({
     if (hoveredNodeId !== null && hoveredNodeId !== ROOT_NODE_ID) {
       return {
         mode: 'node_hover' as const,
-        litIds: getNodeSynergyPartners(hoveredNodeId),
+        litIds: getNodeSynergyPartners(hoveredNodeId, vault, taxonomy),
       }
     }
 
     if (hoveredKeywordId !== null) {
-      const kw = KEYWORD_BY_ID[hoveredKeywordId]
+      const kw = taxonomy.keywordById[hoveredKeywordId]
       return {
         mode: 'pill_hover' as const,
         litIds: new Set<number>(kw ? kw.nodes : []),
@@ -585,7 +762,7 @@ export function SkillTreeSvg({
     if (activeFilters.length > 0) {
       const set = new Set<number>()
       for (const fid of activeFilters) {
-        const kw = KEYWORD_BY_ID[fid]
+        const kw = taxonomy.keywordById[fid]
         if (kw) kw.nodes.forEach((id) => set.add(id))
       }
       return {
@@ -598,9 +775,11 @@ export function SkillTreeSvg({
       mode: 'idle' as const,
       litIds: new Set<number>(),
     }
-  }, [hoveredNodeId, hoveredKeywordId, activeFilters])
+  }, [hoveredNodeId, hoveredKeywordId, activeFilters, vault, taxonomy])
 
-  // Precompute split dual-arc path segments + key Trigger->Effect summary once for all 102 nodes
+  const treeScale = useMemo(() => computeTreeRadiusScale(vault), [vault])
+
+  // Precompute split dual-arc path segments + key Trigger->Effect summary once per class vault
   const arcsByNodeId = useMemo(() => {
     const map: Record<
       number,
@@ -610,8 +789,8 @@ export function SkillTreeSvg({
         summaryLine: string | null
       }
     > = {}
-    for (const node of VAULT.nodes) {
-      const { ringR, ringStroke } = getNodeRadii(node)
+    for (const node of vault.nodes) {
+      const { ringR, ringStroke } = getNodeRadii(node, treeScale)
       const segs = buildSplitRingSegments(
         node.x,
         node.y,
@@ -619,16 +798,27 @@ export function SkillTreeSvg({
         node.triggers,
         node.effects,
         4.5,
+        taxonomy,
       )
       map[node.id] = {
         ...segs,
         ringStroke,
         ringR,
-        summaryLine: getNodeKeyPairSummary(node),
+        summaryLine: getNodeKeyPairSummary(node, vault, taxonomy),
       }
     }
     return map
-  }, [])
+  }, [vault, taxonomy, treeScale])
+
+  const branchLabels = useMemo(() => {
+    if (vault.meta.branchLabels && vault.meta.branchLabels.length > 0) {
+      return vault.meta.branchLabels
+    }
+    if (vault.meta.archetype === 'dauntless') {
+      return DAUNTLESS_DEFAULT_BRANCH_LABELS
+    }
+    return []
+  }, [vault])
 
   const isHoverHighlighting =
     ringVisibilityState.mode === 'node_hover' ||
@@ -638,7 +828,7 @@ export function SkillTreeSvg({
 
   // Label target: hovered node takes priority over selected node
   const labelNodeId = hoveredNodeId ?? selectedNodeId
-  const labelNode = labelNodeId !== null ? VAULT.nodes[labelNodeId] : null
+  const labelNode = labelNodeId !== null ? (taxonomy.nodeById[labelNodeId] ?? null) : null
 
   return (
     <div className="relative h-full w-full overflow-hidden select-none">
@@ -662,50 +852,34 @@ export function SkillTreeSvg({
           }
         }}
       >
-        <SvgMaterialDefs />
+        <SvgMaterialDefs vault={vault} taxonomy={taxonomy} />
 
-        {/* Subtle branch column headers matching the 3 lower paths */}
-        <g className="pointer-events-none" opacity={isHoverHighlighting ? 0.35 : 0.65}>
-          <text
-            x={575}
-            y={1375}
-            textAnchor="middle"
-            fill="#94a3b8"
-            fontSize="21"
-            fontWeight="700"
-            letterSpacing="3"
-          >
-            SAINTED RELIQUAE
-          </text>
-          <text
-            x={1115}
-            y={1535}
-            textAnchor="middle"
-            fill="#94a3b8"
-            fontSize="21"
-            fontWeight="700"
-            letterSpacing="3"
-          >
-            GOD EMPEROR&apos;S BEACON
-          </text>
-          <text
-            x={1655}
-            y={1375}
-            textAnchor="middle"
-            fill="#94a3b8"
-            fontSize="21"
-            fontWeight="700"
-            letterSpacing="3"
-          >
-            AUTO-CHASTISE
-          </text>
-        </g>
+        {/* Dynamic branch / quadrant headers */}
+        {branchLabels.length > 0 && (
+          <g className="pointer-events-none" opacity={isHoverHighlighting ? 0.35 : 0.65}>
+            {branchLabels.map((bl) => (
+              <text
+                key={`${bl.label}-${bl.x}-${bl.y}`}
+                x={bl.x}
+                y={bl.y}
+                textAnchor="middle"
+                fill="#94a3b8"
+                fontSize="21"
+                fontWeight="700"
+                letterSpacing="3"
+              >
+                {bl.label.toUpperCase()}
+              </text>
+            ))}
+          </g>
+        )}
 
-        {/* LAYER 1: 188 Native Structural Parent->Child Edges */}
+        {/* LAYER 1: Native Structural Parent->Child Edges */}
         <g className="pointer-events-none">
-          {VAULT.edges.map(([aId, bId]) => {
-            const a = VAULT.nodes[aId]
-            const b = VAULT.nodes[bId]
+          {vault.edges.map(([aId, bId]) => {
+            const a = taxonomy.nodeById[aId]
+            const b = taxonomy.nodeById[bId]
+            if (!a || !b) return null
             const aPicked = aId === ROOT_NODE_ID || pickedSet.has(aId)
             const bPicked = bId === ROOT_NODE_ID || pickedSet.has(bId)
             const bothPicked = aPicked && bPicked
@@ -731,10 +905,11 @@ export function SkillTreeSvg({
           })}
         </g>
 
-        {/* LAYER 2: All 102 Skill Tree Nodes + Conditional Split Dual-Arc Outer Rings */}
+        {/* LAYER 2: All Skill Tree Nodes + Conditional Split Dual-Arc Outer Rings */}
         <g>
-          {VAULT.nodes.map((node) => {
+          {vault.nodes.map((node) => {
             const ev = evaluations[node.id]
+            if (!ev) return null
             const isLit = ringVisibilityState.litIds.has(node.id)
             const showOuterSplitRing =
               node.id !== ROOT_NODE_ID &&
@@ -784,10 +959,10 @@ export function SkillTreeSvg({
                   <circle
                     cx={node.x}
                     cy={node.y}
-                    r={ringR + 8}
+                    r={ringR + 8 * treeScale}
                     fill="none"
                     stroke="#fbbf24"
-                    strokeWidth={isSelected || isPrimaryHovered ? 3.5 : 2.6}
+                    strokeWidth={(isSelected || isPrimaryHovered ? 3.5 : 2.6) * treeScale}
                     strokeOpacity={isSelected || isPrimaryHovered ? 0.95 : 0.8}
                   />
                 )}
@@ -797,11 +972,11 @@ export function SkillTreeSvg({
                   <circle
                     cx={node.x}
                     cy={node.y}
-                    r={ringR - 3}
+                    r={ringR - 3 * treeScale}
                     fill="none"
                     stroke="#94a3b8"
                     strokeOpacity="0.45"
-                    strokeWidth="1.4"
+                    strokeWidth={1.4 * treeScale}
                     strokeDasharray="4 4"
                   />
                 )}
@@ -815,7 +990,7 @@ export function SkillTreeSvg({
                       r={ringR}
                       fill="none"
                       stroke="#05070c"
-                      strokeWidth={ringStroke + 3}
+                      strokeWidth={ringStroke + 3 * treeScale}
                       strokeOpacity="0.92"
                     />
                     {[...leftTriggers, ...rightEffects].map((seg) => (
@@ -833,7 +1008,7 @@ export function SkillTreeSvg({
                             d={seg.d}
                             fill="none"
                             stroke="url(#sv-sparkle-glints)"
-                            strokeWidth={ringStroke - 0.5}
+                            strokeWidth={Math.max(1, ringStroke - 0.5 * treeScale)}
                             strokeLinecap="round"
                           />
                         )}
@@ -843,7 +1018,7 @@ export function SkillTreeSvg({
                 )}
 
                 {/* Authentic Darktide Medallion */}
-                {renderDarktideMedallion(node, ev, isSelected)}
+                {renderDarktideMedallion(node, ev, isSelected, vault.meta.archetype, treeScale)}
 
                 {/* Zoomed-in LOD: Node Name + Key Trigger -> Effect directly beneath each node */}
                 {isZoomedIn && (
@@ -887,7 +1062,9 @@ export function SkillTreeSvg({
 
         {/* Readable Floating Card on Hovered or Selected Node (especially in Wide-Shot) */}
         {labelNode && (!isZoomedIn || hoveredNodeId !== null) && (() => {
-          const { ringR, summaryLine } = arcsByNodeId[labelNode.id]
+          const arcInfo = arcsByNodeId[labelNode.id]
+          if (!arcInfo) return null
+          const { ringR, summaryLine } = arcInfo
           const invScale = Math.max(0.5, 1 / Math.sqrt(zoom))
           const title = labelNode.faithCost
             ? `${labelNode.name} (${labelNode.faithCost} Faith)`
@@ -896,10 +1073,11 @@ export function SkillTreeSvg({
           const charLen = Math.max(title.length, sub.length * 0.82)
           const boxW = Math.max(220, charLen * 13.5 + 36) * invScale
           const boxH = (sub ? 66 : 42) * invScale
-          const placeAbove = labelNode.y > 2720
+          const edgePad = 12 * invScale
+          const placeAbove = labelNode.y > pan.y + viewH - (boxH + ringR + 36 * invScale)
           const boxX = Math.max(
-            BASE_VB.x + 12,
-            Math.min(BASE_VB.x + BASE_VB.w - boxW - 12, labelNode.x - boxW / 2),
+            pan.x + edgePad,
+            Math.min(pan.x + viewW - boxW - edgePad, labelNode.x - boxW / 2),
           )
           const boxY = placeAbove
             ? labelNode.y - ringR - boxH - 16 * invScale

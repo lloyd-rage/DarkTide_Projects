@@ -1,5 +1,5 @@
-import { KEYWORD_BY_ID, NODE_BY_ID, QUADRANT_ORDER } from '../design/taxonomy'
-import { VAULT, type KeywordDefinition, type VaultNode } from '../types/vault'
+import { DAUNTLESS_TAXONOMY, QUADRANT_ORDER, type VaultTaxonomy } from '../design/taxonomy'
+import { VAULT, type KeywordDefinition, type VaultData, type VaultNode } from '../types/vault'
 
 export type TriggerGroupingBucket = 'always_on' | 'active_trigger' | 'reactive_trigger'
 
@@ -43,12 +43,10 @@ function round1(n: number): string {
  *
  * Special Darktide Patch 1.14.1 engine nuances handled faithfully:
  *   - Stage 1 `all_dr` & Stage 2 `tdr`: True Multiplicative Max `1 - Π(1 - v/100)` across separate nodes!
- *     (Note: Empowerment Through Repetition adds a second multiplicative 0.85x TDR factor on top of Sainted Reliquae.)
  *   - `sanctification`: Hard engine cap is `20` stacks on an enemy (`templates.holy` `max_stacks_cap = 20`),
  *     so we display both per-cast/source sum and the `20`-stack engine cap when applicable.
- *   - Mixed units (e.g. `faith_economy` having `+50` flat Faith cap nodes AND `+%` Faith Regen / Cost nodes,
- *     or `toughness_replenish` having `%` restores and `Icon of Purity` `+10` flat ticks): cleanly formats
- *     primary `%` totals alongside flat bonuses so apples and oranges are never blindly added together!
+ *   - Mixed units (`%`, `flat`, `stacks`, `s`): cleanly formats primary `%` totals alongside flat bonuses
+ *     so apples and oranges are never blindly added together!
  */
 function computeEffectStatStrings(
   kw: KeywordDefinition,
@@ -173,12 +171,15 @@ function computeEffectStatStrings(
  *   - `active_trigger`
  *   - `reactive_trigger`
  */
-function classifyTriggerBucket(triggerIds: string[]): TriggerGroupingBucket {
+function classifyTriggerBucket(
+  triggerIds: string[],
+  keywordById: Record<string, KeywordDefinition>,
+): TriggerGroupingBucket {
   if (triggerIds.length === 1 && triggerIds[0] === 'always_on') {
     return 'always_on'
   }
   const hasActive = triggerIds.some(
-    (tid) => KEYWORD_BY_ID[tid]?.quadrant === 'active_trigger',
+    (tid) => keywordById[tid]?.quadrant === 'active_trigger',
   )
   if (hasActive) return 'active_trigger'
   if (triggerIds.includes('always_on') && triggerIds.length === 1) return 'always_on'
@@ -194,17 +195,33 @@ export interface AggregatedBuildSummary {
  * Aggregates all Trigger & Effect keywords present across the user's allocated `pickedIds` (`0..30`).
  * Powers the "Selected Build Pills (Unified Max-Stat + Trigger Dropdowns)" section in UX_UI_SSOT §2.
  */
-export function aggregateBuildSummary(pickedIds: readonly number[]): AggregatedBuildSummary {
+export function aggregateBuildSummary(
+  vault: VaultData,
+  taxonomy: VaultTaxonomy,
+  pickedIds: readonly number[],
+): AggregatedBuildSummary
+export function aggregateBuildSummary(pickedIds: readonly number[]): AggregatedBuildSummary
+export function aggregateBuildSummary(
+  vaultOrPickedIds: VaultData | readonly number[],
+  taxonomyArg?: VaultTaxonomy,
+  pickedIdsArg?: readonly number[],
+): AggregatedBuildSummary {
+  const vault = Array.isArray(vaultOrPickedIds) ? VAULT : (vaultOrPickedIds as VaultData)
+  const taxonomy = Array.isArray(vaultOrPickedIds)
+    ? DAUNTLESS_TAXONOMY
+    : (taxonomyArg ?? DAUNTLESS_TAXONOMY)
+  const pickedIds = Array.isArray(vaultOrPickedIds) ? vaultOrPickedIds : (pickedIdsArg ?? [])
+
   const pickedNodes = pickedIds
-    .map((id) => NODE_BY_ID[id])
+    .map((id) => taxonomy.nodeById[id])
     .filter((n): n is VaultNode => Boolean(n && n.id !== 0))
 
   const effects: BuildKeywordSummary[] = []
   const triggers: BuildKeywordSummary[] = []
 
-  // Keep consistent quadrant order (`active_effect`, `reactive_effect`, `active_trigger`, `reactive_trigger`)
+  // Keep consistent quadrant order (`active_trigger`, `reactive_trigger`, `active_effect`, `reactive_effect`)
   const orderedKeywords = QUADRANT_ORDER.flatMap((q) =>
-    VAULT.keywords.filter((k) => k.quadrant === q),
+    vault.keywords.filter((k) => k.quadrant === q),
   )
 
   for (const kw of orderedKeywords) {
@@ -221,7 +238,7 @@ export function aggregateBuildSummary(pickedIds: readonly number[]): AggregatedB
         const relPairs = node.pairs.filter((p) => p.effect === kw.id)
         const trigIds = Array.from(new Set(relPairs.map((p) => p.trigger)))
         const effStat = node.effectStats[kw.id] ?? null
-        const bucket = classifyTriggerBucket(trigIds)
+        const bucket = classifyTriggerBucket(trigIds, taxonomy.keywordById)
         return {
           node,
           bucket,
@@ -236,7 +253,7 @@ export function aggregateBuildSummary(pickedIds: readonly number[]): AggregatedB
         // Trigger pill summary: list which effects this node produces from this trigger
         const relPairs = node.pairs.filter((p) => p.trigger === kw.id)
         const effIds = Array.from(new Set(relPairs.map((p) => p.effect)))
-        const bucket = classifyTriggerBucket([kw.id])
+        const bucket = classifyTriggerBucket([kw.id], taxonomy.keywordById)
         return {
           node,
           bucket,
@@ -344,18 +361,34 @@ function formatTriggerEffectStat(
  * Groups the user's selected build by Trigger (`On Melee Hit -> +5% Toughness + 15% Strength + ...`).
  * Only includes triggers actually present in the current build.
  */
-export function aggregateBuildByTrigger(pickedIds: readonly number[]): BuildTriggerRow[] {
+export function aggregateBuildByTrigger(
+  vault: VaultData,
+  taxonomy: VaultTaxonomy,
+  pickedIds: readonly number[],
+): BuildTriggerRow[]
+export function aggregateBuildByTrigger(pickedIds: readonly number[]): BuildTriggerRow[]
+export function aggregateBuildByTrigger(
+  vaultOrPickedIds: VaultData | readonly number[],
+  taxonomyArg?: VaultTaxonomy,
+  pickedIdsArg?: readonly number[],
+): BuildTriggerRow[] {
+  const vault = Array.isArray(vaultOrPickedIds) ? VAULT : (vaultOrPickedIds as VaultData)
+  const taxonomy = Array.isArray(vaultOrPickedIds)
+    ? DAUNTLESS_TAXONOMY
+    : (taxonomyArg ?? DAUNTLESS_TAXONOMY)
+  const pickedIds = Array.isArray(vaultOrPickedIds) ? vaultOrPickedIds : (pickedIdsArg ?? [])
+
   const pickedNodes = pickedIds
-    .map((id) => NODE_BY_ID[id])
+    .map((id) => taxonomy.nodeById[id])
     .filter((n): n is VaultNode => Boolean(n && n.id !== 0))
 
   if (pickedNodes.length === 0) return []
 
   // Order: always_on first, then active_trigger, then reactive_trigger
   const triggerKeywords = [
-    ...VAULT.keywords.filter((k) => k.id === 'always_on'),
-    ...VAULT.keywords.filter((k) => k.quadrant === 'active_trigger' && k.id !== 'always_on'),
-    ...VAULT.keywords.filter((k) => k.quadrant === 'reactive_trigger'),
+    ...vault.keywords.filter((k) => k.id === 'always_on'),
+    ...vault.keywords.filter((k) => k.quadrant === 'active_trigger' && k.id !== 'always_on'),
+    ...vault.keywords.filter((k) => k.quadrant === 'reactive_trigger'),
   ]
 
   const rows: BuildTriggerRow[] = []
@@ -378,7 +411,7 @@ export function aggregateBuildByTrigger(pickedIds: readonly number[]): BuildTrig
 
       const nodeStatParts: string[] = []
       for (const effId of effectIds) {
-        const effKw = KEYWORD_BY_ID[effId]
+        const effKw = taxonomy.keywordById[effId]
         if (!effKw) continue
         const stat = node.effectStats[effId] ?? null
         const bucket = effectBuckets.get(effId) ?? { kw: effKw, items: [] }

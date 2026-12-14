@@ -1,9 +1,11 @@
 import { useMemo, useRef, useState } from 'react'
-import { getNodeAccentColor } from '../design/taxonomy'
-import { VAULT } from '../types/vault'
+import { getNodeAccentColor, type VaultTaxonomy } from '../design/taxonomy'
+import type { VaultData } from '../types/vault'
 import { KeywordPill } from './KeywordPill'
 
 export interface SearchFilterBarProps {
+  vault: VaultData
+  taxonomy: VaultTaxonomy
   searchQuery: string
   onSearchQueryChange: (q: string) => void
   activeFilters: readonly string[]
@@ -16,6 +18,8 @@ export interface SearchFilterBarProps {
 }
 
 export function SearchFilterBar({
+  vault,
+  taxonomy,
   searchQuery,
   onSearchQueryChange,
   activeFilters,
@@ -33,7 +37,7 @@ export function SearchFilterBar({
     const q = searchQuery.trim().toLowerCase()
     if (!q) return { keywords: [], nodes: [] }
 
-    const keywords = VAULT.keywords
+    const keywords = vault.keywords
       .filter(
         (kw) =>
           kw.label.toLowerCase().includes(q) ||
@@ -42,7 +46,7 @@ export function SearchFilterBar({
       )
       .slice(0, 8)
 
-    const nodes = VAULT.nodes
+    const nodes = vault.nodes
       .filter(
         (n) =>
           n.id !== 0 &&
@@ -51,7 +55,7 @@ export function SearchFilterBar({
       .slice(0, 6)
 
     return { keywords, nodes }
-  }, [searchQuery])
+  }, [searchQuery, vault])
 
   const showDropdown =
     isFocused &&
@@ -115,6 +119,7 @@ export function SearchFilterBar({
                       <KeywordPill
                         key={kw.id}
                         keywordId={kw.id}
+                        taxonomy={taxonomy}
                         size="xs"
                         countText={`${sel}/${kw.nodes.length}`}
                         active={activeFilters.includes(kw.id)}
@@ -149,7 +154,7 @@ export function SearchFilterBar({
                     >
                       <span
                         className="font-semibold"
-                        style={{ color: getNodeAccentColor(node) }}
+                        style={{ color: getNodeAccentColor(node, taxonomy) }}
                       >
                         {node.name}
                       </span>
@@ -176,6 +181,7 @@ export function SearchFilterBar({
             <KeywordPill
               key={fid}
               keywordId={fid}
+              taxonomy={taxonomy}
               size="xs"
               removable
               onClick={onToggleFilter}

@@ -1,0 +1,9656 @@
+{
+ "meta": {
+  "archetype": "zealot",
+  "displayName": "Zealot",
+  "patch": "1.14.1",
+  "treeVersion": 29,
+  "pointBudget": 30,
+  "nodeCount": 83,
+  "edgeCount": 119,
+  "bounds": {
+   "minX": 545.0,
+   "maxX": 1685.0,
+   "minY": 285.0,
+   "maxY": 2495.0
+  },
+  "baseStats": {
+   "health": 200,
+   "toughness": 70,
+   "stamina": 3,
+   "critChance": 5,
+   "wounds": 3
+  },
+  "branchLabels": [
+   {
+    "label": "Blazing Piety",
+    "x": 680,
+    "y": 2565
+   },
+   {
+    "label": "Martyrdom",
+    "x": 1040,
+    "y": 2565
+   },
+   {
+    "label": "Inexorable Judgement",
+    "x": 1400,
+    "y": 2565
+   }
+  ]
+ },
+ "quadrants": {
+  "active_trigger": {
+   "label": "Active Triggers",
+   "finish": "metallic",
+   "side": "trigger",
+   "desc": "Deliberate combat / ability actions"
+  },
+  "reactive_trigger": {
+   "label": "Reactive Triggers",
+   "finish": "pastel_gloss",
+   "side": "trigger",
+   "desc": "Incoming events, thresholds & ambient states"
+  },
+  "active_effect": {
+   "label": "Active Effects",
+   "finish": "neon_glow",
+   "side": "effect",
+   "desc": "Offense, debuffs & proactive power"
+  },
+  "reactive_effect": {
+   "label": "Reactive Effects",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "desc": "Mitigation, healing, immunities & resource return"
+  }
+ },
+ "keywords": [
+  {
+   "id": "melee_hit",
+   "label": "Melee Hit",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Copper",
+   "hex": "#B87333",
+   "definition": "proc_events.on_hit with melee attack_type.",
+   "caveats": [],
+   "nodes": [
+    4,
+    6,
+    32,
+    43,
+    73,
+    75,
+    78
+   ],
+   "linkedEffects": {
+    "burn": [
+     75
+    ],
+    "cleave_impact": [
+     73
+    ],
+    "damage_bonus": [
+     4,
+     6,
+     73,
+     78
+    ],
+    "toughness_replenish": [
+     32,
+     43
+    ]
+   },
+   "fedBy": [
+    "attack_speed",
+    "cleave_impact"
+   ]
+  },
+  {
+   "id": "heavy_attack",
+   "label": "Heavy Attack",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Burnished Bronze",
+   "hex": "#A97142",
+   "definition": "Heavy melee attack (charged) hits, kills, or wind-up.",
+   "caveats": [],
+   "nodes": [
+    15,
+    54
+   ],
+   "linkedEffects": {
+    "immunities": [
+     54
+    ],
+    "mobility_utility": [
+     54
+    ],
+    "toughness_replenish": [
+     15
+    ]
+   },
+   "fedBy": [
+    "attack_speed"
+   ]
+  },
+  {
+   "id": "melee_kill",
+   "label": "Melee Kill",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Crimson Steel",
+   "hex": "#9E2B35",
+   "definition": "proc_events.on_kill with melee damage.",
+   "caveats": [],
+   "nodes": [
+    47,
+    76,
+    79
+   ],
+   "linkedEffects": {
+    "ammo_reload": [
+     76
+    ],
+    "crit_chance": [
+     47
+    ],
+    "team_utility": [
+     79
+    ],
+    "toughness_replenish": [
+     79
+    ]
+   },
+   "fedBy": [
+    "bleed",
+    "crit_chance",
+    "damage_bonus",
+    "electrocution",
+    "rending"
+   ]
+  },
+  {
+   "id": "ranged_hit",
+   "label": "Ranged Hit",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Rose Titanium",
+   "hex": "#C98C9A",
+   "definition": "proc_events.on_hit with ranged attack_type.",
+   "caveats": [],
+   "nodes": [
+    12,
+    40,
+    75
+   ],
+   "linkedEffects": {
+    "burn": [
+     75
+    ],
+    "damage_bonus": [
+     40
+    ],
+    "toughness_replenish": [
+     12
+    ]
+   },
+   "fedBy": [
+    "ammo_reload",
+    "attack_speed"
+   ]
+  },
+  {
+   "id": "ranged_kill",
+   "label": "Ranged Kill",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Ruby Chrome",
+   "hex": "#B3123F",
+   "definition": "Ranged killing blow (DoT ticks generally do not count as ranged).",
+   "caveats": [],
+   "nodes": [
+    47
+   ],
+   "linkedEffects": {
+    "crit_chance": [
+     47
+    ]
+   },
+   "fedBy": [
+    "ammo_reload",
+    "crit_chance",
+    "damage_bonus",
+    "rending"
+   ]
+  },
+  {
+   "id": "weakspot",
+   "label": "Weakspot",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Magenta Alloy",
+   "hex": "#B0337F",
+   "definition": "Weakspot hit or kill (melee and/or ranged).",
+   "caveats": [],
+   "nodes": [
+    41,
+    66
+   ],
+   "linkedEffects": {
+    "all_dr": [
+     66
+    ],
+    "cooldown_reduction": [
+     41
+    ]
+   },
+   "fedBy": []
+  },
+  {
+   "id": "crit",
+   "label": "Critical Hit / Kill",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Gilded Brass",
+   "hex": "#E0B038",
+   "definition": "Critical strike hit or kill (melee and/or ranged).",
+   "caveats": [],
+   "nodes": [
+    1,
+    9,
+    45,
+    47,
+    48,
+    49,
+    63
+   ],
+   "linkedEffects": {
+    "bleed": [
+     1
+    ],
+    "block_stamina": [
+     63
+    ],
+    "cooldown_reduction": [
+     45
+    ],
+    "crit_chance": [
+     47,
+     49
+    ],
+    "tdr": [
+     9,
+     48
+    ],
+    "toughness_replenish": [
+     48
+    ]
+   },
+   "fedBy": [
+    "crit_chance"
+   ]
+  },
+  {
+   "id": "elite_special_kill",
+   "label": "Elite / Specialist / Boss",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Crimson Titanium",
+   "hex": "#C43A50",
+   "definition": "Hitting or killing Elites, Specialists, Monstrosities, or Captains.",
+   "caveats": [],
+   "nodes": [
+    8,
+    52,
+    68
+   ],
+   "linkedEffects": {
+    "cooldown_reduction": [
+     8,
+     52
+    ],
+    "damage_bonus": [
+     68
+    ],
+    "toughness_replenish": [
+     68
+    ]
+   },
+   "fedBy": [
+    "damage_bonus",
+    "rending"
+   ]
+  },
+  {
+   "id": "block",
+   "label": "Block",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Teal Steel",
+   "hex": "#3F8A8C",
+   "definition": "proc_events.on_block (melee blocks and shield-blocked gunfire).",
+   "caveats": [],
+   "nodes": [
+    30
+   ],
+   "linkedEffects": {
+    "block_stamina": [
+     30
+    ],
+    "immunities": [
+     30
+    ]
+   },
+   "fedBy": [
+    "block_stamina"
+   ]
+  },
+  {
+   "id": "stagger_push",
+   "label": "Stagger / Push",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Brass Gold",
+   "hex": "#C9A43A",
+   "definition": "on_staggering_hit or weapon push — fires per enemy staggered.",
+   "caveats": [],
+   "nodes": [
+    25
+   ],
+   "linkedEffects": {
+    "attack_speed": [
+     25
+    ]
+   },
+   "fedBy": [
+    "cleave_impact",
+    "electrocution",
+    "stagger_suppress"
+   ]
+  },
+  {
+   "id": "dodge",
+   "label": "Dodge",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Ice Chrome",
+   "hex": "#A9C7D6",
+   "definition": "Successful dodge, slide, or dodge-count window.",
+   "caveats": [],
+   "nodes": [
+    10,
+    18,
+    31,
+    44,
+    55,
+    81
+   ],
+   "linkedEffects": {
+    "all_dr": [
+     31
+    ],
+    "ammo_reload": [
+     81
+    ],
+    "damage_bonus": [
+     18,
+     55
+    ],
+    "mobility_utility": [
+     44
+    ],
+    "toughness_replenish": [
+     10
+    ]
+   },
+   "fedBy": [
+    "block_stamina",
+    "mobility_utility"
+   ]
+  },
+  {
+   "id": "sprint",
+   "label": "Sprint",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Aqua Steel",
+   "hex": "#4FA3A8",
+   "definition": "While sprinting or sliding.",
+   "caveats": [],
+   "nodes": [
+    42,
+    56,
+    60
+   ],
+   "linkedEffects": {
+    "attack_speed": [
+     42
+    ],
+    "damage_bonus": [
+     42
+    ],
+    "immunities": [
+     56
+    ],
+    "mobility_utility": [
+     60
+    ]
+   },
+   "fedBy": [
+    "mobility_utility"
+   ]
+  },
+  {
+   "id": "spend_stamina",
+   "label": "Spend Stamina",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Mint Bronze",
+   "hex": "#7FA67A",
+   "definition": "Spending Stamina (block, push, sprint, dodge, deadshot) or low/high stamina.",
+   "caveats": [],
+   "nodes": [
+    62
+   ],
+   "linkedEffects": {
+    "damage_bonus": [
+     62
+    ]
+   },
+   "fedBy": [
+    "block_stamina"
+   ]
+  },
+  {
+   "id": "combat_ability",
+   "label": "Combat Ability",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Anodized Indigo",
+   "hex": "#4B4FB8",
+   "definition": "Activating or sustaining your Combat Ability (F).",
+   "caveats": [],
+   "nodes": [
+    20,
+    22,
+    23,
+    24,
+    28,
+    29,
+    33,
+    69,
+    74
+   ],
+   "linkedEffects": {
+    "all_dr": [
+     33
+    ],
+    "attack_speed": [
+     22,
+     74
+    ],
+    "cooldown_reduction": [
+     69
+    ],
+    "crit_chance": [
+     22,
+     28
+    ],
+    "damage_bonus": [
+     22,
+     24,
+     28,
+     74
+    ],
+    "mobility_utility": [
+     28,
+     29
+    ],
+    "rending": [
+     22,
+     28
+    ],
+    "stagger_suppress": [
+     20
+    ],
+    "tdr": [
+     23
+    ],
+    "toughness_replenish": [
+     20,
+     22,
+     33
+    ],
+    "unkillable": [
+     74
+    ],
+    "yellow_toughness": [
+     20
+    ]
+   },
+   "fedBy": [
+    "cooldown_reduction"
+   ]
+  },
+  {
+   "id": "blitz_grenade",
+   "label": "Blitz / Grenade",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Amber Steel",
+   "hex": "#D4863B",
+   "definition": "Using, hitting, or killing with your Blitz / Grenade ability (G).",
+   "caveats": [],
+   "nodes": [
+    7,
+    8,
+    51
+   ],
+   "linkedEffects": {
+    "burn": [
+     7
+    ],
+    "damage_bonus": [
+     8
+    ],
+    "electrocution": [
+     51
+    ],
+    "stagger_suppress": [
+     7,
+     51
+    ]
+   },
+   "fedBy": [
+    "cooldown_reduction"
+   ]
+  },
+  {
+   "id": "damage_taken",
+   "label": "Damage Taken",
+   "quadrant": "reactive_trigger",
+   "finish": "pastel_gloss",
+   "side": "trigger",
+   "material": "Pastel Coral Gloss",
+   "hex": "#F4A28C",
+   "definition": "proc_events.on_damage_taken / on_player_hit_received or toughness break.",
+   "caveats": [],
+   "nodes": [
+    3,
+    13,
+    14,
+    21,
+    27,
+    46,
+    58,
+    82
+   ],
+   "linkedEffects": {
+    "all_dr": [
+     14,
+     21
+    ],
+    "health_heal": [
+     13,
+     46
+    ],
+    "mobility_utility": [
+     27
+    ],
+    "stagger_suppress": [
+     46,
+     58
+    ],
+    "unkillable": [
+     3
+    ],
+    "yellow_toughness": [
+     82
+    ]
+   },
+   "fedBy": []
+  },
+  {
+   "id": "revive_assist",
+   "label": "Revive / Assist",
+   "quadrant": "reactive_trigger",
+   "finish": "pastel_gloss",
+   "side": "trigger",
+   "material": "Pastel Sky Gloss",
+   "hex": "#9FD3F2",
+   "definition": "Reviving, rescuing, or assisting a downed/disabled ally.",
+   "caveats": [],
+   "nodes": [
+    64
+   ],
+   "linkedEffects": {
+    "team_utility": [
+     64
+    ]
+   },
+   "fedBy": [
+    "team_utility"
+   ]
+  },
+  {
+   "id": "health_pool",
+   "label": "Health Pool / Missing HP",
+   "quadrant": "reactive_trigger",
+   "finish": "pastel_gloss",
+   "side": "trigger",
+   "material": "Pastel Rose Gloss",
+   "hex": "#F2AFC4",
+   "definition": "Scales with current HP, missing HP, or missing Wounds.",
+   "caveats": [],
+   "nodes": [
+    35,
+    37,
+    38,
+    39,
+    59,
+    71
+   ],
+   "linkedEffects": {
+    "attack_speed": [
+     39
+    ],
+    "cooldown_reduction": [
+     35
+    ],
+    "corruption_defense": [
+     71
+    ],
+    "damage_bonus": [
+     37
+    ],
+    "tdr": [
+     38
+    ],
+    "toughness_replenish": [
+     59
+    ]
+   },
+   "fedBy": []
+  },
+  {
+   "id": "target_burning",
+   "label": "Target Burning / DoT",
+   "quadrant": "reactive_trigger",
+   "finish": "pastel_gloss",
+   "side": "trigger",
+   "material": "Pastel Peach-Gold Gloss",
+   "hex": "#F6C99A",
+   "definition": "Target afflicted by Burn, Bleed, Soulblaze, or similar DoT status.",
+   "caveats": [],
+   "nodes": [
+    1,
+    61,
+    80
+   ],
+   "linkedEffects": {
+    "crit_chance": [
+     1
+    ],
+    "damage_bonus": [
+     61,
+     80
+    ]
+   },
+   "fedBy": [
+    "bleed",
+    "burn"
+   ]
+  },
+  {
+   "id": "coherency",
+   "label": "Coherency",
+   "quadrant": "reactive_trigger",
+   "finish": "pastel_gloss",
+   "side": "trigger",
+   "material": "Pastel Mint-Aqua Gloss",
+   "hex": "#9FE3D2",
+   "definition": "Allies within Coherency range (or Coherency aura active).",
+   "caveats": [],
+   "nodes": [
+    17,
+    19,
+    21,
+    50,
+    53
+   ],
+   "linkedEffects": {
+    "block_stamina": [
+     53
+    ],
+    "corruption_defense": [
+     19
+    ],
+    "tdr": [
+     17
+    ],
+    "team_utility": [
+     21,
+     50
+    ]
+   },
+   "fedBy": [
+    "team_utility"
+   ]
+  },
+  {
+   "id": "always_on",
+   "label": "Always-On",
+   "quadrant": "reactive_trigger",
+   "finish": "pastel_gloss",
+   "side": "trigger",
+   "material": "Pearl Silver Gloss",
+   "hex": "#D9DDE3",
+   "definition": "Permanent / passive stat (no trigger required).",
+   "caveats": [],
+   "nodes": [
+    5,
+    11,
+    16,
+    26,
+    27,
+    34,
+    36,
+    56,
+    57,
+    65,
+    67,
+    77
+   ],
+   "linkedEffects": {
+    "all_dr": [
+     77
+    ],
+    "attack_speed": [
+     34
+    ],
+    "block_stamina": [
+     56
+    ],
+    "cooldown_reduction": [
+     26
+    ],
+    "damage_bonus": [
+     5,
+     11,
+     57,
+     65,
+     67
+    ],
+    "immunities": [
+     27
+    ],
+    "mobility_utility": [
+     34,
+     56
+    ],
+    "tdr": [
+     16
+    ],
+    "team_utility": [
+     36
+    ]
+   },
+   "fedBy": []
+  },
+  {
+   "id": "burn",
+   "label": "Burn",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Flame Orange",
+   "hex": "#FF7A1A",
+   "definition": "Burn DoT stacks applied to enemies.",
+   "caveats": [],
+   "nodes": [
+    7,
+    75
+   ],
+   "linkedTriggers": {
+    "blitz_grenade": [
+     7
+    ],
+    "melee_hit": [
+     75
+    ],
+    "ranged_hit": [
+     75
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "target_burning"
+   ]
+  },
+  {
+   "id": "bleed",
+   "label": "Bleed",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Blood Red",
+   "hex": "#FF2D3D",
+   "definition": "Bleed DoT stacks applied to enemies.",
+   "caveats": [],
+   "nodes": [
+    1
+   ],
+   "linkedTriggers": {
+    "crit": [
+     1
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "target_burning",
+    "melee_kill"
+   ]
+  },
+  {
+   "id": "electrocution",
+   "label": "Electrocution",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Electric Cyan",
+   "hex": "#19E6FF",
+   "definition": "Electrocution shock stun and DoT.",
+   "caveats": [],
+   "nodes": [
+    51
+   ],
+   "linkedTriggers": {
+    "blitz_grenade": [
+     51
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "melee_kill",
+    "stagger_push"
+   ]
+  },
+  {
+   "id": "stagger_suppress",
+   "label": "Stagger / Suppression",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Amber",
+   "hex": "#FFB000",
+   "definition": "Stagger, push, knockdown, or suppression applied to enemies.",
+   "caveats": [],
+   "nodes": [
+    7,
+    20,
+    46,
+    51,
+    58,
+    70
+   ],
+   "linkedTriggers": {
+    "backstab": [
+     70
+    ],
+    "blitz_grenade": [
+     7,
+     51
+    ],
+    "combat_ability": [
+     20
+    ],
+    "damage_taken": [
+     46,
+     58
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "stagger_push"
+   ]
+  },
+  {
+   "id": "damage_bonus",
+   "label": "Damage Bonus",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Ruby",
+   "hex": "#FF3366",
+   "definition": "Additive damage-bucket bonuses (+X% Damage / Weakspot / Finesse / Backstab).",
+   "caveats": [],
+   "nodes": [
+    2,
+    4,
+    5,
+    6,
+    8,
+    11,
+    18,
+    22,
+    24,
+    28,
+    29,
+    37,
+    40,
+    42,
+    55,
+    57,
+    61,
+    62,
+    65,
+    67,
+    68,
+    72,
+    73,
+    74,
+    78,
+    80
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     5,
+     11,
+     57,
+     65,
+     67
+    ],
+    "backstab": [
+     2,
+     29,
+     72
+    ],
+    "blitz_grenade": [
+     8
+    ],
+    "combat_ability": [
+     22,
+     24,
+     28,
+     74
+    ],
+    "dodge": [
+     18,
+     55
+    ],
+    "elite_special_kill": [
+     68
+    ],
+    "health_pool": [
+     37
+    ],
+    "melee_hit": [
+     4,
+     6,
+     73,
+     78
+    ],
+    "ranged_hit": [
+     40
+    ],
+    "spend_stamina": [
+     62
+    ],
+    "sprint": [
+     42
+    ],
+    "target_burning": [
+     61,
+     80
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "melee_kill",
+    "ranged_kill",
+    "elite_special_kill"
+   ]
+  },
+  {
+   "id": "crit_chance",
+   "label": "Crit Chance & Damage",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Solar Gold",
+   "hex": "#FFE042",
+   "definition": "Critical strike chance, guaranteed crits, and critical strike damage.",
+   "caveats": [],
+   "nodes": [
+    1,
+    22,
+    28,
+    47,
+    49
+   ],
+   "linkedTriggers": {
+    "combat_ability": [
+     22,
+     28
+    ],
+    "crit": [
+     47,
+     49
+    ],
+    "melee_kill": [
+     47
+    ],
+    "ranged_kill": [
+     47
+    ],
+    "target_burning": [
+     1
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "crit",
+    "melee_kill",
+    "ranged_kill"
+   ]
+  },
+  {
+   "id": "attack_speed",
+   "label": "Attack Speed",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Volt-Cyan",
+   "hex": "#3DF5FF",
+   "definition": "stat_buffs.attack_speed / melee_attack_speed / ranged_attack_speed.",
+   "caveats": [],
+   "nodes": [
+    22,
+    25,
+    34,
+    39,
+    42,
+    74
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     34
+    ],
+    "combat_ability": [
+     22,
+     74
+    ],
+    "health_pool": [
+     39
+    ],
+    "sprint": [
+     42
+    ],
+    "stagger_push": [
+     25
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "melee_hit",
+    "ranged_hit",
+    "heavy_attack"
+   ]
+  },
+  {
+   "id": "rending",
+   "label": "Rending",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Ultraviolet",
+   "hex": "#A64DFF",
+   "definition": "Personal rending_multiplier (armor penetration).",
+   "caveats": [],
+   "nodes": [
+    22,
+    28
+   ],
+   "linkedTriggers": {
+    "combat_ability": [
+     22,
+     28
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "melee_kill",
+    "ranged_kill",
+    "elite_special_kill"
+   ]
+  },
+  {
+   "id": "cleave_impact",
+   "label": "Cleave & Impact",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Sunburst",
+   "hex": "#FFC83D",
+   "definition": "Hit-mass cleave and impact (stagger strength) modifiers.",
+   "caveats": [],
+   "nodes": [
+    73
+   ],
+   "linkedTriggers": {
+    "melee_hit": [
+     73
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "stagger_push",
+    "melee_hit"
+   ]
+  },
+  {
+   "id": "ammo_reload",
+   "label": "Ammo / Reload / Recoil",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Brass",
+   "hex": "#E3B65A",
+   "definition": "Ammo reserve, clip refill, reload speed, recoil/sway/spread.",
+   "caveats": [],
+   "nodes": [
+    76,
+    81
+   ],
+   "linkedTriggers": {
+    "dodge": [
+     81
+    ],
+    "melee_kill": [
+     76
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "ranged_hit",
+    "ranged_kill"
+   ]
+  },
+  {
+   "id": "mobility_utility",
+   "label": "Move Speed / Stealth / Utility",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Seafoam",
+   "hex": "#4DFFC3",
+   "definition": "Movement speed, sprint speed, dashes, stealth, smoke, threat reduction.",
+   "caveats": [],
+   "nodes": [
+    27,
+    28,
+    29,
+    34,
+    44,
+    54,
+    56,
+    60
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     34,
+     56
+    ],
+    "combat_ability": [
+     28,
+     29
+    ],
+    "damage_taken": [
+     27
+    ],
+    "dodge": [
+     44
+    ],
+    "heavy_attack": [
+     54
+    ],
+    "sprint": [
+     60
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "backstab",
+    "dodge",
+    "sprint"
+   ]
+  },
+  {
+   "id": "all_dr",
+   "label": "All-Damage Resistance",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Sapphire Sparkle",
+   "hex": "#1F4FD8",
+   "definition": "damage_taken_multiplier — reduces Toughness AND Health damage. Separate sources multiply: 1 − Π(1 − x).",
+   "caveats": [
+    "Separate damage_taken_multiplier sources combine multiplicatively: 1 − Π(1 − x)."
+   ],
+   "nodes": [
+    14,
+    21,
+    31,
+    33,
+    66,
+    77
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     77
+    ],
+    "combat_ability": [
+     33
+    ],
+    "damage_taken": [
+     14,
+     21
+    ],
+    "dodge": [
+     31
+    ],
+    "weakspot": [
+     66
+    ]
+   },
+   "stackMode": "multiplicative",
+   "feeds": []
+  },
+  {
+   "id": "tdr",
+   "label": "Toughness DR",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Cyan Sparkle",
+   "hex": "#18A8D8",
+   "definition": "toughness_damage_taken_multiplier — multiplicative across sources.",
+   "caveats": [
+    "Separate toughness_damage_taken_multiplier sources combine multiplicatively: 1 − Π(1 − x)."
+   ],
+   "nodes": [
+    9,
+    16,
+    17,
+    23,
+    38,
+    48
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     16
+    ],
+    "coherency": [
+     17
+    ],
+    "combat_ability": [
+     23
+    ],
+    "crit": [
+     9,
+     48
+    ],
+    "health_pool": [
+     38
+    ]
+   },
+   "stackMode": "multiplicative",
+   "feeds": []
+  },
+  {
+   "id": "toughness_replenish",
+   "label": "Toughness Replenishment",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Emerald Sparkle",
+   "hex": "#12A150",
+   "definition": "Instant Toughness replenishment or Toughness regeneration over time.",
+   "caveats": [],
+   "nodes": [
+    10,
+    12,
+    15,
+    20,
+    22,
+    32,
+    33,
+    43,
+    48,
+    59,
+    68,
+    79
+   ],
+   "linkedTriggers": {
+    "combat_ability": [
+     20,
+     22,
+     33
+    ],
+    "crit": [
+     48
+    ],
+    "dodge": [
+     10
+    ],
+    "elite_special_kill": [
+     68
+    ],
+    "health_pool": [
+     59
+    ],
+    "heavy_attack": [
+     15
+    ],
+    "melee_hit": [
+     32,
+     43
+    ],
+    "melee_kill": [
+     79
+    ],
+    "ranged_hit": [
+     12
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": []
+  },
+  {
+   "id": "yellow_toughness",
+   "label": "Yellow Toughness",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Imperial Gold Sparkle",
+   "hex": "#E8B10E",
+   "definition": "Bonus Toughness above maximum (overshield).",
+   "caveats": [],
+   "nodes": [
+    20,
+    82
+   ],
+   "linkedTriggers": {
+    "combat_ability": [
+     20
+    ],
+    "damage_taken": [
+     82
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": []
+  },
+  {
+   "id": "health_heal",
+   "label": "Health Restore",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Honey-Amber Sparkle",
+   "hex": "#E08F1A",
+   "definition": "Direct Health restoration or Health regeneration.",
+   "caveats": [],
+   "nodes": [
+    13,
+    46
+   ],
+   "linkedTriggers": {
+    "damage_taken": [
+     13,
+     46
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": []
+  },
+  {
+   "id": "unkillable",
+   "label": "Unkillable / Death Resist",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Pearl-Gold Sparkle",
+   "hex": "#E9D27A",
+   "definition": "keywords.unkillable / resist_death / cheat-death trigger.",
+   "caveats": [],
+   "nodes": [
+    3,
+    74
+   ],
+   "linkedTriggers": {
+    "combat_ability": [
+     74
+    ],
+    "damage_taken": [
+     3
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": []
+  },
+  {
+   "id": "immunities",
+   "label": "Immunities (Stun/Suppress/Slow)",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Ice-Blue Sparkle",
+   "hex": "#7CC4F2",
+   "definition": "stun_immune, suppression_immune, uninterruptible, slow resistance.",
+   "caveats": [],
+   "nodes": [
+    27,
+    30,
+    54,
+    56
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     27
+    ],
+    "block": [
+     30
+    ],
+    "heavy_attack": [
+     54
+    ],
+    "sprint": [
+     56
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": []
+  },
+  {
+   "id": "corruption_defense",
+   "label": "Corruption Resist & Cleanse",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Jade-Mint Sparkle",
+   "hex": "#2FBF8F",
+   "definition": "Corruption resistance and Corruption healing / cleansing.",
+   "caveats": [],
+   "nodes": [
+    19,
+    71
+   ],
+   "linkedTriggers": {
+    "coherency": [
+     19
+    ],
+    "health_pool": [
+     71
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": []
+  },
+  {
+   "id": "block_stamina",
+   "label": "Block / Stamina / Dodge",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Teal Sparkle",
+   "hex": "#1A9C9C",
+   "definition": "Block cost reduction, stamina regen/restore, extra dodges, sprint cost.",
+   "caveats": [],
+   "nodes": [
+    30,
+    53,
+    56,
+    63
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     56
+    ],
+    "block": [
+     30
+    ],
+    "coherency": [
+     53
+    ],
+    "crit": [
+     63
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "block",
+    "dodge",
+    "spend_stamina"
+   ]
+  },
+  {
+   "id": "cooldown_reduction",
+   "label": "Ability CDR / Blitz Regen",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Amethyst Sparkle",
+   "hex": "#8A3FD1",
+   "definition": "Combat Ability cooldown reduction, extra charges, and Blitz/Grenade regen.",
+   "caveats": [],
+   "nodes": [
+    8,
+    26,
+    35,
+    41,
+    45,
+    52,
+    69
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     26
+    ],
+    "backstab": [
+     41
+    ],
+    "combat_ability": [
+     69
+    ],
+    "crit": [
+     45
+    ],
+    "elite_special_kill": [
+     8,
+     52
+    ],
+    "health_pool": [
+     35
+    ],
+    "weakspot": [
+     41
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "combat_ability",
+    "blitz_grenade"
+   ]
+  },
+  {
+   "id": "team_utility",
+   "label": "Team Utility / Coherency / Wounds",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Rose-Gold Sparkle",
+   "hex": "#E2848A",
+   "definition": "Team-wide aura sharing, revive speed, coherency radius, +Wounds, ally buffs.",
+   "caveats": [],
+   "nodes": [
+    21,
+    36,
+    50,
+    64,
+    79
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     36
+    ],
+    "coherency": [
+     21,
+     50
+    ],
+    "melee_kill": [
+     79
+    ],
+    "revive_assist": [
+     64
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "coherency",
+    "revive_assist"
+   ]
+  },
+  {
+   "id": "backstab",
+   "label": "Backstab / Flank",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Obsidian Steel",
+   "hex": "#8C3B6E",
+   "definition": "Backstab melee hit/kill or flanking hit against an enemy's rear arc.",
+   "caveats": [],
+   "nodes": [
+    2,
+    29,
+    41,
+    70,
+    72
+   ],
+   "linkedEffects": {
+    "cooldown_reduction": [
+     41
+    ],
+    "damage_bonus": [
+     2,
+     29,
+     72
+    ],
+    "stagger_suppress": [
+     70
+    ]
+   },
+   "fedBy": [
+    "mobility_utility"
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "id": 0,
+   "talent": null,
+   "name": "Zealot Base Kit (Chastise the Wicked)",
+   "type": "start",
+   "branch": "root",
+   "icon": "content/ui/materials/frames/talents/starting_points/starting_point_zealot",
+   "x": 1035.0,
+   "y": 285.0,
+   "nx": 0.42982,
+   "ny": 0.0,
+   "desc": "Base Zealot Combat Ability (Chastise the Wicked, 30s cooldown): Dash forward, replenishing 50% Toughness and guaranteeing your next Melee Hit is a Critical Hit with +25% Damage and +100% Rending. Base Stats: 200 Health · 70 Toughness · 3 Stamina · 5% Base Crit Chance · 3 Wounds.",
+   "parents": [],
+   "children": [
+    2,
+    4,
+    40
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 0,
+    "all_parents_chosen": false
+   },
+   "cost": 0,
+   "faithCost": null,
+   "triggers": [],
+   "effects": [],
+   "pairs": [],
+   "effectStats": {},
+   "alerts": [],
+   "codex": null,
+   "neighbors": [
+    2,
+    4,
+    40
+   ],
+   "synergyOut": [],
+   "synergy": []
+  },
+  {
+   "id": 1,
+   "talent": "zealot_crits_apply_bleed",
+   "name": "Scourge",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_crits_apply_bleed",
+   "x": 575.0,
+   "y": 2105.0,
+   "nx": 0.02632,
+   "ny": 0.82353,
+   "desc": "Melee Critical Hits apply Bleed, causing Damage over time. Up to 16 Max Bleed Stacks on a target.\n\nMelee Hits on Bleeding Enemies grant for 3 seconds:\n• +10% Critical Chance.\n• Stacks 3 times.",
+   "parents": [
+    11
+   ],
+   "children": [
+    47,
+    61
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "crit",
+    "target_burning"
+   ],
+   "effects": [
+    "bleed",
+    "crit_chance"
+   ],
+   "pairs": [
+    {
+     "trigger": "crit",
+     "effect": "bleed",
+     "condition": "Melee Critical Hits apply Bleed stacks (up to 16 max).",
+     "statDelta": null
+    },
+    {
+     "trigger": "target_burning",
+     "effect": "crit_chance",
+     "condition": "Melee hits on Bleeding enemies: +10% Crit Chance × 3 stacks (3s).",
+     "statDelta": {
+      "value": 30,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "crit_chance": {
+     "value": 30,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_bleeding_crits` + `zealot_bleeding_crits_effect`: `on_melee_hit` crits apply Bleed; melee hits on bleeding targets grant +10% Crit Chance × 3 stacks (3s)."
+   },
+   "neighbors": [
+    11,
+    47,
+    61
+   ],
+   "synergyOut": [
+    9,
+    45,
+    47,
+    48,
+    49,
+    61,
+    63,
+    76,
+    79,
+    80
+   ],
+   "synergy": [
+    7,
+    9,
+    22,
+    28,
+    45,
+    47,
+    48,
+    49,
+    61,
+    63,
+    75,
+    76,
+    79,
+    80
+   ]
+  },
+  {
+   "id": 2,
+   "talent": "zealot_backstab_damage",
+   "name": "Backstabber",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_backstab_damage",
+   "x": 1295.0,
+   "y": 455.0,
+   "nx": 0.65789,
+   "ny": 0.07692,
+   "desc": "• +25% Damage on Backstab and Flanking Hits.",
+   "parents": [
+    0
+   ],
+   "children": [
+    10,
+    15
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "backstab"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "backstab",
+     "effect": "damage_bonus",
+     "condition": "+25% Backstab & Flanking Damage.",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 25,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_backstab_damage`: Grants `allow_backstabbing` + `allow_flanking` keywords and flat +25% `backstab_damage` and `flanking_damage`."
+   },
+   "neighbors": [
+    0,
+    10,
+    15
+   ],
+   "synergyOut": [
+    8,
+    47,
+    52,
+    68,
+    76,
+    79
+   ],
+   "synergy": [
+    8,
+    27,
+    28,
+    29,
+    34,
+    44,
+    47,
+    52,
+    54,
+    56,
+    60,
+    68,
+    76,
+    79
+   ]
+  },
+  {
+   "id": 3,
+   "talent": "zealot_resist_death",
+   "name": "Until Death",
+   "type": "keystone",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_resist_death",
+   "x": 1040.0,
+   "y": 1040.0,
+   "nx": 0.43421,
+   "ny": 0.34163,
+   "desc": "Fatal Damage instead grants you Invulnerability for 8 seconds.\n• Occurs every 120 seconds.",
+   "parents": [
+    7,
+    8,
+    51
+   ],
+   "children": [
+    6,
+    21,
+    27,
+    46,
+    74,
+    75,
+    82
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "damage_taken"
+   ],
+   "effects": [
+    "unkillable"
+   ],
+   "pairs": [
+    {
+     "trigger": "damage_taken",
+     "effect": "unkillable",
+     "condition": "Fatal damage triggers 8s Unkillable (120s cooldown).",
+     "statDelta": {
+      "value": 8,
+      "unit": "s",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "unkillable": {
+     "value": 8,
+     "unit": "s",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "note",
+     "text": "Central Mandatory Keystone (Does Not Lock Bottom Keystones) — Until Death has `type: 'keystone'` with `exclusiveGroup: None`, so it does NOT conflict with Blazing Piety, Martyrdom, or Inexorable Judgement. Its subnodes Holy Revenant (46) and Zealous Pilgrim (74) share `exclusiveGroup: 'resist_death_1'`."
+    }
+   ],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_resist_death`: Mandatory central keystone (`exclusiveGroup: None`). `on_damage_taken` lethal hit triggers 8s `keywords.unkillable` on a 120s cooldown."
+   },
+   "neighbors": [
+    6,
+    7,
+    8,
+    21,
+    27,
+    46,
+    51,
+    74,
+    75,
+    82
+   ],
+   "synergyOut": [],
+   "synergy": []
+  },
+  {
+   "id": 4,
+   "talent": "zealot_multi_hits_increase_damage",
+   "name": "Disdain",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_multi_hits_increase_damage",
+   "x": 1055.0,
+   "y": 455.0,
+   "nx": 0.44737,
+   "ny": 0.07692,
+   "desc": "• +5% Damage for every Second Melee Attack you make for each enemy Hit by your previous Melee Attack.\n• Stacks 5 times.",
+   "parents": [
+    0
+   ],
+   "children": [
+    10,
+    32
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "melee_hit"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "melee_hit",
+     "effect": "damage_bonus",
+     "condition": "+5% Melee Damage per enemy hit by previous swing (max 5 stacks = +25%).",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 25,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_preacher_melee_increase_next_melee_proc`: `on_sweep_finish` lerps `melee_damage` by +5% per target hit on the previous swing (max 5 stacks = +25%)."
+   },
+   "neighbors": [
+    0,
+    10,
+    32
+   ],
+   "synergyOut": [
+    8,
+    47,
+    52,
+    68,
+    76,
+    79
+   ],
+   "synergy": [
+    8,
+    22,
+    25,
+    34,
+    39,
+    42,
+    47,
+    52,
+    68,
+    73,
+    74,
+    76,
+    79
+   ]
+  },
+  {
+   "id": 5,
+   "talent": "zealot_increased_damage_vs_resilient",
+   "name": "Purge the Unclean",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_increased_damage_vs_resilient",
+   "x": 1055.0,
+   "y": 695.0,
+   "nx": 0.44737,
+   "ny": 0.18552,
+   "desc": "• +20% Damage against Infested and Unyielding Enemies.",
+   "parents": [
+    10,
+    18,
+    32,
+    77
+   ],
+   "children": [
+    18,
+    65,
+    77
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "damage_bonus",
+     "condition": "+20% Damage vs Infested & Unyielding.",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 20,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_preacher_damage_vs_disgusting`: Passive +20% `disgustingly_resilient_damage` (Infested) and `resistant_damage` (Unyielding)."
+   },
+   "neighbors": [
+    10,
+    18,
+    32,
+    65,
+    77
+   ],
+   "synergyOut": [
+    8,
+    47,
+    52,
+    68,
+    76,
+    79
+   ],
+   "synergy": [
+    8,
+    47,
+    52,
+    68,
+    76,
+    79
+   ]
+  },
+  {
+   "id": 6,
+   "talent": "zealot_hits_grant_stacking_damage",
+   "name": "Sustained Assault",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_hits_grant_stacking_damage",
+   "x": 785.0,
+   "y": 1205.0,
+   "nx": 0.21053,
+   "ny": 0.41629,
+   "desc": "• +4% Melee Damage for 5 seconds on Hitting an Enemy with a Melee Attack.\n• Stacks 5 times.",
+   "parents": [
+    3
+   ],
+   "children": [
+    25,
+    68,
+    78
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "melee_hit"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "melee_hit",
+     "effect": "damage_bonus",
+     "condition": "+4% Melee Damage for 5s per Melee Hit (max 5 stacks = +20%).",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_stacking_melee_damage`: `on_melee_hit` adds stacking +4% `melee_damage` for 5s (max 5 stacks = +20%)."
+   },
+   "neighbors": [
+    3,
+    25,
+    68,
+    78
+   ],
+   "synergyOut": [
+    8,
+    47,
+    52,
+    68,
+    76,
+    79
+   ],
+   "synergy": [
+    8,
+    22,
+    25,
+    34,
+    39,
+    42,
+    47,
+    52,
+    68,
+    73,
+    74,
+    76,
+    79
+   ]
+  },
+  {
+   "id": 7,
+   "talent": "zealot_flame_grenade",
+   "name": "Immolation Grenade",
+   "type": "tactical",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_blitz_fire_grenade",
+   "x": 1040.0,
+   "y": 920.0,
+   "nx": 0.43421,
+   "ny": 0.28733,
+   "desc": "Throw a grenade that explodes after 1.7 seconds. It leaves a layer of flaming liquid that Burning and Staggering enemies, and barring their path.\n• Lasts 15 seconds.\n• Replenishes all grenades per grenade pickup.",
+   "parents": [
+    65
+   ],
+   "children": [
+    3
+   ],
+   "exclusiveGroup": "blitz",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "blitz_grenade"
+   ],
+   "effects": [
+    "burn",
+    "stagger_suppress"
+   ],
+   "pairs": [
+    {
+     "trigger": "blitz_grenade",
+     "effect": "burn",
+     "condition": "Immolation Grenade leaves 15s fire patch applying Burn.",
+     "statDelta": null
+    },
+    {
+     "trigger": "blitz_grenade",
+     "effect": "stagger_suppress",
+     "condition": "Fire patch staggers and area-denies enemies.",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_flame_grenade_thrown`: 3 max charges; 1.7s fuse spawns a 15s fire hazard applying Burn and stagger."
+   },
+   "neighbors": [
+    3,
+    65
+   ],
+   "synergyOut": [
+    1,
+    8,
+    25,
+    51,
+    61,
+    80
+   ],
+   "synergy": [
+    1,
+    8,
+    25,
+    26,
+    35,
+    41,
+    45,
+    51,
+    52,
+    61,
+    69,
+    80
+   ]
+  },
+  {
+   "id": 8,
+   "talent": "zealot_throwing_knives",
+   "name": "Blades of Faith",
+   "type": "tactical",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_blitz_throwing_knife",
+   "x": 1280.0,
+   "y": 920.0,
+   "nx": 0.64474,
+   "ny": 0.28733,
+   "desc": "Quickly throw a consecrated knife to deal High Damage to a Single Enemy.\n\n• Base Damage: 585.\n• Can Cleave 1 Groaner, Poxwalker, Scab/Dreg Stalker or Scab Shooter.\n• Deals no Damage vs Carapace except on Weakspots.\n\n• Knives replenish:\n    • +1 - Elite or Specialist Melee kill.\n    • +2 - Small ammo pickup.\n    • +6 - Large ammo pickup.\n    • Full refill - Ammo crate.",
+   "parents": [
+    65
+   ],
+   "children": [
+    3
+   ],
+   "exclusiveGroup": "blitz",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "blitz_grenade",
+    "elite_special_kill"
+   ],
+   "effects": [
+    "cooldown_reduction",
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "blitz_grenade",
+     "effect": "damage_bonus",
+     "condition": "Fast-throw consecrated knives (12 max, high single-target/weakspot damage).",
+     "statDelta": null
+    },
+    {
+     "trigger": "elite_special_kill",
+     "effect": "cooldown_reduction",
+     "condition": "Elite/Specialist Melee Kills replenish +1 Throwing Knife.",
+     "statDelta": {
+      "value": 1,
+      "unit": "knife",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "cooldown_reduction": {
+     "value": 1,
+     "unit": "knife",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_passive_replenish_throwing_knives_from_melee_kills`: 12 max charges; `on_elite_or_special_melee_kill` refunds +1 knife; ammo pickups also refill knives (`ammo_gives_grenades`)."
+   },
+   "neighbors": [
+    3,
+    65
+   ],
+   "synergyOut": [
+    7,
+    20,
+    22,
+    23,
+    24,
+    28,
+    29,
+    33,
+    47,
+    51,
+    52,
+    68,
+    69,
+    74,
+    76,
+    79
+   ],
+   "synergy": [
+    2,
+    4,
+    5,
+    6,
+    7,
+    11,
+    18,
+    20,
+    22,
+    23,
+    24,
+    26,
+    28,
+    29,
+    33,
+    35,
+    37,
+    40,
+    41,
+    42,
+    45,
+    47,
+    51,
+    52,
+    55,
+    57,
+    61,
+    62,
+    65,
+    67,
+    68,
+    69,
+    72,
+    73,
+    74,
+    76,
+    78,
+    79,
+    80
+   ]
+  },
+  {
+   "id": 9,
+   "talent": "zealot_crits_reduce_toughness_damage",
+   "name": "Enduring Faith",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_crits_reduce_toughness_damage",
+   "x": 815.0,
+   "y": 2105.0,
+   "nx": 0.23684,
+   "ny": 0.82353,
+   "desc": "• +40% Toughness Damage Reduction for 4 seconds on Critical Hit.",
+   "parents": [
+    11
+   ],
+   "children": [
+    47,
+    63
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "crit"
+   ],
+   "effects": [
+    "tdr"
+   ],
+   "pairs": [
+    {
+     "trigger": "crit",
+     "effect": "tdr",
+     "condition": "+40% Toughness Damage Reduction for 4s on Critical Hit.",
+     "statDelta": {
+      "value": 40,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "tdr": {
+     "value": 40,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_reduced_toughness_damage_taken_on_critical_strike_hits`: `on_crit` (melee or ranged) grants +40% TDR (`toughness_damage_taken_multiplier`) for 4s."
+   },
+   "neighbors": [
+    11,
+    47,
+    63
+   ],
+   "synergyOut": [],
+   "synergy": [
+    1,
+    22,
+    28,
+    47,
+    49
+   ]
+  },
+  {
+   "id": 10,
+   "talent": "zealot_toughness_on_dodge",
+   "name": "Second Wind",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_toughness_on_dodge",
+   "x": 1145.0,
+   "y": 575.0,
+   "nx": 0.52632,
+   "ny": 0.13122,
+   "desc": "• 15% Toughness replenished on a Successful Dodge.",
+   "parents": [
+    2,
+    4,
+    15,
+    32
+   ],
+   "children": [
+    5,
+    15,
+    18,
+    32
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "dodge"
+   ],
+   "effects": [
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "dodge",
+     "effect": "toughness_replenish",
+     "condition": "15% Toughness replenished on successful Dodge (0.5s ICD).",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "toughness_replenish": {
+     "value": 15,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_toughness_on_dodge`: `on_successful_dodge` replenishes 15% Toughness with a 0.5s internal cooldown."
+   },
+   "neighbors": [
+    2,
+    4,
+    5,
+    15,
+    18,
+    32
+   ],
+   "synergyOut": [],
+   "synergy": [
+    27,
+    28,
+    29,
+    30,
+    34,
+    44,
+    53,
+    54,
+    56,
+    60,
+    63
+   ]
+  },
+  {
+   "id": 11,
+   "talent": "base_melee_damage_node_buff_medium_1",
+   "name": "Melee Damage Boost",
+   "type": "stat",
+   "branch": "left",
+   "icon": "content/ui/textures/frames/talents/nodes/circular_small_frame",
+   "x": 694.0,
+   "y": 1984.0,
+   "nx": 0.1307,
+   "ny": 0.76878,
+   "desc": "• +5% Melee Damage.",
+   "parents": [
+    16,
+    22
+   ],
+   "children": [
+    1,
+    9,
+    16,
+    45
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "damage_bonus",
+     "condition": "+5% Melee Damage.",
+     "statDelta": {
+      "value": 5,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 5,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": null,
+   "neighbors": [
+    1,
+    9,
+    16,
+    22,
+    45
+   ],
+   "synergyOut": [
+    8,
+    47,
+    52,
+    68,
+    76,
+    79
+   ],
+   "synergy": [
+    8,
+    47,
+    52,
+    68,
+    76,
+    79
+   ]
+  },
+  {
+   "id": 12,
+   "talent": "zealot_toughness_while_shooting",
+   "name": "The Voice of Terra",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_toughness_on_ranged_kill",
+   "x": 815.0,
+   "y": 575.0,
+   "nx": 0.23684,
+   "ny": 0.13122,
+   "desc": "• Replenish 10% Toughness per second while firing your Ranged weapon (includes a 0.5s linger after stopping fire).",
+   "parents": [
+    32,
+    40
+   ],
+   "children": [
+    32,
+    77
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "ranged_hit"
+   ],
+   "effects": [
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "ranged_hit",
+     "effect": "toughness_replenish",
+     "condition": "10% Toughness/s while firing Ranged weapon (+0.5s linger).",
+     "statDelta": {
+      "value": 10,
+      "unit": "%/s",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "toughness_replenish": {
+     "value": 10,
+     "unit": "%/s",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "note",
+     "text": "Patch 1.14.1 Rework: Continuous Toughness While Shooting — `zealot_toughness_while_shooting` was reworked from '10% Toughness on Ranged Kill' to a continuous `update_func` replenishing 10% Toughness/s while firing your secondary weapon (including 0.5s after stopping)."
+    }
+   ],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_toughness_while_shooting`: Patch 1.14.1 continuous `update_func` buff replenishing `10% * dt` Toughness while `shooting_status.shooting` is true (+0.5s linger)."
+   },
+   "neighbors": [
+    32,
+    40,
+    77
+   ],
+   "synergyOut": [],
+   "synergy": [
+    22,
+    25,
+    34,
+    39,
+    42,
+    74,
+    76,
+    81
+   ]
+  },
+  {
+   "id": 13,
+   "talent": "zealot_heal_part_of_damage_taken",
+   "name": "Restoring Faith",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_heal_part_of_damage_taken",
+   "x": 935.0,
+   "y": 2105.0,
+   "nx": 0.34211,
+   "ny": 0.82353,
+   "desc": "On taking Health Damage, heal 20% of that Damage.\n• Occurs over 4 seconds.",
+   "parents": [
+    16
+   ],
+   "children": [
+    37,
+    62
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "damage_taken"
+   ],
+   "effects": [
+    "health_heal"
+   ],
+   "pairs": [
+    {
+     "trigger": "damage_taken",
+     "effect": "health_heal",
+     "condition": "Heal 20% of Health Damage taken over 4s.",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "health_heal": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_recuperate_a_portion_of_damage_taken`: `on_damage_taken` with `damage_amount > 0` heals 20% of health damage taken over 4s (`allow_proc_while_active = true`)."
+   },
+   "neighbors": [
+    16,
+    37,
+    62
+   ],
+   "synergyOut": [],
+   "synergy": []
+  },
+  {
+   "id": 14,
+   "talent": "zealot_reduced_damage_on_wound",
+   "name": "Bleed for the Emperor",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_reduced_damage_on_wound",
+   "x": 1175.0,
+   "y": 2255.0,
+   "nx": 0.55263,
+   "ny": 0.8914,
+   "desc": "• -40% Damage that would take your Health to the next Wound.",
+   "parents": [
+    36,
+    37
+   ],
+   "children": [
+    37
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "damage_taken"
+   ],
+   "effects": [
+    "all_dr"
+   ],
+   "pairs": [
+    {
+     "trigger": "damage_taken",
+     "effect": "all_dr",
+     "condition": "-40% Damage on hits that would cross into your next Wound.",
+     "statDelta": {
+      "value": 40,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "all_dr": {
+     "value": 40,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_preacher_segment_breaking_half_damage`: Grants `health_segment_breaking_reduce_damage_taken` (-40% damage on wound-crossing hits)."
+   },
+   "neighbors": [
+    36,
+    37
+   ],
+   "synergyOut": [],
+   "synergy": []
+  },
+  {
+   "id": 15,
+   "talent": "zealot_toughness_on_heavy_kills",
+   "name": "Vicious Offering",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_toughness_on_heavy_kills",
+   "x": 1295.0,
+   "y": 575.0,
+   "nx": 0.65789,
+   "ny": 0.13122,
+   "desc": "• 10% Toughness replenished on Heavy Attack Kill.",
+   "parents": [
+    2,
+    10
+   ],
+   "children": [
+    10,
+    18
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "heavy_attack"
+   ],
+   "effects": [
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "heavy_attack",
+     "effect": "toughness_replenish",
+     "condition": "10% Toughness replenished on Heavy Melee Kill.",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "toughness_replenish": {
+     "value": 10,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_toughness_on_heavy_kills`: `on_kill` with `CheckProcFunctions.on_heavy_hit` replenishes 10% Toughness."
+   },
+   "neighbors": [
+    2,
+    10,
+    18
+   ],
+   "synergyOut": [],
+   "synergy": [
+    22,
+    25,
+    34,
+    39,
+    42,
+    74
+   ]
+  },
+  {
+   "id": 16,
+   "talent": "base_toughness_damage_reduction_node_buff_medium_1",
+   "name": "Toughness Damage Reduction",
+   "type": "stat",
+   "branch": "middle",
+   "icon": "content/ui/textures/frames/talents/nodes/circular_small_frame",
+   "x": 1054.0,
+   "y": 1984.0,
+   "nx": 0.44649,
+   "ny": 0.76878,
+   "desc": "• +5% Toughness Damage Reduction.",
+   "parents": [
+    11,
+    20,
+    22,
+    28,
+    67
+   ],
+   "children": [
+    11,
+    13,
+    35,
+    36,
+    67
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "tdr"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "tdr",
+     "condition": "+5% Toughness Damage Reduction.",
+     "statDelta": {
+      "value": 5,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "tdr": {
+     "value": 5,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": null,
+   "neighbors": [
+    11,
+    13,
+    20,
+    22,
+    28,
+    35,
+    36,
+    67
+   ],
+   "synergyOut": [],
+   "synergy": []
+  },
+  {
+   "id": 17,
+   "talent": "zealot_toughness_damage_reduction_coherency_improved",
+   "name": "Benediction",
+   "type": "aura",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_aura_the_emperor_demand",
+   "x": 770.0,
+   "y": 1580.0,
+   "nx": 0.19737,
+   "ny": 0.58597,
+   "desc": "• +15% Toughness Damage Reduction for you and Allies in Coherency.\n• Does not stack with the same Aura from another Zealot.",
+   "parents": [
+    68
+   ],
+   "children": [
+    34
+   ],
+   "exclusiveGroup": "aura",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "coherency"
+   ],
+   "effects": [
+    "tdr"
+   ],
+   "pairs": [
+    {
+     "trigger": "coherency",
+     "effect": "tdr",
+     "condition": "+15% Toughness Damage Reduction Aura for team.",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "tdr": {
+     "value": 15,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_coherency_toughness_damage_resistance_improved`: Coherency Aura granting +15% TDR (`toughness_damage_taken_multiplier`) to team."
+   },
+   "neighbors": [
+    34,
+    68
+   ],
+   "synergyOut": [],
+   "synergy": [
+    21,
+    36,
+    50,
+    64,
+    79
+   ]
+  },
+  {
+   "id": 18,
+   "talent": "zealot_increased_crit_and_weakspot_damage_after_dodge",
+   "name": "Duellist",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_increased_crit_and_weakspot_damage_after_dodge",
+   "x": 1205.0,
+   "y": 695.0,
+   "nx": 0.57895,
+   "ny": 0.18552,
+   "desc": "• +50% Finesse Damage for 3 seconds on successful Dodge.",
+   "parents": [
+    5,
+    10,
+    15
+   ],
+   "children": [
+    5,
+    65
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "dodge"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "dodge",
+     "effect": "damage_bonus",
+     "condition": "+50% Finesse Damage (Crit/Weakspot) for 3s on Dodge.",
+     "statDelta": {
+      "value": 50,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 50,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_critstrike_damage_on_dodge`: `on_successful_dodge` grants +50% `finesse_modifier_bonus` for 3s."
+   },
+   "neighbors": [
+    5,
+    10,
+    15,
+    65
+   ],
+   "synergyOut": [
+    8,
+    47,
+    52,
+    68,
+    76,
+    79
+   ],
+   "synergy": [
+    8,
+    27,
+    28,
+    29,
+    30,
+    34,
+    44,
+    47,
+    52,
+    53,
+    54,
+    56,
+    60,
+    63,
+    68,
+    76,
+    79
+   ]
+  },
+  {
+   "id": 19,
+   "talent": "zealot_corruption_healing_coherency_improved",
+   "name": "Beacon of Purity",
+   "type": "aura",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_aura_cleansing_prayer",
+   "x": 1040.0,
+   "y": 1580.0,
+   "nx": 0.43421,
+   "ny": 0.58597,
+   "desc": "• 1.5 Corruption Heal from the current Wound per second for you and Allies in Coherency.\n\n• Negates Grimoire's passive Corruption, but not the initial 40 Corruption from it.\n\n• Does not stack with the same Aura from another Zealot.",
+   "parents": [
+    64
+   ],
+   "children": [
+    34
+   ],
+   "exclusiveGroup": "aura",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "coherency"
+   ],
+   "effects": [
+    "corruption_defense"
+   ],
+   "pairs": [
+    {
+     "trigger": "coherency",
+     "effect": "corruption_defense",
+     "condition": "Cleanse 1.5 Corruption/s from current Wound for team.",
+     "statDelta": {
+      "value": 1.5,
+      "unit": "/s",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "corruption_defense": {
+     "value": 1.5,
+     "unit": "/s",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_preacher_coherency_corruption_healing_improved`: `interval_buff` (1s) cleansing 1.5 Corruption/s from the current Wound for team in Coherency."
+   },
+   "neighbors": [
+    34,
+    64
+   ],
+   "synergyOut": [],
+   "synergy": [
+    21,
+    36,
+    50,
+    64,
+    79
+   ]
+  },
+  {
+   "id": 20,
+   "talent": "zealot_bolstering_prayer",
+   "name": "Chorus of Spiritual Fortitude",
+   "type": "ability",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_ability_bolstering_prayer",
+   "x": 1029.0,
+   "y": 1839.0,
+   "nx": 0.42456,
+   "ny": 0.70317,
+   "desc": "Channel your Holy Relic (60s cooldown), pulsing every 0.8s (5 pulses) to stagger nearby enemies:\n• Replenish 50% Toughness to self and 25% Toughness to Allies in Coherency per pulse.\n• Grant +15 Yellow Toughness per pulse (up to +75 Yellow Toughness for 10s).",
+   "parents": [
+    34
+   ],
+   "children": [
+    16,
+    23,
+    24
+   ],
+   "exclusiveGroup": "combat",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "stagger_suppress",
+    "toughness_replenish",
+    "yellow_toughness"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "yellow_toughness",
+     "condition": "5 Relic pulses grant +15 Yellow Toughness each (max +75 for 10s).",
+     "statDelta": {
+      "value": 75,
+      "unit": "flat",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "toughness_replenish",
+     "condition": "Replenish 50% self / 25% team Toughness per pulse.",
+     "statDelta": {
+      "value": 50,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "stagger_suppress",
+     "condition": "Stagger and push back all nearby enemies on each pulse.",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "yellow_toughness": {
+     "value": 75,
+     "unit": "flat",
+     "kind": "conditional"
+    },
+    "toughness_replenish": {
+     "value": 50,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_channel_toughness_bonus` (`zealot_relic`, 60s CD): Channels 5 pulses (0.8s interval), staggering nearby enemies, restoring 50% self / 25% team Toughness, and stacking +15 flat Yellow Toughness × 5 (+75 for 10s)."
+   },
+   "neighbors": [
+    16,
+    23,
+    24,
+    34
+   ],
+   "synergyOut": [
+    22,
+    23,
+    24,
+    25,
+    28,
+    29,
+    33,
+    69,
+    74
+   ],
+   "synergy": [
+    8,
+    22,
+    23,
+    24,
+    25,
+    26,
+    28,
+    29,
+    33,
+    35,
+    41,
+    45,
+    52,
+    69,
+    74
+   ]
+  },
+  {
+   "id": 21,
+   "talent": "zealot_ally_damage_taken_reduced",
+   "name": "Shield of Contempt",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_ally_damage_taken_reduced",
+   "x": 1055.0,
+   "y": 1205.0,
+   "nx": 0.44737,
+   "ny": 0.41629,
+   "desc": "When you or an Ally in Coherency takes Health Damage, they gain for 4 seconds:\n• +60% Damage Reduction.\n\n• Triggers every 8 seconds.",
+   "parents": [
+    3
+   ],
+   "children": [
+    58,
+    64,
+    79
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "coherency",
+    "damage_taken"
+   ],
+   "effects": [
+    "all_dr",
+    "team_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "damage_taken",
+     "effect": "all_dr",
+     "condition": "Team Health damage grants +60% Damage Reduction for 4s (8s CD).",
+     "statDelta": {
+      "value": 60,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "coherency",
+     "effect": "team_utility",
+     "condition": "Applies to you and Allies in Coherency.",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "all_dr": {
+     "value": 60,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_preacher_ally_defensive`: `on_damage_taken` (`damage_amount > 0`) grants +60% Damage Reduction for 4s (8s cooldown)."
+   },
+   "neighbors": [
+    3,
+    58,
+    64,
+    79
+   ],
+   "synergyOut": [
+    17,
+    19,
+    50,
+    53,
+    64
+   ],
+   "synergy": [
+    17,
+    19,
+    36,
+    50,
+    53,
+    64,
+    79
+   ]
+  },
+  {
+   "id": 22,
+   "talent": "zealot_attack_speed_post_ability",
+   "name": "Fury of the Faithful",
+   "type": "ability",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_attack_speed_post_ability",
+   "x": 669.0,
+   "y": 1839.0,
+   "nx": 0.10877,
+   "ny": 0.70317,
+   "desc": "Augmented Chastise the Wicked (30s cooldown): Dash forward (7m base / up to 21m aimed), replenish 50% Toughness, and gain +20% Attack Speed for 10s.\n• Your next Melee Hit is a guaranteed Critical Hit with +25% Damage and +100% Rending.\n• Grants Toughness Damage immunity and dodges attacks while dashing.",
+   "parents": [
+    34
+   ],
+   "children": [
+    11,
+    16,
+    26,
+    52
+   ],
+   "exclusiveGroup": "combat",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "attack_speed",
+    "crit_chance",
+    "damage_bonus",
+    "rending",
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "attack_speed",
+     "condition": "+20% Attack Speed for 10s after Fury of the Faithful dash.",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "crit_chance",
+     "condition": "Next Melee Hit is a guaranteed Crit (+100% Crit Chance).",
+     "statDelta": {
+      "value": 100,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "rending",
+     "condition": "Next Melee Hit gains +100% Rending.",
+     "statDelta": {
+      "value": 100,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "damage_bonus",
+     "condition": "Next Melee Hit gains +25% Damage.",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "toughness_replenish",
+     "condition": "Replenish 50% Toughness on dash.",
+     "statDelta": {
+      "value": 50,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "attack_speed": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "crit_chance": {
+     "value": 100,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "rending": {
+     "value": 100,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "damage_bonus": {
+     "value": 25,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "toughness_replenish": {
+     "value": 50,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_combat_ability_dash` (30s CD): Targeted dash (7m–21m) restoring 50% Toughness, +20% Attack Speed (10s), and guaranteeing next melee hit Crits with +25% Damage and +100% Rending."
+   },
+   "neighbors": [
+    11,
+    16,
+    26,
+    34,
+    52
+   ],
+   "synergyOut": [
+    1,
+    4,
+    6,
+    8,
+    9,
+    12,
+    15,
+    20,
+    23,
+    24,
+    28,
+    29,
+    32,
+    33,
+    40,
+    43,
+    45,
+    47,
+    48,
+    49,
+    52,
+    54,
+    63,
+    68,
+    69,
+    73,
+    74,
+    75,
+    76,
+    78,
+    79
+   ],
+   "synergy": [
+    1,
+    4,
+    6,
+    8,
+    9,
+    12,
+    15,
+    20,
+    23,
+    24,
+    26,
+    28,
+    29,
+    32,
+    33,
+    35,
+    40,
+    41,
+    43,
+    45,
+    47,
+    48,
+    49,
+    52,
+    54,
+    63,
+    68,
+    69,
+    73,
+    74,
+    75,
+    76,
+    78,
+    79
+   ]
+  },
+  {
+   "id": 23,
+   "talent": "zealot_channel_grants_toughness_damage_reduction",
+   "name": "Holy Cause",
+   "type": "ability_modifier",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_channel_grants_toughness_damage_reduction",
+   "x": 905.0,
+   "y": 1865.0,
+   "nx": 0.31579,
+   "ny": 0.71493,
+   "desc": "• Each pulse of Chorus of Spiritual Fortitude grants +8% Toughness Damage Reduction to you and Allies in Coherency (stacks up to 5 times = +40% TDR for 10s).",
+   "parents": [
+    20
+   ],
+   "children": [],
+   "exclusiveGroup": "prayer_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "tdr"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "tdr",
+     "condition": "+8% TDR per Chorus pulse (5 pulses = +40% TDR for 10s) for team.",
+     "statDelta": {
+      "value": 40,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "tdr": {
+     "value": 40,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_channel_toughness_damage_reduction`: `stepped_stat_buff` (`exclusiveGroup: prayer_1`), stacking +8% TDR per Chorus pulse (max 5 stacks = +40% for 10s)."
+   },
+   "neighbors": [
+    20
+   ],
+   "synergyOut": [],
+   "synergy": [
+    8,
+    20,
+    22,
+    26,
+    28,
+    35,
+    41,
+    45,
+    52,
+    69
+   ]
+  },
+  {
+   "id": 24,
+   "talent": "zealot_channel_grants_damage",
+   "name": "Ecclesiarch's Call",
+   "type": "ability_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_channel_grants_damage",
+   "x": 1205.0,
+   "y": 1865.0,
+   "nx": 0.57895,
+   "ny": 0.71493,
+   "desc": "• Each pulse of Chorus of Spiritual Fortitude grants +6% Damage to you and Allies in Coherency (stacks up to 5 times = +30% Damage for 10s).",
+   "parents": [
+    20
+   ],
+   "children": [],
+   "exclusiveGroup": "prayer_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "damage_bonus",
+     "condition": "+6% Damage per Chorus pulse (5 pulses = +30% Damage for 10s) for team.",
+     "statDelta": {
+      "value": 30,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 30,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_channel_damage`: Stacking +6% `damage` per Chorus pulse (`exclusiveGroup: prayer_1`, max 5 stacks = +30% for 10s)."
+   },
+   "neighbors": [
+    20
+   ],
+   "synergyOut": [
+    8,
+    47,
+    52,
+    68,
+    76,
+    79
+   ],
+   "synergy": [
+    8,
+    20,
+    22,
+    26,
+    28,
+    35,
+    41,
+    45,
+    47,
+    52,
+    68,
+    69,
+    76,
+    79
+   ]
+  },
+  {
+   "id": 25,
+   "talent": "zealot_push_attacks_attack_speed",
+   "name": "Punish Impiety",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_cleave_impact_post_push",
+   "x": 695.0,
+   "y": 1295.0,
+   "nx": 0.13158,
+   "ny": 0.45701,
+   "desc": "• +10% Melee Attack Speed for 5 seconds on push followup attacks.",
+   "parents": [
+    6
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "stagger_push"
+   ],
+   "effects": [
+    "attack_speed"
+   ],
+   "pairs": [
+    {
+     "trigger": "stagger_push",
+     "effect": "attack_speed",
+     "condition": "+10% Melee Attack Speed for 5s on push-attack follow-ups.",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "attack_speed": {
+     "value": 10,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_push_attacks_attack_speed`: Tracks `on_push_finish` -> follow-up attack to grant +10% `melee_attack_speed` for 5s."
+   },
+   "neighbors": [
+    6
+   ],
+   "synergyOut": [
+    4,
+    6,
+    12,
+    15,
+    32,
+    40,
+    43,
+    54,
+    73,
+    75,
+    78
+   ],
+   "synergy": [
+    4,
+    6,
+    7,
+    12,
+    15,
+    20,
+    32,
+    40,
+    43,
+    46,
+    51,
+    54,
+    58,
+    70,
+    73,
+    75,
+    78
+   ]
+  },
+  {
+   "id": 26,
+   "talent": "zealot_additional_charge_of_ability",
+   "name": "Redoubled Zeal",
+   "type": "ability_modifier",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_additional_charge_of_ability",
+   "x": 575.0,
+   "y": 1955.0,
+   "nx": 0.02632,
+   "ny": 0.75566,
+   "desc": "• Fury of the Faithful gains +1 Charge (2 Charges total).",
+   "parents": [
+    22
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "cooldown_reduction"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "cooldown_reduction",
+     "condition": "Fury of the Faithful gains +1 extra Charge (2 max).",
+     "statDelta": {
+      "value": 1,
+      "unit": "chg",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "cooldown_reduction": {
+     "value": 1,
+     "unit": "chg",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_additional_charge_of_ability`: Increases Fury of the Faithful `max_charges` to 2."
+   },
+   "neighbors": [
+    22
+   ],
+   "synergyOut": [
+    7,
+    8,
+    20,
+    22,
+    23,
+    24,
+    28,
+    29,
+    33,
+    51,
+    69,
+    74
+   ],
+   "synergy": [
+    7,
+    8,
+    20,
+    22,
+    23,
+    24,
+    28,
+    29,
+    33,
+    51,
+    69,
+    74
+   ]
+  },
+  {
+   "id": 27,
+   "talent": "zealot_damage_boosts_movement",
+   "name": "Thy Wrath be Swift",
+   "type": "default",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_damage_boosts_movement",
+   "x": 1325.0,
+   "y": 1205.0,
+   "nx": 0.68421,
+   "ny": 0.41629,
+   "desc": "• +15% Movement Speed for 2 seconds on taking Damage.\n• Enemy Melee Attacks cannot Stun you.",
+   "parents": [
+    3
+   ],
+   "children": [
+    31,
+    57,
+    76
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on",
+    "damage_taken"
+   ],
+   "effects": [
+    "immunities",
+    "mobility_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "damage_taken",
+     "effect": "mobility_utility",
+     "condition": "+15% Movement Speed for 2s on taking damage.",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "always_on",
+     "effect": "immunities",
+     "condition": "Melee attacks cannot stun you.",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "mobility_utility": {
+     "value": 15,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "hidden",
+     "text": "Permanent Slow + Stun Immunity — `zealot_movement_enhanced` lists `keywords.slowdown_immune` and `keywords.stun_immune` on the base `proc_buff` (not `proc_keywords`), so both are active at all times while talented; only the +15% Movement Speed (`proc_stat_buffs`, 2s) requires taking damage. Tooltip only mentions melee stuns."
+    }
+   ],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_movement_enhanced`: Passive melee stun immunity + `on_damage_taken` grants +15% Movement Speed for 2s."
+   },
+   "neighbors": [
+    3,
+    31,
+    57,
+    76
+   ],
+   "synergyOut": [
+    2,
+    10,
+    18,
+    29,
+    31,
+    41,
+    42,
+    44,
+    55,
+    56,
+    60,
+    70,
+    72,
+    81
+   ],
+   "synergy": [
+    2,
+    10,
+    18,
+    29,
+    31,
+    41,
+    42,
+    44,
+    55,
+    56,
+    60,
+    70,
+    72,
+    81
+   ]
+  },
+  {
+   "id": 28,
+   "talent": "zealot_stealth",
+   "name": "Shroudfield",
+   "type": "ability",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_ability_stealth",
+   "x": 1389.0,
+   "y": 1839.0,
+   "nx": 0.74035,
+   "ny": 0.70317,
+   "desc": "Enter Stealth for 3s (30s cooldown) and gain:\n• +20% Movement Speed, +150% Backstab Damage, +150% Finesse Damage, +100% Critical Chance, and +100% Melee Rending.\n• Attacking ends Stealth.",
+   "parents": [
+    34
+   ],
+   "children": [
+    16,
+    29,
+    33,
+    67
+   ],
+   "exclusiveGroup": "combat",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "crit_chance",
+    "damage_bonus",
+    "mobility_utility",
+    "rending"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "mobility_utility",
+     "condition": "3s Stealth + +20% Movement Speed (30s CD).",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "damage_bonus",
+     "condition": "+150% Backstab & +150% Finesse Damage on stealth attack.",
+     "statDelta": {
+      "value": 150,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "crit_chance",
+     "condition": "+100% Critical Chance while in Shroudfield.",
+     "statDelta": {
+      "value": 100,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "rending",
+     "condition": "+100% Melee Rending while in Shroudfield.",
+     "statDelta": {
+      "value": 100,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "mobility_utility": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "damage_bonus": {
+     "value": 150,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "crit_chance": {
+     "value": 100,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "rending": {
+     "value": 100,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_invisibility` (30s CD): 3s `keywords.invisible` + `allow_backstabbing` +20% Move Speed, +150% Backstab, +150% Finesse, +100% Crit Chance, +100% Melee Rending."
+   },
+   "neighbors": [
+    16,
+    29,
+    33,
+    34,
+    67
+   ],
+   "synergyOut": [
+    1,
+    2,
+    8,
+    9,
+    10,
+    18,
+    20,
+    22,
+    23,
+    24,
+    29,
+    31,
+    33,
+    41,
+    42,
+    44,
+    45,
+    47,
+    48,
+    49,
+    52,
+    55,
+    56,
+    60,
+    63,
+    68,
+    69,
+    70,
+    72,
+    74,
+    76,
+    79,
+    81
+   ],
+   "synergy": [
+    1,
+    2,
+    8,
+    9,
+    10,
+    18,
+    20,
+    22,
+    23,
+    24,
+    26,
+    29,
+    31,
+    33,
+    35,
+    41,
+    42,
+    44,
+    45,
+    47,
+    48,
+    49,
+    52,
+    55,
+    56,
+    60,
+    63,
+    68,
+    69,
+    70,
+    72,
+    74,
+    76,
+    79,
+    81
+   ]
+  },
+  {
+   "id": 29,
+   "talent": "zealot_increased_duration",
+   "name": "Master-Crafted Shroudfield",
+   "type": "ability_modifier",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_increased_duration",
+   "x": 1595.0,
+   "y": 1865.0,
+   "nx": 0.92105,
+   "ny": 0.71493,
+   "desc": "• Shroudfield duration increased by +2s (5s total).\n• Upon leaving Stealth, gain +50% Backstab Damage and -75% Threat for 5s.",
+   "parents": [
+    28
+   ],
+   "children": [
+    69
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "backstab",
+    "combat_ability"
+   ],
+   "effects": [
+    "damage_bonus",
+    "mobility_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "mobility_utility",
+     "condition": "+2s Shroudfield duration (5s total) & -75% Threat for 5s after.",
+     "statDelta": null
+    },
+    {
+     "trigger": "backstab",
+     "effect": "damage_bonus",
+     "condition": "+50% Backstab Damage for 5s upon leaving Stealth.",
+     "statDelta": {
+      "value": 50,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 50,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_decrease_threat_increase_backstab_damage`: +2s Shroudfield duration (5s); leaving Stealth grants +50% `backstab_damage` and `threat_weight_multiplier = 0.25` (-75% threat) for 5s."
+   },
+   "neighbors": [
+    28,
+    69
+   ],
+   "synergyOut": [
+    2,
+    8,
+    10,
+    18,
+    31,
+    41,
+    42,
+    44,
+    47,
+    52,
+    55,
+    56,
+    60,
+    68,
+    70,
+    72,
+    76,
+    79,
+    81
+   ],
+   "synergy": [
+    2,
+    8,
+    10,
+    18,
+    20,
+    22,
+    26,
+    27,
+    28,
+    31,
+    34,
+    35,
+    41,
+    42,
+    44,
+    45,
+    47,
+    52,
+    54,
+    55,
+    56,
+    60,
+    68,
+    69,
+    70,
+    72,
+    76,
+    79,
+    81
+   ]
+  },
+  {
+   "id": 30,
+   "talent": "zealot_stamina_on_block_break",
+   "name": "Retaliatory Defence",
+   "type": "default",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_multihits_restore_stamina",
+   "x": 1415.0,
+   "y": 1475.0,
+   "nx": 0.76316,
+   "ny": 0.53846,
+   "desc": "On Block Break, you are no longer Stunned and instead restore 50% Stamina.\n• Cooldown: 12 seconds.",
+   "parents": [
+    31
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "block"
+   ],
+   "effects": [
+    "block_stamina",
+    "immunities"
+   ],
+   "pairs": [
+    {
+     "trigger": "block",
+     "effect": "block_stamina",
+     "condition": "On Block Break: restore 50% Stamina (12s CD).",
+     "statDelta": {
+      "value": 50,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "block",
+     "effect": "immunities",
+     "condition": "Stun immunity on Block Break.",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "block_stamina": {
+     "value": 50,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_stamina_on_block_break`: `keywords.stun_immune_block_broken` + restores 50% Stamina on block break (12s CD)."
+   },
+   "neighbors": [
+    31
+   ],
+   "synergyOut": [
+    10,
+    18,
+    31,
+    44,
+    55,
+    62,
+    81
+   ],
+   "synergy": [
+    10,
+    18,
+    31,
+    44,
+    53,
+    55,
+    56,
+    62,
+    63,
+    81
+   ]
+  },
+  {
+   "id": 31,
+   "talent": "zealot_reduced_damage_after_dodge",
+   "name": "Good Balance",
+   "type": "default",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_reduced_damage_after_dodge",
+   "x": 1325.0,
+   "y": 1385.0,
+   "nx": 0.68421,
+   "ny": 0.49774,
+   "desc": "• +25% Damage Reduction for 2.5 seconds after a successful Dodge.",
+   "parents": [
+    27,
+    64
+   ],
+   "children": [
+    30,
+    53,
+    64,
+    66
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "dodge"
+   ],
+   "effects": [
+    "all_dr"
+   ],
+   "pairs": [
+    {
+     "trigger": "dodge",
+     "effect": "all_dr",
+     "condition": "+25% All-Damage Reduction for 2.5s after successful Dodge.",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "all_dr": {
+     "value": 25,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "note",
+     "text": "True All-Damage Reduction (2.5s Duration) — `zealot_damage_reduction_after_dodge` sets `damage_taken_multiplier = 0.75` (+25% All-DR, reducing both Toughness and Health damage multiplicatively) for `active_duration = 2.5s`."
+    }
+   ],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_damage_reduction_after_dodge`: `on_successful_dodge` grants `damage_taken_multiplier = 0.75` (+25% All-DR) for `active_duration = 2.5s`."
+   },
+   "neighbors": [
+    27,
+    30,
+    53,
+    64,
+    66
+   ],
+   "synergyOut": [],
+   "synergy": [
+    27,
+    28,
+    29,
+    30,
+    34,
+    44,
+    53,
+    54,
+    56,
+    60,
+    63
+   ]
+  },
+  {
+   "id": 32,
+   "talent": "zealot_toughness_in_melee",
+   "name": "Enemies Within, Enemies Without",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_toughness_in_melee",
+   "x": 965.0,
+   "y": 575.0,
+   "nx": 0.36842,
+   "ny": 0.13122,
+   "desc": "• +2.5% Toughness replenished per second while within 5 meters range of an Enemy.\n• +1% per addition Enemy. Monstrosities count as 5. Up to +7.5%.\n_______________________________\nEnemies:              1|     2|    3|     4|    5|  >5\nToughness(%): 2.5| 3.5| 4.5| 5.5| 6.5| 7.5\n_______________________________",
+   "parents": [
+    4,
+    10,
+    12,
+    40
+   ],
+   "children": [
+    5,
+    10,
+    12,
+    77
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "melee_hit"
+   ],
+   "effects": [
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "melee_hit",
+     "effect": "toughness_replenish",
+     "condition": "2.5%–7.5% Toughness/s within 5m of enemies (Monstrosities count as 5).",
+     "statDelta": {
+      "value": 7.5,
+      "unit": "%/s",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "toughness_replenish": {
+     "value": 7.5,
+     "unit": "%/s",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_toughness_regen_in_melee`: Broadphase 5m check replenishing 2.5% + 1% per extra enemy Toughness/s (max 7.5%/s; Monstrosities count as 5)."
+   },
+   "neighbors": [
+    4,
+    5,
+    10,
+    12,
+    40,
+    77
+   ],
+   "synergyOut": [],
+   "synergy": [
+    22,
+    25,
+    34,
+    39,
+    42,
+    73,
+    74
+   ]
+  },
+  {
+   "id": 33,
+   "talent": "zealot_leaving_stealth_restores_toughness",
+   "name": "Invigorating Revelation",
+   "type": "ability_modifier",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_leaving_stealth_restores_toughness",
+   "x": 1535.0,
+   "y": 1985.0,
+   "nx": 0.86842,
+   "ny": 0.76923,
+   "desc": "• Shroudfield replenishes 50% Toughness.\n• Upon leaving Stealth, gain +30% Damage Resistance for 8s.",
+   "parents": [
+    28
+   ],
+   "children": [
+    69
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "all_dr",
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "toughness_replenish",
+     "condition": "Shroudfield replenishes 50% Toughness.",
+     "statDelta": {
+      "value": 50,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "all_dr",
+     "condition": "+30% All-Damage Resistance for 8s on leaving Stealth.",
+     "statDelta": {
+      "value": 30,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "toughness_replenish": {
+     "value": 50,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "all_dr": {
+     "value": 30,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_leaving_stealth_restores_toughness`: Restores 50% Toughness on Shroudfield and grants +30% All-DR (`0.7` multiplier) for 8s on leaving Stealth."
+   },
+   "neighbors": [
+    28,
+    69
+   ],
+   "synergyOut": [],
+   "synergy": [
+    8,
+    20,
+    22,
+    26,
+    28,
+    35,
+    41,
+    45,
+    52,
+    69
+   ]
+  },
+  {
+   "id": 34,
+   "talent": "zealot_attack_speed",
+   "name": "Faithful Frenzy",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_attack_speed",
+   "x": 1055.0,
+   "y": 1715.0,
+   "nx": 0.44737,
+   "ny": 0.64706,
+   "desc": "• +10% Melee Attack Speed.",
+   "parents": [
+    17,
+    19,
+    53
+   ],
+   "children": [
+    20,
+    22,
+    28
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "attack_speed",
+    "mobility_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "attack_speed",
+     "condition": "+10% Melee Attack Speed.",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "base"
+     }
+    },
+    {
+     "trigger": "always_on",
+     "effect": "mobility_utility",
+     "condition": "+5% Movement Speed.",
+     "statDelta": {
+      "value": 5,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "attack_speed": {
+     "value": 10,
+     "unit": "%",
+     "kind": "base"
+    },
+    "mobility_utility": {
+     "value": 5,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_increased_melee_attack_speed`: Passive +10% `melee_attack_speed` and +5% `movement_speed`."
+   },
+   "neighbors": [
+    17,
+    19,
+    20,
+    22,
+    28,
+    53
+   ],
+   "synergyOut": [
+    2,
+    4,
+    6,
+    10,
+    12,
+    15,
+    18,
+    29,
+    31,
+    32,
+    40,
+    41,
+    42,
+    43,
+    44,
+    54,
+    55,
+    56,
+    60,
+    70,
+    72,
+    73,
+    75,
+    78,
+    81
+   ],
+   "synergy": [
+    2,
+    4,
+    6,
+    10,
+    12,
+    15,
+    18,
+    29,
+    31,
+    32,
+    40,
+    41,
+    42,
+    43,
+    44,
+    54,
+    55,
+    56,
+    60,
+    70,
+    72,
+    73,
+    75,
+    78,
+    81
+   ]
+  },
+  {
+   "id": 35,
+   "talent": "zealot_restore_stealth_cd_on_damage",
+   "name": "Martyr's Purpose",
+   "type": "ability_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_restore_stealth_cd_on_damage",
+   "x": 1055.0,
+   "y": 2105.0,
+   "nx": 0.44737,
+   "ny": 0.82353,
+   "desc": "Up to +50% Ability Cooldown Regeneration based on Missing Health. Max reached at 25% current Health.",
+   "parents": [
+    16
+   ],
+   "children": [
+    37
+   ],
+   "exclusiveGroup": "cdr_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "health_pool"
+   ],
+   "effects": [
+    "cooldown_reduction"
+   ],
+   "pairs": [
+    {
+     "trigger": "health_pool",
+     "effect": "cooldown_reduction",
+     "condition": "Up to +50% Ability Cooldown Regen based on Missing Health (caps at 25% HP).",
+     "statDelta": {
+      "value": 50,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "cooldown_reduction": {
+     "value": 50,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_cooldown_based_on_health` (`exclusiveGroup: cdr_1`): Server update loop granting up to +50% Ability CDR as Health drops toward 25%."
+   },
+   "neighbors": [
+    16,
+    37
+   ],
+   "synergyOut": [
+    7,
+    8,
+    20,
+    22,
+    23,
+    24,
+    28,
+    29,
+    33,
+    51,
+    69,
+    74
+   ],
+   "synergy": [
+    7,
+    8,
+    20,
+    22,
+    23,
+    24,
+    28,
+    29,
+    33,
+    51,
+    69,
+    74
+   ]
+  },
+  {
+   "id": 36,
+   "talent": "zealot_additional_wounds",
+   "name": "Faith's Fortitude",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_additional_wounds",
+   "x": 1175.0,
+   "y": 2105.0,
+   "nx": 0.55263,
+   "ny": 0.82353,
+   "desc": "+2 Wounds.",
+   "parents": [
+    16
+   ],
+   "children": [
+    14,
+    37
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "team_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "team_utility",
+     "condition": "+2 Wounds (fuels Martyrdom stacks).",
+     "statDelta": {
+      "value": 2,
+      "unit": "wnd",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "team_utility": {
+     "value": 2,
+     "unit": "wnd",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_preacher_more_segments`: Flat +2 `extra_max_amount_of_wounds`."
+   },
+   "neighbors": [
+    14,
+    16,
+    37
+   ],
+   "synergyOut": [
+    17,
+    19,
+    21,
+    50,
+    53,
+    64
+   ],
+   "synergy": [
+    17,
+    19,
+    21,
+    50,
+    53,
+    64
+   ]
+  },
+  {
+   "id": 37,
+   "talent": "zealot_martyrdom",
+   "name": "Martyrdom",
+   "type": "keystone",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_keystone_martyrdom",
+   "x": 1040.0,
+   "y": 2240.0,
+   "nx": 0.43421,
+   "ny": 0.88462,
+   "desc": "• +10% Melee Damage for each missing Wound, up to a Maximum 5 missing Wounds.",
+   "parents": [
+    13,
+    14,
+    35,
+    36,
+    62
+   ],
+   "children": [
+    14,
+    38,
+    39,
+    62,
+    71
+   ],
+   "exclusiveGroup": "keystone",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "health_pool"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "health_pool",
+     "effect": "damage_bonus",
+     "condition": "+10% Melee Damage per missing Wound (max 5 = +50%).",
+     "statDelta": {
+      "value": 50,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 50,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_martyrdom_base` (`exclusiveGroup: keystone`): `lerped_stat_buffs` granting +10% `melee_damage` per missing Wound up to 5 stacks (+50%)."
+   },
+   "neighbors": [
+    13,
+    14,
+    35,
+    36,
+    38,
+    39,
+    62,
+    71
+   ],
+   "synergyOut": [
+    8,
+    47,
+    52,
+    68,
+    76,
+    79
+   ],
+   "synergy": [
+    8,
+    47,
+    52,
+    68,
+    76,
+    79
+   ]
+  },
+  {
+   "id": 38,
+   "talent": "zealot_martyrdom_grants_toughness",
+   "name": "I Shall Not Fall",
+   "type": "keystone_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_martyrdom_grants_toughness",
+   "x": 965.0,
+   "y": 2375.0,
+   "nx": 0.36842,
+   "ny": 0.9457,
+   "desc": "• +7.5% Toughness Damage Reduction per stack of Martyrdom (up to +37.5% at 5 missing Wounds).",
+   "parents": [
+    37
+   ],
+   "children": [
+    59
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "health_pool"
+   ],
+   "effects": [
+    "tdr"
+   ],
+   "pairs": [
+    {
+     "trigger": "health_pool",
+     "effect": "tdr",
+     "condition": "+7.5% Toughness DR per Martyrdom stack (max 5 = +37.5%).",
+     "statDelta": {
+      "value": 37.5,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "tdr": {
+     "value": 37.5,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_martyrdom_toughness`: Lerped `toughness_damage_taken_modifier` granting +7.5% TDR per Martyrdom stack (max +37.5%)."
+   },
+   "neighbors": [
+    37,
+    59
+   ],
+   "synergyOut": [],
+   "synergy": []
+  },
+  {
+   "id": 39,
+   "talent": "zealot_martyrdom_grants_attack_speed",
+   "name": "Maniac",
+   "type": "keystone_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_martyrdom_grants_attack_speed",
+   "x": 1145.0,
+   "y": 2375.0,
+   "nx": 0.52632,
+   "ny": 0.9457,
+   "desc": "• +6% Melee Attack Speed per stack of Martyrdom (up to +30% at 5 missing Wounds).",
+   "parents": [
+    37
+   ],
+   "children": [
+    59
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "health_pool"
+   ],
+   "effects": [
+    "attack_speed"
+   ],
+   "pairs": [
+    {
+     "trigger": "health_pool",
+     "effect": "attack_speed",
+     "condition": "+6% Melee Attack Speed per Martyrdom stack (max 5 = +30%).",
+     "statDelta": {
+      "value": 30,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "attack_speed": {
+     "value": 30,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_martyrdom_attack_speed`: Lerped `melee_attack_speed` granting +6% per Martyrdom stack (max +30%)."
+   },
+   "neighbors": [
+    37,
+    59
+   ],
+   "synergyOut": [
+    4,
+    6,
+    12,
+    15,
+    32,
+    40,
+    43,
+    54,
+    73,
+    75,
+    78
+   ],
+   "synergy": [
+    4,
+    6,
+    12,
+    15,
+    32,
+    40,
+    43,
+    54,
+    73,
+    75,
+    78
+   ]
+  },
+  {
+   "id": 40,
+   "talent": "zealot_increase_ranged_close_damage",
+   "name": "Anoint in Blood",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_increase_ranged_close_damage",
+   "x": 815.0,
+   "y": 455.0,
+   "nx": 0.23684,
+   "ny": 0.07692,
+   "desc": "Up to +25% Base Ranged Damage, reduced the further you are from the target.",
+   "parents": [
+    0
+   ],
+   "children": [
+    12,
+    32
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "ranged_hit"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "ranged_hit",
+     "effect": "damage_bonus",
+     "condition": "Up to +25% Close-Range Ranged Damage (falls off with distance).",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 25,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_close_ranged_damage`: Conditional `damage_near` (+25%) while ranged weapon is wielded."
+   },
+   "neighbors": [
+    0,
+    12,
+    32
+   ],
+   "synergyOut": [
+    8,
+    47,
+    52,
+    68,
+    76,
+    79
+   ],
+   "synergy": [
+    8,
+    22,
+    25,
+    34,
+    39,
+    42,
+    47,
+    52,
+    68,
+    74,
+    76,
+    79,
+    81
+   ]
+  },
+  {
+   "id": 41,
+   "talent": "zealot_backstab_kills_restore_cd",
+   "name": "Pious Cut-Throat",
+   "type": "ability_modifier",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_backstab_kills_restore_cd",
+   "x": 1415.0,
+   "y": 2105.0,
+   "nx": 0.76316,
+   "ny": 0.82353,
+   "desc": "• +75% Ability Cooldown Regeneration for 2 seconds after a Melee Backstab or Melee Weakspot Hit.",
+   "parents": [
+    67
+   ],
+   "children": [
+    42
+   ],
+   "exclusiveGroup": "cdr_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "backstab",
+    "weakspot"
+   ],
+   "effects": [
+    "cooldown_reduction"
+   ],
+   "pairs": [
+    {
+     "trigger": "backstab",
+     "effect": "cooldown_reduction",
+     "condition": "+75% Ability Cooldown Regen for 2s on Melee Backstab Hit.",
+     "statDelta": {
+      "value": 75,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "weakspot",
+     "effect": "cooldown_reduction",
+     "condition": "+75% Ability Cooldown Regen for 2s on Melee Weakspot Hit.",
+     "statDelta": {
+      "value": 75,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "cooldown_reduction": {
+     "value": 75,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_combat_ability_weakspot_backstab_hit_cooldown` (`exclusiveGroup: cdr_1`): Melee Backstab or Weakspot hits grant +75% Ability CDR for 2s."
+   },
+   "neighbors": [
+    42,
+    67
+   ],
+   "synergyOut": [
+    7,
+    8,
+    20,
+    22,
+    23,
+    24,
+    28,
+    29,
+    33,
+    51,
+    69,
+    74
+   ],
+   "synergy": [
+    7,
+    8,
+    20,
+    22,
+    23,
+    24,
+    27,
+    28,
+    29,
+    33,
+    34,
+    44,
+    51,
+    54,
+    56,
+    60,
+    69,
+    74
+   ]
+  },
+  {
+   "id": 42,
+   "talent": "zealot_quickness_passive",
+   "name": "Inexorable Judgement",
+   "type": "keystone",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_keystone_quickness",
+   "x": 1400.0,
+   "y": 2240.0,
+   "nx": 0.75,
+   "ny": 0.88462,
+   "desc": "Moving grants you Momentum.\n• Stacks 20 times.\n\nWhen you Hit an Enemy, spend all Momentum and gain per Stack for 6 seconds:\n• +1% Damage,\n• +1% Melee Attack Speed,\n• +1% Ranged Attack Speed.",
+   "parents": [
+    41,
+    55,
+    56,
+    70,
+    72
+   ],
+   "children": [
+    43,
+    44,
+    56,
+    60,
+    70
+   ],
+   "exclusiveGroup": "keystone",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "sprint"
+   ],
+   "effects": [
+    "attack_speed",
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "sprint",
+     "effect": "damage_bonus",
+     "condition": "Moving builds up to 20 Momentum; hitting spends stacks for +1% Damage/stack (+20% for 6s).",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "sprint",
+     "effect": "attack_speed",
+     "condition": "Spent Momentum grants +1% Melee & Ranged Attack Speed/stack (+20% for 6s).",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "attack_speed": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_quickness_passive` (`exclusiveGroup: keystone`): Builds up to 20 Momentum while moving; `on_hit` consumes stacks for +1% Damage, +1% Melee & Ranged Attack Speed per stack (6s)."
+   },
+   "neighbors": [
+    41,
+    43,
+    44,
+    55,
+    56,
+    60,
+    70,
+    72
+   ],
+   "synergyOut": [
+    4,
+    6,
+    8,
+    12,
+    15,
+    32,
+    40,
+    43,
+    47,
+    52,
+    54,
+    68,
+    73,
+    75,
+    76,
+    78,
+    79
+   ],
+   "synergy": [
+    4,
+    6,
+    8,
+    12,
+    15,
+    27,
+    28,
+    29,
+    32,
+    34,
+    40,
+    43,
+    44,
+    47,
+    52,
+    54,
+    56,
+    60,
+    68,
+    73,
+    75,
+    76,
+    78,
+    79
+   ]
+  },
+  {
+   "id": 43,
+   "talent": "zealot_momentum_toughness_replenish",
+   "name": "Retributor's Stance",
+   "type": "keystone_modifier",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_quickness_toughness_per_stack",
+   "x": 1325.0,
+   "y": 2375.0,
+   "nx": 0.68421,
+   "ny": 0.9457,
+   "desc": "• Replenish 0.5% Toughness per spent stack of Momentum over its duration (up to 10% at 20 stacks).",
+   "parents": [
+    42
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "melee_hit"
+   ],
+   "effects": [
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "melee_hit",
+     "effect": "toughness_replenish",
+     "condition": "0.5% Toughness replenished per spent Momentum stack (up to 10%).",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "toughness_replenish": {
+     "value": 10,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_momentum_toughness_replenish`: Replenishes 0.5% Toughness per spent Momentum stack over active duration (up to 10%)."
+   },
+   "neighbors": [
+    42
+   ],
+   "synergyOut": [],
+   "synergy": [
+    22,
+    25,
+    34,
+    39,
+    42,
+    73,
+    74
+   ]
+  },
+  {
+   "id": 44,
+   "talent": "zealot_quickness_passive_dodge_stacks",
+   "name": "Inebriate's Poise",
+   "type": "keystone_modifier",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_quickness_passive_dodge_stacks",
+   "x": 1505.0,
+   "y": 2375.0,
+   "nx": 0.84211,
+   "ny": 0.9457,
+   "desc": "• Gain +3 stacks of Momentum on a successful Dodge.",
+   "parents": [
+    42
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "dodge"
+   ],
+   "effects": [
+    "mobility_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "dodge",
+     "effect": "mobility_utility",
+     "condition": "+3 Momentum stacks on successful Dodge.",
+     "statDelta": {
+      "value": 3,
+      "unit": "stk",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "mobility_utility": {
+     "value": 3,
+     "unit": "stk",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_quickness_passive_dodge_stacks`: `on_successful_dodge` adds +3 Momentum child stacks."
+   },
+   "neighbors": [
+    42
+   ],
+   "synergyOut": [
+    2,
+    10,
+    18,
+    29,
+    31,
+    41,
+    42,
+    55,
+    56,
+    60,
+    70,
+    72,
+    81
+   ],
+   "synergy": [
+    2,
+    10,
+    18,
+    27,
+    28,
+    29,
+    30,
+    31,
+    34,
+    41,
+    42,
+    53,
+    54,
+    55,
+    56,
+    60,
+    63,
+    70,
+    72,
+    81
+   ]
+  },
+  {
+   "id": 45,
+   "talent": "zealot_crits_grant_cd",
+   "name": "Invocation of Death",
+   "type": "ability_modifier",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_crits_grant_cd",
+   "x": 695.0,
+   "y": 2105.0,
+   "nx": 0.13158,
+   "ny": 0.82353,
+   "desc": "• +100% Ability Cooldown Regeneration for 3.25 seconds on Melee Critical Hits.",
+   "parents": [
+    11
+   ],
+   "children": [
+    47
+   ],
+   "exclusiveGroup": "cdr_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "crit"
+   ],
+   "effects": [
+    "cooldown_reduction"
+   ],
+   "pairs": [
+    {
+     "trigger": "crit",
+     "effect": "cooldown_reduction",
+     "condition": "+100% Ability Cooldown Regen for 3.25s on Melee Critical Hit.",
+     "statDelta": {
+      "value": 100,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "cooldown_reduction": {
+     "value": 100,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_combat_ability_crits_reduce_cooldown` (`exclusiveGroup: cdr_1`): Melee Critical Hits grant +100% Ability Cooldown Regen for 3.25s."
+   },
+   "neighbors": [
+    11,
+    47
+   ],
+   "synergyOut": [
+    7,
+    8,
+    20,
+    22,
+    23,
+    24,
+    28,
+    29,
+    33,
+    51,
+    69,
+    74
+   ],
+   "synergy": [
+    1,
+    7,
+    8,
+    20,
+    22,
+    23,
+    24,
+    28,
+    29,
+    33,
+    47,
+    49,
+    51,
+    69,
+    74
+   ]
+  },
+  {
+   "id": 46,
+   "talent": "zealot_resist_death_heal",
+   "name": "Holy Revenant",
+   "type": "keystone_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_resist_death_healing",
+   "x": 1205.0,
+   "y": 1055.0,
+   "nx": 0.57895,
+   "ny": 0.34842,
+   "desc": "While Until Death is active, damage dealt leeches Health (3x multiplier on Melee hits), healing up to 25% of your Maximum Health.\n• Triggering Until Death staggers nearby enemies.",
+   "parents": [
+    3
+   ],
+   "children": [],
+   "exclusiveGroup": "resist_death_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "damage_taken"
+   ],
+   "effects": [
+    "health_heal",
+    "stagger_suppress"
+   ],
+   "pairs": [
+    {
+     "trigger": "damage_taken",
+     "effect": "health_heal",
+     "condition": "Damage dealt during Until Death leeches Health (3x Melee), capped at 25% Max HP.",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "damage_taken",
+     "effect": "stagger_suppress",
+     "condition": "Until Death activation staggers nearby enemies.",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "health_heal": {
+     "value": 25,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_resist_death_leech` (`exclusiveGroup: resist_death_1`): While `keywords.unkillable`, `on_damage_dealt` leeches Health (3x for Melee) capped at 25% Max HP; staggers on proc."
+   },
+   "neighbors": [
+    3
+   ],
+   "synergyOut": [
+    25
+   ],
+   "synergy": [
+    25
+   ]
+  },
+  {
+   "id": 47,
+   "talent": "zealot_fanatic_rage",
+   "name": "Blazing Piety",
+   "type": "keystone",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_keystone_fanatic_rage",
+   "x": 680.0,
+   "y": 2240.0,
+   "nx": 0.11842,
+   "ny": 0.88462,
+   "desc": "When 25 enemies have died within 25 meters, you enter Fury and gain for 8 seconds:\n• +15% Critical Hit Chance.\n\nCritical Hits also count up towards triggering Fury.",
+   "parents": [
+    1,
+    9,
+    45,
+    61,
+    63
+   ],
+   "children": [
+    48,
+    49,
+    50,
+    61,
+    63
+   ],
+   "exclusiveGroup": "keystone",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "crit",
+    "melee_kill",
+    "ranged_kill"
+   ],
+   "effects": [
+    "crit_chance"
+   ],
+   "pairs": [
+    {
+     "trigger": "melee_kill",
+     "effect": "crit_chance",
+     "condition": "ANY enemy death within 25m (yours or allies', any damage type) builds Fury; 25 stacks → 8s +15% Critical Hit Chance.",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "ranged_kill",
+     "effect": "crit_chance",
+     "condition": "Ranged, DoT, and ally kills within 25m also count toward Fury (`on_minion_death`).",
+     "statDelta": null
+    },
+    {
+     "trigger": "crit",
+     "effect": "crit_chance",
+     "condition": "Critical Hits also build stacks toward Blazing Piety Fury.",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "crit_chance": {
+     "value": 15,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "note",
+     "text": "Counts Every Nearby Death — `zealot_fanatic_rage` procs on `on_minion_death` (any killer, any damage type within 25m) plus `on_hit` crits; your own melee kills are not required. Its `conditional_stat_buffs` 25% TDR only activates with the Stalwart modifier (`template_data.toughness_on_max`)."
+    }
+   ],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_fanatic_rage` (`exclusiveGroup: keystone`): 25 deaths within 25m (or Crits) trigger 8s Fury (+15% Crit Chance)."
+   },
+   "neighbors": [
+    1,
+    9,
+    45,
+    48,
+    49,
+    50,
+    61,
+    63
+   ],
+   "synergyOut": [
+    1,
+    9,
+    45,
+    48,
+    49,
+    63,
+    76,
+    79
+   ],
+   "synergy": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    8,
+    9,
+    11,
+    18,
+    22,
+    24,
+    28,
+    29,
+    37,
+    40,
+    42,
+    45,
+    48,
+    49,
+    51,
+    55,
+    57,
+    61,
+    62,
+    63,
+    65,
+    67,
+    68,
+    72,
+    73,
+    74,
+    76,
+    78,
+    79,
+    80,
+    81
+   ]
+  },
+  {
+   "id": 48,
+   "talent": "zealot_fanatic_rage_toughness_on_max",
+   "name": "Stalwart",
+   "type": "keystone_modifier",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_fanatic_rage_toughness_on_max",
+   "x": 695.0,
+   "y": 2435.0,
+   "nx": 0.13158,
+   "ny": 0.97285,
+   "desc": "Triggering Fury replenishes:\n• 50% Toughness.\n\nWhile Fury is active:\n• +25% Toughness Damage Reduction,\n• 2% Toughness per second.",
+   "parents": [
+    47
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "crit"
+   ],
+   "effects": [
+    "tdr",
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "crit",
+     "effect": "toughness_replenish",
+     "condition": "Triggering Fury replenishes 50% Toughness + 2% Toughness/s while active.",
+     "statDelta": {
+      "value": 50,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "crit",
+     "effect": "tdr",
+     "condition": "+25% Toughness Damage Reduction while Fury is active.",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "toughness_replenish": {
+     "value": 50,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "tdr": {
+     "value": 25,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_fanatic_rage_toughness_on_max`: Triggering Fury restores 50% Toughness; while active grants +25% TDR and 2% Toughness/s."
+   },
+   "neighbors": [
+    47
+   ],
+   "synergyOut": [],
+   "synergy": [
+    1,
+    22,
+    28,
+    47,
+    49
+   ]
+  },
+  {
+   "id": 49,
+   "talent": "zealot_fanatic_rage_improved",
+   "name": "Righteous Warrior",
+   "type": "keystone_modifier",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_fanatic_rage_improved",
+   "x": 785.0,
+   "y": 2375.0,
+   "nx": 0.21053,
+   "ny": 0.9457,
+   "desc": "• +10% additional Critical Hit Chance while Blazing Piety (Fury) is active (+25% total).",
+   "parents": [
+    47
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "crit"
+   ],
+   "effects": [
+    "crit_chance"
+   ],
+   "pairs": [
+    {
+     "trigger": "crit",
+     "effect": "crit_chance",
+     "condition": "+10% additional Critical Hit Chance while Blazing Piety Fury is active.",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "crit_chance": {
+     "value": 10,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_preacher_increased_crit_chance`: Increases Blazing Piety Fury bonus by +10% Crit Chance (+25% total)."
+   },
+   "neighbors": [
+    47
+   ],
+   "synergyOut": [
+    1,
+    9,
+    45,
+    47,
+    48,
+    63,
+    76,
+    79
+   ],
+   "synergy": [
+    1,
+    9,
+    22,
+    28,
+    45,
+    47,
+    48,
+    63,
+    76,
+    79
+   ]
+  },
+  {
+   "id": 50,
+   "talent": "zealot_shared_fanatic_rage",
+   "name": "Infectious Zeal",
+   "type": "keystone_modifier",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_shared_fanatic_rage",
+   "x": 605.0,
+   "y": 2375.0,
+   "nx": 0.05263,
+   "ny": 0.9457,
+   "desc": "• While Blazing Piety (Fury) is active, Allies in Coherency also gain +10% Critical Hit Chance.",
+   "parents": [
+    47
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "coherency"
+   ],
+   "effects": [
+    "team_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "coherency",
+     "effect": "team_utility",
+     "condition": "Allies in Coherency gain +10% Critical Hit Chance while Fury is active.",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "team_utility": {
+     "value": 10,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_preacher_spread_fanatic_rage`: Shares +10% Crit Chance to Allies in Coherency while Fury is active."
+   },
+   "neighbors": [
+    47
+   ],
+   "synergyOut": [
+    17,
+    19,
+    21,
+    53,
+    64
+   ],
+   "synergy": [
+    17,
+    19,
+    21,
+    36,
+    53,
+    64,
+    79
+   ]
+  },
+  {
+   "id": 51,
+   "talent": "zealot_improved_stun_grenade",
+   "name": "Stunstorm Grenade",
+   "type": "tactical",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_improved_stun_grenade",
+   "x": 800.0,
+   "y": 920.0,
+   "nx": 0.22368,
+   "ny": 0.28733,
+   "desc": "Throw a Stunstorm Grenade (3 charges, +50% blast radius = 12m) that detonates after 1.5s, Electrocuting and staggering enemies for 8s (ignores Bulwark shields).",
+   "parents": [
+    65
+   ],
+   "children": [
+    3
+   ],
+   "exclusiveGroup": "blitz",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "blitz_grenade"
+   ],
+   "effects": [
+    "electrocution",
+    "stagger_suppress"
+   ],
+   "pairs": [
+    {
+     "trigger": "blitz_grenade",
+     "effect": "electrocution",
+     "condition": "Stunstorm Grenade (12m radius) Electrocutes enemies for 8s.",
+     "statDelta": null
+    },
+    {
+     "trigger": "blitz_grenade",
+     "effect": "stagger_suppress",
+     "condition": "Staggers all enemies in 12m (ignores Bulwark shields).",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_improved_stun_grenade`: 3 charges; `explosion_radius_modifier_shock = 0.5` (12m radius), 8s Electrocution & stagger ignoring Bulwark shields."
+   },
+   "neighbors": [
+    3,
+    65
+   ],
+   "synergyOut": [
+    7,
+    8,
+    25,
+    47,
+    76,
+    79
+   ],
+   "synergy": [
+    7,
+    8,
+    25,
+    26,
+    35,
+    41,
+    45,
+    47,
+    52,
+    69,
+    76,
+    79
+   ]
+  },
+  {
+   "id": 52,
+   "talent": "zealot_fotf_refund_cooldown",
+   "name": "Unrelenting Fury",
+   "type": "ability_modifier",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_dash_increased_duration",
+   "x": 545.0,
+   "y": 1865.0,
+   "nx": 0.0,
+   "ny": 0.71493,
+   "desc": "• Killing an Elite or Specialist within 5s of using Fury of the Faithful restores 20% Ability Cooldown (once per activation).",
+   "parents": [
+    22
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "elite_special_kill"
+   ],
+   "effects": [
+    "cooldown_reduction"
+   ],
+   "pairs": [
+    {
+     "trigger": "elite_special_kill",
+     "effect": "cooldown_reduction",
+     "condition": "Elite/Specialist kill within 5s of Fury of the Faithful restores 20% Cooldown.",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "cooldown_reduction": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_fotf_refund_cooldown`: Elite/Specialist kill within 5s of Fury of the Faithful refunds 20% Ability Cooldown (max once per use)."
+   },
+   "neighbors": [
+    22
+   ],
+   "synergyOut": [
+    7,
+    8,
+    20,
+    22,
+    23,
+    24,
+    28,
+    29,
+    33,
+    51,
+    69,
+    74
+   ],
+   "synergy": [
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    11,
+    18,
+    20,
+    22,
+    23,
+    24,
+    28,
+    29,
+    33,
+    37,
+    40,
+    42,
+    51,
+    55,
+    57,
+    61,
+    62,
+    65,
+    67,
+    68,
+    69,
+    72,
+    73,
+    74,
+    78,
+    80
+   ]
+  },
+  {
+   "id": 53,
+   "talent": "zealot_stamina_cost_multiplier_aura",
+   "name": "Zealous",
+   "type": "aura",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_default_general_talent",
+   "x": 1310.0,
+   "y": 1580.0,
+   "nx": 0.67105,
+   "ny": 0.58597,
+   "desc": "For you and Allies in Coherency:\n• -15% Stamina Cost and\n• -0.15 seconds Stamina Regeneration Delay.\n\n• Includes Stamina drain by Blocking, Pushing, Sprinting, Jumping while Sprinting, Dodge-cancelling sticky attacks.",
+   "parents": [
+    31
+   ],
+   "children": [
+    34
+   ],
+   "exclusiveGroup": "aura",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "coherency"
+   ],
+   "effects": [
+    "block_stamina"
+   ],
+   "pairs": [
+    {
+     "trigger": "coherency",
+     "effect": "block_stamina",
+     "condition": "-15% Stamina Cost & -0.15s Stamina Regen Delay Aura for team.",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "block_stamina": {
+     "value": 15,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_stamina_cost_multiplier_aura`: Coherency Aura granting `stamina_cost_multiplier = 0.85` (-15%) and `stamina_regeneration_delay = -0.15s`."
+   },
+   "neighbors": [
+    31,
+    34
+   ],
+   "synergyOut": [
+    10,
+    18,
+    30,
+    31,
+    44,
+    55,
+    62,
+    81
+   ],
+   "synergy": [
+    10,
+    18,
+    21,
+    30,
+    31,
+    36,
+    44,
+    50,
+    55,
+    62,
+    64,
+    79,
+    81
+   ]
+  },
+  {
+   "id": 54,
+   "talent": "zealot_uninterruptible_no_slow_heavies",
+   "name": "Unfaltering",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_uninterruptible_no_slow_heavies",
+   "x": 875.0,
+   "y": 1475.0,
+   "nx": 0.28947,
+   "ny": 0.53846,
+   "desc": "• Become Uninterruptible while charging Melee Attacks.\n\n• Remove Heavy Melee Attack Movement Speed penalties.",
+   "parents": [
+    68
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "heavy_attack"
+   ],
+   "effects": [
+    "immunities",
+    "mobility_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "heavy_attack",
+     "effect": "immunities",
+     "condition": "Uninterruptible & Stun Immune while charging Heavy Melee Attacks.",
+     "statDelta": null
+    },
+    {
+     "trigger": "heavy_attack",
+     "effect": "mobility_utility",
+     "condition": "Removes Heavy Melee Attack movement speed penalties.",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_uninterruptible_no_slow_heavies`: Conditional `uninterruptible` + `stun_immune` + zero movement penalty while charging Heavy Melee."
+   },
+   "neighbors": [
+    68
+   ],
+   "synergyOut": [
+    2,
+    10,
+    18,
+    29,
+    31,
+    41,
+    42,
+    44,
+    55,
+    56,
+    60,
+    70,
+    72,
+    81
+   ],
+   "synergy": [
+    2,
+    10,
+    18,
+    22,
+    25,
+    29,
+    31,
+    34,
+    39,
+    41,
+    42,
+    44,
+    55,
+    56,
+    60,
+    70,
+    72,
+    74,
+    81
+   ]
+  },
+  {
+   "id": 55,
+   "talent": "zealot_stacking_melee_damage_after_dodge",
+   "name": "Riposte",
+   "type": "default",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_stacking_melee_damage_after_dodge",
+   "x": 1535.0,
+   "y": 2105.0,
+   "nx": 0.86842,
+   "ny": 0.82353,
+   "desc": "• +5% Damage after Successful Dodge.\n• Stacking: 3 times.\n• Lasts: 8 seconds.",
+   "parents": [
+    67
+   ],
+   "children": [
+    42,
+    56
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "dodge"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "dodge",
+     "effect": "damage_bonus",
+     "condition": "+5% Damage for 8s on successful Dodge (max 3 stacks = +15%).",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 15,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_stacking_melee_damage_after_dodge`: `on_successful_dodge` grants +5% Damage for 8s (max 3 stacks = +15%)."
+   },
+   "neighbors": [
+    42,
+    56,
+    67
+   ],
+   "synergyOut": [
+    8,
+    47,
+    52,
+    68,
+    76,
+    79
+   ],
+   "synergy": [
+    8,
+    27,
+    28,
+    29,
+    30,
+    34,
+    44,
+    47,
+    52,
+    53,
+    54,
+    56,
+    60,
+    63,
+    68,
+    76,
+    79
+   ]
+  },
+  {
+   "id": 56,
+   "talent": "zealot_sprint_improvements",
+   "name": "Relentless Fervor",
+   "type": "default",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_improved_sprint",
+   "x": 1535.0,
+   "y": 2255.0,
+   "nx": 0.86842,
+   "ny": 0.8914,
+   "desc": "• +10% Sprint Speed and\n• -10% Sprint Cost.\n\nSprinting for 1 second grants:\n• Slowdown Immunity.",
+   "parents": [
+    42,
+    55
+   ],
+   "children": [
+    42
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on",
+    "sprint"
+   ],
+   "effects": [
+    "block_stamina",
+    "immunities",
+    "mobility_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "mobility_utility",
+     "condition": "+10% Sprint Speed.",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "base"
+     }
+    },
+    {
+     "trigger": "always_on",
+     "effect": "block_stamina",
+     "condition": "-10% Sprint Stamina Cost.",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "base"
+     }
+    },
+    {
+     "trigger": "sprint",
+     "effect": "immunities",
+     "condition": "Sprinting for 1s grants Slowdown Immunity.",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "mobility_utility": {
+     "value": 10,
+     "unit": "%",
+     "kind": "base"
+    },
+    "block_stamina": {
+     "value": 10,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_sprint_improvements`: Passive +10% `sprint_movement_speed` and -10% `sprinting_cost_multiplier`; sprinting 1s grants Slowdown Immunity."
+   },
+   "neighbors": [
+    42,
+    55
+   ],
+   "synergyOut": [
+    2,
+    10,
+    18,
+    29,
+    30,
+    31,
+    41,
+    42,
+    44,
+    55,
+    60,
+    62,
+    70,
+    72,
+    81
+   ],
+   "synergy": [
+    2,
+    10,
+    18,
+    27,
+    28,
+    29,
+    30,
+    31,
+    34,
+    41,
+    42,
+    44,
+    54,
+    55,
+    60,
+    62,
+    70,
+    72,
+    81
+   ]
+  },
+  {
+   "id": 57,
+   "talent": "zealot_damage_vs_nonthreat",
+   "name": "Unseen Blade",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_damage_vs_nonthreat",
+   "x": 1235.0,
+   "y": 1295.0,
+   "nx": 0.60526,
+   "ny": 0.45701,
+   "desc": "• +20% Damage vs Enemies not targeting you.",
+   "parents": [
+    27
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "damage_bonus",
+     "condition": "+20% Damage vs enemies not targeting you.",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 20,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_damage_vs_nonthreat`: Passive +20% `damage_vs_nonthreat`."
+   },
+   "neighbors": [
+    27
+   ],
+   "synergyOut": [
+    8,
+    47,
+    52,
+    68,
+    76,
+    79
+   ],
+   "synergy": [
+    8,
+    47,
+    52,
+    68,
+    76,
+    79
+   ]
+  },
+  {
+   "id": 58,
+   "talent": "zealot_defensive_knockback",
+   "name": "The Master's Retribution",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_defensive_knockback",
+   "x": 965.0,
+   "y": 1295.0,
+   "nx": 0.36842,
+   "ny": 0.45701,
+   "desc": "Knock back the Attacker on taking a Melee Hit.\n• Cooldown: 8 seconds.",
+   "parents": [
+    21
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "damage_taken"
+   ],
+   "effects": [
+    "stagger_suppress"
+   ],
+   "pairs": [
+    {
+     "trigger": "damage_taken",
+     "effect": "stagger_suppress",
+     "condition": "Knock back melee attacker on taking a Melee Hit (8s CD).",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_preacher_push_on_hit`: `on_player_hit_received` knocks back melee attacker (8s cooldown)."
+   },
+   "neighbors": [
+    21
+   ],
+   "synergyOut": [
+    25
+   ],
+   "synergy": [
+    25
+   ]
+  },
+  {
+   "id": 59,
+   "talent": "zealot_martyrdom_toughness_modifier",
+   "name": "Restorative Verses",
+   "type": "keystone_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_bleed_kills_stacking_damage",
+   "x": 1055.0,
+   "y": 2495.0,
+   "nx": 0.44737,
+   "ny": 1.0,
+   "desc": "• +5% Toughness Replenishment per stack of Martyrdom (up to +25% at 5 missing Wounds).",
+   "parents": [
+    38,
+    39,
+    71
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "health_pool"
+   ],
+   "effects": [
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "health_pool",
+     "effect": "toughness_replenish",
+     "condition": "+5% Toughness Replenishment modifier per Martyrdom stack (max +25%).",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "toughness_replenish": {
+     "value": 25,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_martyrdom_toughness_modifier`: Lerped `toughness_replenish_modifier` (+5% per Martyrdom stack, max +25%)."
+   },
+   "neighbors": [
+    38,
+    39,
+    71
+   ],
+   "synergyOut": [],
+   "synergy": []
+  },
+  {
+   "id": 60,
+   "talent": "zealot_quickness_increased_duration",
+   "name": "Eternal",
+   "type": "keystone_modifier",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_always_in_coherency",
+   "x": 1415.0,
+   "y": 2435.0,
+   "nx": 0.76316,
+   "ny": 0.97285,
+   "desc": "• Inexorable Judgement (Momentum) active duration increased from 6s to 10s.",
+   "parents": [
+    42
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "sprint"
+   ],
+   "effects": [
+    "mobility_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "sprint",
+     "effect": "mobility_utility",
+     "condition": "Inexorable Judgement (Momentum) active duration increased to 10s.",
+     "statDelta": {
+      "value": 10,
+      "unit": "s",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "mobility_utility": {
+     "value": 10,
+     "unit": "s",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_quickness_increased_duration`: Extends Inexorable Judgement active duration from 6s to 10s."
+   },
+   "neighbors": [
+    42
+   ],
+   "synergyOut": [
+    2,
+    10,
+    18,
+    29,
+    31,
+    41,
+    42,
+    44,
+    55,
+    56,
+    70,
+    72,
+    81
+   ],
+   "synergy": [
+    2,
+    10,
+    18,
+    27,
+    28,
+    29,
+    31,
+    34,
+    41,
+    42,
+    44,
+    54,
+    55,
+    56,
+    70,
+    72,
+    81
+   ]
+  },
+  {
+   "id": 61,
+   "talent": "zealot_bled_enemies_take_more_damage",
+   "name": "Blinded by Blood",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_bled_enemies_take_more_damage",
+   "x": 575.0,
+   "y": 2255.0,
+   "nx": 0.02632,
+   "ny": 0.8914,
+   "desc": "• Applying Bleed debuffs the target to take +15% increased Damage from all sources for 5 seconds.",
+   "parents": [
+    1,
+    47
+   ],
+   "children": [
+    47
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "target_burning"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "target_burning",
+     "effect": "damage_bonus",
+     "condition": "Applying Bleed debuffs target for +15% Damage Taken from all sources (5s).",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 15,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "note",
+     "text": "Applies +15% Damage Taken Debuff (Not +115%) — `zealot_bled_enemies_take_more_damage` sets `damage_taken_multiplier = 1.15` (+15% team-wide damage taken for 5s on targets you bleed)."
+    }
+   ],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_bled_enemies_take_more_damage`: `on_bleeding_buff_added` applies `zealot_bled_enemies_take_more_damage_effect` (`damage_taken_multiplier = 1.15`, 5s) to target."
+   },
+   "neighbors": [
+    1,
+    47
+   ],
+   "synergyOut": [
+    8,
+    47,
+    52,
+    68,
+    76,
+    79
+   ],
+   "synergy": [
+    1,
+    7,
+    8,
+    47,
+    52,
+    68,
+    75,
+    76,
+    79
+   ]
+  },
+  {
+   "id": 62,
+   "talent": "zealot_more_damage_when_low_on_stamina",
+   "name": "Desperation",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_more_damage_when_low_on_stamina",
+   "x": 935.0,
+   "y": 2255.0,
+   "nx": 0.34211,
+   "ny": 0.8914,
+   "desc": "Up to +20% Melee Damage based on missing Stamina:\n_______________________________\nStamina(%):   100|  80|  60|  40|  20|    0\nDamage(%):       0|    4|    8|   12|   16|  20\n_______________________________",
+   "parents": [
+    13,
+    37
+   ],
+   "children": [
+    37
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "spend_stamina"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "spend_stamina",
+     "effect": "damage_bonus",
+     "condition": "Up to +20% Melee Damage scaling with missing Stamina (max at 0 Stamina).",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_more_power_when_low_on_stamina`: Lerps `melee_damage` up to +20% as Stamina approaches 0%."
+   },
+   "neighbors": [
+    13,
+    37
+   ],
+   "synergyOut": [
+    8,
+    47,
+    52,
+    68,
+    76,
+    79
+   ],
+   "synergy": [
+    8,
+    30,
+    47,
+    52,
+    53,
+    56,
+    63,
+    68,
+    76,
+    79
+   ]
+  },
+  {
+   "id": 63,
+   "talent": "zealot_melee_crits_restore_stamina",
+   "name": "No Respite",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_melee_crits_restore_stamina",
+   "x": 815.0,
+   "y": 2255.0,
+   "nx": 0.23684,
+   "ny": 0.8914,
+   "desc": "• 10% Stamina replenished on Melee Critical Hit.\n• Cooldown: 1 seconds.",
+   "parents": [
+    9,
+    47
+   ],
+   "children": [
+    47
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "crit"
+   ],
+   "effects": [
+    "block_stamina"
+   ],
+   "pairs": [
+    {
+     "trigger": "crit",
+     "effect": "block_stamina",
+     "condition": "10% Stamina replenished on Melee Critical Hit (1s CD).",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "block_stamina": {
+     "value": 10,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_melee_crits_restore_stamina`: Melee Critical Hit restores 10% Stamina (1s cooldown)."
+   },
+   "neighbors": [
+    9,
+    47
+   ],
+   "synergyOut": [
+    10,
+    18,
+    30,
+    31,
+    44,
+    55,
+    62,
+    81
+   ],
+   "synergy": [
+    1,
+    10,
+    18,
+    22,
+    28,
+    30,
+    31,
+    44,
+    47,
+    49,
+    55,
+    62,
+    81
+   ]
+  },
+  {
+   "id": 64,
+   "talent": "zealot_revive_speed",
+   "name": "Providence",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_revive_speed",
+   "x": 1055.0,
+   "y": 1385.0,
+   "nx": 0.44737,
+   "ny": 0.49774,
+   "desc": "• +25% Revive Speed.\n\nAllies you Assist or Revive get for 5 seconds:\n• +10% Movement Speed and\n• +15% Toughness Damage Reduction.",
+   "parents": [
+    21,
+    31,
+    68
+   ],
+   "children": [
+    19,
+    31,
+    68,
+    73,
+    81
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "revive_assist"
+   ],
+   "effects": [
+    "team_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "revive_assist",
+     "effect": "team_utility",
+     "condition": "+25% Revive Speed; revived/assisted Allies gain +10% Move Speed & +15% TDR (5s).",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "team_utility": {
+     "value": 25,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_revive_speed`: +25% `revive_speed_modifier`; `on_revive`/`on_rescue`/`on_pull_up`/`on_remove_net` grants ally +10% Move Speed and +15% TDR (5s)."
+   },
+   "neighbors": [
+    19,
+    21,
+    31,
+    68,
+    73,
+    81
+   ],
+   "synergyOut": [
+    17,
+    19,
+    21,
+    50,
+    53
+   ],
+   "synergy": [
+    17,
+    19,
+    21,
+    36,
+    50,
+    53,
+    79
+   ]
+  },
+  {
+   "id": 65,
+   "talent": "zealot_damage_vs_elites",
+   "name": "Abolish Blasphemers",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_damage_vs_elites",
+   "x": 1055.0,
+   "y": 815.0,
+   "nx": 0.44737,
+   "ny": 0.23982,
+   "desc": "• +15% Damage vs Elites.",
+   "parents": [
+    5,
+    18,
+    77
+   ],
+   "children": [
+    7,
+    8,
+    51
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "damage_bonus",
+     "condition": "+15% Damage vs Elites.",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 15,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_damage_vs_elites`: Passive +15% `damage_vs_elites`."
+   },
+   "neighbors": [
+    5,
+    7,
+    8,
+    18,
+    51,
+    77
+   ],
+   "synergyOut": [
+    8,
+    47,
+    52,
+    68,
+    76,
+    79
+   ],
+   "synergy": [
+    8,
+    47,
+    52,
+    68,
+    76,
+    79
+   ]
+  },
+  {
+   "id": 66,
+   "talent": "zealot_weakspot_damage_reduction",
+   "name": "Hubris",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_weakspot_damage_reduction",
+   "x": 1235.0,
+   "y": 1475.0,
+   "nx": 0.60526,
+   "ny": 0.53846,
+   "desc": "• +15% Damage Resistance after Weakspot Kill.\n• Lasts: 4 seconds.",
+   "parents": [
+    31
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "weakspot"
+   ],
+   "effects": [
+    "all_dr"
+   ],
+   "pairs": [
+    {
+     "trigger": "weakspot",
+     "effect": "all_dr",
+     "condition": "+15% All-Damage Resistance for 4s after Weakspot Kill.",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "all_dr": {
+     "value": 15,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_weakspot_damage_reduction`: `on_weakspot_kill` grants +15% All-DR for 4s."
+   },
+   "neighbors": [
+    31
+   ],
+   "synergyOut": [],
+   "synergy": []
+  },
+  {
+   "id": 67,
+   "talent": "base_melee_damage_node_buff_medium_4",
+   "name": "Melee Damage Boost",
+   "type": "stat",
+   "branch": "right",
+   "icon": "content/ui/textures/frames/talents/nodes/circular_small_frame",
+   "x": 1414.0,
+   "y": 1984.0,
+   "nx": 0.76228,
+   "ny": 0.76878,
+   "desc": "• +5% Melee Damage.",
+   "parents": [
+    16,
+    28
+   ],
+   "children": [
+    16,
+    41,
+    55,
+    72
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "damage_bonus",
+     "condition": "+5% Melee Damage.",
+     "statDelta": {
+      "value": 5,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 5,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": null,
+   "neighbors": [
+    16,
+    28,
+    41,
+    55,
+    72
+   ],
+   "synergyOut": [
+    8,
+    47,
+    52,
+    68,
+    76,
+    79
+   ],
+   "synergy": [
+    8,
+    47,
+    52,
+    68,
+    76,
+    79
+   ]
+  },
+  {
+   "id": 68,
+   "talent": "zealot_elite_kills_empowers",
+   "name": "Prime Target",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_elite_kills_empowers",
+   "x": 785.0,
+   "y": 1385.0,
+   "nx": 0.21053,
+   "ny": 0.49774,
+   "desc": "After Elite Kill you gain:\n• +10% Damage and\n• 15% Toughness over 5 seconds.",
+   "parents": [
+    6,
+    64
+   ],
+   "children": [
+    17,
+    54,
+    64,
+    80
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "elite_special_kill"
+   ],
+   "effects": [
+    "damage_bonus",
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "elite_special_kill",
+     "effect": "damage_bonus",
+     "condition": "+10% Damage for 5s after Elite Kill.",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "elite_special_kill",
+     "effect": "toughness_replenish",
+     "condition": "15% Toughness replenished over 5s after Elite Kill.",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 10,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "toughness_replenish": {
+     "value": 15,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_elite_kills_empowers`: `on_elite_kill` grants +10% Damage and 15% Toughness over 5s."
+   },
+   "neighbors": [
+    6,
+    17,
+    54,
+    64,
+    80
+   ],
+   "synergyOut": [
+    8,
+    47,
+    52,
+    76,
+    79
+   ],
+   "synergy": [
+    2,
+    4,
+    5,
+    6,
+    8,
+    11,
+    18,
+    22,
+    24,
+    28,
+    29,
+    37,
+    40,
+    42,
+    47,
+    52,
+    55,
+    57,
+    61,
+    62,
+    65,
+    67,
+    72,
+    73,
+    74,
+    76,
+    78,
+    79,
+    80
+   ]
+  },
+  {
+   "id": 69,
+   "talent": "zealot_stealth_cooldown_regeneration",
+   "name": "Perfectionist",
+   "type": "ability_modifier",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_stealth_more_cd_more_damage",
+   "x": 1685.0,
+   "y": 1985.0,
+   "nx": 1.0,
+   "ny": 0.76923,
+   "desc": "Restore Ability Cooldown on Stealth Kill:\n• 50% - Beast of Nurgle, Chaos Spawn, Daemonhosts, Plague Ogryn,\n• 30% - Bulwark, Crusher, Reaper,\n• 15% - others.",
+   "parents": [
+    29,
+    33
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "cooldown_reduction"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "cooldown_reduction",
+     "condition": "Stealth Kill restores 50% (Boss) / 30% (Ogryn) / 15% (other) Ability Cooldown.",
+     "statDelta": {
+      "value": 50,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "cooldown_reduction": {
+     "value": 50,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_invisibility_refund_cooldown`: Stealth Kill refunds 50% (Monster), 30% (Ogryn), or 15% (other) Shroudfield cooldown."
+   },
+   "neighbors": [
+    29,
+    33
+   ],
+   "synergyOut": [
+    7,
+    8,
+    20,
+    22,
+    23,
+    24,
+    28,
+    29,
+    33,
+    51,
+    74
+   ],
+   "synergy": [
+    7,
+    8,
+    20,
+    22,
+    23,
+    24,
+    26,
+    28,
+    29,
+    33,
+    35,
+    41,
+    45,
+    51,
+    52,
+    74
+   ]
+  },
+  {
+   "id": 70,
+   "talent": "zealot_suppress_on_backstab_kill",
+   "name": "Behind the Lines",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_heavy_multihits_increase_melee_damage",
+   "x": 1295.0,
+   "y": 2255.0,
+   "nx": 0.65789,
+   "ny": 0.8914,
+   "desc": "Heavy Melee Backstab Kills suppress enemies within 8 meters.\n• Cooldown: 5 seconds.",
+   "parents": [
+    42,
+    72
+   ],
+   "children": [
+    42
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "backstab"
+   ],
+   "effects": [
+    "stagger_suppress"
+   ],
+   "pairs": [
+    {
+     "trigger": "backstab",
+     "effect": "stagger_suppress",
+     "condition": "Heavy Melee Backstab Kills heavily suppress enemies within 8m (5s CD).",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_suppress_on_backstab_kill`: Heavy Melee Backstab Kill triggers 8m high-value suppression burst (5s cooldown)."
+   },
+   "neighbors": [
+    42,
+    72
+   ],
+   "synergyOut": [
+    25
+   ],
+   "synergy": [
+    25,
+    27,
+    28,
+    29,
+    34,
+    44,
+    54,
+    56,
+    60
+   ]
+  },
+  {
+   "id": 71,
+   "talent": "zealot_corruption_resistance_stacking",
+   "name": "On the Brink",
+   "type": "keystone_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_reduced_corruption_damage_taken",
+   "x": 1055.0,
+   "y": 2375.0,
+   "nx": 0.44737,
+   "ny": 0.9457,
+   "desc": "• +10% Corruption Resistance per stack of Martyrdom (up to +50% at 5 missing Wounds).",
+   "parents": [
+    37
+   ],
+   "children": [
+    59
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "health_pool"
+   ],
+   "effects": [
+    "corruption_defense"
+   ],
+   "pairs": [
+    {
+     "trigger": "health_pool",
+     "effect": "corruption_defense",
+     "condition": "+10% Corruption Resistance per Martyrdom stack (max +50%).",
+     "statDelta": {
+      "value": 50,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "corruption_defense": {
+     "value": 50,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_corruption_resistance_stacking`: Lerped `corruption_taken_multiplier` granting +10% Corruption Resistance per Martyrdom stack (max +50%)."
+   },
+   "neighbors": [
+    37,
+    59
+   ],
+   "synergyOut": [],
+   "synergy": []
+  },
+  {
+   "id": 72,
+   "talent": "zealot_backstab_periodic_damage",
+   "name": "Time to Kill",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_crits_rend",
+   "x": 1295.0,
+   "y": 2105.0,
+   "nx": 0.65789,
+   "ny": 0.82353,
+   "desc": "• +50% Melee Backstab Damage.\n• Cooldown: 8 seconds.",
+   "parents": [
+    67
+   ],
+   "children": [
+    42,
+    70
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "backstab"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "backstab",
+     "effect": "damage_bonus",
+     "condition": "+50% Melee Backstab Damage (8s cooldown).",
+     "statDelta": {
+      "value": 50,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 50,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_backstab_periodic_damage`: Grants `allow_backstabbing` and +50% `backstab_damage` on an 8s cooldown."
+   },
+   "neighbors": [
+    42,
+    67,
+    70
+   ],
+   "synergyOut": [
+    8,
+    47,
+    52,
+    68,
+    76,
+    79
+   ],
+   "synergy": [
+    8,
+    27,
+    28,
+    29,
+    34,
+    44,
+    47,
+    52,
+    54,
+    56,
+    60,
+    68,
+    76,
+    79
+   ]
+  },
+  {
+   "id": 73,
+   "talent": "zealot_offensive_vs_many",
+   "name": "Against the Odds",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_damage_after_heavy_attack",
+   "x": 965.0,
+   "y": 1475.0,
+   "nx": 0.36842,
+   "ny": 0.53846,
+   "desc": "For every 2 enemies within 5 meters, gain:\n• +2% Damage and\n• +10% Cleave.\n• Stacks 5 times.",
+   "parents": [
+    64
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "melee_hit"
+   ],
+   "effects": [
+    "cleave_impact",
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "melee_hit",
+     "effect": "damage_bonus",
+     "condition": "+2% Damage per 2 enemies within 5m (max 5 stacks = +10%).",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "melee_hit",
+     "effect": "cleave_impact",
+     "condition": "+10% Cleave per 2 enemies within 5m (max 5 stacks = +50%).",
+     "statDelta": {
+      "value": 50,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 10,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "cleave_impact": {
+     "value": 50,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_offensive_vs_many`: Lerps up to +10% `damage` and +50% `max_hit_mass_attack_modifier` (Cleave) for every 2 enemies within 5m (max 5 stacks)."
+   },
+   "neighbors": [
+    64
+   ],
+   "synergyOut": [
+    4,
+    6,
+    8,
+    25,
+    32,
+    43,
+    47,
+    52,
+    68,
+    75,
+    76,
+    78,
+    79
+   ],
+   "synergy": [
+    4,
+    6,
+    8,
+    22,
+    25,
+    32,
+    34,
+    39,
+    42,
+    43,
+    47,
+    52,
+    68,
+    74,
+    75,
+    76,
+    78,
+    79
+   ]
+  },
+  {
+   "id": 74,
+   "talent": "zealot_resist_death_ability",
+   "name": "Zealous Pilgrim",
+   "type": "keystone_modifier",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_zealous_pilgrim",
+   "x": 905.0,
+   "y": 1055.0,
+   "nx": 0.31579,
+   "ny": 0.34842,
+   "desc": "Activating your Combat Ability triggers a 4s temporary Until Death (Unkillable) window.\n• While Unkillable, gain +10% Damage and +10% Attack Speed.",
+   "parents": [
+    3
+   ],
+   "children": [],
+   "exclusiveGroup": "resist_death_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "attack_speed",
+    "damage_bonus",
+    "unkillable"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "unkillable",
+     "condition": "Activating Combat Ability grants 4s temporary Until Death (Unkillable).",
+     "statDelta": {
+      "value": 4,
+      "unit": "s",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "damage_bonus",
+     "condition": "+10% Damage while Unkillable.",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "attack_speed",
+     "condition": "+10% Attack Speed while Unkillable.",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "unkillable": {
+     "value": 4,
+     "unit": "s",
+     "kind": "conditional"
+    },
+    "damage_bonus": {
+     "value": 10,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "attack_speed": {
+     "value": 10,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_resist_death_ability` + `zealot_resist_death_offensive` (`exclusiveGroup: resist_death_1`): `on_combat_ability` applies 4s `zealot_resist_death_temp` (`unkillable`); while `unkillable`, grants +10% `damage` and +10% `attack_speed`."
+   },
+   "neighbors": [
+    3
+   ],
+   "synergyOut": [
+    4,
+    6,
+    8,
+    12,
+    15,
+    32,
+    40,
+    43,
+    47,
+    52,
+    54,
+    68,
+    73,
+    75,
+    76,
+    78,
+    79
+   ],
+   "synergy": [
+    4,
+    6,
+    8,
+    12,
+    15,
+    20,
+    22,
+    26,
+    28,
+    32,
+    35,
+    40,
+    41,
+    43,
+    45,
+    47,
+    52,
+    54,
+    68,
+    69,
+    73,
+    75,
+    76,
+    78,
+    79
+   ]
+  },
+  {
+   "id": 75,
+   "talent": "zealot_resist_death_fire",
+   "name": "Unquenchable Flame",
+   "type": "keystone_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_fire_and_fury",
+   "x": 1145.0,
+   "y": 1175.0,
+   "nx": 0.52632,
+   "ny": 0.40271,
+   "desc": "• While Until Death (Unkillable) is active, Melee hits apply 3 Burn stacks and Ranged hits apply 1 Burn stack (up to 12 max stacks).",
+   "parents": [
+    3
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "melee_hit",
+    "ranged_hit"
+   ],
+   "effects": [
+    "burn"
+   ],
+   "pairs": [
+    {
+     "trigger": "melee_hit",
+     "effect": "burn",
+     "condition": "While Unkillable, Melee hits apply 3 Burn stacks (max 12).",
+     "statDelta": null
+    },
+    {
+     "trigger": "ranged_hit",
+     "effect": "burn",
+     "condition": "While Unkillable, Ranged hits apply 1 Burn stack (max 12).",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_resist_death_fire`: While `keywords.unkillable`, `on_hit` applies `flamer_assault` Burn (3 stacks Melee / 1 stack Ranged, capped at 12 stacks)."
+   },
+   "neighbors": [
+    3
+   ],
+   "synergyOut": [
+    1,
+    61,
+    80
+   ],
+   "synergy": [
+    1,
+    22,
+    25,
+    34,
+    39,
+    42,
+    61,
+    73,
+    74,
+    76,
+    80,
+    81
+   ]
+  },
+  {
+   "id": 76,
+   "talent": "zealot_reload_from_melee",
+   "name": "Out of Pocket",
+   "type": "default",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_increased_reload_speed_on_melee_kills",
+   "x": 1415.0,
+   "y": 1295.0,
+   "nx": 0.76316,
+   "ny": 0.45701,
+   "desc": "• Melee Kills transfer 10% of your Ranged weapon's missing clip ammo from Reserve directly into the magazine.",
+   "parents": [
+    27
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "melee_kill"
+   ],
+   "effects": [
+    "ammo_reload"
+   ],
+   "pairs": [
+    {
+     "trigger": "melee_kill",
+     "effect": "ammo_reload",
+     "condition": "Melee Kills transfer 10% missing clip ammo from Reserve to clip.",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "ammo_reload": {
+     "value": 10,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "hidden",
+     "text": "Procs on ANY Melee Kill (Not Only Backstabs) — `zealot_reload_from_melee` uses `check_proc_func = CheckProcFunctions.on_melee_kill` with no backstab check, transferring 10% of missing clip ammo from reserve on every melee kill."
+    }
+   ],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_reload_from_melee`: `on_melee_kill` accumulates 10% of missing secondary clip ammo and transfers whole rounds from reserve to clip."
+   },
+   "neighbors": [
+    27
+   ],
+   "synergyOut": [
+    12,
+    40,
+    47,
+    75
+   ],
+   "synergy": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    8,
+    11,
+    12,
+    18,
+    22,
+    24,
+    28,
+    29,
+    37,
+    40,
+    42,
+    47,
+    49,
+    51,
+    55,
+    57,
+    61,
+    62,
+    65,
+    67,
+    68,
+    72,
+    73,
+    74,
+    75,
+    78,
+    80
+   ]
+  },
+  {
+   "id": 77,
+   "talent": "zealot_reduced_damage_from_ranged",
+   "name": "Ranged Damage Reduction",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_dodge_improvements",
+   "x": 905.0,
+   "y": 695.0,
+   "nx": 0.31579,
+   "ny": 0.18552,
+   "desc": "• +20% Ranged Damage Reduction (reduces incoming ranged Toughness & Health damage).",
+   "parents": [
+    5,
+    12,
+    32
+   ],
+   "children": [
+    5,
+    65
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "all_dr"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "all_dr",
+     "condition": "+20% Ranged Damage Reduction (ranged_damage_taken_multiplier = 0.8).",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "all_dr": {
+     "value": 20,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_reduced_damage_from_ranged`: Passive `ranged_damage_taken_multiplier = 0.8` (+20% Ranged DR)."
+   },
+   "neighbors": [
+    5,
+    12,
+    32,
+    65
+   ],
+   "synergyOut": [],
+   "synergy": []
+  },
+  {
+   "id": 78,
+   "talent": "zealot_weapon_special_damage",
+   "name": "Weapon Special Mastery",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_tools_of_the_trade",
+   "x": 875.0,
+   "y": 1295.0,
+   "nx": 0.28947,
+   "ny": 0.45701,
+   "desc": "• Activating your Melee Weapon Special grants +20% Melee Damage for 5 seconds.",
+   "parents": [
+    6
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "melee_hit"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "melee_hit",
+     "effect": "damage_bonus",
+     "condition": "Activating Melee Weapon Special grants +20% Melee Damage for 5s.",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_weapon_special_damage`: `on_weapon_special_activate` (primary slot) grants `zealot_weapon_special_damage_effect` (+20% Melee Damage for 5s)."
+   },
+   "neighbors": [
+    6
+   ],
+   "synergyOut": [
+    8,
+    47,
+    52,
+    68,
+    76,
+    79
+   ],
+   "synergy": [
+    8,
+    22,
+    25,
+    34,
+    39,
+    42,
+    47,
+    52,
+    68,
+    73,
+    74,
+    76,
+    79
+   ]
+  },
+  {
+   "id": 79,
+   "talent": "zealot_melee_kills_restore_toughness_to_target",
+   "name": "Guardian's Retribution",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_to_your_aid",
+   "x": 1145.0,
+   "y": 1295.0,
+   "nx": 0.52632,
+   "ny": 0.45701,
+   "desc": "• Killing an enemy in Melee that was targeting an Ally replenishes 7.5% Toughness to that Ally and 5% Toughness to you.",
+   "parents": [
+    21
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "melee_kill"
+   ],
+   "effects": [
+    "team_utility",
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "melee_kill",
+     "effect": "toughness_replenish",
+     "condition": "Killing an enemy targeting an Ally restores 7.5% Toughness to Ally & 5% to you.",
+     "statDelta": {
+      "value": 5,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "melee_kill",
+     "effect": "team_utility",
+     "condition": "Restores 7.5% Toughness to the targeted Ally.",
+     "statDelta": {
+      "value": 7.5,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "toughness_replenish": {
+     "value": 5,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "team_utility": {
+     "value": 7.5,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_melee_kills_restore_toughness_to_target`: `on_melee_kill` checks `params.attacked_unit_target_unit` — if an ally, restores 7.5% Toughness to them and 5% to you."
+   },
+   "neighbors": [
+    21
+   ],
+   "synergyOut": [
+    17,
+    19,
+    21,
+    50,
+    53,
+    64
+   ],
+   "synergy": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    8,
+    11,
+    17,
+    18,
+    19,
+    21,
+    22,
+    24,
+    28,
+    29,
+    37,
+    40,
+    42,
+    47,
+    49,
+    50,
+    51,
+    53,
+    55,
+    57,
+    61,
+    62,
+    64,
+    65,
+    67,
+    68,
+    72,
+    73,
+    74,
+    78,
+    80
+   ]
+  },
+  {
+   "id": 80,
+   "talent": "zealot_dmg_vs_burning_electrocuted",
+   "name": "Purifying Zeal",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_cleansing_flame",
+   "x": 695.0,
+   "y": 1475.0,
+   "nx": 0.13158,
+   "ny": 0.53846,
+   "desc": "• +15% Damage against Burning and Electrocuted enemies.",
+   "parents": [
+    68
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "target_burning"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "target_burning",
+     "effect": "damage_bonus",
+     "condition": "+15% Damage vs Burning and Electrocuted enemies.",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 15,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_dmg_vs_burning_electrocuted`: Passive +15% `damage_vs_burning` and `damage_vs_electrocuted`."
+   },
+   "neighbors": [
+    68
+   ],
+   "synergyOut": [
+    8,
+    47,
+    52,
+    68,
+    76,
+    79
+   ],
+   "synergy": [
+    1,
+    7,
+    8,
+    47,
+    52,
+    68,
+    75,
+    76,
+    79
+   ]
+  },
+  {
+   "id": 81,
+   "talent": "zealot_improved_weapon_handling_after_dodge",
+   "name": "Dance of Death",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_improved_weapon_handling_after_dodge",
+   "x": 1145.0,
+   "y": 1475.0,
+   "nx": 0.52632,
+   "ny": 0.53846,
+   "desc": "On successful Dodge you gain for 3 seconds:\n• -75% Spread and\n• -50% Recoil.",
+   "parents": [
+    64
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "dodge"
+   ],
+   "effects": [
+    "ammo_reload"
+   ],
+   "pairs": [
+    {
+     "trigger": "dodge",
+     "effect": "ammo_reload",
+     "condition": "-75% Spread & -50% Recoil for 3s on successful Dodge.",
+     "statDelta": {
+      "value": 75,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "ammo_reload": {
+     "value": 75,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_improved_weapon_handling_after_dodge`: `on_successful_dodge` grants -75% `spread_modifier` and -50% recoil for 3s."
+   },
+   "neighbors": [
+    64
+   ],
+   "synergyOut": [
+    12,
+    40,
+    47,
+    75
+   ],
+   "synergy": [
+    12,
+    27,
+    28,
+    29,
+    30,
+    34,
+    40,
+    44,
+    47,
+    53,
+    54,
+    56,
+    60,
+    63,
+    75
+   ]
+  },
+  {
+   "id": 82,
+   "talent": "zealot_resist_death_golden_toughness",
+   "name": "Death Comes Frequently",
+   "type": "keystone_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/zealot/zealot_death_comes_frequently",
+   "x": 965.0,
+   "y": 1175.0,
+   "nx": 0.36842,
+   "ny": 0.40271,
+   "desc": "• While Until Death (Unkillable) is active, gain +5 Yellow Toughness per second (stacks up to 8 times = +40 Yellow Toughness for 5s).",
+   "parents": [
+    3
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "damage_taken"
+   ],
+   "effects": [
+    "yellow_toughness"
+   ],
+   "pairs": [
+    {
+     "trigger": "damage_taken",
+     "effect": "yellow_toughness",
+     "condition": "While Unkillable, gain +5 Yellow Toughness/s (max 8 stacks = +40 for 5s).",
+     "statDelta": {
+      "value": 40,
+      "unit": "flat",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "yellow_toughness": {
+     "value": 40,
+     "unit": "flat",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "zealot_spec.py",
+    "md": "`zealot_resist_death_golden_toughness`: While `keywords.unkillable`, ticks every 1s to stack `zealot_resist_death_golden_toughness_buff` (+5 Yellow Toughness × 8 max = +40 for 5s)."
+   },
+   "neighbors": [
+    3
+   ],
+   "synergyOut": [],
+   "synergy": []
+  }
+ ],
+ "edges": [
+  [
+   0,
+   2
+  ],
+  [
+   0,
+   4
+  ],
+  [
+   0,
+   40
+  ],
+  [
+   1,
+   11
+  ],
+  [
+   1,
+   47
+  ],
+  [
+   1,
+   61
+  ],
+  [
+   2,
+   10
+  ],
+  [
+   2,
+   15
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   3,
+   8
+  ],
+  [
+   3,
+   21
+  ],
+  [
+   3,
+   27
+  ],
+  [
+   3,
+   46
+  ],
+  [
+   3,
+   51
+  ],
+  [
+   3,
+   74
+  ],
+  [
+   3,
+   75
+  ],
+  [
+   3,
+   82
+  ],
+  [
+   4,
+   10
+  ],
+  [
+   4,
+   32
+  ],
+  [
+   5,
+   10
+  ],
+  [
+   5,
+   18
+  ],
+  [
+   5,
+   32
+  ],
+  [
+   5,
+   65
+  ],
+  [
+   5,
+   77
+  ],
+  [
+   6,
+   25
+  ],
+  [
+   6,
+   68
+  ],
+  [
+   6,
+   78
+  ],
+  [
+   7,
+   65
+  ],
+  [
+   8,
+   65
+  ],
+  [
+   9,
+   11
+  ],
+  [
+   9,
+   47
+  ],
+  [
+   9,
+   63
+  ],
+  [
+   10,
+   15
+  ],
+  [
+   10,
+   18
+  ],
+  [
+   10,
+   32
+  ],
+  [
+   11,
+   16
+  ],
+  [
+   11,
+   22
+  ],
+  [
+   11,
+   45
+  ],
+  [
+   12,
+   32
+  ],
+  [
+   12,
+   40
+  ],
+  [
+   12,
+   77
+  ],
+  [
+   13,
+   16
+  ],
+  [
+   13,
+   37
+  ],
+  [
+   13,
+   62
+  ],
+  [
+   14,
+   36
+  ],
+  [
+   14,
+   37
+  ],
+  [
+   15,
+   18
+  ],
+  [
+   16,
+   20
+  ],
+  [
+   16,
+   22
+  ],
+  [
+   16,
+   28
+  ],
+  [
+   16,
+   35
+  ],
+  [
+   16,
+   36
+  ],
+  [
+   16,
+   67
+  ],
+  [
+   17,
+   34
+  ],
+  [
+   17,
+   68
+  ],
+  [
+   18,
+   65
+  ],
+  [
+   19,
+   34
+  ],
+  [
+   19,
+   64
+  ],
+  [
+   20,
+   23
+  ],
+  [
+   20,
+   24
+  ],
+  [
+   20,
+   34
+  ],
+  [
+   21,
+   58
+  ],
+  [
+   21,
+   64
+  ],
+  [
+   21,
+   79
+  ],
+  [
+   22,
+   26
+  ],
+  [
+   22,
+   34
+  ],
+  [
+   22,
+   52
+  ],
+  [
+   27,
+   31
+  ],
+  [
+   27,
+   57
+  ],
+  [
+   27,
+   76
+  ],
+  [
+   28,
+   29
+  ],
+  [
+   28,
+   33
+  ],
+  [
+   28,
+   34
+  ],
+  [
+   28,
+   67
+  ],
+  [
+   29,
+   69
+  ],
+  [
+   30,
+   31
+  ],
+  [
+   31,
+   53
+  ],
+  [
+   31,
+   64
+  ],
+  [
+   31,
+   66
+  ],
+  [
+   32,
+   40
+  ],
+  [
+   32,
+   77
+  ],
+  [
+   33,
+   69
+  ],
+  [
+   34,
+   53
+  ],
+  [
+   35,
+   37
+  ],
+  [
+   36,
+   37
+  ],
+  [
+   37,
+   38
+  ],
+  [
+   37,
+   39
+  ],
+  [
+   37,
+   62
+  ],
+  [
+   37,
+   71
+  ],
+  [
+   38,
+   59
+  ],
+  [
+   39,
+   59
+  ],
+  [
+   41,
+   42
+  ],
+  [
+   41,
+   67
+  ],
+  [
+   42,
+   43
+  ],
+  [
+   42,
+   44
+  ],
+  [
+   42,
+   55
+  ],
+  [
+   42,
+   56
+  ],
+  [
+   42,
+   60
+  ],
+  [
+   42,
+   70
+  ],
+  [
+   42,
+   72
+  ],
+  [
+   45,
+   47
+  ],
+  [
+   47,
+   48
+  ],
+  [
+   47,
+   49
+  ],
+  [
+   47,
+   50
+  ],
+  [
+   47,
+   61
+  ],
+  [
+   47,
+   63
+  ],
+  [
+   51,
+   65
+  ],
+  [
+   54,
+   68
+  ],
+  [
+   55,
+   56
+  ],
+  [
+   55,
+   67
+  ],
+  [
+   59,
+   71
+  ],
+  [
+   64,
+   68
+  ],
+  [
+   64,
+   73
+  ],
+  [
+   64,
+   81
+  ],
+  [
+   65,
+   77
+  ],
+  [
+   67,
+   72
+  ],
+  [
+   68,
+   80
+  ],
+  [
+   70,
+   72
+  ]
+ ],
+ "exclusiveGroups": {
+  "aura": {
+   "max": 1,
+   "nodes": [
+    17,
+    19,
+    53
+   ]
+  },
+  "blitz": {
+   "max": 1,
+   "nodes": [
+    7,
+    8,
+    51
+   ]
+  },
+  "cdr_1": {
+   "max": 1,
+   "nodes": [
+    35,
+    41,
+    45
+   ]
+  },
+  "combat": {
+   "max": 1,
+   "nodes": [
+    20,
+    22,
+    28
+   ]
+  },
+  "keystone": {
+   "max": 1,
+   "nodes": [
+    37,
+    42,
+    47
+   ]
+  },
+  "prayer_1": {
+   "max": 1,
+   "nodes": [
+    23,
+    24
+   ]
+  },
+  "resist_death_1": {
+   "max": 1,
+   "nodes": [
+    46,
+    74
+   ]
+  }
+ }
+}

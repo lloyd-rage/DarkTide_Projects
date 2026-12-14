@@ -1,0 +1,10022 @@
+{
+ "meta": {
+  "archetype": "psyker",
+  "displayName": "Psyker",
+  "patch": "1.14.1",
+  "treeVersion": 26,
+  "pointBudget": 30,
+  "nodeCount": 82,
+  "edgeCount": 123,
+  "bounds": {
+   "minX": 485.0,
+   "maxX": 1655.0,
+   "minY": 285.0,
+   "maxY": 2615.0
+  },
+  "baseStats": {
+   "health": 150,
+   "toughness": 75,
+   "stamina": 1,
+   "critChance": 10,
+   "wounds": 3
+  },
+  "branchLabels": [
+   {
+    "label": "WARP SIPHON",
+    "x": 680,
+    "y": 1945
+   },
+   {
+    "label": "EMPOWERED PSIONICS",
+    "x": 1055,
+    "y": 1945
+   },
+   {
+    "label": "DISRUPT DESTINY",
+    "x": 1400,
+    "y": 1945
+   }
+  ]
+ },
+ "quadrants": {
+  "active_trigger": {
+   "label": "Active Triggers",
+   "finish": "metallic",
+   "side": "trigger",
+   "desc": "Deliberate combat / ability actions"
+  },
+  "reactive_trigger": {
+   "label": "Reactive Triggers",
+   "finish": "pastel_gloss",
+   "side": "trigger",
+   "desc": "Incoming events, thresholds & ambient states"
+  },
+  "active_effect": {
+   "label": "Active Effects",
+   "finish": "neon_glow",
+   "side": "effect",
+   "desc": "Offense, debuffs & proactive power"
+  },
+  "reactive_effect": {
+   "label": "Reactive Effects",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "desc": "Mitigation, healing, immunities & resource return"
+  }
+ },
+ "keywords": [
+  {
+   "id": "melee_hit",
+   "label": "Melee Hit",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Copper",
+   "hex": "#B87333",
+   "definition": "proc_events.on_hit with melee attack_type.",
+   "caveats": [],
+   "nodes": [
+    3,
+    70
+   ],
+   "linkedEffects": {
+    "peril_control": [
+     70
+    ],
+    "toughness_replenish": [
+     3
+    ]
+   },
+   "fedBy": [
+    "attack_speed",
+    "cleave_impact"
+   ]
+  },
+  {
+   "id": "heavy_attack",
+   "label": "Heavy Attack",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Burnished Bronze",
+   "hex": "#A97142",
+   "definition": "Heavy melee attack (charged) hits, kills, or wind-up.",
+   "caveats": [],
+   "nodes": [
+    72
+   ],
+   "linkedEffects": {
+    "electrocution": [
+     72
+    ]
+   },
+   "fedBy": [
+    "attack_speed"
+   ]
+  },
+  {
+   "id": "melee_kill",
+   "label": "Melee Kill",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Crimson Steel",
+   "hex": "#9E2B35",
+   "definition": "proc_events.on_kill with melee damage.",
+   "caveats": [],
+   "nodes": [
+    6,
+    28,
+    47,
+    50
+   ],
+   "linkedEffects": {
+    "damage_bonus": [
+     28,
+     47,
+     50
+    ],
+    "peril_control": [
+     6
+    ]
+   },
+   "fedBy": [
+    "crit_chance",
+    "damage_bonus",
+    "electrocution",
+    "rending"
+   ]
+  },
+  {
+   "id": "ranged_hit",
+   "label": "Ranged Hit",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Rose Titanium",
+   "hex": "#C98C9A",
+   "definition": "proc_events.on_hit with ranged attack_type.",
+   "caveats": [],
+   "nodes": [
+    70
+   ],
+   "linkedEffects": {
+    "peril_control": [
+     70
+    ]
+   },
+   "fedBy": [
+    "ammo_reload",
+    "attack_speed"
+   ]
+  },
+  {
+   "id": "ranged_kill",
+   "label": "Ranged Kill",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Ruby Chrome",
+   "hex": "#B3123F",
+   "definition": "Ranged killing blow (DoT ticks generally do not count as ranged).",
+   "caveats": [],
+   "nodes": [
+    6,
+    28,
+    47,
+    50
+   ],
+   "linkedEffects": {
+    "damage_bonus": [
+     28,
+     47,
+     50
+    ],
+    "peril_control": [
+     6
+    ]
+   },
+   "fedBy": [
+    "ammo_reload",
+    "crit_chance",
+    "damage_bonus",
+    "rending"
+   ]
+  },
+  {
+   "id": "weakspot",
+   "label": "Weakspot",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Magenta Alloy",
+   "hex": "#B0337F",
+   "definition": "Weakspot hit or kill (melee and/or ranged).",
+   "caveats": [],
+   "nodes": [
+    3,
+    21,
+    36,
+    60,
+    67
+   ],
+   "linkedEffects": {
+    "crit_chance": [
+     36
+    ],
+    "damage_bonus": [
+     21,
+     60
+    ],
+    "peril_control": [
+     67
+    ],
+    "toughness_replenish": [
+     3
+    ]
+   },
+   "fedBy": []
+  },
+  {
+   "id": "crit",
+   "label": "Critical Hit / Kill",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Gilded Brass",
+   "hex": "#E0B038",
+   "definition": "Critical strike hit or kill (melee and/or ranged).",
+   "caveats": [],
+   "nodes": [
+    4,
+    7,
+    33
+   ],
+   "linkedEffects": {
+    "damage_bonus": [
+     7
+    ],
+    "immunities": [
+     33
+    ],
+    "mobility_utility": [
+     4
+    ],
+    "toughness_replenish": [
+     4
+    ]
+   },
+   "fedBy": [
+    "crit_chance"
+   ]
+  },
+  {
+   "id": "elite_special_kill",
+   "label": "Elite / Specialist / Boss",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Crimson Titanium",
+   "hex": "#C43A50",
+   "definition": "Hitting or killing Elites, Specialists, Monstrosities, or Captains.",
+   "caveats": [],
+   "nodes": [
+    5,
+    8,
+    26,
+    45,
+    52,
+    59
+   ],
+   "linkedEffects": {
+    "cooldown_reduction": [
+     26
+    ],
+    "damage_bonus": [
+     8,
+     45,
+     52,
+     59
+    ],
+    "soulblaze": [
+     5
+    ]
+   },
+   "fedBy": [
+    "damage_bonus",
+    "rending"
+   ]
+  },
+  {
+   "id": "block",
+   "label": "Block",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Teal Steel",
+   "hex": "#3F8A8C",
+   "definition": "proc_events.on_block (melee blocks and shield-blocked gunfire).",
+   "caveats": [],
+   "nodes": [
+    38
+   ],
+   "linkedEffects": {
+    "block_stamina": [
+     38
+    ]
+   },
+   "fedBy": [
+    "block_stamina"
+   ]
+  },
+  {
+   "id": "combat_ability",
+   "label": "Combat Ability",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Anodized Indigo",
+   "hex": "#4B4FB8",
+   "definition": "Activating or sustaining your Combat Ability (F).",
+   "caveats": [],
+   "nodes": [
+    14,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    29,
+    39,
+    41,
+    42,
+    43,
+    45,
+    63
+   ],
+   "linkedEffects": {
+    "all_dr": [
+     19
+    ],
+    "attack_speed": [
+     14
+    ],
+    "cooldown_reduction": [
+     45
+    ],
+    "crit_chance": [
+     17
+    ],
+    "damage_bonus": [
+     17,
+     19,
+     21
+    ],
+    "electrocution": [
+     43
+    ],
+    "immunities": [
+     17
+    ],
+    "mobility_utility": [
+     22
+    ],
+    "peril_control": [
+     14,
+     16,
+     17,
+     18,
+     29,
+     63
+    ],
+    "soulblaze": [
+     20
+    ],
+    "stagger_suppress": [
+     16
+    ],
+    "tdr": [
+     17,
+     41
+    ],
+    "team_utility": [
+     39,
+     42
+    ],
+    "toughness_replenish": [
+     17,
+     41
+    ],
+    "unkillable": [
+     63
+    ]
+   },
+   "fedBy": [
+    "cooldown_reduction"
+   ]
+  },
+  {
+   "id": "blitz_grenade",
+   "label": "Blitz / Grenade",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Amber Steel",
+   "hex": "#D4863B",
+   "definition": "Using, hitting, or killing with your Blitz / Grenade ability (G).",
+   "caveats": [],
+   "nodes": [
+    9,
+    10,
+    11,
+    12,
+    30,
+    47,
+    51,
+    56
+   ],
+   "linkedEffects": {
+    "cleave_impact": [
+     10,
+     11
+    ],
+    "cooldown_reduction": [
+     56
+    ],
+    "damage_bonus": [
+     9,
+     10,
+     30
+    ],
+    "electrocution": [
+     12
+    ],
+    "peril_control": [
+     47
+    ],
+    "stagger_suppress": [
+     9,
+     12
+    ],
+    "toughness_replenish": [
+     51
+    ]
+   },
+   "fedBy": [
+    "cooldown_reduction"
+   ]
+  },
+  {
+   "id": "tag_ping",
+   "label": "Tag / Mark Enemy",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Cobalt Steel",
+   "hex": "#3557A8",
+   "definition": "Tagging/marking an enemy or hitting/killing a marked target.",
+   "caveats": [],
+   "nodes": [
+    46,
+    53,
+    54,
+    55
+   ],
+   "linkedEffects": {
+    "crit_chance": [
+     46
+    ],
+    "damage_bonus": [
+     46,
+     53,
+     55
+    ],
+    "immunities": [
+     46
+    ],
+    "mobility_utility": [
+     46
+    ],
+    "peril_control": [
+     54
+    ],
+    "toughness_replenish": [
+     46
+    ]
+   },
+   "fedBy": []
+  },
+  {
+   "id": "damage_taken",
+   "label": "Damage Taken",
+   "quadrant": "reactive_trigger",
+   "finish": "pastel_gloss",
+   "side": "trigger",
+   "material": "Pastel Coral Gloss",
+   "hex": "#F4A28C",
+   "definition": "proc_events.on_damage_taken / on_player_hit_received or toughness break.",
+   "caveats": [],
+   "nodes": [
+    76
+   ],
+   "linkedEffects": {
+    "all_dr": [
+     76
+    ]
+   },
+   "fedBy": []
+  },
+  {
+   "id": "target_burning",
+   "label": "Target Burning / DoT",
+   "quadrant": "reactive_trigger",
+   "finish": "pastel_gloss",
+   "side": "trigger",
+   "material": "Pastel Peach-Gold Gloss",
+   "hex": "#F6C99A",
+   "definition": "Target afflicted by Burn, Bleed, Soulblaze, or similar DoT status.",
+   "caveats": [],
+   "nodes": [
+    25,
+    57,
+    66
+   ],
+   "linkedEffects": {
+    "crit_chance": [
+     66
+    ],
+    "peril_control": [
+     57
+    ],
+    "soulblaze": [
+     25
+    ],
+    "toughness_replenish": [
+     66
+    ]
+   },
+   "fedBy": [
+    "soulblaze"
+   ]
+  },
+  {
+   "id": "coherency",
+   "label": "Coherency",
+   "quadrant": "reactive_trigger",
+   "finish": "pastel_gloss",
+   "side": "trigger",
+   "material": "Pastel Mint-Aqua Gloss",
+   "hex": "#9FE3D2",
+   "definition": "Allies within Coherency range (or Coherency aura active).",
+   "caveats": [],
+   "nodes": [
+    13,
+    15,
+    24,
+    51,
+    58
+   ],
+   "linkedEffects": {
+    "cooldown_reduction": [
+     15
+    ],
+    "crit_chance": [
+     24
+    ],
+    "damage_bonus": [
+     13
+    ],
+    "peril_control": [
+     58
+    ],
+    "team_utility": [
+     13,
+     15,
+     24,
+     51
+    ]
+   },
+   "fedBy": [
+    "team_utility"
+   ]
+  },
+  {
+   "id": "always_on",
+   "label": "Always-On",
+   "quadrant": "reactive_trigger",
+   "finish": "pastel_gloss",
+   "side": "trigger",
+   "material": "Pearl Silver Gloss",
+   "hex": "#D9DDE3",
+   "definition": "Permanent / passive stat (no trigger required).",
+   "caveats": [],
+   "nodes": [
+    6,
+    23,
+    27,
+    32,
+    34,
+    37,
+    40,
+    44,
+    61,
+    62,
+    64,
+    68,
+    69,
+    77,
+    78,
+    79,
+    81
+   ],
+   "linkedEffects": {
+    "all_dr": [
+     77
+    ],
+    "attack_speed": [
+     64
+    ],
+    "block_stamina": [
+     32
+    ],
+    "cooldown_reduction": [
+     23,
+     40
+    ],
+    "damage_bonus": [
+     68,
+     69,
+     81
+    ],
+    "max_stats": [
+     44,
+     61,
+     79
+    ],
+    "mobility_utility": [
+     27
+    ],
+    "peril_control": [
+     6,
+     34,
+     78
+    ],
+    "tdr": [
+     62
+    ],
+    "team_utility": [
+     37
+    ],
+    "toughness_replenish": [
+     79
+    ]
+   },
+   "fedBy": []
+  },
+  {
+   "id": "electrocution",
+   "label": "Electrocution",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Electric Cyan",
+   "hex": "#19E6FF",
+   "definition": "Electrocution shock stun and DoT.",
+   "caveats": [],
+   "nodes": [
+    12,
+    43,
+    72
+   ],
+   "linkedTriggers": {
+    "blitz_grenade": [
+     12
+    ],
+    "combat_ability": [
+     43
+    ],
+    "heavy_attack": [
+     72
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "melee_kill"
+   ]
+  },
+  {
+   "id": "stagger_suppress",
+   "label": "Stagger / Suppression",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Amber",
+   "hex": "#FFB000",
+   "definition": "Stagger, push, knockdown, or suppression applied to enemies.",
+   "caveats": [],
+   "nodes": [
+    9,
+    12,
+    16
+   ],
+   "linkedTriggers": {
+    "blitz_grenade": [
+     9,
+     12
+    ],
+    "combat_ability": [
+     16
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": []
+  },
+  {
+   "id": "damage_bonus",
+   "label": "Damage Bonus",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Ruby",
+   "hex": "#FF3366",
+   "definition": "Additive damage-bucket bonuses (+X% Damage / Weakspot / Finesse / Backstab).",
+   "caveats": [],
+   "nodes": [
+    7,
+    8,
+    9,
+    10,
+    13,
+    17,
+    19,
+    21,
+    28,
+    30,
+    35,
+    45,
+    46,
+    47,
+    50,
+    52,
+    53,
+    55,
+    59,
+    60,
+    68,
+    69,
+    73,
+    74,
+    75,
+    81
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     68,
+     69,
+     81
+    ],
+    "blitz_grenade": [
+     9,
+     10,
+     30
+    ],
+    "coherency": [
+     13
+    ],
+    "combat_ability": [
+     17,
+     19,
+     21
+    ],
+    "crit": [
+     7
+    ],
+    "elite_special_kill": [
+     8,
+     45,
+     52,
+     59
+    ],
+    "melee_kill": [
+     28,
+     47,
+     50
+    ],
+    "peril_state": [
+     35,
+     73
+    ],
+    "ranged_kill": [
+     28,
+     47,
+     50
+    ],
+    "tag_ping": [
+     46,
+     53,
+     55
+    ],
+    "warp_attack": [
+     28,
+     74,
+     75
+    ],
+    "weakspot": [
+     21,
+     60
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "melee_kill",
+    "ranged_kill",
+    "elite_special_kill"
+   ]
+  },
+  {
+   "id": "crit_chance",
+   "label": "Crit Chance & Damage",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Solar Gold",
+   "hex": "#FFE042",
+   "definition": "Critical strike chance, guaranteed crits, and critical strike damage.",
+   "caveats": [],
+   "nodes": [
+    17,
+    24,
+    36,
+    46,
+    66
+   ],
+   "linkedTriggers": {
+    "coherency": [
+     24
+    ],
+    "combat_ability": [
+     17
+    ],
+    "tag_ping": [
+     46
+    ],
+    "target_burning": [
+     66
+    ],
+    "weakspot": [
+     36
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "crit",
+    "melee_kill",
+    "ranged_kill"
+   ]
+  },
+  {
+   "id": "attack_speed",
+   "label": "Attack Speed",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Volt-Cyan",
+   "hex": "#3DF5FF",
+   "definition": "stat_buffs.attack_speed / melee_attack_speed / ranged_attack_speed.",
+   "caveats": [],
+   "nodes": [
+    14,
+    64
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     64
+    ],
+    "combat_ability": [
+     14
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "melee_hit",
+    "ranged_hit",
+    "heavy_attack"
+   ]
+  },
+  {
+   "id": "rending",
+   "label": "Rending",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Ultraviolet",
+   "hex": "#A64DFF",
+   "definition": "Personal rending_multiplier (armor penetration).",
+   "caveats": [],
+   "nodes": [
+    80
+   ],
+   "linkedTriggers": {
+    "peril_state": [
+     80
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "melee_kill",
+    "ranged_kill",
+    "elite_special_kill"
+   ]
+  },
+  {
+   "id": "cleave_impact",
+   "label": "Cleave & Impact",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Sunburst",
+   "hex": "#FFC83D",
+   "definition": "Hit-mass cleave and impact (stagger strength) modifiers.",
+   "caveats": [],
+   "nodes": [
+    10,
+    11,
+    65
+   ],
+   "linkedTriggers": {
+    "blitz_grenade": [
+     10,
+     11
+    ],
+    "peril_state": [
+     65
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "melee_hit"
+   ]
+  },
+  {
+   "id": "ammo_reload",
+   "label": "Ammo / Reload / Recoil",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Brass",
+   "hex": "#E3B65A",
+   "definition": "Ammo reserve, clip refill, reload speed, recoil/sway/spread.",
+   "caveats": [],
+   "nodes": [
+    71
+   ],
+   "linkedTriggers": {
+    "peril_state": [
+     71
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "ranged_hit",
+    "ranged_kill"
+   ]
+  },
+  {
+   "id": "mobility_utility",
+   "label": "Move Speed / Stealth / Utility",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Seafoam",
+   "hex": "#4DFFC3",
+   "definition": "Movement speed, sprint speed, dashes, stealth, smoke, threat reduction.",
+   "caveats": [],
+   "nodes": [
+    4,
+    22,
+    27,
+    46
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     27
+    ],
+    "combat_ability": [
+     22
+    ],
+    "crit": [
+     4
+    ],
+    "tag_ping": [
+     46
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": []
+  },
+  {
+   "id": "all_dr",
+   "label": "All-Damage Resistance",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Sapphire Sparkle",
+   "hex": "#1F4FD8",
+   "definition": "damage_taken_multiplier — reduces Toughness AND Health damage. Separate sources multiply: 1 − Π(1 − x).",
+   "caveats": [
+    "Separate damage_taken_multiplier sources combine multiplicatively: 1 − Π(1 − x)."
+   ],
+   "nodes": [
+    19,
+    76,
+    77
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     77
+    ],
+    "combat_ability": [
+     19
+    ],
+    "damage_taken": [
+     76
+    ]
+   },
+   "stackMode": "multiplicative",
+   "feeds": []
+  },
+  {
+   "id": "tdr",
+   "label": "Toughness DR",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Cyan Sparkle",
+   "hex": "#18A8D8",
+   "definition": "toughness_damage_taken_multiplier — multiplicative across sources.",
+   "caveats": [
+    "Separate toughness_damage_taken_multiplier sources combine multiplicatively: 1 − Π(1 − x)."
+   ],
+   "nodes": [
+    17,
+    31,
+    41,
+    62
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     62
+    ],
+    "combat_ability": [
+     17,
+     41
+    ],
+    "peril_state": [
+     31
+    ]
+   },
+   "stackMode": "multiplicative",
+   "feeds": []
+  },
+  {
+   "id": "toughness_replenish",
+   "label": "Toughness Replenishment",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Emerald Sparkle",
+   "hex": "#12A150",
+   "definition": "Instant Toughness replenishment or Toughness regeneration over time.",
+   "caveats": [],
+   "nodes": [
+    1,
+    2,
+    3,
+    4,
+    17,
+    41,
+    46,
+    49,
+    51,
+    66,
+    79
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     79
+    ],
+    "blitz_grenade": [
+     51
+    ],
+    "combat_ability": [
+     17,
+     41
+    ],
+    "crit": [
+     4
+    ],
+    "melee_hit": [
+     3
+    ],
+    "peril_state": [
+     2,
+     49
+    ],
+    "tag_ping": [
+     46
+    ],
+    "target_burning": [
+     66
+    ],
+    "warp_attack": [
+     1
+    ],
+    "weakspot": [
+     3
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": []
+  },
+  {
+   "id": "max_stats",
+   "label": "Max HP / Toughness / Stamina",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Silver-Jade Sparkle",
+   "hex": "#5AD4B4",
+   "definition": "Flat or percentage increases to Max Health, Max Toughness, or Max Stamina.",
+   "caveats": [],
+   "nodes": [
+    44,
+    61,
+    79
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     44,
+     61,
+     79
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": []
+  },
+  {
+   "id": "unkillable",
+   "label": "Unkillable / Death Resist",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Pearl-Gold Sparkle",
+   "hex": "#E9D27A",
+   "definition": "keywords.unkillable / resist_death / cheat-death trigger.",
+   "caveats": [],
+   "nodes": [
+    63,
+    73
+   ],
+   "linkedTriggers": {
+    "combat_ability": [
+     63
+    ],
+    "peril_state": [
+     73
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": []
+  },
+  {
+   "id": "immunities",
+   "label": "Immunities (Stun/Suppress/Slow)",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Ice-Blue Sparkle",
+   "hex": "#7CC4F2",
+   "definition": "stun_immune, suppression_immune, uninterruptible, slow resistance.",
+   "caveats": [],
+   "nodes": [
+    17,
+    27,
+    33,
+    46,
+    77
+   ],
+   "linkedTriggers": {
+    "combat_ability": [
+     17
+    ],
+    "crit": [
+     33
+    ],
+    "peril_state": [
+     27,
+     77
+    ],
+    "tag_ping": [
+     46
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": []
+  },
+  {
+   "id": "block_stamina",
+   "label": "Block / Stamina / Dodge",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Teal Sparkle",
+   "hex": "#1A9C9C",
+   "definition": "Block cost reduction, stamina regen/restore, extra dodges, sprint cost.",
+   "caveats": [],
+   "nodes": [
+    32,
+    38
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     32
+    ],
+    "block": [
+     38
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "block"
+   ]
+  },
+  {
+   "id": "cooldown_reduction",
+   "label": "Ability CDR / Blitz Regen",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Amethyst Sparkle",
+   "hex": "#8A3FD1",
+   "definition": "Combat Ability cooldown reduction, extra charges, and Blitz/Grenade regen.",
+   "caveats": [],
+   "nodes": [
+    15,
+    23,
+    26,
+    40,
+    45,
+    56
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     23,
+     40
+    ],
+    "blitz_grenade": [
+     56
+    ],
+    "coherency": [
+     15
+    ],
+    "combat_ability": [
+     45
+    ],
+    "elite_special_kill": [
+     26
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "combat_ability",
+    "blitz_grenade"
+   ]
+  },
+  {
+   "id": "team_utility",
+   "label": "Team Utility / Coherency / Wounds",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Rose-Gold Sparkle",
+   "hex": "#E2848A",
+   "definition": "Team-wide aura sharing, revive speed, coherency radius, +Wounds, ally buffs.",
+   "caveats": [],
+   "nodes": [
+    13,
+    15,
+    24,
+    37,
+    39,
+    42,
+    51
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     37
+    ],
+    "coherency": [
+     13,
+     15,
+     24,
+     51
+    ],
+    "combat_ability": [
+     39,
+     42
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "coherency"
+   ]
+  },
+  {
+   "id": "warp_attack",
+   "label": "Warp Attack / Kill",
+   "quadrant": "active_trigger",
+   "finish": "metallic",
+   "side": "trigger",
+   "material": "Aetheric Chrome",
+   "hex": "#7C5CFF",
+   "definition": "Attacks or kills dealt by Warp-typed damage (Force Staffs, Force Sword specials, Blitzes, Soulblaze).",
+   "caveats": [],
+   "nodes": [
+    1,
+    28,
+    74,
+    75
+   ],
+   "linkedEffects": {
+    "damage_bonus": [
+     28,
+     74,
+     75
+    ],
+    "toughness_replenish": [
+     1
+    ]
+   },
+   "fedBy": [
+    "soulblaze"
+   ]
+  },
+  {
+   "id": "peril_state",
+   "label": "Peril / Quell / Warp Charge",
+   "quadrant": "reactive_trigger",
+   "finish": "pastel_gloss",
+   "side": "trigger",
+   "material": "Pastel Violet Gloss",
+   "hex": "#C8A6F8",
+   "definition": "Generating, quelling, or holding Peril (Warp Charge %) or Warp Siphon charges.",
+   "caveats": [],
+   "nodes": [
+    2,
+    27,
+    31,
+    35,
+    48,
+    49,
+    65,
+    71,
+    73,
+    77,
+    80
+   ],
+   "linkedEffects": {
+    "ammo_reload": [
+     71
+    ],
+    "cleave_impact": [
+     65
+    ],
+    "damage_bonus": [
+     35,
+     73
+    ],
+    "immunities": [
+     27,
+     77
+    ],
+    "peril_control": [
+     48
+    ],
+    "rending": [
+     80
+    ],
+    "tdr": [
+     31
+    ],
+    "toughness_replenish": [
+     2,
+     49
+    ],
+    "unkillable": [
+     73
+    ]
+   },
+   "fedBy": [
+    "peril_control"
+   ]
+  },
+  {
+   "id": "soulblaze",
+   "label": "Soulblaze",
+   "quadrant": "active_effect",
+   "finish": "neon_glow",
+   "side": "effect",
+   "material": "Neon Warp Azure",
+   "hex": "#29B6FF",
+   "definition": "Warpfire DoT stacks applied to enemies (ticks every 0.75s, up to 31 stacks; counts as Warp damage).",
+   "caveats": [
+    "Soulblaze (warpfire) caps at 31 stacks per enemy and ticks every 0.75s with low Carapace armor scaling."
+   ],
+   "nodes": [
+    5,
+    20,
+    25
+   ],
+   "linkedTriggers": {
+    "combat_ability": [
+     20
+    ],
+    "elite_special_kill": [
+     5
+    ],
+    "target_burning": [
+     25
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "target_burning",
+    "warp_attack"
+   ]
+  },
+  {
+   "id": "peril_control",
+   "label": "Peril Quell / Cost Reduction",
+   "quadrant": "reactive_effect",
+   "finish": "candy_sparkle",
+   "side": "effect",
+   "material": "Candy Astral Violet",
+   "hex": "#9B5DE5",
+   "definition": "Instant Peril quelling, Peril generation reduction, active quell speed, or Overload protection.",
+   "caveats": [
+    "Quelling and Peril generation both trigger Quietude and help sustain high-Peril scaling buffs without overloading."
+   ],
+   "nodes": [
+    6,
+    14,
+    16,
+    17,
+    18,
+    29,
+    34,
+    47,
+    48,
+    54,
+    57,
+    58,
+    63,
+    67,
+    70,
+    78
+   ],
+   "linkedTriggers": {
+    "always_on": [
+     6,
+     34,
+     78
+    ],
+    "blitz_grenade": [
+     47
+    ],
+    "coherency": [
+     58
+    ],
+    "combat_ability": [
+     14,
+     16,
+     17,
+     18,
+     29,
+     63
+    ],
+    "melee_hit": [
+     70
+    ],
+    "melee_kill": [
+     6
+    ],
+    "peril_state": [
+     48
+    ],
+    "ranged_hit": [
+     70
+    ],
+    "ranged_kill": [
+     6
+    ],
+    "tag_ping": [
+     54
+    ],
+    "target_burning": [
+     57
+    ],
+    "weakspot": [
+     67
+    ]
+   },
+   "stackMode": "additive",
+   "feeds": [
+    "peril_state"
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "id": 0,
+   "talent": "not_selected",
+   "name": "Not Selected",
+   "type": "start",
+   "branch": "root",
+   "icon": "content/ui/materials/frames/talents/starting_points/starting_point_psyker",
+   "x": 1035.0,
+   "y": 285.0,
+   "nx": 0.47009,
+   "ny": 0.0,
+   "desc": "",
+   "parents": [],
+   "children": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 0,
+    "all_parents_chosen": false
+   },
+   "cost": 0,
+   "faithCost": null,
+   "triggers": [],
+   "effects": [],
+   "pairs": [],
+   "effectStats": {},
+   "alerts": [],
+   "codex": null,
+   "neighbors": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "synergyOut": [],
+   "synergy": []
+  },
+  {
+   "id": 1,
+   "talent": "psyker_toughness_on_warp_kill",
+   "name": "Soulstealer",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_2_tier_1_name_2",
+   "x": 875.0,
+   "y": 425.0,
+   "nx": 0.33333,
+   "ny": 0.06009,
+   "desc": "• 7.5% Toughness replenishes on Warp Attack Kill.",
+   "parents": [
+    0
+   ],
+   "children": [
+    5
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "warp_attack"
+   ],
+   "effects": [
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "warp_attack",
+     "effect": "toughness_replenish",
+     "condition": "7.5% Toughness on Warp Attack kill",
+     "statDelta": {
+      "value": 7.5,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "toughness_replenish": {
+     "value": 7.5,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_toughness_on_warp_kill` (`proc_buff`): triggers on `on_hit` filtered by `CheckProcFunctions.on_warp_kill`, replenishing `7.5%` Toughness immediately."
+   },
+   "neighbors": [
+    0,
+    5
+   ],
+   "synergyOut": [],
+   "synergy": [
+    5,
+    20,
+    25
+   ]
+  },
+  {
+   "id": 2,
+   "talent": "psyker_toughness_on_vent",
+   "name": "Quietude",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_2_tier_1_name_3",
+   "x": 995.0,
+   "y": 455.0,
+   "nx": 0.4359,
+   "ny": 0.07296,
+   "desc": "• 4% Toughness replenishes for each 10% of Peril Quelled or Generated (40% Toughness per 100% Peril).",
+   "parents": [
+    0
+   ],
+   "children": [
+    5,
+    6
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "peril_state"
+   ],
+   "effects": [
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "peril_state",
+     "effect": "toughness_replenish",
+     "condition": "4% Toughness per 10% Peril quelled or generated (0.4x multiplier)",
+     "statDelta": {
+      "value": 4,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "toughness_replenish": {
+     "value": 4,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "note",
+     "text": "Lua applies `abs(percentage_change) * 0.4` on `on_warp_charge_changed` for both Peril gain and Peril quell (4% Toughness per 10% Peril swing = 40% per 100% Peril), including Peril generated by `Just a Dream` and `Peril Equilibrium`."
+    }
+   ],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_toughness_on_vent` + `psyker_toughness_on_warp_generation`: fires on `on_warp_charge_changed` for both Peril gain and quell, replenishing `abs(delta) * 0.4` Toughness."
+   },
+   "neighbors": [
+    0,
+    5,
+    6
+   ],
+   "synergyOut": [],
+   "synergy": [
+    6,
+    14,
+    16,
+    17,
+    18,
+    29,
+    34,
+    47,
+    48,
+    54,
+    57,
+    58,
+    63,
+    67,
+    70,
+    78
+   ]
+  },
+  {
+   "id": 3,
+   "talent": "psyker_toughness_on_melee",
+   "name": "Warp Expenditure",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_warp_charge_generation_generates_toughness",
+   "x": 1115.0,
+   "y": 455.0,
+   "nx": 0.53846,
+   "ny": 0.07296,
+   "desc": "• 5% Toughness restored per second on Melee Weakspot Kills, up to 15% Toughness over 3 seconds.\n• 2.5% Toughness restores instantly on successful Melee Attacks (procs once per swing).",
+   "parents": [
+    0
+   ],
+   "children": [
+    6,
+    7
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "melee_hit",
+    "weakspot"
+   ],
+   "effects": [
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "melee_hit",
+     "effect": "toughness_replenish",
+     "condition": "2.5% instant Toughness on Melee hit (once per swing)",
+     "statDelta": {
+      "value": 2.5,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "weakspot",
+     "effect": "toughness_replenish",
+     "condition": "15% Toughness over 3s on Melee Weakspot kill",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "toughness_replenish": {
+     "value": 15,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "hidden",
+     "text": "`psyker_toughness_on_melee` checks `if weakspot_kill ... elseif params.target_index == 1`: killing the first target hit (`target_index == 1`) with a melee weakspot blow grants the 15% over 3s HoT and skips the 2.5% instant Toughness."
+    }
+   ],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_toughness_on_melee`: on `on_melee_hit`, melee weakspot kills apply `psyker_toughness_on_melee_buff` (`15%` over 3s); other melee hits restore `2.5%` instant Toughness on `target_index == 1`."
+   },
+   "neighbors": [
+    0,
+    6,
+    7
+   ],
+   "synergyOut": [],
+   "synergy": [
+    10,
+    11,
+    14,
+    64,
+    65
+   ]
+  },
+  {
+   "id": 4,
+   "talent": "psyker_crits_regen_toughness_movement_speed",
+   "name": "Mettle",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_1_tier_4_name_2",
+   "x": 1235.0,
+   "y": 425.0,
+   "nx": 0.64103,
+   "ny": 0.06009,
+   "desc": "• 2.5% Toughness restored per second on Critical Hits, up to 10% Toughness over 4 seconds.\n\n• +5% Movement Speed for 4 seconds on Critical Hits.\n• Stacks 3 times.\n• Can generate multiple Stacks per Critical Attack when Cleaving.",
+   "parents": [
+    0
+   ],
+   "children": [
+    7
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "crit"
+   ],
+   "effects": [
+    "mobility_utility",
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "crit",
+     "effect": "toughness_replenish",
+     "condition": "10% Toughness over 4s on Critical Hit",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "crit",
+     "effect": "mobility_utility",
+     "condition": "+5% Movement Speed x3 stacks (+15% max) for 4s on Crit",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "toughness_replenish": {
+     "value": 10,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "mobility_utility": {
+     "value": 15,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_crits_regen_toughness_movement_speed`: listens to `on_critical_strike` + `on_hit`, applying `psyker_stacking_movement_buff` (`+5%` move speed x3, 4s) and `10%` Toughness over 4s."
+   },
+   "neighbors": [
+    0,
+    7
+   ],
+   "synergyOut": [],
+   "synergy": [
+    17,
+    24,
+    36,
+    46,
+    66
+   ]
+  },
+  {
+   "id": 5,
+   "talent": "psyker_elite_kills_add_warpfire",
+   "name": "Perilous Combustion",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_2_tier_2_name_3",
+   "x": 845.0,
+   "y": 545.0,
+   "nx": 0.30769,
+   "ny": 0.11159,
+   "desc": "Killing an Elite or a Specialist applies 2 Stacks of Soulblaze to all enemies within a 4-meter radius. Up to 31 Stacks on a target.\n\n• Lasts 8 seconds.\n• Ticks every 0.75 seconds.\n\n• Does proc on Elites or Specials killed by Soulblaze, Burn or Bleed ticks.\n• Very high armor Damage.\n• Very low armor Damage vs Carapace.",
+   "parents": [
+    1,
+    2,
+    6
+   ],
+   "children": [
+    6,
+    44
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "elite_special_kill"
+   ],
+   "effects": [
+    "soulblaze"
+   ],
+   "pairs": [
+    {
+     "trigger": "elite_special_kill",
+     "effect": "soulblaze",
+     "condition": "2 Soulblaze stacks to all enemies within 4m on Elite/Specialist kill",
+     "statDelta": {
+      "value": 2,
+      "unit": "stacks",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "soulblaze": {
+     "value": 2,
+     "unit": "stacks",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "hidden",
+     "text": "`psyker_elite_kills_add_warpfire` skips kills where `damage_type == 'warpfire' and not params.attack_type` — pure Soulblaze DoT ticks cannot infinitely chain-proc Perilous Combustion (though Burn, Bleed, and direct hits still proc it)."
+    }
+   ],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_elite_kills_add_warpfire`: on Elite/Specialist `on_kill`, queries 4m broadphase around victim and applies 2 stacks of Soulblaze (`warpfire`, cap 31). Skips kills with `damage_type == 'warpfire'` and no `attack_type`."
+   },
+   "neighbors": [
+    1,
+    2,
+    6,
+    44
+   ],
+   "synergyOut": [
+    1,
+    25,
+    28,
+    57,
+    66,
+    74,
+    75
+   ],
+   "synergy": [
+    1,
+    7,
+    8,
+    9,
+    10,
+    13,
+    17,
+    19,
+    21,
+    25,
+    28,
+    30,
+    35,
+    45,
+    46,
+    47,
+    50,
+    52,
+    53,
+    55,
+    57,
+    59,
+    60,
+    66,
+    68,
+    69,
+    73,
+    74,
+    75,
+    80,
+    81
+   ]
+  },
+  {
+   "id": 6,
+   "talent": "psyker_chance_to_vent_on_kill",
+   "name": "Battle Meditation",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_2_base_2",
+   "x": 1055.0,
+   "y": 545.0,
+   "nx": 0.48718,
+   "ny": 0.11159,
+   "desc": "• -10% Peril Generation.\n\n• 10% chance to Quell 10% Peril on Kill.\n\n• Can be used to prevent the Psyker from exploding.",
+   "parents": [
+    2,
+    3,
+    5,
+    7
+   ],
+   "children": [
+    5,
+    7,
+    44
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on",
+    "melee_kill",
+    "ranged_kill"
+   ],
+   "effects": [
+    "peril_control"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "peril_control",
+     "condition": "-10% Peril Generation",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "base"
+     }
+    },
+    {
+     "trigger": "melee_kill",
+     "effect": "peril_control",
+     "condition": "10% chance to Quell 10% Peril on any Kill",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "ranged_kill",
+     "effect": "peril_control",
+     "condition": "10% chance to Quell 10% Peril on any Kill",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "peril_control": {
+     "value": 10,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_chance_to_vent_on_kill`: passive `warp_charge_amount` (`-10%`) plus `10%` chance on `on_kill` to immediately decrease Peril by `10%` via `WarpCharge.decrease_immediate`."
+   },
+   "neighbors": [
+    2,
+    3,
+    5,
+    7,
+    44
+   ],
+   "synergyOut": [
+    2,
+    27,
+    31,
+    35,
+    48,
+    49,
+    65,
+    71,
+    73,
+    77,
+    80
+   ],
+   "synergy": [
+    2,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13,
+    17,
+    19,
+    21,
+    24,
+    27,
+    28,
+    30,
+    31,
+    35,
+    36,
+    43,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    52,
+    53,
+    55,
+    59,
+    60,
+    65,
+    66,
+    68,
+    69,
+    71,
+    72,
+    73,
+    74,
+    75,
+    77,
+    80,
+    81
+   ]
+  },
+  {
+   "id": 7,
+   "talent": "psyker_crits_empower_next_attack",
+   "name": "Perfect Timing",
+   "type": "default",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_1_tier_2_name_3",
+   "x": 1265.0,
+   "y": 545.0,
+   "nx": 0.66667,
+   "ny": 0.11159,
+   "desc": "• +3% Damage for 10 seconds on Critical Attack.\n• Stacks 5 times.\n\n• Generates 1 stack per Critical Attack regardless of how many enemies have been hit.",
+   "parents": [
+    3,
+    4,
+    6
+   ],
+   "children": [
+    6,
+    44
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "crit"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "crit",
+     "effect": "damage_bonus",
+     "condition": "+3% Damage x5 stacks (+15% max) for 10s on Critical Attack",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 15,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "note",
+     "text": "Despite the internal buff name `psyker_crits_empower_warp_buff`, `stat_buffs.damage = 0.03` (+15% at 5 stacks) boosts all damage types (melee, ranged, Warp, and active DoTs), gated to 1 stack per critical swing/shot via `on_critical_strike`."
+    }
+   ],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_crits_empower_warp` -> `psyker_crits_empower_warp_buff`: grants `+3%` `stat_buffs.damage` per stack, `max_stacks = 5` (`+15%`), 10s refreshing duration on critical hit."
+   },
+   "neighbors": [
+    3,
+    4,
+    6,
+    44
+   ],
+   "synergyOut": [
+    5,
+    6,
+    8,
+    26,
+    28,
+    45,
+    47,
+    50,
+    52,
+    59
+   ],
+   "synergy": [
+    5,
+    6,
+    8,
+    17,
+    24,
+    26,
+    28,
+    36,
+    45,
+    46,
+    47,
+    50,
+    52,
+    59,
+    66
+   ]
+  },
+  {
+   "id": 8,
+   "talent": "psyker_smite_on_hit",
+   "name": "Kinetic Flayer",
+   "type": "tactical_modifier",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_2_tier_5_name_3",
+   "x": 697.5,
+   "y": 877.5,
+   "nx": 0.18162,
+   "ny": 0.25429,
+   "desc": "Attacks vs Specials, Elites, and Monstrosities have a 100% chance on Hit to trigger Brain Rupture.\n• Cooldown: 12 seconds.",
+   "parents": [
+    9
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "elite_special_kill"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "elite_special_kill",
+     "effect": "damage_bonus",
+     "condition": "100% chance on Hit vs Elite/Special/Boss to trigger Brain Rupture (12s ICD)",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [
+    {
+     "level": "hidden",
+     "text": "`psyker_smite_on_hit.check_proc_func` explicitly ignores Poxbursters (`if breed.tags.bomber then return end`), preventing accidental point-blank Poxburster detonations or wasted 12s cooldowns."
+    }
+   ],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_smite_on_hit`: `100%` proc chance on `on_hit` vs Elites/Specialists/Monstrosities with `cooldown_duration = 12s`, spawning a free `psyker_smite_kill` Brain Rupture hit."
+   },
+   "neighbors": [
+    9
+   ],
+   "synergyOut": [
+    5,
+    6,
+    26,
+    28,
+    45,
+    47,
+    50,
+    52,
+    59
+   ],
+   "synergy": [
+    5,
+    6,
+    7,
+    9,
+    10,
+    13,
+    17,
+    19,
+    21,
+    26,
+    28,
+    30,
+    35,
+    45,
+    46,
+    47,
+    50,
+    52,
+    53,
+    55,
+    59,
+    60,
+    68,
+    69,
+    73,
+    74,
+    75,
+    80,
+    81
+   ]
+  },
+  {
+   "id": 9,
+   "talent": "psyker_brain_burst_improved",
+   "name": "Brain Rupture",
+   "type": "tactical",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_brain_burst_improved",
+   "x": 770.0,
+   "y": 770.0,
+   "nx": 0.24359,
+   "ny": 0.20815,
+   "desc": "Charge up your psychic power and release it to deal immense Damage to a Single Enemy.\n• An augmented version of Brain Burst that deals +150% Damage.\n• Effective against Flak and Carapace; always targets Weakspots; cannot Critically Hit.\n• Casting at 97% Peril or higher triggers a self-explosion.",
+   "parents": [
+    44
+   ],
+   "children": [
+    8,
+    14,
+    62
+   ],
+   "exclusiveGroup": "blitz",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "blitz_grenade"
+   ],
+   "effects": [
+    "damage_bonus",
+    "stagger_suppress"
+   ],
+   "pairs": [
+    {
+     "trigger": "blitz_grenade",
+     "effect": "damage_bonus",
+     "condition": "+150% Brain Rupture Damage vs single target (auto-Weakspot, high armor pen)",
+     "statDelta": {
+      "value": 150,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "blitz_grenade",
+     "effect": "stagger_suppress",
+     "condition": "Staggers non-Monstrosity targets at 50% charge and on impact",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 150,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_brain_burst_improved`: sets `stat_buffs.smite_damage_multiplier = 1.5` (`+150%` Brain Rupture damage). Auto-targets weakspot; cannot Crit."
+   },
+   "neighbors": [
+    8,
+    14,
+    44,
+    62
+   ],
+   "synergyOut": [
+    5,
+    6,
+    8,
+    10,
+    11,
+    12,
+    26,
+    28,
+    30,
+    45,
+    47,
+    50,
+    51,
+    52,
+    56,
+    59
+   ],
+   "synergy": [
+    5,
+    6,
+    8,
+    10,
+    11,
+    12,
+    15,
+    23,
+    26,
+    28,
+    30,
+    40,
+    45,
+    47,
+    50,
+    51,
+    52,
+    56,
+    59
+   ]
+  },
+  {
+   "id": 10,
+   "talent": "psyker_grenade_throwing_knives",
+   "name": "Assail",
+   "type": "tactical",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_blitz_warp_infused_shards",
+   "x": 1310.0,
+   "y": 770.0,
+   "nx": 0.70513,
+   "ny": 0.20815,
+   "desc": "Primary attack:\n• Throw swift, homing projectiles that track the nearest enemy for 2.5 seconds.\n• Deals 225 Base Damage to the first target and costs 10% Peril.\n\nSecondary attack:\n• Launch a homing projectile that flies for 3 seconds, striking all enemies within a 50-meter radius.\n• Deals 380 Base Damage and costs 25% Peril.\n\n• Can Crit.\n• Costs 1 ammo.\n• Regenerates 1 ammo every 3 seconds.\n• Cannot Cleave through Carapace armor by default.\n\n• Warning!\n• Do not use at 100% Peril, or you will self-explode.",
+   "parents": [
+    44
+   ],
+   "children": [
+    11,
+    23,
+    62
+   ],
+   "exclusiveGroup": "blitz",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "blitz_grenade"
+   ],
+   "effects": [
+    "cleave_impact",
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "blitz_grenade",
+     "effect": "damage_bonus",
+     "condition": "Homing warp shards (225 primary / 380 aimed; 10 charges, 3s regen)",
+     "statDelta": null
+    },
+    {
+     "trigger": "blitz_grenade",
+     "effect": "cleave_impact",
+     "condition": "Piercing homing projectiles that can Crit",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_knife_replenishment` (`psyker_throwing_knives`): 10 max charges, `resource_cost_per_charge = 3s`, disables grenade pickups. Can Crit; primary 10% Peril, secondary 25% Peril."
+   },
+   "neighbors": [
+    11,
+    23,
+    44,
+    62
+   ],
+   "synergyOut": [
+    3,
+    5,
+    6,
+    8,
+    9,
+    11,
+    12,
+    26,
+    28,
+    30,
+    45,
+    47,
+    50,
+    51,
+    52,
+    56,
+    59,
+    70
+   ],
+   "synergy": [
+    3,
+    5,
+    6,
+    8,
+    9,
+    11,
+    12,
+    15,
+    23,
+    26,
+    28,
+    30,
+    40,
+    45,
+    47,
+    50,
+    51,
+    52,
+    56,
+    59,
+    70
+   ]
+  },
+  {
+   "id": 11,
+   "talent": "psyker_throwing_knives_piercing",
+   "name": "Ethereal Shards",
+   "type": "tactical_modifier",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_throwing_knives_piercing",
+   "x": 1447.5,
+   "y": 787.5,
+   "nx": 0.82265,
+   "ny": 0.21567,
+   "desc": "• Assail projectiles pierce through additional targets (+50% max hit mass for attack and impact).",
+   "parents": [
+    10
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "blitz_grenade"
+   ],
+   "effects": [
+    "cleave_impact"
+   ],
+   "pairs": [
+    {
+     "trigger": "blitz_grenade",
+     "effect": "cleave_impact",
+     "condition": "+50% Assail hit-mass cleave & impact pierce",
+     "statDelta": {
+      "value": 50,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "cleave_impact": {
+     "value": 50,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_throwing_knives_piercing`: grants `+0.5` `psyker_smite_max_hit_mass_attack_modifier` and `impact_modifier` so Assail shards cleave more targets."
+   },
+   "neighbors": [
+    10
+   ],
+   "synergyOut": [
+    3,
+    70
+   ],
+   "synergy": [
+    3,
+    9,
+    10,
+    12,
+    15,
+    23,
+    26,
+    40,
+    45,
+    56,
+    70
+   ]
+  },
+  {
+   "id": 12,
+   "talent": "psyker_grenade_chain_lightning",
+   "name": "Smite",
+   "type": "tactical",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_blitz_chain_lightning",
+   "x": 1040.0,
+   "y": 770.0,
+   "nx": 0.47436,
+   "ny": 0.20815,
+   "desc": "Unleash a torrent of chain bio-lightning that arcs between enemies, dealing Electrocuting Damage over time and inflicting high Stagger. The secondary charged attack deals increased Damage and jumps faster.\n• Max range: 16 meters. Only targets torso hitzone; cannot Critically Hit; low Damage vs Carapace.\n• Cannot Stagger Monstrosities or enemies with an active Void shield.\n• Forces a brief Quelling action upon reaching 100% Peril (~8.5% Peril quelled); releasing below 100% Peril pushes enemies back.",
+   "parents": [
+    44
+   ],
+   "children": [
+    30,
+    62,
+    72
+   ],
+   "exclusiveGroup": "blitz",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "blitz_grenade"
+   ],
+   "effects": [
+    "electrocution",
+    "stagger_suppress"
+   ],
+   "pairs": [
+    {
+     "trigger": "blitz_grenade",
+     "effect": "electrocution",
+     "condition": "Chain bio-lightning arcs up to 16m, Electrocuting and locking down hordes",
+     "statDelta": null
+    },
+    {
+     "trigger": "blitz_grenade",
+     "effect": "stagger_suppress",
+     "condition": "High continuous Stagger and pushback on release",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_increased_chain_lightning_size` (`psyker_chain_lightning`): 16m chain lightning blitz with continuous Electrocution stagger; auto-quells ~8.5% at 100% Peril instead of exploding."
+   },
+   "neighbors": [
+    30,
+    44,
+    62,
+    72
+   ],
+   "synergyOut": [
+    6,
+    9,
+    10,
+    11,
+    28,
+    30,
+    47,
+    50,
+    51,
+    56
+   ],
+   "synergy": [
+    6,
+    9,
+    10,
+    11,
+    15,
+    23,
+    26,
+    28,
+    30,
+    40,
+    45,
+    47,
+    50,
+    51,
+    56
+   ]
+  },
+  {
+   "id": 13,
+   "talent": "psyker_aura_damage_vs_elites",
+   "name": "Kinetic Presence",
+   "type": "aura",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_aura_kinetic_presence",
+   "x": 830.0,
+   "y": 1010.0,
+   "nx": 0.29487,
+   "ny": 0.31116,
+   "desc": "• +10% Damage against Elite Enemies for you and Allies in Coherency.\n\n• Does not stack with the same Aura from another Psyker.",
+   "parents": [
+    62
+   ],
+   "children": [
+    26
+   ],
+   "exclusiveGroup": "aura",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "coherency"
+   ],
+   "effects": [
+    "damage_bonus",
+    "team_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "coherency",
+     "effect": "damage_bonus",
+     "condition": "+10% Damage vs Elites (Coherency Aura)",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "coherency",
+     "effect": "team_utility",
+     "condition": "Shared +10% Elite Damage with Allies in Coherency",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 10,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_aura_damage_vs_elites`: Coherency aura (`max_stacks = 1`) granting `+10%` `damage_vs_elites` to you and allies in Coherency."
+   },
+   "neighbors": [
+    26,
+    62
+   ],
+   "synergyOut": [
+    5,
+    6,
+    8,
+    15,
+    24,
+    26,
+    28,
+    45,
+    47,
+    50,
+    51,
+    52,
+    58,
+    59
+   ],
+   "synergy": [
+    5,
+    6,
+    8,
+    15,
+    24,
+    26,
+    28,
+    37,
+    39,
+    42,
+    45,
+    47,
+    50,
+    51,
+    52,
+    58,
+    59
+   ]
+  },
+  {
+   "id": 14,
+   "talent": "psyker_ability_increase_brain_burst_speed",
+   "name": "Kinetic Resonance",
+   "type": "tactical_modifier",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_ability_increase_brain_burst_speed",
+   "x": 667.5,
+   "y": 787.5,
+   "nx": 0.15598,
+   "ny": 0.21567,
+   "desc": "Using your Combat Ability buffs Brain Rupture for 10 seconds:\n• +75% Charge Speed.\n• -50% Peril Generation.",
+   "parents": [
+    9
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "attack_speed",
+    "peril_control"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "attack_speed",
+     "condition": "+75% Brain Rupture charge speed for 10s after Combat Ability",
+     "statDelta": {
+      "value": 75,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "peril_control",
+     "condition": "-50% Brain Rupture Peril generation for 10s after Combat Ability",
+     "statDelta": {
+      "value": 50,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "attack_speed": {
+     "value": 75,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "peril_control": {
+     "value": 50,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_ability_increase_brain_burst_speed`: on `on_combat_ability`, applies `psyker_efficient_smites` (`+75%` charge speed, `-50%` Peril cost for 10s)."
+   },
+   "neighbors": [
+    9
+   ],
+   "synergyOut": [
+    2,
+    3,
+    27,
+    31,
+    35,
+    48,
+    49,
+    65,
+    70,
+    71,
+    72,
+    73,
+    77,
+    80
+   ],
+   "synergy": [
+    2,
+    3,
+    15,
+    16,
+    17,
+    23,
+    26,
+    27,
+    31,
+    35,
+    39,
+    40,
+    45,
+    48,
+    49,
+    56,
+    65,
+    70,
+    71,
+    72,
+    73,
+    77,
+    80
+   ]
+  },
+  {
+   "id": 15,
+   "talent": "psyker_cooldown_aura_improved",
+   "name": "Seer's Presence",
+   "type": "aura",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_aura_seers_presence",
+   "x": 1040.0,
+   "y": 1010.0,
+   "nx": 0.47436,
+   "ny": 0.31116,
+   "desc": "• +10% Ability Cooldown Reduction for you and Allies in Coherency.\n• Does not stack with the same Aura from another Psyker.",
+   "parents": [
+    62
+   ],
+   "children": [
+    26
+   ],
+   "exclusiveGroup": "aura",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "coherency"
+   ],
+   "effects": [
+    "cooldown_reduction",
+    "team_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "coherency",
+     "effect": "cooldown_reduction",
+     "condition": "+10% Ability Cooldown Reduction (Coherency Aura)",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "coherency",
+     "effect": "team_utility",
+     "condition": "Shared +10% Ability CDR with Allies in Coherency",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "cooldown_reduction": {
+     "value": 10,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_aura_ability_cooldown_improved`: Coherency aura (`max_stacks = 1`) granting `+10%` `combat_ability_resource_cost_per_use_modifier` (CDR)."
+   },
+   "neighbors": [
+    26,
+    62
+   ],
+   "synergyOut": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    24,
+    29,
+    30,
+    39,
+    41,
+    42,
+    43,
+    45,
+    47,
+    51,
+    56,
+    58,
+    63
+   ],
+   "synergy": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    24,
+    29,
+    30,
+    37,
+    39,
+    41,
+    42,
+    43,
+    45,
+    47,
+    51,
+    56,
+    58,
+    63
+   ]
+  },
+  {
+   "id": 16,
+   "talent": "psyker_shout_vent_warp_charge",
+   "name": "Venting Shriek",
+   "type": "ability",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_shout_vent_warp_charge",
+   "x": 729.0,
+   "y": 1749.0,
+   "nx": 0.20855,
+   "ny": 0.62833,
+   "desc": "Quells 50% Peril while releasing a cone-shaped shout that Staggers enemies in front of you.\n• Base Cooldown: 30 seconds.\n• Can be used to prevent exploding from Perils of the Warp.\n• Warp wave travels through walls up to 30m and stuns enemies within 5m in front.",
+   "parents": [
+    31
+   ],
+   "children": [
+    18,
+    61
+   ],
+   "exclusiveGroup": "combat",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "peril_control",
+    "stagger_suppress"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "peril_control",
+     "condition": "Quells 50% Peril immediately (can cancel Overload)",
+     "statDelta": {
+      "value": 50,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "stagger_suppress",
+     "condition": "30m cone shout that Staggers enemies through walls (30s CD)",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "peril_control": {
+     "value": 50,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_discharge_shout_improved` (`shout_warp_charge_vent_improved`): 30s CD, 30m cone shout through walls, immediately vents `50%` Peril and can interrupt Overload."
+   },
+   "neighbors": [
+    18,
+    31,
+    61
+   ],
+   "synergyOut": [
+    2,
+    14,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    27,
+    29,
+    31,
+    35,
+    39,
+    41,
+    42,
+    43,
+    45,
+    48,
+    49,
+    63,
+    65,
+    71,
+    73,
+    77,
+    80
+   ],
+   "synergy": [
+    2,
+    14,
+    15,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    26,
+    27,
+    29,
+    31,
+    35,
+    39,
+    40,
+    41,
+    42,
+    43,
+    45,
+    48,
+    49,
+    56,
+    63,
+    65,
+    71,
+    73,
+    77,
+    80
+   ]
+  },
+  {
+   "id": 17,
+   "talent": "psyker_combat_ability_stance",
+   "name": "Scrier's Gaze",
+   "type": "ability",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_ability_overcharge_stance",
+   "x": 1329.0,
+   "y": 1749.0,
+   "nx": 0.72137,
+   "ny": 0.62833,
+   "desc": "Enter Scrier's Gaze, Quelling 50% Peril and gaining while overcharging:\n• +10% Damage, +20% Critical Chance, +10% Weakspot Damage, +20% Toughness Damage Reduction, 2.5% Toughness/s, and Suppression Immunity.\n• Gain +1% Damage per second in Scrier's Gaze (up to +30%), lingering for 10 seconds after overcharging ends.\n• Builds Peril while active (slowed by kills); ends at 100% Peril. Base Cooldown: 25 seconds (cooldown pauses while overcharging).",
+   "parents": [
+    31
+   ],
+   "children": [
+    21,
+    22,
+    29,
+    61
+   ],
+   "exclusiveGroup": "combat",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "crit_chance",
+    "damage_bonus",
+    "immunities",
+    "peril_control",
+    "tdr",
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "damage_bonus",
+     "condition": "+10% base + up to +30% stacking Damage (+40% max) in Scrier's Gaze (10s linger)",
+     "statDelta": {
+      "value": 40,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "crit_chance",
+     "condition": "+20% Critical Chance while in Scrier's Gaze",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "tdr",
+     "condition": "+20% Toughness Damage Reduction while in Scrier's Gaze",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "toughness_replenish",
+     "condition": "2.5% Toughness/s while in Scrier's Gaze",
+     "statDelta": {
+      "value": 2.5,
+      "unit": "%/s",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "peril_control",
+     "condition": "Quells 50% Peril on activation (25s CD)",
+     "statDelta": {
+      "value": 50,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "immunities",
+     "condition": "Suppression Immunity while in Scrier's Gaze",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 40,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "crit_chance": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "tdr": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "toughness_replenish": {
+     "value": 2.5,
+     "unit": "%/s",
+     "kind": "conditional"
+    },
+    "peril_control": {
+     "value": 50,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "hidden",
+     "text": "`psyker_abilities.psyker_overcharge_stance` pauses passive cooldown regeneration while `psyker_overcharge_stance` is active, resuming during the 10s linger window. Only the `+1%/stack` Damage (+ Finesse with Precognition) lingers; Crit, TDR, Weakspot, Toughness/s, and Suppression Immunity end when overcharging stops."
+    }
+   ],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_overcharge_stance` + `psyker_overcharge_reduced_toughness_damage_taken`: 25s CD (cooldown regen paused while overcharging), vents 50% Peril, grants `+10%` Damage, `+20%` Crit, `+10%` Weakspot, `0.8` TDR (`+20%`), 2.5% Toughness/s, Suppression Immunity, and `+1%/s` Damage up to `+30%` (only the stacking bonus lingers 10s)."
+   },
+   "neighbors": [
+    21,
+    22,
+    29,
+    31,
+    61
+   ],
+   "synergyOut": [
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    14,
+    16,
+    18,
+    19,
+    20,
+    21,
+    22,
+    26,
+    27,
+    28,
+    29,
+    31,
+    33,
+    35,
+    39,
+    41,
+    42,
+    43,
+    45,
+    47,
+    48,
+    49,
+    50,
+    52,
+    59,
+    63,
+    65,
+    71,
+    73,
+    77,
+    80
+   ],
+   "synergy": [
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    14,
+    15,
+    16,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    26,
+    27,
+    28,
+    29,
+    31,
+    33,
+    35,
+    39,
+    40,
+    41,
+    42,
+    43,
+    45,
+    47,
+    48,
+    49,
+    50,
+    52,
+    56,
+    59,
+    63,
+    65,
+    71,
+    73,
+    77,
+    80
+   ]
+  },
+  {
+   "id": 18,
+   "talent": "psyker_shout_reduces_warp_charge_generation",
+   "name": "Becalming Eruption",
+   "type": "ability_modifier",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_shout_reduces_warp_charge_generation",
+   "x": 635.0,
+   "y": 1775.0,
+   "nx": 0.12821,
+   "ny": 0.63948,
+   "desc": "• -1% Peril Generation for each Enemy hit by Venting Shriek.\n• Stacks up to 25 times (-25% Peril Generation) for 5 seconds.",
+   "parents": [
+    16
+   ],
+   "children": [
+    19,
+    20
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "peril_control"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "peril_control",
+     "condition": "-1% Peril Generation per enemy hit by Venting Shriek (up to -25% for 5s)",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "peril_control": {
+     "value": 25,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_shout_reduces_warp_generation` -> `psyker_shout_warp_generation_reduction`: on `on_psyker_shout_finish`, adds 1 stack per enemy hit (`max_stacks = 25`, 5s duration, `warp_charge_amount = 0.99`/stack)."
+   },
+   "neighbors": [
+    16,
+    19,
+    20
+   ],
+   "synergyOut": [
+    2,
+    27,
+    31,
+    35,
+    48,
+    49,
+    65,
+    71,
+    73,
+    77,
+    80
+   ],
+   "synergy": [
+    2,
+    15,
+    16,
+    17,
+    23,
+    26,
+    27,
+    31,
+    35,
+    39,
+    40,
+    45,
+    48,
+    49,
+    56,
+    65,
+    71,
+    73,
+    77,
+    80
+   ]
+  },
+  {
+   "id": 19,
+   "talent": "psyker_discharge_damage_debuff",
+   "name": "Warp Rupture",
+   "type": "ability_modifier",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_shout_damage_per_warp_charge",
+   "x": 545.0,
+   "y": 1715.0,
+   "nx": 0.05128,
+   "ny": 0.61373,
+   "desc": "Venting Shriek applies a debuff to hit enemies for 8 seconds:\n• -10% Damage Dealt.\n• +10% Damage Taken.",
+   "parents": [
+    18
+   ],
+   "children": [],
+   "exclusiveGroup": "shout_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "all_dr",
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "damage_bonus",
+     "condition": "Enemies hit by Venting Shriek take +10% Damage for 8s",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "all_dr",
+     "condition": "Enemies hit by Venting Shriek deal -10% Damage for 8s",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 10,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "all_dr": {
+     "value": 10,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "note",
+     "text": "`psyker_discharge_damage_debuff` applies `stat_buffs.damage = -0.1` and `damage_taken_multiplier = 1.1` directly to hit enemies for 8s — an enemy outgoing damage debuff that reduces damage dealt to the entire team rather than a personal `damage_taken_multiplier`."
+    }
+   ],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_discharge_damage_debuff` (`special_rule`): enemies hit by Venting Shriek take `+10%` damage and deal `-10%` damage for 8s."
+   },
+   "neighbors": [
+    18
+   ],
+   "synergyOut": [
+    5,
+    6,
+    8,
+    26,
+    28,
+    45,
+    47,
+    50,
+    52,
+    59
+   ],
+   "synergy": [
+    5,
+    6,
+    8,
+    15,
+    16,
+    17,
+    23,
+    26,
+    28,
+    39,
+    40,
+    45,
+    47,
+    50,
+    52,
+    56,
+    59
+   ]
+  },
+  {
+   "id": 20,
+   "talent": "psyker_warpfire_on_shout",
+   "name": "Creeping Flames",
+   "type": "ability_modifier",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_warpfire_on_shout",
+   "x": 545.0,
+   "y": 1835.0,
+   "nx": 0.05128,
+   "ny": 0.66524,
+   "desc": "Venting Shriek applies 1 to 6 Stacks of Soulblaze to hit targets based on your current Peril (up to 6 stacks at ~83%+ Peril).\n• Lasts 8 seconds, ticking every 0.75 seconds.",
+   "parents": [
+    18
+   ],
+   "children": [],
+   "exclusiveGroup": "shout_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "soulblaze"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "soulblaze",
+     "condition": "Venting Shriek applies 1–6 Soulblaze stacks based on Peril",
+     "statDelta": {
+      "value": 6,
+      "unit": "stacks",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "soulblaze": {
+     "value": 6,
+     "unit": "stacks",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_shout_applies_warpfire`: applies `clamp(ceil(peril_percent * 6), 1, 6)` Soulblaze stacks to enemies hit by Venting Shriek."
+   },
+   "neighbors": [
+    18
+   ],
+   "synergyOut": [
+    1,
+    25,
+    28,
+    57,
+    66,
+    74,
+    75
+   ],
+   "synergy": [
+    1,
+    15,
+    16,
+    17,
+    23,
+    25,
+    26,
+    28,
+    39,
+    40,
+    45,
+    56,
+    57,
+    66,
+    74,
+    75
+   ]
+  },
+  {
+   "id": 21,
+   "talent": "psyker_overcharge_weakspot_kill_bonuses",
+   "name": "Precognition",
+   "type": "ability_modifier",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_overcharge_weakspot_kill_bonuses",
+   "x": 1475.0,
+   "y": 1685.0,
+   "nx": 0.84615,
+   "ny": 0.60086,
+   "desc": "Weakspot Kills grant 1 additional Stack while overcharging in Scrier's Gaze.\n• Each second spent in Scrier's Gaze also grants +1% Finesse Damage (up to +30%), lingering for 10 seconds after leaving Scrier's Gaze.",
+   "parents": [
+    17
+   ],
+   "children": [
+    63
+   ],
+   "exclusiveGroup": "stance_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability",
+    "weakspot"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "damage_bonus",
+     "condition": "+1% Finesse Damage/s in Scrier's Gaze (+30% max, 10s linger)",
+     "statDelta": {
+      "value": 30,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "weakspot",
+     "effect": "damage_bonus",
+     "condition": "Weakspot Kills grant +1 extra Scrier's Gaze stack",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 30,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_overchage_stance_weakspot_kills` (`special_rule`): weakspot kills add +1 Scrier's Gaze stack, and each stack also grants `+1%` Finesse Damage (up to `+30%`, 10s linger)."
+   },
+   "neighbors": [
+    17,
+    63
+   ],
+   "synergyOut": [
+    5,
+    6,
+    8,
+    26,
+    28,
+    45,
+    47,
+    50,
+    52,
+    59
+   ],
+   "synergy": [
+    5,
+    6,
+    8,
+    15,
+    16,
+    17,
+    23,
+    26,
+    28,
+    39,
+    40,
+    45,
+    47,
+    50,
+    52,
+    56,
+    59
+   ]
+  },
+  {
+   "id": 22,
+   "talent": "psyker_overcharge_increased_movement_speed",
+   "name": "Warp Speed",
+   "type": "ability_modifier",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_overcharge_increased_movement_speed",
+   "x": 1475.0,
+   "y": 1775.0,
+   "nx": 0.84615,
+   "ny": 0.63948,
+   "desc": "While overcharging in Scrier's Gaze:\n• +20% Movement Speed.\n• Does not linger after the overcharging phase ends.",
+   "parents": [
+    17
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "mobility_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "mobility_utility",
+     "condition": "+20% Movement Speed while overcharging in Scrier's Gaze",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "mobility_utility": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_overcharge_increased_movement_speed`: conditional `+20%` `movement_speed` while `keywords.psyker_overcharge` is active (does not linger)."
+   },
+   "neighbors": [
+    17
+   ],
+   "synergyOut": [],
+   "synergy": [
+    15,
+    16,
+    17,
+    23,
+    26,
+    39,
+    40,
+    45,
+    56
+   ]
+  },
+  {
+   "id": 23,
+   "talent": "psyker_throwing_knives_cast_speed",
+   "name": "Quick Shards",
+   "type": "tactical_modifier",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_throwing_knives_reduced_cooldown",
+   "x": 1417.5,
+   "y": 877.5,
+   "nx": 0.79701,
+   "ny": 0.25429,
+   "desc": "• +30% Assail charge replenish speed (reduces recharge time from 3s to 2.31s per shard).",
+   "parents": [
+    10
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "cooldown_reduction"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "cooldown_reduction",
+     "condition": "+30% Assail charge replenish speed (3s -> 2.31s)",
+     "statDelta": {
+      "value": 30,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "cooldown_reduction": {
+     "value": 30,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [
+    {
+     "level": "note",
+     "text": "`psyker_talents.psyker_throwing_knives_cast_speed` only grants `psyker_reduced_throwing_knife_cooldown` (+30% `grenade_ability_resource_regen_modifier`, reducing shard recharge from 3s to 2.31s); `psyker_throwing_knife_stacking_speed_buff` exists in `format_values` only and is never applied."
+    }
+   ],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_reduced_throwing_knife_cooldown`: passive `+30%` `stat_buffs.grenade_ability_resource_regen_modifier` (`3s / 1.3 = 2.31s` per shard)."
+   },
+   "neighbors": [
+    10
+   ],
+   "synergyOut": [
+    9,
+    10,
+    11,
+    12,
+    14,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    29,
+    30,
+    39,
+    41,
+    42,
+    43,
+    45,
+    47,
+    51,
+    56,
+    63
+   ],
+   "synergy": [
+    9,
+    10,
+    11,
+    12,
+    14,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    29,
+    30,
+    39,
+    41,
+    42,
+    43,
+    45,
+    47,
+    51,
+    56,
+    63
+   ]
+  },
+  {
+   "id": 24,
+   "talent": "psyker_aura_crit_chance_aura",
+   "name": "Prescience",
+   "type": "aura",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_aura_gunslinger_aura",
+   "x": 1250.0,
+   "y": 1010.0,
+   "nx": 0.65385,
+   "ny": 0.31116,
+   "desc": "• +5% Critical Hit Chance for you and Allies in Coherency.\n\n• Applies to all attacks that can Crit.\n• Does not stack with the same Aura from another Psyker.",
+   "parents": [
+    62
+   ],
+   "children": [
+    26
+   ],
+   "exclusiveGroup": "aura",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "coherency"
+   ],
+   "effects": [
+    "crit_chance",
+    "team_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "coherency",
+     "effect": "crit_chance",
+     "condition": "+5% Critical Hit Chance (Coherency Aura)",
+     "statDelta": {
+      "value": 5,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "coherency",
+     "effect": "team_utility",
+     "condition": "Shared +5% Crit Chance with Allies in Coherency",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "crit_chance": {
+     "value": 5,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_aura_crit_chance_aura`: Coherency aura (`max_stacks = 1`) granting `+5%` `critical_strike_chance`."
+   },
+   "neighbors": [
+    26,
+    62
+   ],
+   "synergyOut": [
+    4,
+    6,
+    7,
+    13,
+    15,
+    28,
+    33,
+    47,
+    50,
+    51,
+    58
+   ],
+   "synergy": [
+    4,
+    6,
+    7,
+    13,
+    15,
+    28,
+    33,
+    37,
+    39,
+    42,
+    47,
+    50,
+    51,
+    58
+   ]
+  },
+  {
+   "id": 25,
+   "talent": "psyker_spread_warpfire_on_kill",
+   "name": "Wildfire",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_2_tier_5_name_2",
+   "x": 965.0,
+   "y": 1535.0,
+   "nx": 0.41026,
+   "ny": 0.53648,
+   "desc": "When an Enemy dies while affected by your Soulblaze, nearby Enemies each gain up to 4 Stacks of Soulblaze. They cannot gain more Stacks than the dying Enemy had.\n\n• The amount of Soulblaze Stacks that spread depends on the amount of Soulblaze Stacks on the dying enemy:\n_______________________________\nStacks:      1|         2|        3|         4|        >4\nSpreads:  0|         2|        3|         4|          4\n_______________________________\n• Targets do not receive Soulblaze Stacks caused by the Talent if they already have 4 Stacks or more on them.\n• Daemonhosts are not valid targets.",
+   "parents": [
+    27,
+    66,
+    75
+   ],
+   "children": [
+    31,
+    75
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "target_burning"
+   ],
+   "effects": [
+    "soulblaze"
+   ],
+   "pairs": [
+    {
+     "trigger": "target_burning",
+     "effect": "soulblaze",
+     "condition": "Soulblaze deaths spread up to 4 Soulblaze stacks within 15m",
+     "statDelta": {
+      "value": 4,
+      "unit": "stacks",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "soulblaze": {
+     "value": 4,
+     "unit": "stacks",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "hidden",
+     "text": "Spreads within `15m` (`talent_settings_2.offensive_2_2.distance = 15`), dividing up to 4 Soulblaze stacks across nearby valid targets without raising any recipient above 4 total stacks (a victim dying with only 1 stack spreads 0)."
+    }
+   ],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_spread_warpfire_on_kill` (`special_rule`): dying Soulblazed enemies spread up to 4 Soulblaze stacks within `15m` (capped at victim's stacks and target's 4-stack ceiling; 1 stack spreads 0)."
+   },
+   "neighbors": [
+    27,
+    31,
+    66,
+    75
+   ],
+   "synergyOut": [
+    1,
+    28,
+    57,
+    66,
+    74,
+    75
+   ],
+   "synergy": [
+    1,
+    5,
+    20,
+    28,
+    57,
+    66,
+    74,
+    75
+   ]
+  },
+  {
+   "id": 26,
+   "talent": "psyker_2_tier_3_name_2",
+   "name": "Psykinetic's Aura",
+   "type": "ability_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_2_tier_3_name_2",
+   "x": 1055.0,
+   "y": 1145.0,
+   "nx": 0.48718,
+   "ny": 0.3691,
+   "desc": "• +50% Combat Ability Cooldown Regeneration (+0.5s restored per second) for 3 seconds when you kill an Elite or Specialist.",
+   "parents": [
+    13,
+    15,
+    24
+   ],
+   "children": [
+    32,
+    76,
+    77
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "elite_special_kill"
+   ],
+   "effects": [
+    "cooldown_reduction"
+   ],
+   "pairs": [
+    {
+     "trigger": "elite_special_kill",
+     "effect": "cooldown_reduction",
+     "condition": "+50% Ability Cooldown Regeneration (+0.5s/s) for 3s on personal Elite/Special kill",
+     "statDelta": {
+      "value": 50,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "cooldown_reduction": {
+     "value": 50,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "note",
+     "text": "Despite its legacy name, Patch 1.14.1 `psyker_aura_cooldown_reduction_on_elite_kill` leaves `coherency_extension` unused and checks `attacking_unit == template_context.unit`: only your own Elite/Specialist kills proc `psyker_cooldown_buff` (+0.5s ability cooldown restored per second for 3s, personal only)."
+    }
+   ],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_aura_cooldown_reduction_on_elite_kill` -> `psyker_cooldown_buff`: on personal Elite/Specialist `on_minion_death`, restores `0.5s` Combat Ability charge every `1s` for `3s` (`max_stacks = 1`, refreshing)."
+   },
+   "neighbors": [
+    13,
+    15,
+    24,
+    32,
+    76,
+    77
+   ],
+   "synergyOut": [
+    9,
+    10,
+    11,
+    12,
+    14,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    29,
+    30,
+    39,
+    41,
+    42,
+    43,
+    45,
+    47,
+    51,
+    56,
+    63
+   ],
+   "synergy": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    28,
+    29,
+    30,
+    35,
+    39,
+    41,
+    42,
+    43,
+    45,
+    46,
+    47,
+    50,
+    51,
+    52,
+    53,
+    55,
+    56,
+    59,
+    60,
+    63,
+    68,
+    69,
+    73,
+    74,
+    75,
+    80,
+    81
+   ]
+  },
+  {
+   "id": 27,
+   "talent": "psyker_venting_improvements",
+   "name": "Mind in Motion",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_2_tier_4_name_3",
+   "x": 875.0,
+   "y": 1445.0,
+   "nx": 0.33333,
+   "ny": 0.49785,
+   "desc": "• +5% Movement Speed.\n• Your Movement Speed is not reduced while Quelling Peril or Reloading.",
+   "parents": [
+    66,
+    74,
+    76
+   ],
+   "children": [
+    25,
+    75
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on",
+    "peril_state"
+   ],
+   "effects": [
+    "immunities",
+    "mobility_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "mobility_utility",
+     "condition": "+5% Movement Speed",
+     "statDelta": {
+      "value": 5,
+      "unit": "%",
+      "kind": "base"
+     }
+    },
+    {
+     "trigger": "peril_state",
+     "effect": "immunities",
+     "condition": "No Movement Speed penalty while Quelling Peril or Reloading",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "mobility_utility": {
+     "value": 5,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_venting_improvements`: passive `+5%` `movement_speed` plus removes movement speed slowdown while quelling Peril or reloading."
+   },
+   "neighbors": [
+    25,
+    66,
+    74,
+    75,
+    76
+   ],
+   "synergyOut": [],
+   "synergy": [
+    6,
+    14,
+    16,
+    17,
+    18,
+    29,
+    34,
+    47,
+    48,
+    54,
+    57,
+    58,
+    63,
+    67,
+    70,
+    78
+   ]
+  },
+  {
+   "id": 28,
+   "talent": "psyker_kills_stack_other_weapon_damage",
+   "name": "Malefic Momentum",
+   "type": "default",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_1_tier_2_name_2",
+   "x": 1325.0,
+   "y": 1355.0,
+   "nx": 0.71795,
+   "ny": 0.45923,
+   "desc": "• +5% Damage to Warp Attacks for 10 seconds after a non-Warp based Kill.\n• Stacks 5 times.\n\n• +5% Damage to non-Warp Attacks for 10 seconds after a Warp based Kill.\n• Stacks 5 times.",
+   "parents": [
+    32
+   ],
+   "children": [
+    33,
+    67
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "melee_kill",
+    "ranged_kill",
+    "warp_attack"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "melee_kill",
+     "effect": "damage_bonus",
+     "condition": "+5% Warp Damage x5 (+25% max) for 10s on non-Warp kill",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "ranged_kill",
+     "effect": "damage_bonus",
+     "condition": "+5% Warp Damage x5 (+25% max) for 10s on non-Warp kill",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "warp_attack",
+     "effect": "damage_bonus",
+     "condition": "+5% non-Warp Damage x5 (+25% max) for 10s on Warp kill",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 25,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "hidden",
+     "text": "`psyker_cycle_stacking_non_warp_damage` implements non-Warp damage via `stat_buffs.damage = +0.05` and `stat_buffs.warp_damage = -0.05` per stack, meaning non-Warp DoTs (Bleed/Burn) and physical explosions also receive up to +25% damage."
+    }
+   ],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_kills_stack_other_weapon_damage`: non-Warp kills stack `psyker_cycle_stacking_warp_damage` (`+5%` x5, 10s); Warp kills stack `psyker_cycle_stacking_non_warp_damage` (`+5%` x5, 10s)."
+   },
+   "neighbors": [
+    32,
+    33,
+    67
+   ],
+   "synergyOut": [
+    5,
+    6,
+    8,
+    26,
+    45,
+    47,
+    50,
+    52,
+    59
+   ],
+   "synergy": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13,
+    17,
+    19,
+    20,
+    21,
+    24,
+    25,
+    26,
+    30,
+    35,
+    36,
+    43,
+    45,
+    46,
+    47,
+    50,
+    52,
+    53,
+    55,
+    59,
+    60,
+    66,
+    68,
+    69,
+    71,
+    72,
+    73,
+    74,
+    75,
+    80,
+    81
+   ]
+  },
+  {
+   "id": 29,
+   "talent": "psyker_overcharge_reduced_warp_charge",
+   "name": "Reality Anchor",
+   "type": "ability_modifier",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_overcharge_reduced_warp_charge",
+   "x": 1475.0,
+   "y": 1865.0,
+   "nx": 0.84615,
+   "ny": 0.67811,
+   "desc": "While overcharging in Scrier's Gaze:\n• -20% Peril Generated.\n• +70% Active Quelling Speed.\n• Does not linger after the overcharging phase ends.",
+   "parents": [
+    17
+   ],
+   "children": [
+    63
+   ],
+   "exclusiveGroup": "stance_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "peril_control"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "peril_control",
+     "condition": "-20% Peril Generated and +70% Active Quelling while in Scrier's Gaze",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "peril_control": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_overcharge_reduced_warp_charge`: conditional `warp_charge_amount = 0.8` (`-20%` Peril gen) and `vent_warp_charge_speed = 0.7` (`+70%` active quell) while `keywords.psyker_overcharge` is active."
+   },
+   "neighbors": [
+    17,
+    63
+   ],
+   "synergyOut": [
+    2,
+    27,
+    31,
+    35,
+    48,
+    49,
+    65,
+    71,
+    73,
+    77,
+    80
+   ],
+   "synergy": [
+    2,
+    15,
+    16,
+    17,
+    23,
+    26,
+    27,
+    31,
+    35,
+    39,
+    40,
+    45,
+    48,
+    49,
+    56,
+    65,
+    71,
+    73,
+    77,
+    80
+   ]
+  },
+  {
+   "id": 30,
+   "talent": "psyker_chain_lightning_improved_target_buff",
+   "name": "Enfeeble",
+   "type": "tactical_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_chain_lightning_improved_target_buff",
+   "x": 1177.5,
+   "y": 787.5,
+   "nx": 0.59188,
+   "ny": 0.21567,
+   "desc": "• +10% Damage Taken from all sources for enemies affected by Smite's Electrocution.",
+   "parents": [
+    12
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "blitz_grenade"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "blitz_grenade",
+     "effect": "damage_bonus",
+     "condition": "+10% Damage Taken from all sources on Smite-Electrocuted enemies",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 10,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_chain_lightning_improved_target_buff`: enemies electrocuted by Smite (or Charged Strike) take `+10%` increased damage from all sources."
+   },
+   "neighbors": [
+    12
+   ],
+   "synergyOut": [
+    5,
+    6,
+    8,
+    26,
+    28,
+    45,
+    47,
+    50,
+    52,
+    59
+   ],
+   "synergy": [
+    5,
+    6,
+    8,
+    9,
+    10,
+    12,
+    15,
+    23,
+    26,
+    28,
+    40,
+    45,
+    47,
+    50,
+    52,
+    56,
+    59
+   ]
+  },
+  {
+   "id": 31,
+   "talent": "psyker_warp_charge_reduces_toughness_damage_taken",
+   "name": "One with the Warp",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_2_tier_4_name_2",
+   "x": 1055.0,
+   "y": 1655.0,
+   "nx": 0.48718,
+   "ny": 0.58798,
+   "desc": "• +10% to +33% Toughness Damage Reduction based on your current Peril.\n\n• Always grants a minimum of +10% Toughness Damage Reduction regardless of current Peril amount and scales linearly:\n_______________________________\nPeril:       0|   20|  40|   50|   60|   80| 100\nTDR(%): 10| ~15| ~19| ~22| ~24| ~28|   33\n_______________________________",
+   "parents": [
+    25,
+    64,
+    67,
+    75,
+    77
+   ],
+   "children": [
+    16,
+    17,
+    39
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "peril_state"
+   ],
+   "effects": [
+    "tdr"
+   ],
+   "pairs": [
+    {
+     "trigger": "peril_state",
+     "effect": "tdr",
+     "condition": "+10% base to +33% Toughness DR scaling linearly with Peril (0–100%)",
+     "statDelta": {
+      "value": 33,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "tdr": {
+     "value": 33,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_warp_charge_reduces_toughness_damage_taken`: lerps `toughness_damage_taken_multiplier` linearly from `0.90` (`+10%` TDR) at 0% Peril to `0.67` (`+33%` TDR) at 100% Peril."
+   },
+   "neighbors": [
+    16,
+    17,
+    25,
+    39,
+    64,
+    67,
+    75,
+    77
+   ],
+   "synergyOut": [],
+   "synergy": [
+    6,
+    14,
+    16,
+    17,
+    18,
+    29,
+    34,
+    47,
+    48,
+    54,
+    57,
+    58,
+    63,
+    67,
+    70,
+    78
+   ]
+  },
+  {
+   "id": 32,
+   "talent": "psyker_improved_dodge",
+   "name": "Anticipation",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_1_tier_4_name_3",
+   "x": 1235.0,
+   "y": 1265.0,
+   "nx": 0.64103,
+   "ny": 0.4206,
+   "desc": "• +1 Effective Dodges.\n\n• +50% Dodge duration.\n• Increases from 0.2 to 0.3 seconds.",
+   "parents": [
+    26
+   ],
+   "children": [
+    28,
+    33,
+    65
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "block_stamina"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "block_stamina",
+     "condition": "+1 Effective Dodge & +50% Dodge linger duration (0.2s -> 0.3s)",
+     "statDelta": {
+      "value": 1,
+      "unit": "flat",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "block_stamina": {
+     "value": 1,
+     "unit": "flat",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_improved_dodge`: passive `+1` `extra_consecutive_dodges` and `+50%` `dodge_linger_time_modifier` (0.2s -> 0.3s)."
+   },
+   "neighbors": [
+    26,
+    28,
+    33,
+    65
+   ],
+   "synergyOut": [
+    38
+   ],
+   "synergy": [
+    38
+   ]
+  },
+  {
+   "id": 33,
+   "talent": "psyker_dodge_after_crits",
+   "name": "Empathic Evasion",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_1_tier_4_name_1",
+   "x": 1235.0,
+   "y": 1445.0,
+   "nx": 0.64103,
+   "ny": 0.49785,
+   "desc": "• A Critical Hit makes you count as Dodging against Ranged Attacks for 1 second.",
+   "parents": [
+    28,
+    32,
+    65
+   ],
+   "children": [
+    64,
+    67
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "crit"
+   ],
+   "effects": [
+    "immunities"
+   ],
+   "pairs": [
+    {
+     "trigger": "crit",
+     "effect": "immunities",
+     "condition": "Count as Dodging against Ranged Attacks for 1s on Critical Hit",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_dodge_after_crits`: on critical hit (`on_critical_strike` + `on_hit`), grants `keywords.count_as_dodge_vs_ranged` for `active_duration = 1s`."
+   },
+   "neighbors": [
+    28,
+    32,
+    64,
+    65,
+    67
+   ],
+   "synergyOut": [],
+   "synergy": [
+    17,
+    24,
+    36,
+    46,
+    66
+   ]
+  },
+  {
+   "id": 34,
+   "talent": "psyker_increased_vent_speed",
+   "name": "Solidity",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_3_tier_1_name_3",
+   "x": 935.0,
+   "y": 2255.0,
+   "nx": 0.38462,
+   "ny": 0.84549,
+   "desc": "• +30% Quell Speed.\n\n• Applies only to Active Quelling, Passive Quelling is unaffected.",
+   "parents": [
+    35
+   ],
+   "children": [
+    47,
+    73,
+    78
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "peril_control"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "peril_control",
+     "condition": "+30% Active Quell Speed",
+     "statDelta": {
+      "value": 30,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "peril_control": {
+     "value": 30,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_increased_vent_speed`: passive `+30%` `vent_warp_charge_speed` (Active Quelling only)."
+   },
+   "neighbors": [
+    35,
+    47,
+    73,
+    78
+   ],
+   "synergyOut": [
+    2,
+    27,
+    31,
+    35,
+    48,
+    49,
+    65,
+    71,
+    73,
+    77,
+    80
+   ],
+   "synergy": [
+    2,
+    27,
+    31,
+    35,
+    48,
+    49,
+    65,
+    71,
+    73,
+    77,
+    80
+   ]
+  },
+  {
+   "id": 35,
+   "talent": "psyker_damage_based_on_warp_charge",
+   "name": "Warp Rider",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_damage_based_on_warp_charge",
+   "x": 1055.0,
+   "y": 2135.0,
+   "nx": 0.48718,
+   "ny": 0.79399,
+   "desc": "• Deal up to +20% Damage, based on your current Peril:\n_______________________________\nPeril(%):         0| 20| 40| 50| 60|  80| 100\nDamage(%):  0|    4|   8|  10|  12|  16|   20\n_______________________________",
+   "parents": [
+    61
+   ],
+   "children": [
+    34,
+    70,
+    81
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "peril_state"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "peril_state",
+     "effect": "damage_bonus",
+     "condition": "Up to +20% Damage linearly scaling with Peril (0–100%)",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "note",
+     "text": "Despite internal template name `psyker_warp_charge_increase_force_weapon_damage`, `lerped_stat_buffs[stat_buffs.damage]` increases all outgoing damage (melee, ranged, Warp, and DoTs) up to +20% at 100% Peril."
+    }
+   ],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_warp_charge_increase_force_weapon_damage`: lerps `stat_buffs.damage` linearly from `0%` at 0% Peril to `+20%` at 100% Peril (applies to all damage, not just Force weapons)."
+   },
+   "neighbors": [
+    34,
+    61,
+    70,
+    81
+   ],
+   "synergyOut": [
+    5,
+    6,
+    8,
+    26,
+    28,
+    45,
+    47,
+    50,
+    52,
+    59
+   ],
+   "synergy": [
+    5,
+    6,
+    8,
+    14,
+    16,
+    17,
+    18,
+    26,
+    28,
+    29,
+    34,
+    45,
+    47,
+    48,
+    50,
+    52,
+    54,
+    57,
+    58,
+    59,
+    63,
+    67,
+    70,
+    78
+   ]
+  },
+  {
+   "id": 36,
+   "talent": "psyker_guaranteed_crit_on_multiple_weakspot_hits",
+   "name": "True Aim",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_1_tier_2_name_1",
+   "x": 1175.0,
+   "y": 2015.0,
+   "nx": 0.58974,
+   "ny": 0.74249,
+   "desc": "• Landing 5 Weakspot Hits grants your next Ranged Attack a guaranteed Critical Hit.\n• Stacks last until consumed; triggers once per attack.",
+   "parents": [
+    61
+   ],
+   "children": [
+    71,
+    79
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "weakspot"
+   ],
+   "effects": [
+    "crit_chance"
+   ],
+   "pairs": [
+    {
+     "trigger": "weakspot",
+     "effect": "crit_chance",
+     "condition": "5 Weakspot Hits grant next Ranged Attack a guaranteed Critical Hit",
+     "statDelta": {
+      "value": 100,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "crit_chance": {
+     "value": 100,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_guaranteed_crit_on_multiple_weakspot_hits` -> `psyker_guaranteed_ranged_shot_on_stacked`: at `weakspot_crit_stacks = 5`, grants `keywords.guaranteed_ranged_critical_strike` until next ranged shot."
+   },
+   "neighbors": [
+    61,
+    71,
+    79
+   ],
+   "synergyOut": [
+    4,
+    6,
+    7,
+    28,
+    33,
+    47,
+    50
+   ],
+   "synergy": [
+    4,
+    6,
+    7,
+    28,
+    33,
+    47,
+    50
+   ]
+  },
+  {
+   "id": 37,
+   "talent": "psyker_coherency_aura_size_increase",
+   "name": "Puppet Master",
+   "type": "default",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_1_tier_3_name_1",
+   "x": 1295.0,
+   "y": 2255.0,
+   "nx": 0.69231,
+   "ny": 0.84549,
+   "desc": "• +75% Radius for your Coherency Aura.",
+   "parents": [
+    70
+   ],
+   "children": [
+    46
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "team_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "team_utility",
+     "condition": "+75% Coherency Aura radius",
+     "statDelta": {
+      "value": 75,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "team_utility": {
+     "value": 75,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_coherency_aura_size_increase`: passive `+75%` `coherency_radius_modifier`."
+   },
+   "neighbors": [
+    46,
+    70
+   ],
+   "synergyOut": [
+    13,
+    15,
+    24,
+    51,
+    58
+   ],
+   "synergy": [
+    13,
+    15,
+    24,
+    51,
+    58
+   ]
+  },
+  {
+   "id": 38,
+   "talent": "psyker_block_costs_warp_charge",
+   "name": "Kinetic Deflection",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_2_tier_4_name_1",
+   "x": 1175.0,
+   "y": 2135.0,
+   "nx": 0.58974,
+   "ny": 0.79399,
+   "desc": "• While below 97% Peril, Blocking an attack causes you to gain Peril instead of losing Stamina.\n\n• Gained Peril is 25% of the blocked attack's Stamina cost.",
+   "parents": [
+    61
+   ],
+   "children": [
+    79
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "block"
+   ],
+   "effects": [
+    "block_stamina"
+   ],
+   "pairs": [
+    {
+     "trigger": "block",
+     "effect": "block_stamina",
+     "condition": "Below 97% Peril, Blocking builds Peril (25% of Stamina cost) instead of spending Stamina",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_block_costs_warp_charge`: grants `keywords.block_gives_warp_charge` below 97% Peril with `warp_charge_block_cost = 0.25` (25% of blocked Stamina cost converted to Peril)."
+   },
+   "neighbors": [
+    61,
+    79
+   ],
+   "synergyOut": [],
+   "synergy": [
+    32
+   ]
+  },
+  {
+   "id": 39,
+   "talent": "psyker_combat_ability_force_field",
+   "name": "Telekine Shield",
+   "type": "ability",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_ability_warp_barrier",
+   "x": 1029.0,
+   "y": 1749.0,
+   "nx": 0.46496,
+   "ny": 0.62833,
+   "desc": "Spawns a Telekine Shield wall that blocks incoming enemy ranged attacks while allowing allies to fire through it.\n• Lasts 17.5 seconds. Base Cooldown: 40 seconds. Shield Health: 20.\n• Blocks hitscan fire, Bomber grenades, Trapper nets, and Flamer direct hits.",
+   "parents": [
+    31
+   ],
+   "children": [
+    40,
+    42,
+    61
+   ],
+   "exclusiveGroup": "combat",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "team_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "team_utility",
+     "condition": "Deploy 17.5s directional Telekine Shield blocking ranged fire, nets, and grenades (40s CD)",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_force_field`: 40s CD, deploys 17.5s directional shield (20 HP) blocking ranged projectiles, Bomber grenades, Trapper nets, and Flamer direct hits."
+   },
+   "neighbors": [
+    31,
+    40,
+    42,
+    61
+   ],
+   "synergyOut": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    24,
+    29,
+    41,
+    42,
+    43,
+    45,
+    51,
+    58,
+    63
+   ],
+   "synergy": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    26,
+    29,
+    40,
+    41,
+    42,
+    43,
+    45,
+    51,
+    56,
+    58,
+    63
+   ]
+  },
+  {
+   "id": 40,
+   "talent": "psyker_shield_extra_charge",
+   "name": "Bolstered Shield",
+   "type": "ability_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_shield_extra_charge",
+   "x": 905.0,
+   "y": 1775.0,
+   "nx": 0.35897,
+   "ny": 0.63948,
+   "desc": "• Telekine Shield now holds up to 2 charges.\n• Cooldown: 40 seconds per charge (the second charge recharges once the first is ready).",
+   "parents": [
+    39
+   ],
+   "children": [
+    43
+   ],
+   "exclusiveGroup": "force_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "cooldown_reduction"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "cooldown_reduction",
+     "condition": "+1 Telekine Shield charge (2 charges max, 40s CD)",
+     "statDelta": {
+      "value": 1,
+      "unit": "flat",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "cooldown_reduction": {
+     "value": 1,
+     "unit": "flat",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_combat_ability_extra_charge`: grants `+1` `ability_extra_charges` (`max_charges = 2`, 40s CD per charge) for Telekine Shield."
+   },
+   "neighbors": [
+    39,
+    43
+   ],
+   "synergyOut": [
+    9,
+    10,
+    11,
+    12,
+    14,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    29,
+    30,
+    39,
+    41,
+    42,
+    43,
+    45,
+    47,
+    51,
+    56,
+    63
+   ],
+   "synergy": [
+    9,
+    10,
+    11,
+    12,
+    14,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    29,
+    30,
+    39,
+    41,
+    42,
+    43,
+    45,
+    47,
+    51,
+    56,
+    63
+   ]
+  },
+  {
+   "id": 41,
+   "talent": "psyker_boost_allies_in_sphere",
+   "name": "Sanctuary",
+   "type": "ability_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_3_tier_4_name_1",
+   "x": 1145.0,
+   "y": 1865.0,
+   "nx": 0.5641,
+   "ny": 0.67811,
+   "desc": "• 10% Toughness per second replenishes for Allies inside your Telekine Shield.\n• +50% Toughness Damage Reduction for 5 seconds for Allies inside your Telekine Shield when it dissipates.",
+   "parents": [
+    42
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "tdr",
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "toughness_replenish",
+     "condition": "10% Toughness/s for Allies inside Telekine Shield",
+     "statDelta": {
+      "value": 10,
+      "unit": "%/s",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "tdr",
+     "condition": "+50% Toughness DR for 5s when Telekine Shield dissipates",
+     "statDelta": {
+      "value": 50,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "toughness_replenish": {
+     "value": 10,
+     "unit": "%/s",
+     "kind": "conditional"
+    },
+    "tdr": {
+     "value": 50,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_boost_allies_in_sphere` (`special_rule`): allies inside Telekine Shield regenerate `10%` Toughness/s and gain `+50%` TDR for 5s when it dissipates."
+   },
+   "neighbors": [
+    42
+   ],
+   "synergyOut": [],
+   "synergy": [
+    15,
+    16,
+    17,
+    23,
+    26,
+    39,
+    40,
+    45,
+    56
+   ]
+  },
+  {
+   "id": 42,
+   "talent": "psyker_sphere_shield",
+   "name": "Telekine Dome",
+   "type": "ability_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_sphere_shield",
+   "x": 1205.0,
+   "y": 1775.0,
+   "nx": 0.61538,
+   "ny": 0.63948,
+   "desc": "Telekine Shield now forms a 6-meter spherical dome protecting from all angles.\n• Lasts 25 seconds.\n• Cooldown is increased to 60 seconds.",
+   "parents": [
+    39
+   ],
+   "children": [
+    41
+   ],
+   "exclusiveGroup": "force_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "team_utility"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "team_utility",
+     "condition": "Telekine Shield becomes a 6m 360° Dome lasting 25s (60s CD)",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_sphere_shield` (`special_rule`): converts Telekine Shield into a 6m 360° Dome lasting 25s (`psyker_force_field_dome`, 60s CD)."
+   },
+   "neighbors": [
+    39,
+    41
+   ],
+   "synergyOut": [
+    13,
+    15,
+    24,
+    51,
+    58
+   ],
+   "synergy": [
+    13,
+    15,
+    16,
+    17,
+    23,
+    24,
+    26,
+    39,
+    40,
+    45,
+    51,
+    56,
+    58
+   ]
+  },
+  {
+   "id": 43,
+   "talent": "psyker_shield_stun_passive",
+   "name": "Enervating Threshold",
+   "type": "ability_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_3_tier_2_name_3",
+   "x": 965.0,
+   "y": 1865.0,
+   "nx": 0.41026,
+   "ny": 0.67811,
+   "desc": "Telekine Shield has a 20% chance to Electrocute enemies passing through it (100% vs Specialists and Monstrosities, which also damage the shield).\n• Deals 250 Base Damage and Staggers non-Monstrosity enemies.",
+   "parents": [
+    40
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "electrocution"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "electrocution",
+     "condition": "20% chance (100% vs Specials/Bosses) to Electrocute enemies touching Telekine Shield",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [
+    {
+     "level": "bug",
+     "text": "`psyker_shield_stun_passive` only calls `force_field_health_extension:add_damage(8)` when `is_special` is true (Monstrosities take 100% Electrocution for 0 shield damage), and `psyker_3.combat_ability.damage_per_hit = 1` clamps Specialist contact damage to 1 instead of 8."
+    }
+   ],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_shield_stun_passive`: on `on_unit_touch_force_field`, 20% chance (100% vs Specialists/Monstrosities) to apply `psyker_stun_effect` Electrocution."
+   },
+   "neighbors": [
+    40
+   ],
+   "synergyOut": [
+    6,
+    28,
+    47,
+    50
+   ],
+   "synergy": [
+    6,
+    15,
+    16,
+    17,
+    23,
+    26,
+    28,
+    39,
+    40,
+    45,
+    47,
+    50,
+    56
+   ]
+  },
+  {
+   "id": 44,
+   "talent": "base_toughness_node_buff_medium_5",
+   "name": "Toughness Boost",
+   "type": "stat",
+   "branch": "middle",
+   "icon": "content/ui/textures/frames/talents/nodes/circular_small_frame",
+   "x": 1054.0,
+   "y": 664.0,
+   "nx": 0.48632,
+   "ny": 0.16266,
+   "desc": "• +15 Toughness.",
+   "parents": [
+    5,
+    6,
+    7
+   ],
+   "children": [
+    9,
+    10,
+    12
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "max_stats"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "max_stats",
+     "condition": "+15 Toughness",
+     "statDelta": {
+      "value": 15,
+      "unit": "flat",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "max_stats": {
+     "value": 15,
+     "unit": "flat",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": null,
+   "neighbors": [
+    5,
+    6,
+    7,
+    9,
+    10,
+    12
+   ],
+   "synergyOut": [],
+   "synergy": []
+  },
+  {
+   "id": 45,
+   "talent": "psyker_passive_souls_from_elite_kills",
+   "name": "Warp Siphon",
+   "type": "keystone",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_keystone_warp_syphon",
+   "x": 680.0,
+   "y": 2120.0,
+   "nx": 0.16667,
+   "ny": 0.78755,
+   "desc": "Killing an Elite or Specialist grants a Warp Charge for 25 seconds (max 4 stacks).\n• +4% Base Damage per Warp Charge (up to +16%).\n• Your next Combat Ability consumes all Warp Charges, reducing its Cooldown by 7.5% per Warp Charge.",
+   "parents": [
+    73,
+    78,
+    80
+   ],
+   "children": [
+    48,
+    49,
+    59
+   ],
+   "exclusiveGroup": "keystone",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability",
+    "elite_special_kill"
+   ],
+   "effects": [
+    "cooldown_reduction",
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "elite_special_kill",
+     "effect": "damage_bonus",
+     "condition": "+4% Damage per Warp Charge (4 max = +16%, 25s duration)",
+     "statDelta": {
+      "value": 16,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "cooldown_reduction",
+     "condition": "Consumes Warp Charges for 7.5% Ability CDR per stack (30% at 4 stacks)",
+     "statDelta": {
+      "value": 30,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 16,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "cooldown_reduction": {
+     "value": 30,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_passive_souls_from_elite_kills` + `psyker_souls`: Elite/Specialist kills grant Warp Charges (`base_max_souls = 4`, `soul_duration = 25s`), `+4%` Damage/stack; Combat Ability spends all charges for `7.5%` CDR each."
+   },
+   "neighbors": [
+    48,
+    49,
+    59,
+    73,
+    78,
+    80
+   ],
+   "synergyOut": [
+    5,
+    6,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    26,
+    28,
+    29,
+    30,
+    39,
+    41,
+    42,
+    43,
+    47,
+    50,
+    51,
+    52,
+    56,
+    59,
+    63
+   ],
+   "synergy": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    26,
+    28,
+    29,
+    30,
+    35,
+    39,
+    40,
+    41,
+    42,
+    43,
+    46,
+    47,
+    50,
+    51,
+    52,
+    53,
+    55,
+    56,
+    59,
+    60,
+    63,
+    68,
+    69,
+    73,
+    74,
+    75,
+    80,
+    81
+   ]
+  },
+  {
+   "id": 46,
+   "talent": "psyker_new_mark_passive",
+   "name": "Disrupt Destiny",
+   "type": "keystone",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_keystone_unnatural_talent",
+   "x": 1400.0,
+   "y": 2120.0,
+   "nx": 0.78205,
+   "ny": 0.78755,
+   "desc": "Periodically Marks enemies within 40 meters (inside a 60° forward Line-of-Sight cone).\nOn Killing a Marked Enemy:\n• 25% Toughness restored over 2.5 seconds (10%/s), +20% Movement Speed, and Ranged Dodge Immunity for 2.5 seconds.\n• +1 Precision Stack for 5 seconds (max 15 stacks; decays 1 stack at a time).\n• Each Precision Stack grants +1% Damage, +2% Critical Damage, and +2.5% Weakspot Damage.",
+   "parents": [
+    37,
+    71,
+    79
+   ],
+   "children": [
+    53,
+    54,
+    55
+   ],
+   "exclusiveGroup": "keystone",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "tag_ping"
+   ],
+   "effects": [
+    "crit_chance",
+    "damage_bonus",
+    "immunities",
+    "mobility_utility",
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "tag_ping",
+     "effect": "damage_bonus",
+     "condition": "Marked kills grant Precision stacks (+1% Damage, +2.5% Weakspot/stack; 15 max)",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "tag_ping",
+     "effect": "crit_chance",
+     "condition": "+2% Crit Damage per Precision stack (+30% at 15 stacks)",
+     "statDelta": {
+      "value": 30,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "tag_ping",
+     "effect": "toughness_replenish",
+     "condition": "25% Toughness over 2.5s on Marked kill",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "tag_ping",
+     "effect": "mobility_utility",
+     "condition": "+20% Movement Speed for 2.5s on Marked kill",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "tag_ping",
+     "effect": "immunities",
+     "condition": "Count as Dodging against Ranged Attacks for 2.5s on Marked kill",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 15,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "crit_chance": {
+     "value": 30,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "toughness_replenish": {
+     "value": 25,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "mobility_utility": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "hidden",
+     "text": "`psyker_marked_enemies_passive_bonus` grants undocumented `keywords.count_as_dodge_vs_ranged` (ranged dodge immunity) for 2.5s on Marked kill, and hitting any Monstrosity or Captain (`tags.monster / captain / cultist_captain`) refreshes Precision stack duration. Only your own killing blows award stacks."
+    }
+   ],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_marked_enemies_passive`: marks LoS enemies within 40m (60° cone); personal Marked kills restore 25% Toughness (2.5s), `+20%` Move Speed (2.5s), `count_as_dodge_vs_ranged` (2.5s), and 1 Precision stack (`max_stacks = 15`, 5s decaying 1 at a time: `+1%` Dmg, `+2%` Crit Dmg, `+2.5%` Weakspot Dmg)."
+   },
+   "neighbors": [
+    37,
+    53,
+    54,
+    55,
+    71,
+    79
+   ],
+   "synergyOut": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    26,
+    28,
+    33,
+    45,
+    47,
+    50,
+    52,
+    59
+   ],
+   "synergy": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    26,
+    28,
+    33,
+    45,
+    47,
+    50,
+    52,
+    59
+   ]
+  },
+  {
+   "id": 47,
+   "talent": "psyker_empowered_ability",
+   "name": "Empowered Psionics",
+   "type": "keystone",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_keystone_empowered_psyche",
+   "x": 1040.0,
+   "y": 2360.0,
+   "nx": 0.47436,
+   "ny": 0.89056,
+   "desc": "Kills have a 10% chance to Empower your next Blitz:\n• Brain Rupture: +50% Damage, -100% Peril Cost, -50% Cast Time.\n• Smite: +200% Damage, 50% faster jump spread.\n• Assail: -100% Peril Cost, increased Damage, costs 0 charges, and can be cast at 100% Peril.",
+   "parents": [
+    34,
+    70,
+    81
+   ],
+   "children": [
+    50,
+    51,
+    52
+   ],
+   "exclusiveGroup": "keystone",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "blitz_grenade",
+    "melee_kill",
+    "ranged_kill"
+   ],
+   "effects": [
+    "damage_bonus",
+    "peril_control"
+   ],
+   "pairs": [
+    {
+     "trigger": "melee_kill",
+     "effect": "damage_bonus",
+     "condition": "10% chance on Kill to Empower next Blitz (+50% BR / +200% Smite / boosted Assail)",
+     "statDelta": {
+      "value": 50,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "ranged_kill",
+     "effect": "damage_bonus",
+     "condition": "10% chance on Kill to Empower next Blitz",
+     "statDelta": {
+      "value": 50,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "blitz_grenade",
+     "effect": "peril_control",
+     "condition": "Empowered Brain Rupture & Assail cost 0 Peril (and 0 Assail charges)",
+     "statDelta": {
+      "value": 100,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 50,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "peril_control": {
+     "value": 100,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_empowered_grenades_passive`: `empowered_chain_lightning_chance = 10%` on kill to Empower next Blitz (`+50%` BR & 0 Peril, `+200%` Smite & 50% faster jump, or free boosted Assail)."
+   },
+   "neighbors": [
+    34,
+    50,
+    51,
+    52,
+    70,
+    81
+   ],
+   "synergyOut": [
+    2,
+    5,
+    6,
+    8,
+    26,
+    27,
+    28,
+    31,
+    35,
+    45,
+    48,
+    49,
+    50,
+    52,
+    59,
+    65,
+    71,
+    73,
+    77,
+    80
+   ],
+   "synergy": [
+    2,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23,
+    24,
+    26,
+    27,
+    28,
+    30,
+    31,
+    35,
+    36,
+    40,
+    43,
+    45,
+    46,
+    48,
+    49,
+    50,
+    52,
+    53,
+    55,
+    56,
+    59,
+    60,
+    65,
+    66,
+    68,
+    69,
+    71,
+    72,
+    73,
+    74,
+    75,
+    77,
+    80,
+    81
+   ]
+  },
+  {
+   "id": 48,
+   "talent": "psyker_reduced_warp_charge_cost_and_venting_speed",
+   "name": "Inner Tranquility",
+   "type": "keystone_modifier",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_2_tier_2_name_2",
+   "x": 605.0,
+   "y": 2045.0,
+   "nx": 0.10256,
+   "ny": 0.75536,
+   "desc": "• -8% Peril Generation Reduction for each Warp Charge.",
+   "parents": [
+    45
+   ],
+   "children": [],
+   "exclusiveGroup": "soul_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "peril_state"
+   ],
+   "effects": [
+    "peril_control"
+   ],
+   "pairs": [
+    {
+     "trigger": "peril_state",
+     "effect": "peril_control",
+     "condition": "-8% Peril Generation per Warp Charge (-32% at 4 / -48% at 6)",
+     "statDelta": {
+      "value": 32,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "peril_control": {
+     "value": 32,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_reduced_warp_charge_cost_and_venting_speed`: reduces `warp_charge_amount` by `-8%` per active Warp Charge."
+   },
+   "neighbors": [
+    45
+   ],
+   "synergyOut": [
+    2,
+    27,
+    31,
+    35,
+    49,
+    65,
+    71,
+    73,
+    77,
+    80
+   ],
+   "synergy": [
+    2,
+    6,
+    14,
+    16,
+    17,
+    18,
+    27,
+    29,
+    31,
+    34,
+    35,
+    47,
+    49,
+    54,
+    57,
+    58,
+    63,
+    65,
+    67,
+    70,
+    71,
+    73,
+    77,
+    78,
+    80
+   ]
+  },
+  {
+   "id": 49,
+   "talent": "psyker_toughness_on_soul",
+   "name": "Essence Harvest",
+   "type": "keystone_modifier",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_2_tier_1_name_1",
+   "x": 605.0,
+   "y": 2225.0,
+   "nx": 0.10256,
+   "ny": 0.83262,
+   "desc": "• 6% Toughness is replenished per second for 5 seconds after gaining Warp Charge, up to 30% Toughness.\n\n• Can be refreshed during active duration.\n• Doesn't increase the amount of Toughness replenished.",
+   "parents": [
+    45
+   ],
+   "children": [],
+   "exclusiveGroup": "soul_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "peril_state"
+   ],
+   "effects": [
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "peril_state",
+     "effect": "toughness_replenish",
+     "condition": "30% Toughness over 5s (6%/s) whenever gaining a Warp Charge",
+     "statDelta": {
+      "value": 30,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "toughness_replenish": {
+     "value": 30,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_toughness_on_soul` (`special_rule`): gaining any Warp Charge restores `30%` Toughness over 5s (`6%/s`, refreshing)."
+   },
+   "neighbors": [
+    45
+   ],
+   "synergyOut": [],
+   "synergy": [
+    6,
+    14,
+    16,
+    17,
+    18,
+    29,
+    34,
+    47,
+    48,
+    54,
+    57,
+    58,
+    63,
+    67,
+    70,
+    78
+   ]
+  },
+  {
+   "id": 50,
+   "talent": "psyker_empowered_grenades_passive_improved",
+   "name": "Bio-Lodestone",
+   "type": "keystone_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_3_tier_5_name_2",
+   "x": 965.0,
+   "y": 2465.0,
+   "nx": 0.41026,
+   "ny": 0.93562,
+   "desc": "• +5% chance to gain Empowered Psionics on Kill (increases from 10% to 15%).",
+   "parents": [
+    47
+   ],
+   "children": [
+    56
+   ],
+   "exclusiveGroup": "emp_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "melee_kill",
+    "ranged_kill"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "melee_kill",
+     "effect": "damage_bonus",
+     "condition": "+5% Empowered Psionics proc chance on Kill (10% -> 15%)",
+     "statDelta": {
+      "value": 5,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "ranged_kill",
+     "effect": "damage_bonus",
+     "condition": "+5% Empowered Psionics proc chance on Kill (10% -> 15%)",
+     "statDelta": {
+      "value": 5,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 5,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "bug",
+     "text": "Non-functional in Patch 1.14.1: `psyker_empowered_grenades_passive_improved` clones `psyker_empowered_grenades_passive` and sets `proc_events[on_hit] = 0.15` (which has no `on_hit` handler), while `specific_proc_func.on_kill` still rolls against the hardcoded local upvalue `empowered_chain_lightning_chance = 0.10` (10%)."
+    }
+   ],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_empowered_grenades_passive_improved`: intended to raise Empowered Psionics kill proc chance from `10%` to `15%`, but bugged in Patch 1.14.1 (`on_kill` still checks the `0.10` local upvalue)."
+   },
+   "neighbors": [
+    47,
+    56
+   ],
+   "synergyOut": [
+    5,
+    6,
+    8,
+    26,
+    28,
+    45,
+    47,
+    52,
+    59
+   ],
+   "synergy": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13,
+    17,
+    19,
+    21,
+    24,
+    26,
+    28,
+    30,
+    35,
+    36,
+    43,
+    45,
+    46,
+    47,
+    52,
+    53,
+    55,
+    59,
+    60,
+    66,
+    68,
+    69,
+    71,
+    72,
+    73,
+    74,
+    75,
+    80,
+    81
+   ]
+  },
+  {
+   "id": 51,
+   "talent": "psyker_empowered_chain_lightnings_replenish_toughness_to_allies",
+   "name": "Psychic Leeching",
+   "type": "keystone_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_3_tier_5_name_1",
+   "x": 1055.0,
+   "y": 2495.0,
+   "nx": 0.48718,
+   "ny": 0.9485,
+   "desc": "• 20% Toughness replenishes for you and Allies in Coherency on using your Blitz while Empowered Psionics is active.",
+   "parents": [
+    47
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "blitz_grenade",
+    "coherency"
+   ],
+   "effects": [
+    "team_utility",
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "blitz_grenade",
+     "effect": "toughness_replenish",
+     "condition": "20% Toughness for you and Allies in Coherency on Empowered Blitz use",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "coherency",
+     "effect": "team_utility",
+     "condition": "Shared 20% Toughness burst on Empowered Blitz use",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "toughness_replenish": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_empowered_grenades_toughness_on_attack` (`special_rule`): spending an Empowered Psionics stack replenishes `20%` Toughness to you and Allies in Coherency."
+   },
+   "neighbors": [
+    47
+   ],
+   "synergyOut": [
+    13,
+    15,
+    24,
+    58
+   ],
+   "synergy": [
+    9,
+    10,
+    12,
+    13,
+    15,
+    23,
+    24,
+    26,
+    37,
+    39,
+    40,
+    42,
+    45,
+    56,
+    58
+   ]
+  },
+  {
+   "id": 52,
+   "talent": "psyker_empowered_ability_on_elite_kills",
+   "name": "Overpowering Souls",
+   "type": "keystone_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_empowered_ability_on_elite_kills",
+   "x": 1145.0,
+   "y": 2465.0,
+   "nx": 0.5641,
+   "ny": 0.93562,
+   "desc": "• Guaranteed chance to gain Empowered Psionics on Elite Kills.",
+   "parents": [
+    47
+   ],
+   "children": [
+    56
+   ],
+   "exclusiveGroup": "emp_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "elite_special_kill"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "elite_special_kill",
+     "effect": "damage_bonus",
+     "condition": "100% chance to gain Empowered Psionics on Elite Kill",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [
+    {
+     "level": "note",
+     "text": "`specific_proc_func.on_kill` checks `params.tags.elite` strictly — Specialist kills do not guarantee an Empowered Psionics stack and roll the base 10% proc chance."
+    }
+   ],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_empowered_grenades_stack_on_elite_kills` (`special_rule`): Elite kills guarantee an Empowered Psionics stack."
+   },
+   "neighbors": [
+    47,
+    56
+   ],
+   "synergyOut": [
+    5,
+    6,
+    8,
+    26,
+    28,
+    45,
+    47,
+    50,
+    59
+   ],
+   "synergy": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    13,
+    17,
+    19,
+    21,
+    26,
+    28,
+    30,
+    35,
+    45,
+    46,
+    47,
+    50,
+    53,
+    55,
+    59,
+    60,
+    68,
+    69,
+    73,
+    74,
+    75,
+    80,
+    81
+   ]
+  },
+  {
+   "id": 53,
+   "talent": "psyker_mark_increased_max_stacks",
+   "name": "Perfectionism",
+   "type": "keystone_modifier",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_mark_increased_max_stacks",
+   "x": 1535.0,
+   "y": 2225.0,
+   "nx": 0.89744,
+   "ny": 0.83262,
+   "desc": "• +10 Maximum Precision Stacks for Disrupt Destiny (increases from 15 to 25).",
+   "parents": [
+    46
+   ],
+   "children": [
+    60
+   ],
+   "exclusiveGroup": "mark_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "tag_ping"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "tag_ping",
+     "effect": "damage_bonus",
+     "condition": "+10 Max Disrupt Destiny Precision stacks (15 -> 25 = +25% Dmg / +62.5% Weakspot)",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 10,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_mark_increased_max_stacks` (`special_rule`): raises Disrupt Destiny Precision `max_stacks` from `15` to `25`."
+   },
+   "neighbors": [
+    46,
+    60
+   ],
+   "synergyOut": [
+    5,
+    6,
+    8,
+    26,
+    28,
+    45,
+    47,
+    50,
+    52,
+    59
+   ],
+   "synergy": [
+    5,
+    6,
+    8,
+    26,
+    28,
+    45,
+    47,
+    50,
+    52,
+    59
+   ]
+  },
+  {
+   "id": 54,
+   "talent": "psyker_mark_kills_can_vent",
+   "name": "Purloin Providence",
+   "type": "keystone_modifier",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_mark_kills_can_vent",
+   "x": 1535.0,
+   "y": 2135.0,
+   "nx": 0.89744,
+   "ny": 0.79399,
+   "desc": "• 100% chance to instantly Quell 5% Peril on killing enemies Marked by Disrupt Destiny.",
+   "parents": [
+    46
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "tag_ping"
+   ],
+   "effects": [
+    "peril_control"
+   ],
+   "pairs": [
+    {
+     "trigger": "tag_ping",
+     "effect": "peril_control",
+     "condition": "Instantly Quell 5% Peril on killing a Marked enemy",
+     "statDelta": {
+      "value": 5,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "peril_control": {
+     "value": 5,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_mark_kills_can_vent` (`special_rule`): killing a Marked enemy immediately quells `5%` Peril (`chance_to_vent_warp_charge_percent = 0.05`)."
+   },
+   "neighbors": [
+    46
+   ],
+   "synergyOut": [
+    2,
+    27,
+    31,
+    35,
+    48,
+    49,
+    65,
+    71,
+    73,
+    77,
+    80
+   ],
+   "synergy": [
+    2,
+    27,
+    31,
+    35,
+    48,
+    49,
+    65,
+    71,
+    73,
+    77,
+    80
+   ]
+  },
+  {
+   "id": 55,
+   "talent": "psyker_mark_increased_duration",
+   "name": "Lingering Influence",
+   "type": "keystone_modifier",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_mark_increased_range",
+   "x": 1535.0,
+   "y": 2045.0,
+   "nx": 0.89744,
+   "ny": 0.75536,
+   "desc": "• +5 seconds duration for Disrupt Destiny Precision Stacks (increases from 5s to 10s).",
+   "parents": [
+    46
+   ],
+   "children": [
+    60
+   ],
+   "exclusiveGroup": "mark_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "tag_ping"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "tag_ping",
+     "effect": "damage_bonus",
+     "condition": "+5s Disrupt Destiny Precision stack duration (5s -> 10s)",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_mark_increased_duration` (`special_rule`): increases Disrupt Destiny Precision stack duration from `5s` to `10s`."
+   },
+   "neighbors": [
+    46,
+    60
+   ],
+   "synergyOut": [
+    5,
+    6,
+    8,
+    26,
+    28,
+    45,
+    47,
+    50,
+    52,
+    59
+   ],
+   "synergy": [
+    5,
+    6,
+    8,
+    26,
+    28,
+    45,
+    47,
+    50,
+    52,
+    59
+   ]
+  },
+  {
+   "id": 56,
+   "talent": "psyker_empowered_grenades_increased_max_stacks",
+   "name": "Charged Up",
+   "type": "keystone_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_3_tier_2_name_2",
+   "x": 1055.0,
+   "y": 2615.0,
+   "nx": 0.48718,
+   "ny": 1.0,
+   "desc": "• You can now hold up to 3 Stacks of Empowered Psionics.",
+   "parents": [
+    50,
+    52
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "blitz_grenade"
+   ],
+   "effects": [
+    "cooldown_reduction"
+   ],
+   "pairs": [
+    {
+     "trigger": "blitz_grenade",
+     "effect": "cooldown_reduction",
+     "condition": "Hold up to 3 Empowered Psionics charges",
+     "statDelta": {
+      "value": 3,
+      "unit": "stacks",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "cooldown_reduction": {
+     "value": 3,
+     "unit": "stacks",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_empowered_grenades_increased_max_stacks` (`special_rule`): increases max Empowered Psionics charges from `1` to `3`."
+   },
+   "neighbors": [
+    50,
+    52
+   ],
+   "synergyOut": [
+    9,
+    10,
+    11,
+    12,
+    14,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    29,
+    30,
+    39,
+    41,
+    42,
+    43,
+    45,
+    47,
+    51,
+    63
+   ],
+   "synergy": [
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    26,
+    29,
+    30,
+    39,
+    40,
+    41,
+    42,
+    43,
+    45,
+    47,
+    51,
+    63
+   ]
+  },
+  {
+   "id": 57,
+   "talent": "psyker_warpfire_generate_souls",
+   "name": "In Fire Reborn",
+   "type": "keystone_modifier",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_warpfire_generate_souls",
+   "x": 485.0,
+   "y": 2075.0,
+   "nx": 0.0,
+   "ny": 0.76824,
+   "desc": "• 10% chance to gain a Warp Charge when you or an Ally kill an enemy who is currently affected by Soulblaze.\n\n• This effect has no range limit and benefits all Psykers who have this Talent equipped.",
+   "parents": [
+    59
+   ],
+   "children": [],
+   "exclusiveGroup": "soul_2",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "target_burning"
+   ],
+   "effects": [
+    "peril_control"
+   ],
+   "pairs": [
+    {
+     "trigger": "target_burning",
+     "effect": "peril_control",
+     "condition": "10% chance to gain a Warp Charge when any Soulblazed enemy dies (global)",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [
+    {
+     "level": "hidden",
+     "text": "`psyker_soul_on_warpfire_kill` listens to global `on_minion_death` with no range or Coherency limit and triggers at 10% chance whenever any enemy dies while holding `keywords.warpfire_burning` (regardless of who applied the Soulblaze or landed the killing blow)."
+    }
+   ],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_soul_on_warpfire_kill`: `10%` chance on `on_minion_death` of any Soulblazed enemy (global range) to grant a Warp Charge."
+   },
+   "neighbors": [
+    59
+   ],
+   "synergyOut": [
+    2,
+    27,
+    31,
+    35,
+    48,
+    49,
+    65,
+    71,
+    73,
+    77,
+    80
+   ],
+   "synergy": [
+    2,
+    5,
+    20,
+    25,
+    27,
+    31,
+    35,
+    48,
+    49,
+    65,
+    71,
+    73,
+    77,
+    80
+   ]
+  },
+  {
+   "id": 58,
+   "talent": "psyker_aura_souls_on_kill",
+   "name": "Psychic Vampire",
+   "type": "keystone_modifier",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_2_tier_3_name_1",
+   "x": 485.0,
+   "y": 2195.0,
+   "nx": 0.0,
+   "ny": 0.81974,
+   "desc": "• 4% chance to gain a Warp Charge whenever you or an Ally in Coherency kills an enemy.\n\n• This Talent's effect is shared with all allied Psykers in Coherency who also have it.",
+   "parents": [
+    59
+   ],
+   "children": [],
+   "exclusiveGroup": "soul_2",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "coherency"
+   ],
+   "effects": [
+    "peril_control"
+   ],
+   "pairs": [
+    {
+     "trigger": "coherency",
+     "effect": "peril_control",
+     "condition": "4% chance to gain a Warp Charge on any Kill in Coherency",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_aura_souls_on_kill`: `4%` chance on any `on_minion_death` in Coherency to grant a Warp Charge."
+   },
+   "neighbors": [
+    59
+   ],
+   "synergyOut": [
+    2,
+    27,
+    31,
+    35,
+    48,
+    49,
+    65,
+    71,
+    73,
+    77,
+    80
+   ],
+   "synergy": [
+    2,
+    13,
+    15,
+    24,
+    27,
+    31,
+    35,
+    37,
+    39,
+    42,
+    48,
+    49,
+    51,
+    65,
+    71,
+    73,
+    77,
+    80
+   ]
+  },
+  {
+   "id": 59,
+   "talent": "psyker_increased_max_souls",
+   "name": "Warp Battery",
+   "type": "keystone_modifier",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_2_tier_5_name_1",
+   "x": 575.0,
+   "y": 2135.0,
+   "nx": 0.07692,
+   "ny": 0.79399,
+   "desc": "• +2 Maximum Warp Charges (increases from 4 to 6).",
+   "parents": [
+    45
+   ],
+   "children": [
+    57,
+    58
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "elite_special_kill"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "elite_special_kill",
+     "effect": "damage_bonus",
+     "condition": "+2 Max Warp Charges (4 -> 6 = +24% Damage & 45% CDR)",
+     "statDelta": {
+      "value": 8,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 8,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_increased_max_souls` (`special_rule`): increases max Warp Charges from `4` to `6` (`max_souls_talent = 6`)."
+   },
+   "neighbors": [
+    45,
+    57,
+    58
+   ],
+   "synergyOut": [
+    5,
+    6,
+    8,
+    26,
+    28,
+    45,
+    47,
+    50,
+    52
+   ],
+   "synergy": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    13,
+    17,
+    19,
+    21,
+    26,
+    28,
+    30,
+    35,
+    45,
+    46,
+    47,
+    50,
+    52,
+    53,
+    55,
+    60,
+    68,
+    69,
+    73,
+    74,
+    75,
+    80,
+    81
+   ]
+  },
+  {
+   "id": 60,
+   "talent": "psyker_mark_weakspot_kills",
+   "name": "Cruel Fortune",
+   "type": "keystone_modifier",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_mark_weakspot_kills",
+   "x": 1655.0,
+   "y": 2135.0,
+   "nx": 1.0,
+   "ny": 0.79399,
+   "desc": "• Weakspot Kills grant 2 additional Precision Stacks of Disrupt Destiny.",
+   "parents": [
+    53,
+    55
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "weakspot"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "weakspot",
+     "effect": "damage_bonus",
+     "condition": "Weakspot Kills grant +2 extra Disrupt Destiny Precision stacks",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_mark_weakspot_kills` (`special_rule`): Weakspot kills grant `+2` extra Disrupt Destiny Precision stacks."
+   },
+   "neighbors": [
+    53,
+    55
+   ],
+   "synergyOut": [
+    5,
+    6,
+    8,
+    26,
+    28,
+    45,
+    47,
+    50,
+    52,
+    59
+   ],
+   "synergy": [
+    5,
+    6,
+    8,
+    26,
+    28,
+    45,
+    47,
+    50,
+    52,
+    59
+   ]
+  },
+  {
+   "id": 61,
+   "talent": "base_toughness_node_buff_medium_4",
+   "name": "Toughness Boost",
+   "type": "stat",
+   "branch": "middle",
+   "icon": "content/ui/textures/frames/talents/nodes/circular_small_frame",
+   "x": 1054.0,
+   "y": 2014.0,
+   "nx": 0.48632,
+   "ny": 0.74206,
+   "desc": "• +15 Toughness.",
+   "parents": [
+    16,
+    17,
+    39
+   ],
+   "children": [
+    35,
+    36,
+    38,
+    68,
+    69
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "max_stats"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "max_stats",
+     "condition": "+15 Toughness",
+     "statDelta": {
+      "value": 15,
+      "unit": "flat",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "max_stats": {
+     "value": 15,
+     "unit": "flat",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": null,
+   "neighbors": [
+    16,
+    17,
+    35,
+    36,
+    38,
+    39,
+    68,
+    69
+   ],
+   "synergyOut": [],
+   "synergy": []
+  },
+  {
+   "id": 62,
+   "talent": "base_toughness_damage_reduction_node_buff_medium_1",
+   "name": "Toughness Damage Reduction",
+   "type": "stat",
+   "branch": "middle",
+   "icon": "content/ui/textures/frames/talents/nodes/circular_small_frame",
+   "x": 1054.0,
+   "y": 904.0,
+   "nx": 0.48632,
+   "ny": 0.26567,
+   "desc": "• +5% Toughness Damage Reduction.",
+   "parents": [
+    9,
+    10,
+    12
+   ],
+   "children": [
+    13,
+    15,
+    24
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "tdr"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "tdr",
+     "condition": "+5% Toughness Damage Reduction",
+     "statDelta": {
+      "value": 5,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "tdr": {
+     "value": 5,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": null,
+   "neighbors": [
+    9,
+    10,
+    12,
+    13,
+    15,
+    24
+   ],
+   "synergyOut": [],
+   "synergy": []
+  },
+  {
+   "id": 63,
+   "talent": "psyker_overcharge_stance_infinite_casting",
+   "name": "Warp Unbound",
+   "type": "ability_modifier",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_overcharge_infinite_casting",
+   "x": 1595.0,
+   "y": 1775.0,
+   "nx": 0.94872,
+   "ny": 0.63948,
+   "desc": "Scrier's Gaze prevents overloading from Perils of the Warp during its 10-second lingering effect.\n• Allows executing Peril-generating actions at 100% Peril without self-exploding (plus the 1.5s base grace period).",
+   "parents": [
+    21,
+    29
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "combat_ability"
+   ],
+   "effects": [
+    "peril_control",
+    "unkillable"
+   ],
+   "pairs": [
+    {
+     "trigger": "combat_ability",
+     "effect": "peril_control",
+     "condition": "Prevents Peril Overload during Scrier's Gaze 10s linger (+1.5s grace)",
+     "statDelta": null
+    },
+    {
+     "trigger": "combat_ability",
+     "effect": "unkillable",
+     "condition": "Cannot self-explode from Peril while Warp Unbound lingers",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_overcharge_stance_infinite_casting` (`special_rule`): prevents Peril Overload during the 10s Scrier's Gaze linger window (plus 1.5s base `cooloff_duration`)."
+   },
+   "neighbors": [
+    21,
+    29
+   ],
+   "synergyOut": [
+    2,
+    27,
+    31,
+    35,
+    48,
+    49,
+    65,
+    71,
+    73,
+    77,
+    80
+   ],
+   "synergy": [
+    2,
+    15,
+    16,
+    17,
+    23,
+    26,
+    27,
+    31,
+    35,
+    39,
+    40,
+    45,
+    48,
+    49,
+    56,
+    65,
+    71,
+    73,
+    77,
+    80
+   ]
+  },
+  {
+   "id": 64,
+   "talent": "psyker_melee_attack_speed",
+   "name": "Lightning Speed",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_melee_attack_speed",
+   "x": 1145.0,
+   "y": 1535.0,
+   "nx": 0.5641,
+   "ny": 0.53648,
+   "desc": "• +10% Attack Speed.",
+   "parents": [
+    33,
+    65,
+    67
+   ],
+   "children": [
+    31,
+    67
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "attack_speed"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "attack_speed",
+     "condition": "+10% Melee Attack Speed",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "attack_speed": {
+     "value": 10,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [
+    {
+     "level": "note",
+     "text": "Tooltip says '+10% Attack Speed', but Lua sets `stat_buffs.melee_attack_speed` (melee weapons only)."
+    }
+   ],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_melee_attack_speed`: passive `+10%` `stat_buffs.melee_attack_speed` (melee only despite short tooltip)."
+   },
+   "neighbors": [
+    31,
+    33,
+    65,
+    67
+   ],
+   "synergyOut": [
+    3,
+    70,
+    72
+   ],
+   "synergy": [
+    3,
+    70,
+    72
+   ]
+  },
+  {
+   "id": 65,
+   "talent": "psyker_cleave_from_peril",
+   "name": "Warp Splitting",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_cleave_from_peril",
+   "x": 1145.0,
+   "y": 1355.0,
+   "nx": 0.5641,
+   "ny": 0.45923,
+   "desc": "• Up to +100% Cleave, based on Peril.",
+   "parents": [
+    32,
+    77
+   ],
+   "children": [
+    33,
+    64
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "peril_state"
+   ],
+   "effects": [
+    "cleave_impact"
+   ],
+   "pairs": [
+    {
+     "trigger": "peril_state",
+     "effect": "cleave_impact",
+     "condition": "Up to +100% Cleave scaling with current Peril",
+     "statDelta": {
+      "value": 100,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "cleave_impact": {
+     "value": 100,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_cleave_from_peril`: lerps `max_hit_mass_attack_modifier` up to `+100%` linearly with current Peril."
+   },
+   "neighbors": [
+    32,
+    33,
+    64,
+    77
+   ],
+   "synergyOut": [
+    3,
+    70
+   ],
+   "synergy": [
+    3,
+    6,
+    14,
+    16,
+    17,
+    18,
+    29,
+    34,
+    47,
+    48,
+    54,
+    57,
+    58,
+    63,
+    67,
+    70,
+    78
+   ]
+  },
+  {
+   "id": 66,
+   "talent": "psyker_killing_enemy_with_warpfire_boosts",
+   "name": "Souldrinker",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_nearby_soulblaze_reduced_damage",
+   "x": 965.0,
+   "y": 1355.0,
+   "nx": 0.41026,
+   "ny": 0.45923,
+   "desc": "Killing an enemy with Soulblaze grants the following for 5 seconds:\n• +5% Critical Hit Chance,\n• 3% Toughness per second, up to 15% Toughness total.\n\n• Can be refreshed during active duration.\n• This Talent's effects have no range limit and can be procced at any distance to the dying enemy.",
+   "parents": [
+    76,
+    77
+   ],
+   "children": [
+    25,
+    27
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "target_burning"
+   ],
+   "effects": [
+    "crit_chance",
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "target_burning",
+     "effect": "crit_chance",
+     "condition": "+5% Critical Hit Chance for 5s when an enemy dies with Soulblaze",
+     "statDelta": {
+      "value": 5,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "target_burning",
+     "effect": "toughness_replenish",
+     "condition": "15% Toughness over 5s (3%/s) when an enemy dies with Soulblaze",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "crit_chance": {
+     "value": 5,
+     "unit": "%",
+     "kind": "conditional"
+    },
+    "toughness_replenish": {
+     "value": 15,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "hidden",
+     "text": "Despite saying 'Killing an enemy with Soulblaze', `psyker_killing_enemy_with_warpfire_boosts` listens to global `on_minion_death` and triggers whenever any enemy anywhere on the map dies while afflicted with `keywords.warpfire_burning` — even if an ally or non-Warp weapon lands the killing blow."
+    }
+   ],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_killing_enemy_with_warpfire_boosts` -> `psyker_killing_enemy_with_warpfire_boosts_boost_buff`: on global `on_minion_death` of a Soulblazed enemy, grants `+5%` Crit Chance and `15%` Toughness over 5s."
+   },
+   "neighbors": [
+    25,
+    27,
+    76,
+    77
+   ],
+   "synergyOut": [
+    4,
+    6,
+    7,
+    28,
+    33,
+    47,
+    50
+   ],
+   "synergy": [
+    4,
+    5,
+    6,
+    7,
+    20,
+    25,
+    28,
+    33,
+    47,
+    50
+   ]
+  },
+  {
+   "id": 67,
+   "talent": "psyker_melee_weaving",
+   "name": "By Crack of Bone",
+   "type": "default",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_blocking_soulblaze",
+   "x": 1325.0,
+   "y": 1535.0,
+   "nx": 0.71795,
+   "ny": 0.53648,
+   "desc": "• 10% Peril Quelled on Melee Weakspot kills.\n\n• -80% Peril Generation for 4 seconds on Melee Weakspot kills.",
+   "parents": [
+    28,
+    33,
+    64
+   ],
+   "children": [
+    31,
+    64
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "weakspot"
+   ],
+   "effects": [
+    "peril_control"
+   ],
+   "pairs": [
+    {
+     "trigger": "weakspot",
+     "effect": "peril_control",
+     "condition": "Quell 10% Peril and -80% Peril Generation for 4s on Melee Weakspot Kill",
+     "statDelta": {
+      "value": 80,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "peril_control": {
+     "value": 80,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_melee_weaving`: on `CheckProcFunctions.on_melee_weakspot_kills`, immediately quells `10%` Peril and grants `-80%` `warp_charge_amount` for `4s`."
+   },
+   "neighbors": [
+    28,
+    31,
+    33,
+    64
+   ],
+   "synergyOut": [
+    2,
+    27,
+    31,
+    35,
+    48,
+    49,
+    65,
+    71,
+    73,
+    77,
+    80
+   ],
+   "synergy": [
+    2,
+    27,
+    31,
+    35,
+    48,
+    49,
+    65,
+    71,
+    73,
+    77,
+    80
+   ]
+  },
+  {
+   "id": 68,
+   "talent": "psyker_damage_vs_ogryns_and_monsters",
+   "name": "Vulnerable Minds",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_damage_vs_ogryns_and_monsters",
+   "x": 935.0,
+   "y": 2135.0,
+   "nx": 0.38462,
+   "ny": 0.79399,
+   "desc": "• +20% Damage vs Ogryns and Monstrosities.",
+   "parents": [
+    61
+   ],
+   "children": [
+    78
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "damage_bonus",
+     "condition": "+20% Damage vs Ogryns and Monstrosities",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 20,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_damage_vs_ogryns_and_monsters`: passive `+20%` `stat_buffs.damage_vs_ogryn_and_monsters`."
+   },
+   "neighbors": [
+    61,
+    78
+   ],
+   "synergyOut": [
+    5,
+    6,
+    8,
+    26,
+    28,
+    45,
+    47,
+    50,
+    52,
+    59
+   ],
+   "synergy": [
+    5,
+    6,
+    8,
+    26,
+    28,
+    45,
+    47,
+    50,
+    52,
+    59
+   ]
+  },
+  {
+   "id": 69,
+   "talent": "psyker_increased_warp_damage",
+   "name": "Focused Warp",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_focused_warp",
+   "x": 935.0,
+   "y": 2015.0,
+   "nx": 0.38462,
+   "ny": 0.74249,
+   "desc": "• +15% Warp Attack Damage.",
+   "parents": [
+    61
+   ],
+   "children": [
+    78,
+    80
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "damage_bonus",
+     "condition": "+15% Warp Attack Damage",
+     "statDelta": {
+      "value": 15,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 15,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_increased_warp_damage`: passive `+15%` `stat_buffs.warp_damage`."
+   },
+   "neighbors": [
+    61,
+    78,
+    80
+   ],
+   "synergyOut": [
+    5,
+    6,
+    8,
+    26,
+    28,
+    45,
+    47,
+    50,
+    52,
+    59
+   ],
+   "synergy": [
+    5,
+    6,
+    8,
+    26,
+    28,
+    45,
+    47,
+    50,
+    52,
+    59
+   ]
+  },
+  {
+   "id": 70,
+   "talent": "psyker_weapon_attacks_peril_equilibrium",
+   "name": "Peril Equilibrium",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_ranged_shots_soulblaze",
+   "x": 1175.0,
+   "y": 2255.0,
+   "nx": 0.58974,
+   "ny": 0.84549,
+   "desc": "• While below 75% Peril, Non-Warp Weapon Hits generate +2% Peril per hit (capped at 75% Peril).",
+   "parents": [
+    35
+   ],
+   "children": [
+    37,
+    47,
+    79
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "melee_hit",
+    "ranged_hit"
+   ],
+   "effects": [
+    "peril_control"
+   ],
+   "pairs": [
+    {
+     "trigger": "melee_hit",
+     "effect": "peril_control",
+     "condition": "Non-Warp weapon hits generate +2% Peril while below 75% Peril",
+     "statDelta": {
+      "value": 2,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    },
+    {
+     "trigger": "ranged_hit",
+     "effect": "peril_control",
+     "condition": "Non-Warp weapon hits generate +2% Peril while below 75% Peril",
+     "statDelta": {
+      "value": 2,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "peril_control": {
+     "value": 2,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "note",
+     "text": "`psyker_weapon_attacks_peril_equilibrium` only adds +2% Peril per damaging non-Warp hit (including each cleaved target) while `current_percentage < 0.75` (`else return` at >=75% — it never quells Peril), and fires `on_warp_charge_changed` to proc Quietude."
+    }
+   ],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_weapon_attacks_peril_equilibrium`: on damaging non-Warp melee/ranged `on_hit` while below `75%` Peril, generates `+2%` Peril per hit (clamped to `0.75`) and emits `on_warp_charge_changed`."
+   },
+   "neighbors": [
+    35,
+    37,
+    47,
+    79
+   ],
+   "synergyOut": [
+    2,
+    27,
+    31,
+    35,
+    48,
+    49,
+    65,
+    71,
+    73,
+    77,
+    80
+   ],
+   "synergy": [
+    2,
+    10,
+    11,
+    14,
+    27,
+    31,
+    35,
+    48,
+    49,
+    64,
+    65,
+    71,
+    73,
+    77,
+    80
+   ]
+  },
+  {
+   "id": 71,
+   "talent": "psyker_reload_speed_warp_charge",
+   "name": "Surety of Arms",
+   "type": "default",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_soulblaze_reduces_damage_taken",
+   "x": 1295.0,
+   "y": 2015.0,
+   "nx": 0.69231,
+   "ny": 0.74249,
+   "desc": "• +30% Reload Speed while below 80% Peril.\n• On Reload, generate up to 15% Peril based on the Percentage of the Clip Restored.\n\n• Reloading an Empty clip generates the max amount of 15% Peril.",
+   "parents": [
+    36
+   ],
+   "children": [
+    46
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "peril_state"
+   ],
+   "effects": [
+    "ammo_reload"
+   ],
+   "pairs": [
+    {
+     "trigger": "peril_state",
+     "effect": "ammo_reload",
+     "condition": "+30% Reload Speed while below 80% Peril (generates up to 15% Peril on reload)",
+     "statDelta": {
+      "value": 30,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "ammo_reload": {
+     "value": 30,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_reload_speed_warp`: conditional `+30%` `reload_speed` while `current_percentage <= 0.80`; generates up to `15%` Peril on reload proportional to ammo restored."
+   },
+   "neighbors": [
+    36,
+    46
+   ],
+   "synergyOut": [
+    6,
+    28,
+    47,
+    50,
+    70
+   ],
+   "synergy": [
+    6,
+    14,
+    16,
+    17,
+    18,
+    28,
+    29,
+    34,
+    47,
+    48,
+    50,
+    54,
+    57,
+    58,
+    63,
+    67,
+    70,
+    78
+   ]
+  },
+  {
+   "id": 72,
+   "talent": "psyker_chain_lightning_heavy_attacks",
+   "name": "Charged Strike",
+   "type": "tactical_modifier",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_chain_lightning_heavy_attacks",
+   "x": 937.5,
+   "y": 787.5,
+   "nx": 0.38675,
+   "ny": 0.21567,
+   "desc": "Your Heavy Melee Attacks Electrocute enemies, damaging them over time.\n\n• Deals up to 64 base Damage per tick at max charge.\n• The Damage window lasts up to 2 seconds.\n• The Electrocuted state persists for 2 seconds after the last Damage tick.\n\n• With Enfeeble selected, Electrocution deals Damage twice as long and reaches max charge faster.",
+   "parents": [
+    12
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "heavy_attack"
+   ],
+   "effects": [
+    "electrocution"
+   ],
+   "pairs": [
+    {
+     "trigger": "heavy_attack",
+     "effect": "electrocution",
+     "condition": "Heavy Melee Attacks Electrocute enemies over time",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {},
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_chain_lightning_heavy_attacks`: on `CheckProcFunctions.on_heavy_hit`, applies `psyker_heavy_swings_shock` (or `_improved` with Enfeeble)."
+   },
+   "neighbors": [
+    12
+   ],
+   "synergyOut": [
+    6,
+    28,
+    47,
+    50
+   ],
+   "synergy": [
+    6,
+    14,
+    28,
+    47,
+    50,
+    64
+   ]
+  },
+  {
+   "id": 73,
+   "talent": "psyker_alternative_peril_explosion",
+   "name": "Crystalline Will",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_alternative_peril_explosion",
+   "x": 815.0,
+   "y": 2255.0,
+   "nx": 0.28205,
+   "ny": 0.84549,
+   "desc": "• +100% Overload Explosion Damage,\n• +25% Overload Explosion Radius.\n\n• Base Damage: [600-100].\n\n• Overloading through Perils of the Warp no longer knocks you down, but you lose 1 Health segment from Corruption Damage.\n• If the explosion kills an Elite enemy, you don't take any Corruption Damage.",
+   "parents": [
+    34
+   ],
+   "children": [
+    45
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "peril_state"
+   ],
+   "effects": [
+    "damage_bonus",
+    "unkillable"
+   ],
+   "pairs": [
+    {
+     "trigger": "peril_state",
+     "effect": "unkillable",
+     "condition": "Overloading no longer downs you (costs 1 Wound corruption unless killing an Elite)",
+     "statDelta": null
+    },
+    {
+     "trigger": "peril_state",
+     "effect": "damage_bonus",
+     "condition": "+100% Overload Explosion Damage and +25% Radius",
+     "statDelta": {
+      "value": 100,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 100,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "hidden",
+     "text": "`psyker_alternative_peril_explosion` also adds +65% overload animation speed (`overheat_explosion_speed_modifier = 1.65`), requires an Elite kill (`CheckProcFunctions.on_elite_kill`; Specials/Bosses do not count) to waive the 1-Wound Corruption cost, and outright instakills you (`instakill = true`, skipping knockdown) if overloading on your last uncorrupted Wound (`num_wounds() <= 1`) without killing an Elite."
+    }
+   ],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_alternative_peril_explosion` (`psyker_no_knock_down_overload`): `+100%` Overload damage, `+25%` radius, `+65%` explosion speed; prevents knockdown at the cost of 1 Wound corruption (negated if explosion kills an Elite)."
+   },
+   "neighbors": [
+    34,
+    45
+   ],
+   "synergyOut": [
+    5,
+    6,
+    8,
+    26,
+    28,
+    45,
+    47,
+    50,
+    52,
+    59
+   ],
+   "synergy": [
+    5,
+    6,
+    8,
+    14,
+    16,
+    17,
+    18,
+    26,
+    28,
+    29,
+    34,
+    45,
+    47,
+    48,
+    50,
+    52,
+    54,
+    57,
+    58,
+    59,
+    63,
+    67,
+    70,
+    78
+   ]
+  },
+  {
+   "id": 74,
+   "talent": "psyker_force_staff_bonus",
+   "name": "Channeled Force",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_force_staff_bonus",
+   "x": 785.0,
+   "y": 1355.0,
+   "nx": 0.25641,
+   "ny": 0.45923,
+   "desc": "• +20% Damage to Force Staff's Primary Attacks after Fully Charged Force Staff Secondary Attacks.\n• Lasts 5 seconds.\n\n• +10% Damage to Force Staff's Secondary Attacks after Force Staff Primary Attack.\n• Lasts 5 seconds.\n\n• For Inferno Staff, both of this Talent's buffs only increase the Damage of the flame direct hit, Soulblaze damage is unaffected.",
+   "parents": [
+    76
+   ],
+   "children": [
+    27,
+    75
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "warp_attack"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "warp_attack",
+     "effect": "damage_bonus",
+     "condition": "+20% Force Staff Primary Damage after charged Secondary; +10% Secondary after Primary (5s)",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_force_staff_bonus`: on `on_action_finish`, charged Force Staff Secondary grants `+20%` Primary damage (5s) and Primary grants `+10%` Secondary damage (5s)."
+   },
+   "neighbors": [
+    27,
+    75,
+    76
+   ],
+   "synergyOut": [
+    5,
+    6,
+    8,
+    26,
+    28,
+    45,
+    47,
+    50,
+    52,
+    59
+   ],
+   "synergy": [
+    5,
+    6,
+    8,
+    20,
+    25,
+    26,
+    28,
+    45,
+    47,
+    50,
+    52,
+    59
+   ]
+  },
+  {
+   "id": 75,
+   "talent": "psyker_force_staff_quick_attack_bonus",
+   "name": "Empyric Shock",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_force_staff_quick_attack_bonus",
+   "x": 785.0,
+   "y": 1535.0,
+   "nx": 0.25641,
+   "ny": 0.53648,
+   "desc": "• Enemies hit by your Force Staff Primary Attack take +6% Warp Damage per stack.\n• Stacks up to 5 times (+30% Warp Damage Taken) for 10 seconds.",
+   "parents": [
+    25,
+    27,
+    74
+   ],
+   "children": [
+    25,
+    31
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "warp_attack"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "warp_attack",
+     "effect": "damage_bonus",
+     "condition": "Force Staff Primary applies +6% Warp Damage Taken debuff x5 (+30% max) for 10s",
+     "statDelta": {
+      "value": 30,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 30,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_force_staff_quick_attack_bonus` -> `psyker_force_staff_quick_attack_debuff`: Force Staff Primary hits apply `warp_damage_taken_multiplier = 1.06` (`+6%` per stack, `max_stacks = 5`, 10s)."
+   },
+   "neighbors": [
+    25,
+    27,
+    31,
+    74
+   ],
+   "synergyOut": [
+    5,
+    6,
+    8,
+    26,
+    28,
+    45,
+    47,
+    50,
+    52,
+    59
+   ],
+   "synergy": [
+    5,
+    6,
+    8,
+    20,
+    25,
+    26,
+    28,
+    45,
+    47,
+    50,
+    52,
+    59
+   ]
+  },
+  {
+   "id": 76,
+   "talent": "psyker_damage_to_peril_conversion",
+   "name": "Just a Dream",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_damage_to_peril_conversion",
+   "x": 875.0,
+   "y": 1265.0,
+   "nx": 0.33333,
+   "ny": 0.4206,
+   "desc": "• 25% of Damage Taken is converted into Peril, while below 97% Peril.",
+   "parents": [
+    26
+   ],
+   "children": [
+    27,
+    66,
+    74
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "damage_taken"
+   ],
+   "effects": [
+    "all_dr"
+   ],
+   "pairs": [
+    {
+     "trigger": "damage_taken",
+     "effect": "all_dr",
+     "condition": "Converts 25% of Damage Taken into Peril while below 97% Peril",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "all_dr": {
+     "value": 25,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [
+    {
+     "level": "hidden",
+     "text": "Peril added by `psyker_damage_to_peril_conversion` is scaled by `warp_charge_amount`, hard-clamped to `math.min(sum, 0.97)` so taking damage can never directly trigger Overload, and emits `on_warp_charge_changed` (proccing Quietude Toughness recovery)."
+    }
+   ],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_damage_to_peril_conversion`: on `on_damage_taken` while below `97%` Peril, converts `25%` of incoming damage into Peril (scaled by `warp_charge_amount`, capped at `97%` so it cannot explode you)."
+   },
+   "neighbors": [
+    26,
+    27,
+    66,
+    74
+   ],
+   "synergyOut": [],
+   "synergy": []
+  },
+  {
+   "id": 77,
+   "talent": "psyker_damage_resistance_stun_immunity",
+   "name": "Immaterial Focus",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_damage_resistance_stun_immunity",
+   "x": 1055.0,
+   "y": 1265.0,
+   "nx": 0.48718,
+   "ny": 0.4206,
+   "desc": "• +10% Damage Resistance.\n\nWhile at or above 97% Peril and for 4 seconds after dropping below 97% Peril, grants Immunity to Stuns from both Melee and Ranged Attacks.",
+   "parents": [
+    26
+   ],
+   "children": [
+    31,
+    65,
+    66
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on",
+    "peril_state"
+   ],
+   "effects": [
+    "all_dr",
+    "immunities"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "all_dr",
+     "condition": "+10% All-Damage Resistance",
+     "statDelta": {
+      "value": 10,
+      "unit": "%",
+      "kind": "base"
+     }
+    },
+    {
+     "trigger": "peril_state",
+     "effect": "immunities",
+     "condition": "Melee & Ranged Stun Immunity at >=97% Peril and for 4s after dropping below",
+     "statDelta": null
+    }
+   ],
+   "effectStats": {
+    "all_dr": {
+     "value": 10,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_damage_resistance_stun_immunity`: passive `damage_taken_multiplier = 0.9` (`+10%` All-DR) plus `keywords.stun_immune` at `>=97%` Peril and for `4s` after dropping below."
+   },
+   "neighbors": [
+    26,
+    31,
+    65,
+    66
+   ],
+   "synergyOut": [],
+   "synergy": [
+    6,
+    14,
+    16,
+    17,
+    18,
+    29,
+    34,
+    47,
+    48,
+    54,
+    57,
+    58,
+    63,
+    67,
+    70,
+    78
+   ]
+  },
+  {
+   "id": 78,
+   "talent": "psyker_warp_glass_cannon",
+   "name": "Empyric Resolve",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_warp_glass_cannon",
+   "x": 815.0,
+   "y": 2135.0,
+   "nx": 0.28205,
+   "ny": 0.79399,
+   "desc": "• -40% Peril Generation.\n\n• -30% Toughness Replenished.\n Only affects Melee kills and Talents.",
+   "parents": [
+    34,
+    68,
+    69
+   ],
+   "children": [
+    45
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "peril_control"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "peril_control",
+     "condition": "-40% Peril Generation (tradeoff: -30% Toughness Replenishment)",
+     "statDelta": {
+      "value": 40,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "peril_control": {
+     "value": 40,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_warp_glass_cannon`: passive `-40%` `warp_charge_amount` paired with `-30%` `toughness_replenish_multiplier` (affects melee kills and talent replenishment)."
+   },
+   "neighbors": [
+    34,
+    45,
+    68,
+    69
+   ],
+   "synergyOut": [
+    2,
+    27,
+    31,
+    35,
+    48,
+    49,
+    65,
+    71,
+    73,
+    77,
+    80
+   ],
+   "synergy": [
+    2,
+    27,
+    31,
+    35,
+    48,
+    49,
+    65,
+    71,
+    73,
+    77,
+    80
+   ]
+  },
+  {
+   "id": 79,
+   "talent": "psyker_stat_mix",
+   "name": "Warp Ghost",
+   "type": "default",
+   "branch": "right",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_stat_mix",
+   "x": 1295.0,
+   "y": 2135.0,
+   "nx": 0.69231,
+   "ny": 0.79399,
+   "desc": "• -80% Passive quelling.\n\n• +2 Stamina.\n\n• +25% Toughness Replenishment.\n Only affects Melee kills and Talents.",
+   "parents": [
+    36,
+    38,
+    70
+   ],
+   "children": [
+    46
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "max_stats",
+    "toughness_replenish"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "max_stats",
+     "condition": "+2 Stamina (-80% Passive Quelling)",
+     "statDelta": {
+      "value": 2,
+      "unit": "flat",
+      "kind": "base"
+     }
+    },
+    {
+     "trigger": "always_on",
+     "effect": "toughness_replenish",
+     "condition": "+25% Toughness Replenishment modifier",
+     "statDelta": {
+      "value": 25,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "max_stats": {
+     "value": 2,
+     "unit": "flat",
+     "kind": "base"
+    },
+    "toughness_replenish": {
+     "value": 25,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_stat_mix`: passive `+2` `stamina_modifier`, `+25%` `toughness_replenish_modifier`, and `-80%` `warp_charge_dissipation_multiplier` (passive quelling)."
+   },
+   "neighbors": [
+    36,
+    38,
+    46,
+    70
+   ],
+   "synergyOut": [],
+   "synergy": []
+  },
+  {
+   "id": 80,
+   "talent": "psyker_warp_attacks_rending",
+   "name": "Penetration of the Soul",
+   "type": "default",
+   "branch": "left",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_warp_attacks_rending",
+   "x": 815.0,
+   "y": 2015.0,
+   "nx": 0.28205,
+   "ny": 0.74249,
+   "desc": "• Up to +20% Rending on Warp-Attacks, based on Peril:\n_______________________________\nPeril(%):          0| 20| 40| 50| 60| 80| 100\nRending(%):   0|    4|   8|  10|  12|  16|  20\n_______________________________",
+   "parents": [
+    69
+   ],
+   "children": [
+    45
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "peril_state"
+   ],
+   "effects": [
+    "rending"
+   ],
+   "pairs": [
+    {
+     "trigger": "peril_state",
+     "effect": "rending",
+     "condition": "Up to +20% Rending on Warp Attacks scaling with Peril (0–100%)",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "conditional"
+     }
+    }
+   ],
+   "effectStats": {
+    "rending": {
+     "value": 20,
+     "unit": "%",
+     "kind": "conditional"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_warp_attacks_rending`: lerps `warp_attacks_rending_multiplier` linearly up to `+20%` at 100% Peril."
+   },
+   "neighbors": [
+    45,
+    69
+   ],
+   "synergyOut": [
+    5,
+    6,
+    8,
+    26,
+    28,
+    45,
+    47,
+    50,
+    52,
+    59
+   ],
+   "synergy": [
+    5,
+    6,
+    8,
+    14,
+    16,
+    17,
+    18,
+    26,
+    28,
+    29,
+    34,
+    45,
+    47,
+    48,
+    50,
+    52,
+    54,
+    57,
+    58,
+    59,
+    63,
+    67,
+    70,
+    78
+   ]
+  },
+  {
+   "id": 81,
+   "talent": "psyker_increased_blitz_damage",
+   "name": "Psykinetic's Grip",
+   "type": "default",
+   "branch": "middle",
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_psykinetic_grip",
+   "x": 1055.0,
+   "y": 2255.0,
+   "nx": 0.48718,
+   "ny": 0.84549,
+   "desc": "• +20% Blitz Damage (Brain Rupture, Smite, and Assail).",
+   "parents": [
+    35
+   ],
+   "children": [
+    47
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "cost": 1,
+   "faithCost": null,
+   "triggers": [
+    "always_on"
+   ],
+   "effects": [
+    "damage_bonus"
+   ],
+   "pairs": [
+    {
+     "trigger": "always_on",
+     "effect": "damage_bonus",
+     "condition": "+20% Blitz Damage (Brain Rupture, Smite, Assail)",
+     "statDelta": {
+      "value": 20,
+      "unit": "%",
+      "kind": "base"
+     }
+    }
+   ],
+   "effectStats": {
+    "damage_bonus": {
+     "value": 20,
+     "unit": "%",
+     "kind": "base"
+    }
+   },
+   "alerts": [],
+   "codex": {
+    "source": "psyker_spec.py",
+    "md": "`psyker_increased_blitz_damage`: passive `+20%` `smite_damage`, `chain_lightning_damage`, and `psyker_throwing_knives_damage_multiplier`."
+   },
+   "neighbors": [
+    35,
+    47
+   ],
+   "synergyOut": [
+    5,
+    6,
+    8,
+    26,
+    28,
+    45,
+    47,
+    50,
+    52,
+    59
+   ],
+   "synergy": [
+    5,
+    6,
+    8,
+    26,
+    28,
+    45,
+    47,
+    50,
+    52,
+    59
+   ]
+  }
+ ],
+ "edges": [
+  [
+   0,
+   1
+  ],
+  [
+   0,
+   2
+  ],
+  [
+   0,
+   3
+  ],
+  [
+   0,
+   4
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   2,
+   5
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   5,
+   44
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   6,
+   44
+  ],
+  [
+   7,
+   44
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   9,
+   14
+  ],
+  [
+   9,
+   44
+  ],
+  [
+   9,
+   62
+  ],
+  [
+   10,
+   11
+  ],
+  [
+   10,
+   23
+  ],
+  [
+   10,
+   44
+  ],
+  [
+   10,
+   62
+  ],
+  [
+   12,
+   30
+  ],
+  [
+   12,
+   44
+  ],
+  [
+   12,
+   62
+  ],
+  [
+   12,
+   72
+  ],
+  [
+   13,
+   26
+  ],
+  [
+   13,
+   62
+  ],
+  [
+   15,
+   26
+  ],
+  [
+   15,
+   62
+  ],
+  [
+   16,
+   18
+  ],
+  [
+   16,
+   31
+  ],
+  [
+   16,
+   61
+  ],
+  [
+   17,
+   21
+  ],
+  [
+   17,
+   22
+  ],
+  [
+   17,
+   29
+  ],
+  [
+   17,
+   31
+  ],
+  [
+   17,
+   61
+  ],
+  [
+   18,
+   19
+  ],
+  [
+   18,
+   20
+  ],
+  [
+   21,
+   63
+  ],
+  [
+   24,
+   26
+  ],
+  [
+   24,
+   62
+  ],
+  [
+   25,
+   27
+  ],
+  [
+   25,
+   31
+  ],
+  [
+   25,
+   66
+  ],
+  [
+   25,
+   75
+  ],
+  [
+   26,
+   32
+  ],
+  [
+   26,
+   76
+  ],
+  [
+   26,
+   77
+  ],
+  [
+   27,
+   66
+  ],
+  [
+   27,
+   74
+  ],
+  [
+   27,
+   75
+  ],
+  [
+   27,
+   76
+  ],
+  [
+   28,
+   32
+  ],
+  [
+   28,
+   33
+  ],
+  [
+   28,
+   67
+  ],
+  [
+   29,
+   63
+  ],
+  [
+   31,
+   39
+  ],
+  [
+   31,
+   64
+  ],
+  [
+   31,
+   67
+  ],
+  [
+   31,
+   75
+  ],
+  [
+   31,
+   77
+  ],
+  [
+   32,
+   33
+  ],
+  [
+   32,
+   65
+  ],
+  [
+   33,
+   64
+  ],
+  [
+   33,
+   65
+  ],
+  [
+   33,
+   67
+  ],
+  [
+   34,
+   35
+  ],
+  [
+   34,
+   47
+  ],
+  [
+   34,
+   73
+  ],
+  [
+   34,
+   78
+  ],
+  [
+   35,
+   61
+  ],
+  [
+   35,
+   70
+  ],
+  [
+   35,
+   81
+  ],
+  [
+   36,
+   61
+  ],
+  [
+   36,
+   71
+  ],
+  [
+   36,
+   79
+  ],
+  [
+   37,
+   46
+  ],
+  [
+   37,
+   70
+  ],
+  [
+   38,
+   61
+  ],
+  [
+   38,
+   79
+  ],
+  [
+   39,
+   40
+  ],
+  [
+   39,
+   42
+  ],
+  [
+   39,
+   61
+  ],
+  [
+   40,
+   43
+  ],
+  [
+   41,
+   42
+  ],
+  [
+   45,
+   48
+  ],
+  [
+   45,
+   49
+  ],
+  [
+   45,
+   59
+  ],
+  [
+   45,
+   73
+  ],
+  [
+   45,
+   78
+  ],
+  [
+   45,
+   80
+  ],
+  [
+   46,
+   53
+  ],
+  [
+   46,
+   54
+  ],
+  [
+   46,
+   55
+  ],
+  [
+   46,
+   71
+  ],
+  [
+   46,
+   79
+  ],
+  [
+   47,
+   50
+  ],
+  [
+   47,
+   51
+  ],
+  [
+   47,
+   52
+  ],
+  [
+   47,
+   70
+  ],
+  [
+   47,
+   81
+  ],
+  [
+   50,
+   56
+  ],
+  [
+   52,
+   56
+  ],
+  [
+   53,
+   60
+  ],
+  [
+   55,
+   60
+  ],
+  [
+   57,
+   59
+  ],
+  [
+   58,
+   59
+  ],
+  [
+   61,
+   68
+  ],
+  [
+   61,
+   69
+  ],
+  [
+   64,
+   65
+  ],
+  [
+   64,
+   67
+  ],
+  [
+   65,
+   77
+  ],
+  [
+   66,
+   76
+  ],
+  [
+   66,
+   77
+  ],
+  [
+   68,
+   78
+  ],
+  [
+   69,
+   78
+  ],
+  [
+   69,
+   80
+  ],
+  [
+   70,
+   79
+  ],
+  [
+   74,
+   75
+  ],
+  [
+   74,
+   76
+  ]
+ ],
+ "exclusiveGroups": {
+  "aura": {
+   "max": 1,
+   "nodes": [
+    13,
+    15,
+    24
+   ]
+  },
+  "blitz": {
+   "max": 1,
+   "nodes": [
+    9,
+    10,
+    12
+   ]
+  },
+  "combat": {
+   "max": 1,
+   "nodes": [
+    16,
+    17,
+    39
+   ]
+  },
+  "emp_1": {
+   "max": 1,
+   "nodes": [
+    50,
+    52
+   ]
+  },
+  "force_1": {
+   "max": 1,
+   "nodes": [
+    40,
+    42
+   ]
+  },
+  "keystone": {
+   "max": 1,
+   "nodes": [
+    45,
+    46,
+    47
+   ]
+  },
+  "mark_1": {
+   "max": 1,
+   "nodes": [
+    53,
+    55
+   ]
+  },
+  "shout_1": {
+   "max": 1,
+   "nodes": [
+    19,
+    20
+   ]
+  },
+  "soul_1": {
+   "max": 1,
+   "nodes": [
+    48,
+    49
+   ]
+  },
+  "soul_2": {
+   "max": 1,
+   "nodes": [
+    57,
+    58
+   ]
+  },
+  "stance_1": {
+   "max": 1,
+   "nodes": [
+    21,
+    29
+   ]
+  }
+ }
+}

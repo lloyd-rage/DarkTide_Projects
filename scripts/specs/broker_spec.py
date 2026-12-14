@@ -1,0 +1,636 @@
+"""
+Sanctuary Vault — Hive Scum (`broker`) Mechanics Spec.
+
+Compiles with `scripts/raw_db/broker_digest.json` via:
+    python scripts/compile_class_vault.py broker
+"""
+from __future__ import annotations
+
+from typing import Any
+
+META: dict[str, Any] = {
+    "displayName": "Hive Scum",
+    "patch": "1.14.1",
+    "layoutMode": "columns",
+    "baseStats": {
+        "health": 150,
+        "toughness": 100,
+        "stamina": 3,
+        "critChance": 10,
+        "wounds": 3,
+    },
+    "branchLabels": [
+        {"label": "VULTURE'S MARK", "x": 650, "y": 2290},
+        {"label": "ADRENALINE FRENZY", "x": 1040, "y": 2290},
+        {"label": "CHEMICAL DEPENDENCY", "x": 1430, "y": 2290},
+    ],
+}
+
+EXTRA_KEYWORDS: dict[str, tuple[str, str, str, str, str]] = {
+    "stimm_use": (
+        "active_trigger",
+        "Stimm / Cartel Special",
+        "Alchemical Brass",
+        "#84CC16",
+        "Using a Stimm, Cartel Special Stimm, or holding an active Stimm buff.",
+    ),
+    "backstab": (
+        "active_trigger",
+        "Backstab",
+        "Obsidian Copper",
+        "#8E4162",
+        "Melee backstab hits or kills from behind an enemy.",
+    ),
+    "chem_toxin": (
+        "active_effect",
+        "Chem Toxin",
+        "Neon Bio-Lime",
+        "#4ADE80",
+        "Chem Toxin (neurotoxin_interval_buff3) DoT stacks & toxic explosion on enemies.",
+    ),
+    "stimm_utility": (
+        "reactive_effect",
+        "Stimm Duration / Cooldown",
+        "Candy Chartreuse Sparkle",
+        "#A3E635",
+        "Stimm duration extension, Cartel Special cooldown reduction, or Stimm Supply reset.",
+    ),
+}
+
+EXTRA_MULTIPLICATIVE: set[str] = set()
+
+EXTRA_EFFECT_FEEDS_TRIGGER: dict[str, list[str]] = {
+    "chem_toxin": ["target_burning", "melee_kill", "ranged_kill"],
+    "stimm_utility": ["stimm_use", "combat_ability"],
+}
+
+NAME_OVERRIDES: dict[int, str] = {
+    13: "Gunslinger",
+    16: "Nimble",
+    26: "Vulture's Mark",
+    32: "Melee Damage Boost Medium",
+    54: "Chem Enhanced",
+    55: "Chem Fortified",
+    56: "Maxed Out Chems",
+    57: "Vulture's Push",
+    58: "Patient Hunter",
+    59: "Vulture's Dodge",
+    63: "Adrenaline Assassin",
+    64: "Stoked Rage",
+    65: "Adrenaline Unbound",
+    66: "Uncontrolled Aggression",
+    67: "Adrenaline Smiter",
+    68: "Pulverising Strikes",
+    69: "Channelled Aggression",
+    70: "Forge's Bellow",
+    71: "Boiling Blood",
+    73: "Focused Resolve",
+    74: "Pick Your Targets",
+    75: "Practiced Deployment",
+    76: "Fast Acting Stimms",
+    77: "Booby Trap",
+    78: "Alley Rat",
+}
+
+DESC_OVERRIDES: dict[int, str] = {
+    1: "After a Successful Dodge, gain +15% Damage against targets within 12.5m for 3s (scales linearly down to 0% at 30m).",
+    2: "+15% Melee Damage on the first enemy hit with each melee attack.",
+    3: "+25% Ranged Damage against targets within 12.5m, scaling down to +10% at 30m and beyond.",
+    4: "Melee hits replenish 4% Toughness; Melee Critical Strikes or Weakspot hits replenish 8% Toughness; Critical Weakspot hits replenish 12% Toughness. Procs once per melee attack.",
+    5: "Ranged kills within 12.5m replenish +8% Toughness (+15% for Elites and Specialists).",
+    6: "Perfect Blocks and Successful Dodges grant +20% Critical Strike Chance for 3s.",
+    7: "Ranged kills within 12.5m grant +30% Reload Speed for 8s.",
+    8: "When Toughness is broken, replenish +50% Toughness and gain Stun Immunity for 6s (10s cooldown).",
+    9: "+25 Max Toughness.",
+    10: "Quick-throw Stagger Grenade (max 5 charges; 3.5m radius). Generates +1 Grenade every 20 kills within 12.5m.",
+    11: "High-powered missile launcher (max 2 charges; 7m explosion radius; 1800 impact / 2800-1300 blast base damage; ignores Bulwark shields; very high stagger).",
+    12: "Thrown Chem Toxin canister (max 2 charges; 10m toxic pool for 15s). Applies 1 Chem Toxin stack every 0.35s (up to 6, +1 on leaving), debuffs enemy Hit Mass by -50% vs Melee, and explodes on death within 12s.",
+    13: "10% of the Ammo from any pickup collected by you or Allies in Coherency is replenished to each of you (upgraded from 5% base).",
+    14: "+10% Melee Damage for you and Allies in Coherency.",
+    15: "+5% Critical Strike Chance for you and Allies in Coherency.",
+    16: "+25% Dodge Speed and +0.15s Dodge Linger Time.",
+    17: "+10% Stamina restored on Successful Dodge.",
+    18: "While Sliding, you count as Dodging against Melee attacks.",
+    19: "Taking Ranged Toughness damage while Toughness is above 0 replenishes 10% Toughness per second for 3s (up to 30%). Losing all Toughness cancels the effect.",
+    20: "Reloading your Ranged weapon grants +2% Ranged Damage for 7s, plus +2% additional Ranged Damage per 10% of magazine spent (up to +22% on empty reload).",
+    21: "Replenish all Toughness, swap to and reload your Ranged weapon, and enter Enhanced Desperado for 10s (45s CD): +20% Sprint Speed, 0 Sprint Stamina cost, Ranged Attack Immunity, Suppression Immunity, and reloading consumes no reserve ammo. Highlights enemies within 12.5m; Ranged kills on highlighted enemies extend duration by +1s (diminishing after 20s).",
+    22: "+2% Melee Attack Speed per current Stamina (up to 15 stacks / +30%).",
+    23: "Melee Backstabs grant +10% Melee Strength per stack (max 5 stacks, up to +50%). Regular non-backstab Melee hits remove all stacks.",
+    24: "+1 Effective Consecutive Dodge while wielding your Ranged weapon.",
+    25: "Melee hits grant 1 stack of Adrenaline (+1 extra on Crit; max 30 stacks; 2s duration, dropped one by one). At 30 stacks, consume all stacks to gain Adrenaline Frenzy for 10s: +25% Melee Damage and +10% Melee Attack Speed.",
+    26: "Ranged kills on Elites or Specialists grant 1 stack of Vulture's Mark for 8s (max 3 stacks): +5% Ranged Damage, +5% Movement Speed, and +5% Ranged Crit Chance per stack. At max stacks, Elite/Special Ranged kills replenish 15% Toughness to you and Allies in Coherency.",
+    27: "Deploy a refitted Medi-Pack (3m radius, 20s duration, 60s CD, paused while active) that heals 0.5 Corruption every 0.25s (up to 40, capped at current wound) and grants Corruption Immunity. Copies and disperses your equipped Stimm's effects to nearby Allies.",
+    28: "Replenish all Toughness and enter Rampage! for 10s (30s CD, paused while active): +35% Melee Strength, +20% Melee Attack Speed, +25% All-Damage Reduction, Stun Immunity, and Slowdown Immunity. Melee strikes extend duration by +0.3s (diminishing after 20s).",
+    29: "Killing an enemy reduces the remaining Cooldown of your Cartel Special Stimm by 0.5s (1s if killed by a Chem Toxin tick).",
+    30: "While above 75% Stamina, gain +40% Dodge Recovery Speed (applies after regular Dodge, not Dodge-slide).",
+    31: "+5% Critical Hit Chance.",
+    32: "+10% Melee Damage.",
+    33: "+10% Chem Toxin Power.",
+    34: "+40% Weapon Swap Speed. While firing from the hip or bracing, gain -10% Recoil and -30% Spread.",
+    35: "While Reloading and for 4s after finishing a Reload, gain +25% Toughness Damage Reduction.",
+    36: "When taking Melee damage, knock nearby enemies backwards and gain +10% Movement Speed for 3s (8s cooldown).",
+    37: "Each 1% of your current Critical Hit Chance grants +0.5% Melee Damage (max 30 stacks, up to +15% Melee Damage).",
+    38: "Melee kills grant +10% Melee Cleave for 5s (max 5 stacks, up to +50%).",
+    39: "On Kill, store +25% of your Overkill Damage for 1s as flat bonus Damage on your next Melee attack.",
+    40: "Enemies you infect with Chem Toxin take +10% Damage from all sources for 5s.",
+    41: "+5% base Damage per Chem Toxin-infected enemy within 12.5m (max 3 stacks, up to +15%).",
+    42: "Killing an Elite with a Melee attack infects up to 10 enemies within 4m with 2 stacks of Chem Toxin.",
+    43: "+1 Max Blitz Charge.",
+    44: "Melee Critical Strikes apply 1 stack of Chem Toxin.",
+    45: "Blitz explosions apply Chem Toxin stacks: Blackout applies 3 stacks (3.5m), Boom Bringer applies 6 stacks (7m), and Chem Grenade applies 10 stacks (4m).",
+    46: "Enemies you infect with Chem Toxin deal -15% Damage (-30% for Monstrosities).",
+    47: "Replenish +1% Toughness per second for each Chem Toxin-infected enemy within 15m (up to 10 enemies / +10% Toughness per second).",
+    48: "Using a Stimm grants 1 stack of Chemical Dependency for 90s (max 3 stacks): +10% Combat Ability Cooldown Regeneration per stack.",
+    49: "+15% Magazine Clip Size (rounded up).",
+    50: "+10% Damage against Staggered enemies (+15% against Medium and Heavy Staggered enemies).",
+    51: "Melee Critical Strikes instantly kill human-sized enemies (excluding Captains) if their remaining Health is below the execute threshold.",
+    52: "+15% Damage against Elites and Monstrosities.",
+    53: "+25% Weakspot Damage.",
+    54: "+5% Critical Hit Chance per stack of Chemical Dependency.",
+    55: "Using a Stimm replenishes 50% Toughness. Gain +5% Toughness Damage Reduction per stack of Chemical Dependency.",
+    56: "Chemical Dependency max stacks increased from 3 to 4, while stack duration is reduced from 90s to 60s.",
+    57: "Ranged kills on Elites or Specialists create a 3m non-damaging stagger pulse at your location.",
+    58: "Increases Vulture's Mark duration from 8s to 12s.",
+    59: "Ranged Critical Strikes grant 1s of Dodge-All immunity against enemy attacks.",
+    60: "+5s base duration to Celerity, Combat, Concentration, and Cartel Special Stimms applied to you (15s to 20s; excludes Med Stimm).",
+    61: "While Stimmed, kills cleanse 1% Corruption (up to 50% of Max Health per Stimm, capped at the current Health segment).",
+    62: "Gain up to +20% Melee Damage based on spent Stamina, and up to +20% Damage Reduction based on available Stamina.",
+    63: "Weakspot hits grant +2 additional Adrenaline stacks (3 total, 4 on Weakspot Crit; non-weakspot Crits grant 1), while regular non-weakspot Melee hits grant none.",
+    64: "Increases Adrenaline Frenzy duration from 10s to 20s.",
+    65: "While Adrenaline Frenzy is active, replenish 5% Toughness per second.",
+    66: "Increases Adrenaline stack duration from 2s to 4s.",
+    67: "Melee Killing Blows grant +4 additional Adrenaline stacks (5 total; 15 on Elite kills; +1 extra on Crit), while non-killing blows grant none.",
+    68: "While Rampage! is active, gain +50% Cleave and +2.5% Melee Strength per second (max 10 stacks, up to +25%).",
+    69: "While Rampage! is active, Heavy Attacks gain +25% Melee Rending.",
+    70: "Rampage! releases a 4.5m staggering Shout on activation and again on expiration, slowing affected enemies' melee attack speed by 50% for 5s.",
+    71: "Melee strikes against Elites, Specials, and Monstrosities extend Rampage! by +1s (instead of +0.3s), and diminishing returns begin at 30s (instead of 20s).",
+    72: "While reserve Ammo is below 20%, Melee kills on Elites or Specialists refill reserve Ammo to 20% of Max Ammo.",
+    73: "Killing a highlighted enemy during Enhanced Desperado restores Combat Ability Cooldown: 0.5s for regular enemies, 1s for Elites/Specials (max 5s).",
+    74: "While Enhanced Desperado is active, gain +15% Ranged Rending. Killing highlighted enemies grants +3% Ranged Damage for 3s (max 5 stacks, up to +15%).",
+    75: "Resets Stimm Supply cooldown when you pick up a Stimm, receive one from an Ally, or when Cartel Special Stimm comes off cooldown (blocked while Stimm Supply is active).",
+    76: "Stimm Supply ground duration reduced from 20s to 5s, but its effects linger for 15s after leaving the area.",
+    77: "When Stimm Supply expires, it explodes (3m radius, 200 base damage), infecting nearby enemies with 7 stacks of Chem Toxin.",
+    78: "+50% Dodge Distance.",
+    79: "Hitting 3 or more enemies with a single Melee attack grants +50% Attack and Impact Hit-Mass Cleave for your next Melee attack.",
+}
+
+PAIRS: dict[int, list[tuple[Any, ...]]] = {
+    1: [("dodge", "damage_bonus", "+15% Close-Range Damage (<=12.5m) for 3s on Dodge", 15, "%")],
+    2: [("melee_hit", "damage_bonus", "+15% Melee Damage on first target hit", 15, "%")],
+    3: [("ranged_hit", "damage_bonus", "+25% Close Damage (<=12.5m, min +10% at 30m) while wielding Ranged weapon", 25, "%")],
+    4: [
+        ("melee_hit", "toughness_replenish", "4% Toughness on Melee hit", 4, "%"),
+        ("weakspot", "toughness_replenish", "8% Toughness on Melee Weakspot hit", 8, "%"),
+        ("crit", "toughness_replenish", "8% Toughness on Melee Crit (12% on Crit Weakspot)", 12, "%"),
+    ],
+    5: [
+        ("ranged_kill", "toughness_replenish", "8% Toughness on close Ranged kill (<=12.5m)", 8, "%"),
+        ("elite_special_kill", "toughness_replenish", "15% Toughness on close Elite/Special Ranged kill", 15, "%"),
+    ],
+    6: [
+        ("dodge", "crit_chance", "+20% Crit Chance for 3s on Successful Dodge", 20, "%"),
+        ("block", "crit_chance", "+20% Crit Chance for 3s on Perfect Block", 20, "%"),
+    ],
+    7: [("ranged_kill", "ammo_reload", "+30% Reload Speed for 8s on close Ranged kill", 30, "%")],
+    8: [
+        ("damage_taken", "toughness_replenish", "+50% Toughness on Toughness Break (10s CD)", 50, "%"),
+        ("damage_taken", "immunities", "6s Stun Immunity on Toughness Break (10s CD)", None, None),
+    ],
+    9: [("always_on", "max_stats", "+25 Max Toughness", 25, "flat")],
+    10: [
+        ("blitz_grenade", "stagger_suppress", "Quick-throw Stagger Grenade (5 max, 3.5m radius)", None, None),
+        ("melee_kill", "cooldown_reduction", "+1 Blackout Grenade every 20 close kills", None, None),
+        ("ranged_kill", "cooldown_reduction", "+1 Blackout Grenade every 20 close kills", None, None),
+    ],
+    11: [
+        ("blitz_grenade", "damage_bonus", "Boom Bringer Missile Launcher (2 max, high armor blast)", None, None),
+        ("blitz_grenade", "stagger_suppress", "7m high-stagger missile blast", None, None),
+    ],
+    12: [
+        ("blitz_grenade", "chem_toxin", "10m Chem pool (15s): up to 6 Chem Toxin stacks + death blast", None, None),
+        ("blitz_grenade", "cleave_impact", "-50% enemy Hit Mass vs Melee in toxic pool", 50, "%"),
+    ],
+    13: [("coherency", "ammo_reload", "Share 10% of Ammo pickups with Allies in Coherency", 10, "%")],
+    14: [("coherency", "damage_bonus", "+10% Melee Damage for team in Coherency", 10, "%")],
+    15: [("coherency", "crit_chance", "+5% Crit Chance for team in Coherency", 5, "%")],
+    16: [("always_on", "block_stamina", "+25% Dodge Speed & +0.15s Dodge Linger Time", 25, "%")],
+    17: [("dodge", "block_stamina", "+10% Stamina restored on Successful Dodge", 10, "%")],
+    18: [("sprint", "immunities", "Count as Dodging vs Melee attacks while Sliding", None, None)],
+    19: [("damage_taken", "toughness_replenish", "10% Toughness/s for 3s (30% total) on Ranged Toughness hit", 30, "%")],
+    20: [("reload_swap", "damage_bonus", "+2% to +22% Ranged Damage for 7s after Reload", 22, "%")],
+    21: [
+        ("combat_ability", "toughness_replenish", "100% Toughness on Enhanced Desperado activation", 100, "%"),
+        ("combat_ability", "mobility_utility", "+20% Sprint Speed & 0 Sprint Stamina cost (10s)", 20, "%"),
+        ("combat_ability", "immunities", "Ranged Attack & Suppression Immunity during Desperado", None, None),
+        ("combat_ability", "ammo_reload", "Instant reload & free reserve reloads during Desperado", None, None),
+        ("ranged_kill", "cooldown_reduction", "+1s Desperado duration per highlighted Ranged kill", None, None),
+    ],
+    22: [("spend_stamina", "attack_speed", "+2% Melee Attack Speed per current Stamina (up to +30%)", 30, "%")],
+    23: [("backstab", "strength", "+10% Melee Strength per Backstab (max 5 = +50%)", 50, "%")],
+    24: [("always_on", "block_stamina", "+1 Effective Dodge while wielding Ranged weapon", 1, "flat")],
+    25: [
+        ("melee_hit", "damage_bonus", "+25% Melee Damage for 10s at 30 Adrenaline stacks", 25, "%"),
+        ("melee_hit", "attack_speed", "+10% Melee Attack Speed for 10s at 30 Adrenaline stacks", 10, "%"),
+        ("crit", "damage_bonus", "Melee Crits grant +1 extra Adrenaline stack", None, None),
+    ],
+    26: [
+        ("elite_special_kill", "damage_bonus", "+5% Ranged Damage per Vulture's Mark stack (max 3 = +15%)", 15, "%"),
+        ("elite_special_kill", "crit_chance", "+5% Ranged Crit Chance per stack (max 3 = +15%)", 15, "%"),
+        ("elite_special_kill", "mobility_utility", "+5% Move Speed per stack (max 3 = +15%)", 15, "%"),
+        ("elite_special_kill", "toughness_replenish", "15% team Toughness on Elite/Special Ranged kill at max stacks", 15, "%"),
+        ("ranged_kill", "damage_bonus", "Requires Ranged killing blow on Elite/Special", None, None),
+    ],
+    27: [
+        ("combat_ability", "corruption_defense", "Heal up to 40 Corruption & grant Corruption Immunity (3m, 20s)", 40, "flat"),
+        ("combat_ability", "team_utility", "Disperse equipped Stimm effects to all nearby Allies", None, None),
+        ("stimm_use", "team_utility", "Copies active/equipped Stimm into Stimm Supply cloud", None, None),
+    ],
+    28: [
+        ("combat_ability", "toughness_replenish", "100% Toughness on Rampage! activation", 100, "%"),
+        ("combat_ability", "strength", "+35% Melee Strength during Rampage! (10s base)", 35, "%"),
+        ("combat_ability", "attack_speed", "+20% Melee Attack Speed during Rampage!", 20, "%"),
+        ("combat_ability", "all_dr", "+25% All-Damage Reduction during Rampage!", 25, "%"),
+        ("combat_ability", "immunities", "Stun & Slowdown Immunity during Rampage!", None, None),
+        ("melee_hit", "cooldown_reduction", "+0.3s Rampage! duration per Melee strike", None, None),
+    ],
+    29: [
+        ("melee_kill", "stimm_utility", "-0.5s Cartel Special Stimm CD per kill (-1s on Toxin kill)", None, None),
+        ("ranged_kill", "stimm_utility", "-0.5s Cartel Special Stimm CD per kill", None, None),
+        ("target_burning", "stimm_utility", "-1s Cartel Special Stimm CD on Chem Toxin kill", None, None),
+    ],
+    30: [("spend_stamina", "block_stamina", "+40% Dodge Recovery Speed while >75% Stamina", 40, "%")],
+    31: [("always_on", "crit_chance", "+5% Critical Hit Chance", 5, "%")],
+    32: [("always_on", "damage_bonus", "+10% Melee Damage", 10, "%")],
+    33: [("always_on", "chem_toxin", "+10% Chem Toxin Power", 10, "%")],
+    34: [
+        ("always_on", "ammo_reload", "+40% Swap Speed; -10% Recoil & -30% Spread hipfire/braced", 40, "%"),
+    ],
+    35: [("reload_swap", "tdr", "+25% TDR while Reloading and for 4s after", 25, "%")],
+    36: [
+        ("damage_taken", "stagger_suppress", "AoE knockback on taking Melee damage (8s CD)", None, None),
+        ("damage_taken", "mobility_utility", "+10% Move Speed for 3s on taking Melee damage", 10, "%"),
+    ],
+    37: [("always_on", "damage_bonus", "+0.5% Melee Damage per 1% Crit Chance (up to +15%)", 15, "%")],
+    38: [("melee_kill", "cleave_impact", "+10% Melee Cleave for 5s (max 5 = +50%)", 50, "%")],
+    39: [
+        ("melee_kill", "damage_bonus", "+25% of Overkill Damage added to next Melee hit (1s)", 25, "%"),
+        ("ranged_kill", "damage_bonus", "+25% of Overkill Damage added to next Melee hit (1s)", 25, "%"),
+    ],
+    40: [("target_burning", "damage_bonus", "Chem Toxin enemies take +10% Damage from all sources (5s)", 10, "%")],
+    41: [("target_burning", "damage_bonus", "+5% Damage per Toxin enemy within 12.5m (max 3 = +15%)", 15, "%")],
+    42: [("elite_special_kill", "chem_toxin", "Melee Elite kill spreads 2 Chem Toxin stacks within 4m (10 max)", None, None)],
+    43: [("always_on", "cooldown_reduction", "+1 Max Blitz Charge", 1, "flat")],
+    44: [("crit", "chem_toxin", "Melee Crits apply 1 stack of Chem Toxin", None, None)],
+    45: [("blitz_grenade", "chem_toxin", "Blitz blasts apply 3/6/10 Chem Toxin stacks", None, None)],
+    46: [("target_burning", "all_dr", "Toxin-infected enemies deal -15% Damage (-30% Monstrosities)", 15, "%")],
+    47: [("target_burning", "toughness_replenish", "+1% Toughness/s per Toxin enemy within 15m (max 10%/s)", 10, "%")],
+    48: [("stimm_use", "cooldown_reduction", "+10% Ability CDR per Chemical Dependency stack (max 3 = +30%)", 30, "%")],
+    49: [("always_on", "ammo_reload", "+15% Magazine Clip Size", 15, "%")],
+    50: [("stagger_push", "damage_bonus", "+10% Damage vs Staggered (+15% vs Medium/Heavy Staggered)", 15, "%")],
+    51: [("crit", "damage_bonus", "Melee Crits instantly execute human-sized enemies below 1x Crit Damage", None, None)],
+    52: [("elite_special_kill", "damage_bonus", "+15% Damage vs Elites & Monstrosities", 15, "%")],
+    53: [("weakspot", "damage_bonus", "+25% Weakspot Damage", 25, "%")],
+    54: [("stimm_use", "crit_chance", "+5% Crit Chance per Chemical Dependency stack (up to +15%/+20%)", 15, "%")],
+    55: [
+        ("stimm_use", "toughness_replenish", "50% Toughness on Stimm use", 50, "%"),
+        ("stimm_use", "tdr", "+5% mult. TDR per Chemical Dependency stack (14.3% at 3, 18.5% at 4)", 14.3, "%"),
+    ],
+    56: [
+        ("stimm_use", "stimm_utility", "Chemical Dependency max stacks 3 -> 4 (duration 90s -> 60s)", None, None),
+        ("stimm_use", "cooldown_reduction", "+10% extra Ability CDR at 4th Chemical Dependency stack", 10, "%"),
+    ],
+    57: [("elite_special_kill", "stagger_suppress", "3m stagger pulse on Ranged Elite/Special kill", None, None)],
+    58: [("elite_special_kill", "mobility_utility", "Vulture's Mark duration 8s -> 12s", None, None)],
+    59: [("crit", "immunities", "1s Dodge-All immunity on Ranged Critical Strike", None, None)],
+    60: [("stimm_use", "stimm_utility", "+5s Stimm duration (15s -> 20s; excludes Med Stimm)", 5, "s")],
+    61: [
+        ("stimm_use", "corruption_defense", "Kills while Stimmed cleanse 1% Corruption (up to 50% max HP)", None, None),
+        ("melee_kill", "corruption_defense", "Cleanse 1% Corruption per kill while Stimmed", None, None),
+        ("ranged_kill", "corruption_defense", "Cleanse 1% Corruption per kill while Stimmed", None, None),
+    ],
+    62: [
+        ("spend_stamina", "damage_bonus", "Up to +20% Melee Damage based on spent Stamina", 20, "%"),
+        ("spend_stamina", "all_dr", "Up to +20% All-DR based on available Stamina", 20, "%"),
+    ],
+    63: [("weakspot", "damage_bonus", "Weakspot hits grant 3 Adrenaline stacks (regular hits grant 0)", None, None)],
+    64: [("melee_hit", "damage_bonus", "Adrenaline Frenzy duration 10s -> 20s", None, None)],
+    65: [("melee_hit", "toughness_replenish", "5% Toughness/s during Adrenaline Frenzy", 5, "%")],
+    66: [("melee_hit", "damage_bonus", "Adrenaline stack duration 2s -> 4s", None, None)],
+    67: [
+        ("melee_kill", "damage_bonus", "Melee kills grant 5 Adrenaline stacks (15 on Elite; non-kills grant 0)", None, None),
+        ("elite_special_kill", "damage_bonus", "15 Adrenaline stacks on Melee Elite kill", None, None),
+    ],
+    68: [
+        ("combat_ability", "cleave_impact", "+50% Cleave during Rampage!", 50, "%"),
+        ("combat_ability", "strength", "+2.5% Melee Strength/s during Rampage! (max 10 = +25%)", 25, "%"),
+    ],
+    69: [
+        ("combat_ability", "rending", "+25% Melee Rending on Heavy Attacks during Rampage!", 25, "%"),
+        ("heavy_attack", "rending", "+25% Melee Rending during Rampage!", 25, "%"),
+    ],
+    70: [("combat_ability", "stagger_suppress", "4.5m staggering Shout on Rampage! start & end (-50% enemy melee AS, 5s)", None, None)],
+    71: [("elite_special_kill", "cooldown_reduction", "+1s Rampage! extension vs Elites/Specials/Bosses (30s cap)", None, None)],
+    72: [("elite_special_kill", "ammo_reload", "Refill reserve Ammo to 20% on Melee Elite/Special kill when <20%", 20, "%")],
+    73: [("combat_ability", "cooldown_reduction", "0.5s/1s Ability CDR per highlighted kill during Desperado (max 5s)", 5, "s")],
+    74: [
+        ("combat_ability", "rending", "+15% Ranged Rending during Enhanced Desperado", 15, "%"),
+        ("ranged_kill", "damage_bonus", "+3% Ranged Damage per highlighted kill (max 5 = +15%, 3s)", 15, "%"),
+    ],
+    75: [("stimm_use", "cooldown_reduction", "Reset Stimm Supply CD on Stimm pickup/receipt or Cartel Stimm ready", None, None)],
+    76: [("combat_ability", "team_utility", "Stimm Supply lasts 5s on ground, lingers 15s after leaving", None, None)],
+    77: [("combat_ability", "chem_toxin", "Stimm Supply explodes on expiry (3m, 200 dmg, 7 Chem Toxin stacks)", None, None)],
+    78: [("always_on", "block_stamina", "+50% Dodge Distance", 50, "%")],
+    79: [("melee_hit", "cleave_impact", "+50% Attack & Impact Cleave on next Melee attack after hitting 3+ enemies", 50, "%")],
+}
+
+CODEX: dict[int, str] = {
+    1: "`broker_passive_close_range_damage_on_dodge`: +15% `damage_near` (<=12.5m, linear falloff to 30m) for 3s on successful dodge.",
+    2: "`broker_passive_first_target_damage`: +15% `first_target_melee_damage_modifier` on the first target struck by each melee swing.",
+    3: "`broker_passive_close_ranged_damage`: While `wielded_slot == 'slot_secondary'`, grants +25% `damage_near` (<=12.5m) scaling down to +10% `damage_far` (>=30m).",
+    4: "`broker_passive_restore_toughness_on_weakspot_kill`: On melee hit (ignores `is_instakill`), restores 4% base / 8% weakspot or crit / 12% crit-weakspot Toughness; upgrading tier mid-swing re-grants full tier value.",
+    5: "`broker_passive_restore_toughness_on_close_ranged_kill`: Direct close ranged kills (`on_ranged_close_kill`, <=12.5m) restore 8% Toughness (15% for Elites/Specials).",
+    6: "`broker_passive_ninja_grants_crit_chance`: +20% `critical_strike_chance` for 3s on successful dodge or perfect block (`max_stacks = 1`, refreshable).",
+    7: "`broker_passive_reload_speed_on_close_kill`: +30% `reload_speed` for 8s on close ranged kill (<=12.5m); includes `BrokerBuffUtils` Needle Pistol close toxin-death tracking.",
+    8: "`broker_passive_stun_immunity_on_toughness_broken`: On Toughness break, restores 50% Toughness and grants 6s `stun_immune` (10s ICD).",
+    9: "`base_toughness_node_buff_medium_4`: Permanent +25 `toughness`.",
+    10: "`broker_blitz_flash_grenade_improved`: Upgraded Blackout (5 max charges, 3.5m stagger blast); +1 charge every 20 kills within 12.5m.",
+    11: "`broker_blitz_missile_launcher`: Boom Bringer (2 max charges, 7m blast, ignores Bulwark shields, cannot crit).",
+    12: "`broker_blitz_tox_grenade`: Chem Grenade (2 max, 10m pool for 15s); ticks `neurotoxin_interval_buff3` every 0.35s (max 6) and applies -50% melee hit-mass debuff.",
+    13: "`broker_aura_gunslinger_improved`: Coherency aura sharing `ammo_share = 0.1` (10%) of collected ammo pickups to allies in Coherency.",
+    14: "`broker_coherency_melee_damage`: Coherency aura granting +10% `melee_damage`.",
+    15: "`broker_coherency_critical_chance`: Coherency aura granting +5% `critical_strike_chance`.",
+    16: "`broker_passive_improved_dodges` (exclusive `dodge_upgrade`): `dodge_speed_multiplier = 1.25` (+25%) and `dodge_linger_time = 0.15s`.",
+    17: "`broker_passive_stamina_on_successful_dodge`: Restores 10% Stamina on successful dodge.",
+    18: "`broker_passive_dodge_melee_on_slide`: Grants `keywords.count_as_dodge_vs_melee` while `movement_state_component.method == 'sliding'`.",
+    19: "`broker_passive_replenish_toughness_on_ranged_toughness_damage`: 10% Toughness/s for 3s (30% total) after taking ranged Toughness damage while Toughness > 0; cancelled if Toughness breaks.",
+    20: "`broker_passive_damage_on_reload_buff`: 7s ranged damage buff on `on_reload`; resets `ammo_spent = 0` on reload (+2% initial) and adds +2% `ranged_damage` per 10% of clip consumed during the 7s window.",
+    21: "`broker_focus_stance` (45s CD, 10s base): Full Toughness, fires `on_reload`, `free_ammunition_transfer`, +20% sprint speed, 0 sprint stamina cost, `suppression_immune`, `count_as_dodge_vs_ranged`; `+1s / 5^floor(elapsed/20)` per close ranged kill (capped at 10s remaining).",
+    22: "`broker_passive_stamina_grants_atk_speed`: +2% `melee_attack_speed` per current Stamina bar (capped at 15 stacks = +30%).",
+    23: "`broker_passive_ramping_backstabs`: +10% `melee_power_level_modifier` per melee backstab (max 5 = +50%); cleared on any non-backstab melee hit.",
+    24: "`broker_passive_increased_ranged_dodges`: +1 `extra_consecutive_dodges` while wielding ranged weapon.",
+    25: "`broker_keystone_adrenaline_junkie`: 30 Adrenaline stacks (2s decay, +1/hit, +1 extra/crit) trigger 10s Adrenaline Frenzy (+25% `melee_damage`, +10% `melee_attack_speed`).",
+    26: "`broker_keystone_vultures_mark_on_kill`: Ranged Elite/Special kills grant 8s stacks (max 3): +5% `ranged_damage`, +5% `movement_speed`, +5% `ranged_critical_strike_chance`; at max stacks restores 15% Toughness in Coherency.",
+    27: "`broker_ability_stimm_field` (60s CD, paused while active): 20s 3m field healing 0.5 Corruption/0.25s (40 max), granting Corruption Immunity, and dispersing your equipped Stimm to allies.",
+    28: "`broker_punk_rage_stance` (30s CD, paused while active, `use_exhaust = false`): 10s Rampage! (+35% melee power, +20% melee AS, `damage_taken_multiplier = 0.75` = 25% All-DR, `stun_immune`, `slowdown_immune`); `+0.3s / 2^floor(elapsed/20)` per enemy struck in melee.",
+    29: "`broker_passive_stimm_cd_on_kill`: Reduces Cartel Special Stimm (`pocketable_ability`) cooldown by 0.5s on kill (1s if target had `keywords.toxin`).",
+    30: "`broker_passive_improved_dodges_at_full_stamina`: While >=75% Stamina, `dodge_cooldown_reset_modifier = -0.4` (+40% faster dodge recovery; regular dodge only).",
+    31: "`base_crit_chance_node_buff_low_1`: Permanent +5% `critical_strike_chance`.",
+    32: "`base_melee_damage_node_buff_medium_1`: Permanent +10% `melee_damage`.",
+    33: "`base_toxin_power_boost_1`: Permanent +10% Chem Toxin power.",
+    34: "`broker_passive_reduce_swap_time`: +40% `wield_speed`; -10% recoil and -30% spread when hipfiring or braced.",
+    35: "`broker_passive_reduced_toughness_damage_during_reload`: `toughness_damage_taken_modifier = -0.25` (+25% TDR) while reloading and for 4s afterward.",
+    36: "`broker_passive_knockback_on_taking_melee_damage`: Taking melee damage triggers AoE knockback and +10% `movement_speed` for 3s (8s ICD).",
+    37: "`broker_passive_crit_grants_damage`: +0.5% `melee_damage` per 1% current Crit Chance (max 30 stacks = +15%).",
+    38: "`broker_passive_melee_cleave_on_melee_kill`: +10% Melee Cleave for 5s on melee kill (max 5 = +50%).",
+    39: "`broker_passive_melee_damage_carry_over`: Stores 25% of Overkill damage for 1s as flat bonus damage on next melee hit (only refreshes if new overkill is larger).",
+    40: "`broker_passive_toxin_infected_enemies_take_increased_damage`: Any enemy receiving `keywords.toxin` gains +10% `damage_taken_modifier` until `keywords.toxin` expires.",
+    41: "`broker_passive_damage_after_toxined_enemies`: 0.2s proximity check granting +5% base `damage` per `keywords.toxin` enemy within 12.5m (max 3 = +15%).",
+    42: "`broker_passive_toxin_spread_on_kills`: Melee Elite kills apply up to 2 stacks of `neurotoxin_interval_buff3` (`max_stacks_to_add = 2`) to up to 10 enemies within 4m.",
+    43: "`broker_passive_increased_blitz_ammo`: +1 max Blitz charge.",
+    44: "`broker_passive_melee_attacks_apply_toxin`: Melee Critical Strikes apply 1 stack of `neurotoxin_interval_buff3`.",
+    45: "`broker_passive_blitz_inflicts_toxin`: Blitz explosions apply Chem Toxin (Blackout: 3 stacks / 3.5m; Boom Bringer: 6 / 7m; Chem Grenade: 10 / 4m).",
+    46: "`broker_passive_reduced_damage_by_toxined`: Any enemy receiving `keywords.toxin` gets `toxin_damage_debuff` (-15% `damage`; -30% for `monster`/`captain`/`cultist_captain`) while toxin persists.",
+    47: "`broker_passive_replenish_toughness_while_toxined_enemies_in_proximity`: +1% Toughness/s per `keywords.toxin` enemy within 15m (capped at 10 enemies = 10%/s).",
+    48: "`broker_keystone_chemical_dependency`: `on_syringe_used` grants 90s stacks (max 3) of +10% `combat_ability_resource_regen_modifier`.",
+    49: "`broker_passive_extended_mag`: +15% `clip_size_modifier` (rounded up).",
+    50: "`broker_passive_damage_vs_heavy_staggered`: Grants additive `damage_vs_staggered = +0.10` plus `damage_vs_medium_staggered = +0.05` (+15% total vs medium/heavy stagger).",
+    51: "`broker_passive_melee_crit_instakill`: `on_crit_melee` executes human-sized non-Captain enemies whose remaining HP is `< actual_damage_dealt * 1.0` (`health_by_damage_threshold = 2` halved by `* 0.5`).",
+    52: "`broker_passive_damage_vs_elites_monsters`: +15% Damage vs Elites and Monstrosities.",
+    53: "`broker_passive_increased_weakspot_damage`: +25% `weakspot_damage`.",
+    54: "`broker_keystone_chemical_dependency_sub_1`: +5% `critical_strike_chance` per Chemical Dependency stack.",
+    55: "`broker_keystone_chemical_dependency_sub_2`: Restores 50% Toughness on Stimm use and adds `toughness_damage_taken_multiplier = 0.95` (+5% TDR) per stack.",
+    56: "`broker_keystone_chemical_dependency_sub_3`: Increases max stacks from 3 to 4; reduces stack duration from 90s to 60s.",
+    57: "`broker_keystone_vultures_mark_aoe_stagger`: 3m non-damaging stagger pulse around you on Ranged Elite/Special kill.",
+    58: "`broker_keystone_vultures_mark_increased_duration`: Extends Vulture's Mark duration from 8s to 12s.",
+    59: "`broker_keystone_vultures_mark_dodge_on_ranged_crit`: `on_crit_ranged` applies 1s `broker_vultures_mark_dodge_on_ranged_crit_dodge_buff` (dodge-all).",
+    60: "`broker_passive_stimm_increased_duration`: +5s `syringe_duration` (15s -> 20s) on Stimms applied to you (excludes Med Stimm).",
+    61: "`broker_passive_stimm_cleanse_on_kill`: While `keywords.syringe` is active, kills cleanse 1% max HP Corruption (capped at 50% max HP per Stimm).",
+    62: "`broker_passive_dr_damage_tradeoff_on_stamina`: Lerps `melee_damage` (`0 -> +20%` with spent Stamina) and `damage_taken_multiplier` (`1.0 -> 0.80` = 20% All-DR with available Stamina).",
+    63: "`broker_keystone_adrenaline_junkie_sub_1`: Weakspot hits grant 3 Adrenaline stacks (4 on Weakspot Crit; non-weakspot Crits grant 1); regular non-weakspot hits grant 0.",
+    64: "`broker_keystone_adrenaline_junkie_sub_3`: Extends Adrenaline Frenzy duration from 10s to 20s.",
+    65: "`broker_keystone_adrenaline_junkie_sub_5`: Replenishes 5% Toughness/s while Adrenaline Frenzy is active.",
+    66: "`broker_keystone_adrenaline_junkie_sub_4`: Extends Adrenaline stack decay duration from 2s to 4s.",
+    67: "`broker_keystone_adrenaline_junkie_sub_2`: Melee kills grant 5 Adrenaline stacks (15 on Elite kills, +1 on Crit); non-killing hits grant 0.",
+    68: "`broker_ability_punk_rage_sub_2`: +50% Attack & Impact Hit-Mass Cleave during Rampage! plus +2.5% melee power/s (`broker_punk_rage_ramping_melee_power`, max 10 stacks = +25%).",
+    69: "`broker_ability_punk_rage_sub_1`: Heavy Attacks gain +25% `melee_heavy_rending_multiplier` during Rampage!.",
+    70: "`broker_ability_punk_rage_sub_3`: 4.5m staggering Shout on Rampage! start and end (-50% enemy melee attack speed for 5s).",
+    71: "`broker_ability_punk_rage_sub_4`: Melee hits on Elites/Specials/Monsters/Captains extend Rampage! by +1s (instead of +0.3s) and use a 30s diminishing-returns threshold on those hits.",
+    72: "`broker_passive_low_ammo_regen`: When reserve Ammo <20%, Melee Elite/Special kills set reserve Ammo to 20% of Max Ammo.",
+    73: "`broker_ability_focus_sub_3`: Killing highlighted enemies restores 0.5s (1s Elite/Special) Ability CD, capped at 5s.",
+    74: "`broker_ability_focus_sub_2`: +15% `ranged_rending_multiplier` during Desperado + `broker_focus_sub_2_damage` (+3% ranged damage, max 5 stacks, 3s).",
+    75: "`broker_ability_stimm_field_sub_3`: Polls every 0.5s; resets Stimm Supply CD when gaining a Stimm or when Cartel Special Stimm comes off CD.",
+    76: "`broker_ability_stimm_field_sub_1`: Stimm Supply ground duration 20s -> 5s, with 15s linger after leaving the zone.",
+    77: "`broker_ability_stimm_field_sub_2`: Stimm Supply explodes on expiry (3m, 200 base damage) applying 7 stacks of `neurotoxin_interval_buff3`.",
+    78: "`broker_passive_longer_dodges` (exclusive `dodge_upgrade`): +50% `dodge_distance_modifier`.",
+    79: "`broker_passive_cleave_on_cleave`: Hitting 3+ enemies in one melee swing grants +50% `max_hit_mass_attack_modifier` and +50% `max_hit_mass_impact_modifier` (`remove_on_proc` on next hit with `target_number < 3`).",
+}
+
+ALERTS: dict[int, list[dict[str, str]]] = {
+    3: [
+        {
+            "level": "hidden",
+            "text": "Checks `wielded_slot == 'slot_secondary'` and grants generic `damage_near` (+25%) / `damage_far` (+10%), amplifying ticking Chem Toxin, Bleed, and Grenade damage while holding your Ranged weapon.",
+        },
+    ],
+    4: [
+        {
+            "level": "bug",
+            "text": "`broker_passive_restore_toughness_on_weakspot_kill` computes `toughness_to_grant` when upgrading tier mid-swing, but passes full `toughness_percentage` to `Toughness.replenish_percentage`—cleaving body (4%) -> weakspot (8%) -> crit-weakspot (12%) grants 24% Toughness in one swing. Ignores `is_instakill` procs.",
+        },
+    ],
+    5: [
+        {
+            "level": "hidden",
+            "text": "Unlike Speedloader (7), Enhanced Desperado (21), and Vulture's Mark (26), `broker_passive_restore_toughness_on_close_ranged_kill` omits `BrokerBuffUtils` Needle Pistol toxin-death hooks; only direct ranged projectile kills restore Toughness.",
+        },
+    ],
+    7: [
+        {
+            "level": "hidden",
+            "text": "Explicitly wires `BrokerBuffUtils.bespoke_needlepistol_close_range_kill` so delayed Needle Pistol toxin deaths within 12.5m still trigger +30% Reload Speed.",
+        },
+    ],
+    12: [
+        {
+            "level": "note",
+            "text": "Ground pool caps `neurotoxin_interval_buff3` application at 6 stacks (+1 on exit), whereas Pocket Toxin (+10), Booby Trap (+7), and Coated Weaponry can stack higher; targets dying within 12s of their last stack trigger a 2.5m toxic blast (200-100 base damage).",
+        },
+    ],
+    16: [
+        {
+            "level": "note",
+            "text": "Mutually exclusive with Alley Rat (exclusive_group 'dodge_upgrade').",
+        },
+    ],
+    18: [
+        {
+            "level": "note",
+            "text": "Lua `broker_passive_dodge_melee_on_slide` grants `keywords.count_as_dodge_vs_melee` while sliding (enhanced-description mod mistakenly displays Ramping Backstabs text).",
+        },
+    ],
+    20: [
+        {
+            "level": "bug",
+            "text": "`broker_passive_damage_on_reload_buff` resets `ammo_spent = 0` on every reload and increments it via `on_ammo_consumed` AFTER reloading: every reload starts at +2% Ranged Damage and ramps +2% per 10% of clip fired during the 7s buff window (unclamped if free reloads/ammo refunds fire >100% clip in 7s).",
+        },
+    ],
+    21: [
+        {
+            "level": "hidden",
+            "text": "Activation fires `proc_events.on_reload` (activating Unload) and enables `free_ammunition_transfer`. `_extend_ability_duration` divides the +1s close-ranged kill extension by `5^floor(elapsed / 20)` and clamps remaining duration to <=10s.",
+        },
+    ],
+    26: [
+        {
+            "level": "hidden",
+            "text": "Stack generation includes Needle Pistol close-range toxin deaths, but `templates.vultures_mark` max-stack 15% Coherency Toughness proc checks `CheckProcFunctions.on_ranged_kill` only (ignoring Needle Pistol DoT ticks).",
+        },
+    ],
+    27: [
+        {
+            "level": "note",
+            "text": "Cooldown is paused (`disable_ability_for_duration = true`) for the full 20s (or 5s with Fast Acting Stimms) while Stimm Supply is deployed.",
+        },
+    ],
+    28: [
+        {
+            "level": "note",
+            "text": "Rampage! uses `damage_taken_multiplier = 0.75` (25% All-DR), pauses cooldown regen while active, and disables post-stance Exhaustion (`use_exhaust = false`). Extensions (+0.3s) proc per enemy hit in melee (`on_hit`), dividing by `2^floor(elapsed / 20)` and clamping remaining time to <=10s.",
+        },
+    ],
+    29: [
+        {
+            "level": "hidden",
+            "text": "`broker_passive_stimm_cd_on_kill` grants the full 1.0s cooldown refund on ANY kill against a target currently carrying `keywords.toxin` (not just kills dealt by a Chem Toxin DoT tick).",
+        },
+    ],
+    36: [
+        {
+            "level": "hidden",
+            "text": "Triggers on `on_player_hit_received` (including blocked melee attacks and Toughness hits without HP loss); excludes attacks from `disabler` breeds.",
+        },
+    ],
+    39: [
+        {
+            "level": "hidden",
+            "text": "Ignores `is_instakill` kills, subtracts active `bonus_damage` when computing successive overkill (`0.25 * (overkill - bonus_damage)`), and only refreshes the 1s buff if the new carry-over exceeds current `bonus_damage`.",
+        },
+    ],
+    40: [
+        {
+            "level": "hidden",
+            "text": "Listens globally to `on_buff_added` / `on_buff_stack_added` without checking `owner_unit`: ANY ally's `keywords.toxin` application applies your +10% `damage_taken_modifier` debuff, which persists until `keywords.toxin` expires rather than a fixed 5s timer.",
+        },
+    ],
+    42: [
+        {
+            "level": "hidden",
+            "text": "`max_stacks_to_add = 2` prevents Splash Damage from pushing enemies above 2 total `neurotoxin_interval_buff3` stacks; targets already at >=2 stacks only get their toxin duration refreshed.",
+        },
+    ],
+    46: [
+        {
+            "level": "hidden",
+            "text": "Applies on any player's `keywords.toxin` (`on_buff_added` without `owner_unit` check) as an enemy outgoing `stat_buffs.damage` debuff (-15%, or -30% against `monster`, `captain`, and `cultist_captain` breeds) lasting until `keywords.toxin` expires.",
+        },
+    ],
+    50: [
+        {
+            "level": "note",
+            "text": "Despite the tooltip stating Strength, `broker_passive_damage_vs_heavy_staggered` grants additive `damage_vs_staggered` (+10%) + `damage_vs_medium_staggered` (+5%, +15% total Damage) with no Impact or Cleave bonus.",
+        },
+    ],
+    51: [
+        {
+            "level": "bug",
+            "text": "Restricted to Melee Crits (`on_crit_melee`, excluding Captains), multiplies `health_by_damage_threshold` (2) by `0.5` so it only executes below 1x actual damage dealt (not 2x), overwrites `triggered_proc_events` at scratch index 5, and `is_instakill` suppresses Precision Violence (4) & Hyper-Violence (39).",
+        },
+    ],
+    55: [
+        {
+            "level": "note",
+            "text": "`toughness_damage_taken_multiplier = 0.95` compounds multiplicatively per stack: 14.3% TDR at 3 stacks, or 18.5% TDR at 4 stacks with Maxed Out Chems (56).",
+        },
+    ],
+    62: [
+        {
+            "level": "note",
+            "text": "Uses true Stage-1 `damage_taken_multiplier` (20% All-DR at 100% Stamina) and `melee_damage` (+20% at 0% Stamina); because both lerp inversely off `current_stamina / max_stamina`, you cannot hold max Damage and max All-DR simultaneously.",
+        },
+    ],
+    71: [
+        {
+            "level": "hidden",
+            "text": "The upgraded 30s diminishing-returns threshold and +1.0s extension only apply on melee hits striking `elite`, `special`, `monster`, `captain`, or `cultist_captain` targets; hits on normal horde enemies between 20s-30s still use the 20s divisor (+0.15s).",
+        },
+    ],
+    75: [
+        {
+            "level": "hidden",
+            "text": "`broker_ability_stimm_field_sub_3` runs as a 0.5s `interval_buff` checking syringe slot / pocketable charge changes; swapping one syringe directly for another does not trigger a reset.",
+        },
+    ],
+    78: [
+        {
+            "level": "note",
+            "text": "Mutually exclusive with Nimble (exclusive_group 'dodge_upgrade').",
+        },
+    ],
+    79: [
+        {
+            "level": "bug",
+            "text": "`broker_passive_cleave_on_cleave_buff` buffs both Attack and Impact hit-mass cleave (+50%), but `remove_on_proc = true` fires on generic `on_hit` whenever `target_number < 3` (not gated to melee), so a ranged shot or target #1 of the next swing removes it.",
+        },
+    ],
+}
+
+PRESETS: list[dict[str, Any]] = [
+    {
+        "id": "desperado-vultures-mark",
+        "name": "Desperado Gunslinger (Vulture's Mark)",
+        "tagline": "30/30 Close-Range Gunfighter · Enhanced Desperado + Pick Your Targets (+15% Ranged Rending) · Gunslinger Aura · Full Vulture's Mark Cluster",
+        "keystone": "Vulture's Mark",
+        "pickedIds": [
+            3, 5, 1, 35, 8, 34, 7, 9,
+            10,
+            17, 19, 78, 29,
+            13,
+            60,
+            21, 74, 73,
+            31, 49, 22, 20, 72, 53, 24, 37,
+            26, 57, 59, 58,
+        ],
+    },
+    {
+        "id": "rampager-adrenaline-frenzy",
+        "name": "Underhive Berserker (Adrenaline Frenzy)",
+        "tagline": "30/30 Melee Blender · Rampage! + Pulverising Strikes + Channelled Aggression (+25% Heavy Rending) + Boiling Blood · Ruffian Aura · Adrenaline Frenzy",
+        "keystone": "Adrenaline Frenzy",
+        "pickedIds": [
+            4, 2, 1, 34, 8, 6, 9,
+            11,
+            19, 18, 16, 29,
+            14,
+            61,
+            28, 68, 69, 71,
+            32, 52, 62, 50, 38, 39, 36, 79,
+            25, 64, 65, 66,
+        ],
+    },
+    {
+        "id": "chemist-chemical-dependency",
+        "name": "Chem-Alchemist (Chemical Dependency)",
+        "tagline": "30/30 Team Stimm & Toxin Controller · Stimm Supply + Practiced Deployment + Fast Acting Stimms + Booby Trap · Chem Grenade · 4-Stack Chemical Dependency",
+        "keystone": "Chemical Dependency",
+        "pickedIds": [
+            4, 2, 34, 8, 6, 9,
+            12,
+            18, 16, 29,
+            15,
+            61, 60,
+            27, 75, 76, 77,
+            33, 43, 44, 45, 42, 47, 41, 40, 46,
+            48, 54, 55, 56,
+        ],
+    },
+]

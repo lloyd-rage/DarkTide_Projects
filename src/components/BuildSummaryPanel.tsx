@@ -1,11 +1,17 @@
 import { useMemo, useState } from 'react'
-import { NODE_BY_ID, getNodeAccentColor } from '../design/taxonomy'
+import { getNodeAccentColor, type VaultTaxonomy } from '../design/taxonomy'
 import { aggregateBuildByTrigger, type BuildTriggerRow } from '../engine/buildStats'
-import { getActOfFaithSlots } from '../engine/treeRules'
-import { VAULT } from '../types/vault'
+import {
+  getActOfFaithSlots,
+  getEquippedLoadoutChoices,
+  getPointsSpent,
+} from '../engine/treeRules'
+import type { VaultData } from '../types/vault'
 import { KeywordPill } from './KeywordPill'
 
 export interface BuildSummaryPanelProps {
+  vault: VaultData
+  taxonomy: VaultTaxonomy
   pickedIds: readonly number[]
   selectedNodeId: number | null
   activeFilters: readonly string[]
@@ -15,6 +21,7 @@ export interface BuildSummaryPanelProps {
 }
 
 function TriggerSummaryRow({
+  taxonomy,
   row,
   expanded,
   onToggleExpand,
@@ -24,6 +31,7 @@ function TriggerSummaryRow({
   onHoverNode,
   onSelectNode,
 }: {
+  taxonomy: VaultTaxonomy
   row: BuildTriggerRow
   expanded: boolean
   onToggleExpand: () => void
@@ -45,6 +53,7 @@ function TriggerSummaryRow({
         <div className="flex min-w-0 flex-wrap items-center gap-1.5">
           <KeywordPill
             keywordId={trigger.id}
+            taxonomy={taxonomy}
             size="sm"
             active={activeFilters.includes(trigger.id)}
             onHoverChange={onHoverKeyword}
@@ -56,6 +65,7 @@ function TriggerSummaryRow({
                 <KeywordPill
                   key={`${trigger.id}-${eff.keyword.id}`}
                   keywordId={eff.keyword.id}
+                  taxonomy={taxonomy}
                   size="xs"
                   statText={eff.statText ?? undefined}
                   active={activeFilters.includes(eff.keyword.id)}
@@ -84,7 +94,7 @@ function TriggerSummaryRow({
                   onMouseEnter={() => onHoverNode(node.id)}
                   onMouseLeave={() => onHoverNode(null)}
                   onClick={() => onSelectNode(node.id)}
-                  style={{ color: getNodeAccentColor(node) }}
+                  style={{ color: getNodeAccentColor(node, taxonomy) }}
                   className={[
                     'rounded-md border px-2.5 py-1 text-left text-xs font-semibold transition',
                     isSelected
@@ -109,6 +119,8 @@ function TriggerSummaryRow({
 }
 
 export function BuildSummaryPanel({
+  vault,
+  taxonomy,
   pickedIds,
   selectedNodeId,
   activeFilters,
@@ -120,8 +132,36 @@ export function BuildSummaryPanel({
   const [nodesListOpen, setNodesListOpen] = useState(false)
   const [expandedTriggers, setExpandedTriggers] = useState<Record<string, boolean>>({})
 
-  const triggerRows = useMemo(() => aggregateBuildByTrigger(pickedIds), [pickedIds])
-  const actSlots = useMemo(() => getActOfFaithSlots(pickedIds), [pickedIds])
+  const triggerRows = useMemo(
+    () => aggregateBuildByTrigger(vault, taxonomy, pickedIds),
+    [vault, taxonomy, pickedIds],
+  )
+  const pointsSpent = useMemo(
+    () => getPointsSpent({ pickedIds: [...pickedIds] }, vault, taxonomy),
+    [pickedIds, vault, taxonomy],
+  )
+  const usesActs =
+    vault.meta.archetype === 'dauntless' || Boolean(vault.meta.maxActsOfFaith)
+  const actSlots = useMemo(
+    () => getActOfFaithSlots(pickedIds, vault, taxonomy),
+    [pickedIds, vault, taxonomy],
+  )
+  const loadoutChoices = useMemo(
+    () => getEquippedLoadoutChoices(vault, pickedIds, taxonomy),
+    [vault, pickedIds, taxonomy],
+  )
+
+  const hasStandardLoadoutChips =
+    !usesActs &&
+    (loadoutChoices.tactical !== null ||
+      loadoutChoices.aura !== null ||
+      loadoutChoices.ability !== null ||
+      loadoutChoices.keystones.length > 0)
+
+  const hasActChips =
+    usesActs && (actSlots.primaryF !== null || actSlots.secondaryG !== null)
+
+  const showTopStrip = Boolean(vault.meta.innateAura) || hasActChips || hasStandardLoadoutChips
 
   const toggleTriggerRow = (triggerId: string) => {
     setExpandedTriggers((prev) => ({ ...prev, [triggerId]: !prev[triggerId] }))
@@ -140,7 +180,7 @@ export function BuildSummaryPanel({
             Build at a Glance
           </h2>
           <span className="rounded-full border border-amber-400/40 bg-amber-500/15 px-2 py-0.5 text-[11px] font-bold text-amber-200 tabular-nums">
-            {pickedIds.length} / {VAULT.meta.pointBudget}
+            {pointsSpent} / {vault.meta.pointBudget}
           </span>
         </div>
         <span className="text-xs text-slate-400">{sectionOpen ? '▾' : '▸'}</span>
@@ -148,44 +188,111 @@ export function BuildSummaryPanel({
 
       {sectionOpen && (
         <div className="space-y-3 border-t border-slate-800/80 px-3.5 pt-3 pb-3.5">
-          {/* Innate Aura & Equipped Acts of Faith */}
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
-            <span>
-              Innate: <strong className="text-amber-200">Stirring Rhetoric</strong> (+1
-              Wound · 20% HP HoT)
-            </span>
+          {/* Innate Aura & Equipped Acts of Faith (Sisters) OR Standard Blitz / Aura / Ability / Keystone Chips */}
+          {showTopStrip && (
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
+              {vault.meta.innateAura && (
+                <span>
+                  Innate:{' '}
+                  <strong className="text-amber-200">
+                    {vault.meta.innateAura.name}
+                  </strong>
+                  {vault.meta.archetype === 'dauntless' && ' (+1 Wound · 20% HP HoT)'}
+                </span>
+              )}
 
-            {(actSlots.primaryF !== null || actSlots.secondaryG !== null) && (
-              <div className="flex flex-wrap gap-1.5">
-                {actSlots.primaryF !== null && (
-                  <button
-                    type="button"
-                    onMouseEnter={() => onHoverNode(actSlots.primaryF)}
-                    onMouseLeave={() => onHoverNode(null)}
-                    onClick={() => {
-                      if (actSlots.primaryF !== null) onSelectNode(actSlots.primaryF)
-                    }}
-                    className="rounded border border-amber-400/50 bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-200 hover:bg-amber-500/25"
-                  >
-                    F: {NODE_BY_ID[actSlots.primaryF].name}
-                  </button>
-                )}
-                {actSlots.secondaryG !== null && (
-                  <button
-                    type="button"
-                    onMouseEnter={() => onHoverNode(actSlots.secondaryG)}
-                    onMouseLeave={() => onHoverNode(null)}
-                    onClick={() => {
-                      if (actSlots.secondaryG !== null) onSelectNode(actSlots.secondaryG)
-                    }}
-                    className="rounded border border-amber-400/40 bg-amber-500/10 px-2 py-0.5 text-[11px] font-semibold text-amber-200 hover:bg-amber-500/20"
-                  >
-                    G: {NODE_BY_ID[actSlots.secondaryG].name}
-                  </button>
-                )}
-              </div>
-            )}
-          </div>
+              {hasActChips && (
+                <div className="flex flex-wrap gap-1.5">
+                  {actSlots.primaryF !== null && taxonomy.nodeById[actSlots.primaryF] && (
+                    <button
+                      type="button"
+                      onMouseEnter={() => onHoverNode(actSlots.primaryF)}
+                      onMouseLeave={() => onHoverNode(null)}
+                      onClick={() => {
+                        if (actSlots.primaryF !== null) onSelectNode(actSlots.primaryF)
+                      }}
+                      className="rounded border border-amber-400/50 bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-200 hover:bg-amber-500/25"
+                    >
+                      F: {taxonomy.nodeById[actSlots.primaryF].name}
+                    </button>
+                  )}
+                  {actSlots.secondaryG !== null && taxonomy.nodeById[actSlots.secondaryG] && (
+                    <button
+                      type="button"
+                      onMouseEnter={() => onHoverNode(actSlots.secondaryG)}
+                      onMouseLeave={() => onHoverNode(null)}
+                      onClick={() => {
+                        if (actSlots.secondaryG !== null) onSelectNode(actSlots.secondaryG)
+                      }}
+                      className="rounded border border-amber-400/40 bg-amber-500/10 px-2 py-0.5 text-[11px] font-semibold text-amber-200 hover:bg-amber-500/20"
+                    >
+                      G: {taxonomy.nodeById[actSlots.secondaryG].name}
+                    </button>
+                  )}
+                </div>
+              )}
+
+              {hasStandardLoadoutChips && (
+                <div className="flex flex-wrap gap-1.5">
+                  {loadoutChoices.tactical !== null && taxonomy.nodeById[loadoutChoices.tactical] && (
+                    <button
+                      type="button"
+                      onMouseEnter={() => onHoverNode(loadoutChoices.tactical)}
+                      onMouseLeave={() => onHoverNode(null)}
+                      onClick={() => {
+                        if (loadoutChoices.tactical !== null) onSelectNode(loadoutChoices.tactical)
+                      }}
+                      className="rounded border border-orange-400/50 bg-orange-500/15 px-2 py-0.5 text-[11px] font-semibold text-orange-200 hover:bg-orange-500/25"
+                    >
+                      Blitz: {taxonomy.nodeById[loadoutChoices.tactical].name}
+                    </button>
+                  )}
+                  {loadoutChoices.aura !== null && taxonomy.nodeById[loadoutChoices.aura] && (
+                    <button
+                      type="button"
+                      onMouseEnter={() => onHoverNode(loadoutChoices.aura)}
+                      onMouseLeave={() => onHoverNode(null)}
+                      onClick={() => {
+                        if (loadoutChoices.aura !== null) onSelectNode(loadoutChoices.aura)
+                      }}
+                      className="rounded border border-teal-400/50 bg-teal-500/15 px-2 py-0.5 text-[11px] font-semibold text-teal-200 hover:bg-teal-500/25"
+                    >
+                      Aura: {taxonomy.nodeById[loadoutChoices.aura].name}
+                    </button>
+                  )}
+                  {loadoutChoices.ability !== null && taxonomy.nodeById[loadoutChoices.ability] && (
+                    <button
+                      type="button"
+                      onMouseEnter={() => onHoverNode(loadoutChoices.ability)}
+                      onMouseLeave={() => onHoverNode(null)}
+                      onClick={() => {
+                        if (loadoutChoices.ability !== null) onSelectNode(loadoutChoices.ability)
+                      }}
+                      className="rounded border border-amber-400/50 bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-200 hover:bg-amber-500/25"
+                    >
+                      Ability: {taxonomy.nodeById[loadoutChoices.ability].name}
+                    </button>
+                  )}
+                  {loadoutChoices.keystones.map((kid) => {
+                    const knode = taxonomy.nodeById[kid]
+                    if (!knode) return null
+                    return (
+                      <button
+                        key={kid}
+                        type="button"
+                        onMouseEnter={() => onHoverNode(kid)}
+                        onMouseLeave={() => onHoverNode(null)}
+                        onClick={() => onSelectNode(kid)}
+                        className="rounded border border-purple-400/50 bg-purple-500/15 px-2 py-0.5 text-[11px] font-semibold text-purple-200 hover:bg-purple-500/25"
+                      >
+                        Keystone: {knode.name}
+                      </button>
+                    )
+                  })}
+                </div>
+              )}
+            </div>
+          )}
 
           {pickedIds.length === 0 ? (
             <p className="rounded-lg border border-dashed border-slate-700/80 bg-[#0A0E16] px-3 py-2.5 text-xs leading-relaxed text-slate-300">
@@ -199,6 +306,7 @@ export function BuildSummaryPanel({
                 {triggerRows.map((row) => (
                   <TriggerSummaryRow
                     key={row.trigger.id}
+                    taxonomy={taxonomy}
                     row={row}
                     expanded={Boolean(expandedTriggers[row.trigger.id])}
                     onToggleExpand={() => toggleTriggerRow(row.trigger.id)}
@@ -225,7 +333,8 @@ export function BuildSummaryPanel({
                 {nodesListOpen && (
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {pickedIds.map((id) => {
-                      const node = NODE_BY_ID[id]
+                      const node = taxonomy.nodeById[id]
+                      if (!node) return null
                       const isSelected = selectedNodeId === id
                       return (
                         <button
@@ -234,7 +343,7 @@ export function BuildSummaryPanel({
                           onMouseEnter={() => onHoverNode(id)}
                           onMouseLeave={() => onHoverNode(null)}
                           onClick={() => onSelectNode(id)}
-                          style={{ color: getNodeAccentColor(node) }}
+                          style={{ color: getNodeAccentColor(node, taxonomy) }}
                           className={[
                             'rounded-md border px-2 py-0.5 text-xs font-semibold transition',
                             isSelected

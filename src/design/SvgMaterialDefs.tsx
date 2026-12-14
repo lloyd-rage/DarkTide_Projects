@@ -1,5 +1,10 @@
-import { VAULT } from '../types/vault'
-import { KEYWORD_TOKENS } from './taxonomy'
+import type { VaultData } from '../types/vault'
+import type { VaultTaxonomy } from './taxonomy'
+
+export interface SvgMaterialDefsProps {
+  vault: VaultData
+  taxonomy: VaultTaxonomy
+}
 
 /**
  * Shared SVG `<defs>` library rendering the 4 distinct material finishes on tree node
@@ -9,7 +14,7 @@ import { KEYWORD_TOKENS } from './taxonomy'
  *   3. Neon / Glow    — saturated electric core gradient + feGaussianBlur outer bloom filter
  *   4. Candy Sparkle  — deep candy-coat gradient + sparkle glint overlay pattern
  */
-export function SvgMaterialDefs() {
+export function SvgMaterialDefs({ vault, taxonomy }: SvgMaterialDefsProps) {
   return (
     <defs>
       {/* Neon Glow bloom filter for Active Effects & highlighted arcs */}
@@ -101,9 +106,45 @@ export function SvgMaterialDefs() {
         <stop offset="100%" stopColor="#1e0a3c" />
       </radialGradient>
 
+      {/* Blitz (`tactical` / `tactical_modifier`): Amber / Copper-Orange */}
+      <linearGradient id="sv-frame-amber" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stopColor="#fed7aa" />
+        <stop offset="40%" stopColor="#f97316" />
+        <stop offset="78%" stopColor="#9a3412" />
+        <stop offset="100%" stopColor="#fb923c" />
+      </linearGradient>
+
+      <radialGradient id="sv-fill-amber" cx="50%" cy="38%" r="65%">
+        <stop offset="0%" stopColor="#ea580c" />
+        <stop offset="65%" stopColor="#7c2d12" />
+        <stop offset="100%" stopColor="#2c0f06" />
+      </radialGradient>
+
+      {/* Coherency Aura (`aura`): Emerald / Teal-Gold */}
+      <linearGradient id="sv-frame-teal" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stopColor="#ccfbf1" />
+        <stop offset="42%" stopColor="#2dd4bf" />
+        <stop offset="78%" stopColor="#115e59" />
+        <stop offset="100%" stopColor="#5eead4" />
+      </linearGradient>
+
+      <radialGradient id="sv-fill-teal" cx="50%" cy="38%" r="65%">
+        <stop offset="0%" stopColor="#14b8a6" />
+        <stop offset="65%" stopColor="#115e59" />
+        <stop offset="100%" stopColor="#042f2e" />
+      </radialGradient>
+
+      {/* Minor Stat (`stat`): Compact Slate / Silver */}
+      <radialGradient id="sv-fill-slate" cx="50%" cy="38%" r="65%">
+        <stop offset="0%" stopColor="#64748b" />
+        <stop offset="65%" stopColor="#334155" />
+        <stop offset="100%" stopColor="#0f172a" />
+      </radialGradient>
+
       {/* Per-Keyword Material Gradients (`#sv-grad-<keywordId>`) */}
-      {VAULT.keywords.map((kw) => {
-        const t = KEYWORD_TOKENS[kw.id]
+      {vault.keywords.map((kw) => {
+        const t = taxonomy.keywordTokens[kw.id]
+        if (!t) return null
         if (t.finish === 'metallic') {
           return (
             <linearGradient

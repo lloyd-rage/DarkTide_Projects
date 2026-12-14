@@ -1,0 +1,3408 @@
+{
+ "tree_meta": {
+  "archetype_name": "psyker",
+  "name": "psyker_tree",
+  "node_points": 30,
+  "version": 26,
+  "background_height": 2800,
+  "bounds": {
+   "minX": 485.0,
+   "maxX": 1655.0,
+   "minY": 285.0,
+   "maxY": 2615.0
+  },
+  "edge_count": 123
+ },
+ "base_stats_raw": {
+  "health": 150,
+  "critChance": 0.1,
+  "toughnessTemplate": "ArchetypeToughnessTemplates.psyker",
+  "staminaTemplate": "ArchetypeStaminaTemplates.psyker",
+  "numCompanions": 0
+ },
+ "abilities": {
+  "psyker_force_field": {
+   "ability_group": "\"psyker_shield\"",
+   "stat_buff": "\"ability_extra_charges\"",
+   "max_charges": 1,
+   "resource_cost_per_charge": 40
+  },
+  "psyker_force_field_improved": {
+   "ability_group": "\"psyker_shield\"",
+   "stat_buff": "\"ability_extra_charges\"",
+   "max_charges": 1,
+   "resource_cost_per_charge": 40
+  },
+  "psyker_force_field_dome": {
+   "ability_group": "\"psyker_shield\"",
+   "stat_buff": "\"ability_extra_charges\"",
+   "max_charges": 1,
+   "resource_cost_per_charge": 60
+  },
+  "psyker_overcharge_stance": {
+   "ability_group": "\"psyker_overcharge_stance\"",
+   "max_charges": 1,
+   "resource_cost_per_charge": 25
+  },
+  "psyker_smite": {
+   "max_charges": 0
+  },
+  "psyker_chain_lightning": {
+   "max_charges": 0
+  },
+  "psyker_throwing_knives": {
+   "max_charges": 10,
+   "resource_cost_per_charge": 3,
+   "stat_buff": "\"extra_max_amount_of_grenades\""
+  }
+ },
+ "coverage": {
+  "archetype": "psyker",
+  "nodes": 82,
+  "edges": 123,
+  "root_id_0_verified": true,
+  "localized_names": "76/82",
+  "localized_descs": "75/82",
+  "buff_templates_matched": "63/81",
+  "auto_tagged_stat_nodes": 3
+ },
+ "nodes": [
+  {
+   "id": 0,
+   "talent": "not_selected",
+   "type": "start",
+   "x": 1035.0,
+   "y": 285.0,
+   "cost": 0,
+   "max_points": 1,
+   "icon": "content/ui/materials/frames/talents/starting_points/starting_point_psyker",
+   "parents": [],
+   "children": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 0,
+    "all_parents_chosen": false
+   },
+   "en_name": "Not Selected",
+   "name_source": "humanized",
+   "en_desc": "",
+   "display_name_key": null,
+   "description_key": null,
+   "format_values": {},
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 1,
+   "talent": "psyker_toughness_on_warp_kill",
+   "type": "default",
+   "x": 875.0,
+   "y": 425.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_2_tier_1_name_2",
+   "parents": [
+    0
+   ],
+   "children": [
+    5
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Soulstealer",
+   "name_source": "loc",
+   "en_desc": "• 7.5% Toughness replenishes on Warp Attack Kill.",
+   "display_name_key": "loc_talent_psyker_toughness_on_warp_kill",
+   "description_key": "loc_talent_psyker_toughness_on_warp_kill_desc",
+   "format_values": {
+    "toughness": "7.5%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_toughness_on_warp_kill"
+   ],
+   "lua_snippet": "templates.psyker_toughness_on_warp_kill = {\n\tclass_name = \"proc_buff\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_warp_kill,\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal percentage = talent_settings_2.toughness_2.percent_toughness\n\n\t\tToughness.replenish_percentage(template_context.unit, percentage, false, \"talent_toughness_2\")\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 2,
+   "talent": "psyker_toughness_on_vent",
+   "type": "default",
+   "x": 995.0,
+   "y": 455.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_2_tier_1_name_3",
+   "parents": [
+    0
+   ],
+   "children": [
+    5,
+    6
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Quietude",
+   "name_source": "loc",
+   "en_desc": "• 40% Toughness replenishes for each 10% of Peril Quelled or Generated.",
+   "display_name_key": "loc_talent_psyker_toughness_from_vent",
+   "description_key": "loc_talent_psyker_toughness_from_vent_and_gen_desc",
+   "format_values": {
+    "toughness": "40%",
+    "warp_charge": "10%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_toughness_on_vent",
+    "psyker_toughness_on_warp_generation"
+   ],
+   "lua_snippet": "templates.psyker_toughness_on_vent = {\n\tclass_name = \"proc_buff\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_warp_charge_changed] = 1,\n\t},\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal percentage_change = params.percentage_change\n\n\t\tif percentage_change > 0 then\n\t\t\tlocal toughness_percentage = percentage_change * talent_settings_2.toughness_3.multiplier\n\n\t\t\tToughness.replenish_percentage(template_context.unit, toughness_percentage, false, \"toughness_on_vent\")\n\t\tend\n\tend,\n}\n\ntemplates.psyker_toughness_on_warp_generation = {\n\tclass_name = \"proc_buff\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_warp_charge_changed] = 1,\n\t},\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal percentage_change = params.percentage_change\n\n\t\tif percentage_change < 0 then\n\t\t\tlocal toughness_percentage = talent_settings_2.toughness_3.multiplier\n\n\t\t\tpercentage_change = math.abs(percentage_change * toughness_percentage)\n\n\t\t\tToughness.replenish_percentage(template_context.unit, percentage_change, false, \"toughness_on_warp_generation\")\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 3,
+   "talent": "psyker_toughness_on_melee",
+   "type": "default",
+   "x": 1115.0,
+   "y": 455.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_warp_charge_generation_generates_toughness",
+   "parents": [
+    0
+   ],
+   "children": [
+    6,
+    7
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Warp Expenditure",
+   "name_source": "loc",
+   "en_desc": "• 5 Toughness restored per second on Melee Weakspot Kills, up to 15% Toughness over 3 seconds.\n\n• 2.5% Toughness restores instantly on successful Melee Attacks.\n• Procs once per Attack regardless of how many enemies have been hit.",
+   "display_name_key": "loc_talent_psyker_warp_charge_generation_generates_toughness",
+   "description_key": "loc_talent_psyker_toughness_on_melee_description",
+   "format_values": {
+    "toughness": "15%",
+    "instant_toughness": "2.5%",
+    "duration": "3"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_toughness_on_melee"
+   ],
+   "lua_snippet": "templates.psyker_toughness_on_melee = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_melee_hit,\n\tproc_func = function (params, template_data, template_context, t)\n\t\tlocal weakspot_kill = params.attack_result == attack_results.died and params.hit_weakspot\n\n\t\tif weakspot_kill then\n\t\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"psyker_toughness_on_melee_buff\", t)\n\t\telseif params.target_index == 1 then\n\t\t\tlocal toughness = talent_settings.melee_toughness.instant_toughness\n\n\t\t\tToughness.replenish_percentage(template_context.unit, toughness, false, \"psyker_melee_toughness\")\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 4,
+   "talent": "psyker_crits_regen_toughness_movement_speed",
+   "type": "default",
+   "x": 1235.0,
+   "y": 425.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_1_tier_4_name_2",
+   "parents": [
+    0
+   ],
+   "children": [
+    7
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Mettle",
+   "name_source": "loc",
+   "en_desc": "• 2.5% Toughness restored per second on Critical Hits, up to 10% Toughness over 4 seconds.\n\n• +5% Movement Speed for 4 seconds on Critical Hits.\n• Stacks 3 times.\n• Can generate multiple Stacks per Critical Attack when Cleaving.",
+   "display_name_key": "loc_talent_psyker_crits_regen_tougness_and_movement_speed",
+   "description_key": "loc_talent_psyker_crits_regen_toughness_speed_description",
+   "format_values": {
+    "toughness": "10%",
+    "movement_speed": "+5%",
+    "seconds": "4",
+    "stacks": "3"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_crits_regen_toughness_movement_speed"
+   ],
+   "lua_snippet": "templates.psyker_crits_regen_toughness_movement_speed = {\n\tclass_name = \"proc_buff\",\n\tpredicted = true,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\n\t\ttemplate_data.buff_extension = ScriptUnit.extension(unit, \"buff_system\")\n\t\ttemplate_data.crit = false\n\tend,\n\tproc_events = {\n\t\t[proc_events.on_critical_strike] = 1,\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tspecific_check_proc_funcs = {\n\t\t[proc_events.on_critical_strike] = function (params, template_data)\n\t\t\ttemplate_data.crit = true\n\n\t\t\treturn false\n\t\tend,\n\t\t[proc_events.on_hit] = function (params, template_data, template_context, t)\n\t\t\tlocal is_critical_strike = params.is_critical_strike\n\t\t\tlocal is_melee_hit = CheckProcFunctions.on_melee_hit(params, template_data, template_context, t)\n\t\t\tlocal is_ranged_hit = CheckProcFunctions.on_ranged_hit(params, template_data, template_context, t)\n\n\t\t\treturn is_critical_strike or template_data.crit and (is_melee_hit or is_ranged_hit)\n\t\tend,\n\t},\n\tproc_func = function (params, template_data, template_context, t)\n\t\tlocal buff_to_add = \"psyker_stacking_movement_buff\"\n\n\t\ttemplate_context.buff_extension:add_internally_controlled_buff(buff_to_add, t)\n\n\t\ttemplate_data.crit = false\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 5,
+   "talent": "psyker_elite_kills_add_warpfire",
+   "type": "default",
+   "x": 845.0,
+   "y": 545.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_2_tier_2_name_3",
+   "parents": [
+    1,
+    2,
+    6
+   ],
+   "children": [
+    6,
+    44
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Perilous Combustion",
+   "name_source": "loc",
+   "en_desc": "Killing an Elite or a Specialist applies 2 Stacks of Soulblaze to all enemies within a 4-meter radius. Up to 31 Stacks on a target.\n\n• Lasts 8 seconds.\n• Ticks every 0.75 seconds.\n\n• Does proc on Elites or Specials killed by Soulblaze, Burn or Bleed ticks.\n• Very high armor Damage.\n• Very low armor Damage vs Carapace.",
+   "display_name_key": "loc_talent_psyker_elite_kills_add_warpfire",
+   "description_key": "loc_talent_psyker_elite_and_special_kills_add_warpfire_desc",
+   "format_values": {
+    "stacks": "2"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_elite_kills_add_warpfire"
+   ],
+   "lua_snippet": "templates.psyker_elite_kills_add_warpfire = {\n\tclass_name = \"proc_buff\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_kill] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal broadphase_system = Managers.state.extension:system(\"broadphase_system\")\n\t\tlocal broadphase = broadphase_system.broadphase\n\n\t\ttemplate_data.broadphase = broadphase\n\t\ttemplate_data.broadphase_results = {}\n\n\t\tlocal unit = template_context.unit\n\t\tlocal side_system = Managers.state.extension:system(\"side_system\")\n\t\tlocal side = side_system.side_by_unit[unit]\n\t\tlocal enemy_side_names = side:relation_side_names(\"enemy\")\n\n\t\ttemplate_data.enemy_side_names = enemy_side_names\n\tend,\n\tcheck_proc_func = function (params)\n\t\tif params.attack_result ~= attack_results.died then\n\t\t\treturn false\n\t\tend\n\n\t\tif not params.tags then\n\t\t\treturn false\n\t\tend\n\n\t\tif not params.tags.elite and not params.tags.special then\n\t\t\treturn false\n\t\tend\n\n\t\treturn true\n\tend,\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal broadphase = template_data.broadphase\n\t\tlocal enemy_side_names = template_data.enemy_side_names\n\t\tlocal broadphase_results = template_data.broadphase_results\n\n\t\ttable.clear(broadphase_results)\n\n\t\tlocal attacked_unit = params.attacked_unit\n\t\tlocal position = Unit.alive(attacked_unit) and POSITION_LOOKUP[attacked_unit] or params.hit_world_position and params.hit_world_position:unbox()\n\n\t\tif not position then\n\t\t\treturn\n\t\tend\n\n\t\tlocal distance = talent_settings_2.offensive_1_3.distance\n\t\tlocal num_results = broadphase.query(broadphase, position, distance, broadphase_results, enemy_side_names)\n\t\tlocal has_extension = ScriptUnit.has_extension\n\n\t\tif params.damage_type and params.damage_type == \"warpfire\" and not params.attack_type then\n\t\t\treturn\n\t\tend\n\n\t\tfor ii = 1, num_results do\n\t\t\tlocal hit_unit = broadphase_results[ii]\n-- ... (12 more lines)",
+   "suggested_pairs": []
+  },
+  {
+   "id": 6,
+   "talent": "psyker_chance_to_vent_on_kill",
+   "type": "default",
+   "x": 1055.0,
+   "y": 545.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_2_base_2",
+   "parents": [
+    2,
+    3,
+    5,
+    7
+   ],
+   "children": [
+    5,
+    7,
+    44
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Battle Meditation",
+   "name_source": "loc",
+   "en_desc": "• -10% Peril Generation.\n\n• 10% chance to Quell 10% Peril on Kill.\n\n• Can be used to prevent the Psyker from exploding.",
+   "display_name_key": "loc_talent_psyker_base_2",
+   "description_key": "loc_talent_psyker_quell_on_kill_and_reduction_desc",
+   "format_values": {
+    "warp_charge_percent": "10%",
+    "chance": "10%",
+    "warp_charge_reduction": "-10%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_chance_to_vent_on_kill"
+   ],
+   "lua_snippet": "templates.psyker_chance_to_vent_on_kill = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_kill] = talent_settings_2.passive_2.on_hit_proc_chance,\n\t},\n\tstat_buffs = {\n\t\t[stat_buffs.warp_charge_amount] = talent_settings_2.passive_2.warp_charge_amount,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_kill,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\t\tlocal warp_charge_component = unit_data_extension:write_component(\"warp_charge\")\n\n\t\ttemplate_data.warp_charge_component = warp_charge_component\n\t\ttemplate_data.counter = 0\n\tend,\n\tproc_func = function (params, template_data, template_context)\n\t\ttemplate_data.procced = true\n\tend,\n\tupdate_func = function (template_data, template_context, dt, t)\n\t\tif template_data.procced then\n\t\t\tlocal warp_charge_component = template_data.warp_charge_component\n\t\t\tlocal remove_percentage = talent_settings_2.passive_2.warp_charge_percent\n\t\t\tlocal unit = template_context.unit\n\n\t\t\tWarpCharge.decrease_immediate(remove_percentage, warp_charge_component, unit)\n\n\t\t\ttemplate_data.procced = false\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 7,
+   "talent": "psyker_crits_empower_next_attack",
+   "type": "default",
+   "x": 1265.0,
+   "y": 545.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_1_tier_2_name_3",
+   "parents": [
+    3,
+    4,
+    6
+   ],
+   "children": [
+    6,
+    44
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Perfect Timing",
+   "name_source": "loc",
+   "en_desc": "• +3% Damage for 10 seconds on Critical Attack.\n• Stacks 5 times.\n\n• Generates 1 stack per Critical Attack regardless of how many enemies have been hit.",
+   "display_name_key": "loc_talent_psyker_crits_empower_next_attack",
+   "description_key": "loc_talent_psyker_damage_on_crit_stacking_desc",
+   "format_values": {
+    "damage": "+3%",
+    "duration": "10",
+    "stacks": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_crits_empower_warp",
+    "psyker_crits_empower_warp_buff"
+   ],
+   "lua_snippet": "templates.psyker_crits_empower_warp = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_critical_strike] = 1,\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tspecific_check_proc_funcs = {\n\t\t[proc_events.on_critical_strike] = function (params, template_data)\n\t\t\ttemplate_data.crit = true\n\n\t\t\treturn false\n\t\tend,\n\t\t[proc_events.on_hit] = function (params, template_data, template_context, t)\n\t\t\tlocal is_critical_strike = params.is_critical_strike\n\t\t\tlocal is_melee_hit = CheckProcFunctions.on_melee_hit(params, template_data, template_context, t)\n\t\t\tlocal is_ranged_hit = CheckProcFunctions.on_ranged_hit(params, template_data, template_context, t)\n\n\t\t\treturn is_critical_strike or template_data.crit and (is_melee_hit or is_ranged_hit)\n\t\tend,\n\t},\n\tspecific_proc_func = {\n\t\ton_hit = function (params, template_data, template_context, t)\n\t\t\tif template_data.crit or template_context.is_critical_strike then\n\t\t\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"psyker_crits_empower_warp_buff\", t)\n\t\t\tend\n\n\t\t\ttemplate_data.crit = false\n\t\tend,\n\t},\n}\n\ntemplates.psyker_crits_empower_warp_buff = {\n\talways_show_in_hud = true,\n\tclass_name = \"buff\",\n\tduration = 10,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/psyker/psyker_1_tier_2_name_3\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\tmax_stacks = 5,\n\tpredicted = false,\n\trefresh_duration_on_stack = true,\n\tstat_buffs = {\n\t\t[stat_buffs.damage] = 0.03,\n\t},\n\trelated_talents = {\n\t\t\"psyker_crits_empower_next_attack\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 8,
+   "talent": "psyker_smite_on_hit",
+   "type": "tactical_modifier",
+   "x": 697.5,
+   "y": 877.5,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_2_tier_5_name_3",
+   "parents": [
+    9
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "2 - Kinetic Flayer",
+   "name_source": "loc",
+   "en_desc": "Attacks vs Specials, Elites and Monstrosities, have a 100% chance on Hit to inflict \"loc_talent_psyker_brain_burst_improved\".\n• Cooldown 12 seconds.",
+   "display_name_key": "loc_talent_psyker_smite_on_hit",
+   "description_key": "loc_talent_psyker_smite_on_hit_special_elite_desc",
+   "format_values": {
+    "talent_name": "\"loc_talent_psyker_brain_burst_improved\"",
+    "smite_chance": "100%",
+    "time": "12"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_smite_on_hit"
+   ],
+   "lua_snippet": "templates.psyker_smite_on_hit = {\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/psyker/psyker_2_tier_5_name_3\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_blitz\",\n\thud_priority = 4,\n\tpredicted = false,\n\tcooldown_duration = talent_settings_2.offensive_2_3.cooldown,\n\tproc_events = {\n\t\t[proc_events.on_hit] = talent_settings_2.offensive_2_3.smite_chance,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\n\t\ttemplate_data.next_allowed_t = 0\n\t\ttemplate_data.fx_extension = ScriptUnit.extension(unit, \"fx_system\")\n\tend,\n\tupdate_func = function (template_data, template_context, dt, t)\n\t\tif not template_context.is_server then\n\t\t\treturn\n\t\tend\n\n\t\tlocal smite_target = template_data.smite_target\n\n\t\tif not smite_target then\n\t\t\treturn\n\t\tend\n\n\t\tif not HEALTH_ALIVE[smite_target] then\n\t\t\ttemplate_data.smite_target = nil\n\n\t\t\treturn\n\t\tend\n\n\t\tlocal player_unit = template_context.unit\n\t\tlocal hit_unit_pos = POSITION_LOOKUP[smite_target]\n\t\tlocal player_pos = POSITION_LOOKUP[player_unit]\n\t\tlocal attack_direction = Vector3.normalize(hit_unit_pos - player_pos)\n\n\t\tif Vector3.length(attack_direction) == 0 then\n\t\t\tattack_direction = Vector3.up()\n\t\tend\n\n\t\tlocal damage_profile = DamageProfileTemplates.psyker_smite_kill\n\t\tlocal damage_type = damage_types.smite\n\t\tlocal hit_world_position = hit_unit_pos\n\t\tlocal attacked_unit_data_extension = ScriptUnit.has_extension(smite_target, \"unit_data_system\")\n\t\tlocal target_breed = attacked_unit_data_extension and attacked_unit_data_extension:breed()\n\t\tlocal hit_zone_name, hit_actor\n\n\t\tif target_breed then\n\t\t\tlocal hit_zone_weakspot_types = target_breed.hit_zone_weakspot_types\n\t\t\tlocal preferred_hit_zone_name = \"head\"\n\t\t\tlocal hit_zone = hit_zone_weakspot_types and (hit_zone_weakspot_types[preferred_hit_zone_name] and preferred_hit_zone_name or next(hit_zone_weakspot_types)) or hit_zone_names.center_mass\n\t\t\tlocal actors = HitZone.get_actor_names(smite_target, hit_zone)\n\t\t\tlocal hit_actor_name = actors and actors[1]\n\n\t\t\thit_zone_name = hit_zone\n\n\t\t\tif hit_actor_name then\n\t\t\t\thit_actor = Unit.actor(smite_target, hit_actor_name)\n-- ... (74 more lines)",
+   "suggested_pairs": []
+  },
+  {
+   "id": 9,
+   "talent": "psyker_brain_burst_improved",
+   "type": "tactical",
+   "x": 770.0,
+   "y": 770.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_brain_burst_improved",
+   "parents": [
+    44
+   ],
+   "children": [
+    8,
+    14,
+    62
+   ],
+   "exclusiveGroup": "blitz",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Brain Rupture",
+   "name_source": "loc",
+   "en_desc": "Charge up your psychic power and release it to deal immense Damage to a Single Enemy.\n• An augmented version of \"loc_ability_psyker_smite\" that deals +150% Damage.\n\n• Effective against Flak and Carapace.\n• Always targets Weakspots.\n• Charging the main attack to 50% lightly Staggers the target.\n• On impact, Staggers almost all enemies.\n• Cannot Stagger Mutants, Ogryns, Monstrosities or enemies with active Void shield.\n• Cannot Critically Hit.\n• Warning!\n• Casting with 97% Peril or higher will trigger a self-explosion!",
+   "display_name_key": "loc_talent_psyker_brain_burst_improved",
+   "description_key": "loc_talent_psyker_brain_burst_improved_description",
+   "format_values": {
+    "talent_new": "\"loc_talent_psyker_brain_burst_improved\"",
+    "talent_old": "\"loc_ability_psyker_smite\"",
+    "damage": "+150%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_brain_burst_improved"
+   ],
+   "lua_snippet": "templates.psyker_brain_burst_improved = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.smite_damage_multiplier] = 1.5,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 10,
+   "talent": "psyker_grenade_throwing_knives",
+   "type": "tactical",
+   "x": 1310.0,
+   "y": 770.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_blitz_warp_infused_shards",
+   "parents": [
+    44
+   ],
+   "children": [
+    11,
+    23,
+    62
+   ],
+   "exclusiveGroup": "blitz",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Assail",
+   "name_source": "loc",
+   "en_desc": "Primary attack:\n• Throw swift, homing projectiles that track the nearest enemy for 2.5 seconds.\n• Deals 225 Base Damage to the first target and costs 10% Peril.\n\nSecondary attack:\n• Launch a homing projectile that flies for 3 seconds, striking all enemies within a 50-meter radius.\n• Deals 380 Base Damage and costs 25% Peril.\n\n• Can Crit.\n• Costs 1 ammo.\n• Regenerates 1 ammo every 3 seconds.\n• Cannot Cleave through Carapace armor by default.\n\n• Warning!\n• Do not use at 100% Peril, or you will self-explode.",
+   "display_name_key": "loc_ability_psyker_blitz_throwing_knives",
+   "description_key": "loc_ability_psyker_blitz_throwing_knives_description",
+   "format_values": {
+    "talent_name": "\"loc_ability_psyker_blitz_throwing_knives\""
+   },
+   "special_rule": "disable_grenade_pickups",
+   "player_ability": "psyker_throwing_knives",
+   "ability_info": {
+    "max_charges": 10,
+    "resource_cost_per_charge": 3,
+    "stat_buff": "\"extra_max_amount_of_grenades\""
+   },
+   "buff_templates": [
+    "psyker_knife_replenishment"
+   ],
+   "lua_snippet": "templates.psyker_knife_replenishment = {\n\tclass_name = \"buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/psyker/psyker_throwing_knives_reduced_cooldown\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_blitz\",\n\thud_priority = 4,\n\tpredicted = false,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\n\t\ttemplate_data.ability_extension = ScriptUnit.has_extension(unit, \"ability_system\")\n\t\ttemplate_data.fx_extension = ScriptUnit.extension(unit, \"fx_system\")\n\t\ttemplate_data.first_person_extension = ScriptUnit.extension(unit, \"first_person_system\")\n\t\ttemplate_data.missing_charges = 0\n\tend,\n\tupdate_func = function (template_data, template_context, dt, t, template)\n\t\tif not template_data.ability_extension then\n\t\t\tlocal unit = template_context.unit\n\t\t\tlocal ability_extension = ScriptUnit.has_extension(unit, \"ability_system\")\n\n\t\t\tif not ability_extension then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\ttemplate_data.ability_extension = ability_extension\n\t\tend\n\n\t\tlocal ability_extension = template_data.ability_extension\n\n\t\tif not ability_extension or not ability_extension:has_ability_type(\"grenade_ability\") then\n\t\t\ttemplate_data.next_knife_t = nil\n\t\t\ttemplate_data.missing_charges = 0\n\n\t\t\treturn\n\t\tend\n\n\t\tlocal missing_charges = ability_extension and ability_extension:missing_ability_charges(\"grenade_ability\")\n\n\t\tif missing_charges == 0 then\n\t\t\ttemplate_data.next_knife_t = nil\n\t\t\ttemplate_data.missing_charges = 0\n\n\t\t\treturn\n\t\tend\n\n\t\ttemplate_data.missing_charges = missing_charges\n\n\t\tlocal next_knife_t = template_data.next_knife_t\n\n\t\tif not next_knife_t then\n\t\t\tlocal ability_charge_regen_time = ability_extension:max_regen_time_for_ability_charge(\"grenade_ability\")\n\n\t\t\ttemplate_data.next_knife_t = t + ability_charge_regen_time\n\t\t\ttemplate_data.ability_charge_regen_time = ability_charge_regen_time\n\n\t\t\treturn\n\t\tend\n\n\t\tif next_knife_t < t then\n\t\t\ttemplate_data.next_knife_t = nil\n\n-- ... (31 more lines)",
+   "suggested_pairs": []
+  },
+  {
+   "id": 11,
+   "talent": "psyker_throwing_knives_piercing",
+   "type": "tactical_modifier",
+   "x": 1447.5,
+   "y": 787.5,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_throwing_knives_piercing",
+   "parents": [
+    10
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "1 - Ethereal Shards",
+   "name_source": "loc",
+   "en_desc": "• \"loc_ability_psyker_blitz_throwing_knives\" projectiles now pierce through additional targets.",
+   "display_name_key": "loc_talent_psyker_throwing_knives_pierce",
+   "description_key": "loc_talent_psyker_throwing_knives_pierce_description",
+   "format_values": {
+    "talent_name": "\"loc_ability_psyker_blitz_throwing_knives\""
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_throwing_knives_piercing"
+   ],
+   "lua_snippet": "templates.psyker_throwing_knives_piercing = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.psyker_smite_max_hit_mass_attack_modifier] = 0.5,\n\t\t[stat_buffs.psyker_smite_max_hit_mass_impact_modifier] = 0.5,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 12,
+   "talent": "psyker_grenade_chain_lightning",
+   "type": "tactical",
+   "x": 1040.0,
+   "y": 770.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_blitz_chain_lightning",
+   "parents": [
+    44
+   ],
+   "children": [
+    30,
+    62,
+    72
+   ],
+   "exclusiveGroup": "blitz",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Smite",
+   "name_source": "loc",
+   "en_desc": "Unleash a torrent of chain bio-lightning that arcs between enemies, dealing low Electrocuting Damage over time and inflicting high Stagger.\nThe secondary charged attack deals increased Damage and jumps faster.\n\n• Max range: 16 meters.\n• Only targets torso hitzone.\n• Cannot Critically Hit.• Average armor Damage.\n• Low Damage vs Carapace.\n• Cannot Stagger Monstrosities or enemies with an active Void shield.\n\n• Forces a brief Quelling action upon reaching 100% Peril, removing ~8.5% Peril. If released below 100% Peril, it pushes enemies back.\n\n• Warning!\n• Do not use a Primary attack while channeling a Secondary attack at 100% Peril, or you will self-explode.",
+   "display_name_key": "loc_ability_psyker_chain_lightning",
+   "description_key": "loc_ability_psyker_chain_lightning_description",
+   "format_values": {
+    "talent_name": "\"loc_ability_psyker_chain_lightning\""
+   },
+   "special_rule": "disable_grenade_pickups",
+   "player_ability": "psyker_chain_lightning",
+   "ability_info": {
+    "max_charges": 0
+   },
+   "buff_templates": [
+    "psyker_kills_during_smite_tracking",
+    "psyker_increased_chain_lightning_size"
+   ],
+   "lua_snippet": "templates.psyker_kills_during_smite_tracking = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_chain_lightning_jump] = 1,\n\t\t[proc_events.on_chain_lightning_finish] = 1,\n\t\t[proc_events.on_minion_death] = 1,\n\t},\n\tspecific_proc_func = {\n\t\ton_chain_lightning_jump = function (params, template_data, template_context)\n\t\t\tif not template_context.is_server then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tif ALIVE[params.attacked_unit] then\n\t\t\t\tlocal is_level_unit, unit_id_or_index = Managers.state.unit_spawner:game_object_id_or_level_index(params.attacked_unit)\n\n\t\t\t\tif not unit_id_or_index then\n\t\t\t\t\treturn\n\t\t\t\tend\n\n\t\t\t\tif is_level_unit then\n\t\t\t\t\ttemplate_data.afflicted_unit_level_index[unit_id_or_index] = true\n\t\t\t\telseif not is_level_unit then\n\t\t\t\t\ttemplate_data.afflicted_units_object_id[unit_id_or_index] = true\n\t\t\t\tend\n\t\t\tend\n\t\tend,\n\t\ton_chain_lightning_finish = function (params, template_data, template_context)\n\t\t\tif not template_context.is_server then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tlocal hook_name = \"hook_chain_lightning_ability\"\n\t\t\tlocal parent_buff_name = \"psyker_grenade_chain_lightning\"\n\n\t\t\tif template_data.afflicted_units_killed >= 1 then\n\t\t\t\ttemplate_data.last_num_in_coherency = template_data.coherency_extension:evaluate_and_send_achievement_data(parent_buff_name, hook_name, template_data.afflicted_units_killed)\n\t\t\t\ttemplate_data.afflicted_units_killed = 0\n\t\t\tend\n\n\t\t\ttable.clear(template_data.afflicted_unit_level_index)\n\t\t\ttable.clear(template_data.afflicted_units_object_id)\n\t\tend,\n\t\ton_minion_death = function (params, template_data, template_context)\n\t\t\tif not template_context.is_server then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tlocal killed_unit_id_or_index = params.dying_unit_id_or_level_index.unit_id\n\n\t\t\tif not killed_unit_id_or_index then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tlocal is_level_unit = params.dying_unit_id_or_level_index.is_level_unit\n\n\t\t\tif is_level_unit and template_data.afflicted_unit_level_index[killed_unit_id_or_index] then\n\t\t\t\ttemplate_data.afflicted_units_killed = template_data.afflicted_units_killed + 1\n\t\t\telseif not is_level_unit and template_data.afflicted_units_object_id[killed_unit_id_or_index] then\n-- ... (16 more lines)\n\ntemplates.psyker_increased_chain_lightning_size = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.chain_lightning_max_jumps] = talent_settings_3.offensive_1.chain_lightning_max_jumps,\n\t\t[stat_buffs.chain_lightning_max_radius] = talent_settings_3.offensive_1.chain_lightning_max_radius,\n\t\t[stat_buffs.chain_lightning_max_angle] = talent_settings_3.offensive_1.chain_lightning_max_angle,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 13,
+   "talent": "psyker_aura_damage_vs_elites",
+   "type": "aura",
+   "x": 830.0,
+   "y": 1010.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_aura_kinetic_presence",
+   "parents": [
+    62
+   ],
+   "children": [
+    26
+   ],
+   "exclusiveGroup": "aura",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Kinetic Presence",
+   "name_source": "loc",
+   "en_desc": "• +10% Damage against Elite Enemies for you and Allies in Coherency.\n\n• Does not stack with the same Aura from another Psyker.",
+   "display_name_key": "loc_talent_psyker_base_3",
+   "description_key": "loc_talent_psyker_base_3_description",
+   "format_values": {
+    "damage": "+10%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_aura_damage_vs_elites"
+   ],
+   "lua_snippet": "templates.psyker_aura_damage_vs_elites = {\n\tclass_name = \"buff\",\n\tcoherency_id = \"psyker_bionmancer_coherency_aura\",\n\tcoherency_priority = 2,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/psyker/psyker_aura_kinetic_presence\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_aura\",\n\thud_priority = 5,\n\tpredicted = false,\n\tbuff_category = buff_categories.aura,\n\tmax_stacks = talent_settings_2.coherency.max_stacks,\n\tstat_buffs = {\n\t\t[stat_buffs.damage_vs_elites] = talent_settings_2.coherency.damage_vs_elites,\n\t},\n\tstart_func = _penance_start_func(\"psyker_elite_kills_aura_tracking_buff\"),\n\trelated_talents = {\n\t\t\"psyker_aura_damage_vs_elites\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 14,
+   "talent": "psyker_ability_increase_brain_burst_speed",
+   "type": "tactical_modifier",
+   "x": 667.5,
+   "y": 787.5,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_ability_increase_brain_burst_speed",
+   "parents": [
+    9
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "1 - Kinetic Resonance",
+   "name_source": "loc",
+   "en_desc": "Using your Combat Ability buffs your \"loc_talent_psyker_brain_burst_improved\" for 10 seconds:\n• +75% charge speed,\n• -50% Peril generation.\n\n• Affects both Primary and Secondary attacks.",
+   "display_name_key": "loc_talent_psyker_ability_increase_brain_burst_speed",
+   "description_key": "loc_talent_psyker_ability_increase_brain_burst_speed_desc",
+   "format_values": {
+    "talent_name": "\"loc_talent_psyker_brain_burst_improved\"",
+    "smite_attack_speed": "+75%",
+    "warp_charge_cost": "50%",
+    "duration": "10"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_ability_increase_brain_burst_speed"
+   ],
+   "lua_snippet": "templates.psyker_ability_increase_brain_burst_speed = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_combat_ability] = 1,\n\t},\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\t\tlocal buff_name = \"psyker_efficient_smites\"\n\n\t\ttemplate_context.buff_extension:add_internally_controlled_buff(buff_name, t)\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 15,
+   "talent": "psyker_cooldown_aura_improved",
+   "type": "aura",
+   "x": 1040.0,
+   "y": 1010.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_aura_seers_presence",
+   "parents": [
+    62
+   ],
+   "children": [
+    26
+   ],
+   "exclusiveGroup": "aura",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Seer's Presence",
+   "name_source": "loc",
+   "en_desc": "• +10% Cooldown Reduction on Abilities for you and Allies in Coherency.\n• An augmented version of \"loc_talent_psyker_aura_reduced_ability_cooldown\".\n\n• Does not stack with the same Aura from another Psyker.",
+   "display_name_key": "loc_talent_psyker_cooldown_aura_improved",
+   "description_key": "loc_talent_psyker_cooldown_aura_improved_description",
+   "format_values": {
+    "cooldown_reduction": "+10%",
+    "talent_name": "\"loc_talent_psyker_aura_reduced_ability_cooldown\""
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_aura_ability_cooldown_improved"
+   ],
+   "lua_snippet": "templates.psyker_aura_ability_cooldown_improved = {\n\tclass_name = \"buff\",\n\tcoherency_id = \"psyker_protectorate_coherency_aura_improved\",\n\tcoherency_priority = 1,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/psyker/psyker_aura_seers_presence\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_aura\",\n\thud_priority = 5,\n\tpredicted = false,\n\tbuff_category = buff_categories.aura,\n\tmax_stacks = talent_settings_3.coop_2.max_stacks,\n\tkeywords = {},\n\tstat_buffs = {\n\t\t[stat_buffs.combat_ability_resource_cost_per_use_modifier] = talent_settings_3.coherency.ability_cooldown_modifier_improved,\n\t},\n\tstart_func = _penance_start_func(\"psyker_improved_cooldown_reduction_aura_tracking_buff\"),\n\trelated_talents = {\n\t\t\"psyker_cooldown_aura_improved\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 16,
+   "talent": "psyker_shout_vent_warp_charge",
+   "type": "ability",
+   "x": 729.0,
+   "y": 1749.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_shout_vent_warp_charge",
+   "parents": [
+    31
+   ],
+   "children": [
+    18,
+    61
+   ],
+   "exclusiveGroup": "combat",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Venting Shriek",
+   "name_source": "loc",
+   "en_desc": "Quells 50% Peril while releasing a cone-shaped shout that Staggers enemies in front of you.\n• An augmented version of \"loc_talent_psyker_2_combat\".\n• Base Cooldown: PlayerAbilities.psyker_discharge_shout.resource_cost_per_charge seconds.\n\n• Can be used to prevent the Psyker from exploding.\n• The Warp wave travels through walls and spreads up to 30 meters, allowing you to Stun a Pox Hound attacking an ally through obstacles.\n• Stuns enemies within a 5-meter radius in front of you.\n• Always targets Torso hitzone.",
+   "display_name_key": "loc_talent_psyker_shout_vent_warp_charge",
+   "description_key": "loc_talent_psyker_shout_vent_warp_charge_description",
+   "format_values": {
+    "warpcharge_vent": "50%",
+    "cooldown": "PlayerAbilities.psyker_discharge_shout.resource_cost_per_charge",
+    "talent_name": "\"loc_talent_psyker_2_combat\""
+   },
+   "special_rule": "shout_warp_charge_vent_improved",
+   "player_ability": "psyker_discharge_shout_improved",
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 17,
+   "talent": "psyker_combat_ability_stance",
+   "type": "ability",
+   "x": 1329.0,
+   "y": 1749.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_ability_overcharge_stance",
+   "parents": [
+    31
+   ],
+   "children": [
+    21,
+    22,
+    29,
+    61
+   ],
+   "exclusiveGroup": "combat",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Scrier's Gaze",
+   "name_source": "loc",
+   "en_desc": "You enter Scrier Gaze, Quell 50% Peril and gain:\n• +psyker_overcharge_stance_buff_template.stat_buffs.damage Damage,\n• +psyker_overcharge_stance_buff_template.stat_buffs.critical_strike_chance Critical Chance,\n• +psyker_overcharge_stance_buff_template.stat_buffs.weakspot_damage Weakspot Damage,\n• 2.5% Toughness per second,\n• +psyker_overcharge_reduced_toughness_damage_taken_buff.conditional_stat_buffs.toughness_damage_taken_multiplier Toughness Damage Reduction,\n• Suppression Immunity.\n\nFor every second in Scrier Gaze you gain Stacks:\n• +1% Damage, up to +30%. This effect lingers for 10 seconds after leaving Scrier Gaze.\n\nWhile in Scrier Gaze you build up Peril. Build-up is temporarily slowed down by enemy Kills.\nAt psyker_overcharge_stance_buff_template.early_out_percentage Peril Ability ends.\n• Base Cooldown: PlayerAbilities.psyker_overcharge_stance.resource_cost_per_charge seconds.",
+   "display_name_key": "loc_talent_psyker_combat_ability_overcharge_stance",
+   "description_key": "loc_talent_psyker_combat_ability_overcharge_stance_improved_description",
+   "format_values": {
+    "talent_name": "\"loc_talent_psyker_combat_ability_overcharge_stance\"",
+    "duration": "10",
+    "base_damage": "+psyker_overcharge_stance_buff_template.stat_buffs.damage",
+    "weakspot_damage": "+psyker_overcharge_stance_buff_template.stat_buffs.weakspot_damage",
+    "crit_chance": "+psyker_overcharge_stance_buff_template.stat_buffs.critical_strike_chance",
+    "max_peril": "psyker_overcharge_stance_buff_template.early_out_percentage",
+    "cooldown": "PlayerAbilities.psyker_overcharge_stance.resource_cost_per_charge",
+    "damage_per_stack": "+1%",
+    "vent": "50%",
+    "tdr": "+psyker_overcharge_reduced_toughness_damage_taken_buff.conditional_stat_buffs.toughness_damage_taken_multiplier",
+    "toughness": "2.5%",
+    "max_damage": "+30%"
+   },
+   "special_rule": "psyker_overcharge_stance_quell_peril",
+   "player_ability": "psyker_overcharge_stance",
+   "ability_info": {
+    "ability_group": "\"psyker_overcharge_stance\"",
+    "max_charges": 1,
+    "resource_cost_per_charge": 25
+   },
+   "buff_templates": [
+    "psyker_overcharge_reduced_toughness_damage_taken"
+   ],
+   "lua_snippet": "templates.psyker_overcharge_reduced_toughness_damage_taken = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tconditional_stat_buffs = {\n\t\t[stat_buffs.toughness_damage_taken_multiplier] = 0.8,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal buff_extension = ScriptUnit.extension(template_context.unit, \"buff_system\")\n\n\t\ttemplate_data.buff_extension = buff_extension\n\tend,\n\tupdate_func = function (template_data, template_context)\n\t\ttemplate_data.active = template_data.buff_extension:has_keyword(keywords.psyker_overcharge)\n\tend,\n\tconditional_stat_buffs_func = function (template_data, template_context)\n\t\treturn template_data.active\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 18,
+   "talent": "psyker_shout_reduces_warp_charge_generation",
+   "type": "ability_modifier",
+   "x": 635.0,
+   "y": 1775.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_shout_reduces_warp_charge_generation",
+   "parents": [
+    16
+   ],
+   "children": [
+    19,
+    20
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "2 - Becalming Eruption",
+   "name_source": "loc",
+   "en_desc": "• -100% Peril Generation for each Enemy hit by \"loc_talent_psyker_shout_vent_warp_charge\".\n• Up to -25% Peril Generation.\n• Lasts 5 seconds.",
+   "display_name_key": "loc_talent_psyker_shout_reduces_warp_charge_generation",
+   "description_key": "loc_talent_psyker_shout_reduces_warp_charge_generation_description",
+   "format_values": {
+    "talent_name": "\"loc_talent_psyker_shout_vent_warp_charge\"",
+    "warp_generation": "100%",
+    "max_stacks": "25",
+    "duration": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_shout_reduces_warp_generation",
+    "psyker_shout_warp_generation_reduction"
+   ],
+   "lua_snippet": "templates.psyker_shout_reduces_warp_generation = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_psyker_shout_finish] = 1,\n\t},\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\t\tlocal buff_name = \"psyker_shout_warp_generation_reduction\"\n\t\tlocal num_hits = params.num_hits\n\n\t\ttemplate_context.buff_extension:add_internally_controlled_buff_with_stacks(buff_name, num_hits, t, \"parent_buff_template\", \"psyker_shout_reduces_warp_generation\")\n\tend,\n}\n\ntemplates.psyker_shout_warp_generation_reduction = {\n\tclass_name = \"buff\",\n\tduration = 5,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/psyker/psyker_shout_reduces_warp_charge_generation\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_ability\",\n\thud_priority = 1,\n\tmax_stacks = 25,\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.warp_charge_amount] = 0.99,\n\t},\n\ttalent_overrides = {\n\t\t{\n\t\t\tstat_buffs = {\n\t\t\t\t[stat_buffs.warp_charge_amount] = 0.99,\n\t\t\t},\n\t\t},\n\t\t{\n\t\t\tstat_buffs = {\n\t\t\t\t[stat_buffs.warp_charge_amount] = 0.98,\n\t\t\t},\n\t\t},\n\t},\n\trelated_talents = {\n\t\t\"psyker_shout_reduces_warp_charge_generation\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 19,
+   "talent": "psyker_discharge_damage_debuff",
+   "type": "ability_modifier",
+   "x": 545.0,
+   "y": 1715.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_shout_damage_per_warp_charge",
+   "parents": [
+    18
+   ],
+   "children": [],
+   "exclusiveGroup": "shout_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "1 - Warp Rupture",
+   "name_source": "loc",
+   "en_desc": "\"loc_talent_psyker_shout_vent_warp_charge\" applies a debuff to Enemies for 8 seconds:\n• -10% Damage Dealt,\n• +110% Damage Taken.",
+   "display_name_key": "loc_talent_psyker_shout_damage_per_warp_charge",
+   "description_key": "loc_talent_psyker_discharge_damage_debuff_description",
+   "format_values": {
+    "talent_name": "\"loc_talent_psyker_shout_vent_warp_charge\"",
+    "damage_reduction": "10%",
+    "damage_taken": "110%",
+    "duration": "8"
+   },
+   "special_rule": "psyker_discharge_damage_debuff",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 20,
+   "talent": "psyker_warpfire_on_shout",
+   "type": "ability_modifier",
+   "x": 545.0,
+   "y": 1835.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_warpfire_on_shout",
+   "parents": [
+    18
+   ],
+   "children": [],
+   "exclusiveGroup": "shout_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "3 - Creeping Flames",
+   "name_source": "loc",
+   "en_desc": "\"loc_talent_psyker_shout_vent_warp_charge\" applies \"1 - \" - 6 Stacks of Soulblaze to targets Hit based on your current Peril.\n_______________________________\nSoulblaze:   1 |    2 |     3 |      4 |     5 |     6\nPeril (%):     0 | ~17 | ~33 | ~50 | ~67 | ~83\n_______________________________\n• Lasts 8 seconds.\n• Ticks every 0.75 seconds.\n\n• Very high armor Damage.\n• Very low armor Damage vs Carapace.",
+   "display_name_key": "loc_talent_psyker_warpfire_on_shout",
+   "description_key": "loc_talent_psyker_warpfire_on_shout_desc",
+   "format_values": {
+    "talent_name": "\"loc_talent_psyker_shout_vent_warp_charge\"",
+    "min_stacks": "\"1 - \"",
+    "warpfire_stacks": "6"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_shout_applies_warpfire"
+   ],
+   "lua_snippet": "templates.psyker_shout_applies_warpfire = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\twarpfire_max_stacks = 6,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t\t[proc_events.on_combat_ability] = talent_settings_2.passive_1.on_combat_ability_proc_chance,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\t\tlocal warp_charge_component = unit_data_extension:write_component(\"warp_charge\")\n\n\t\ttemplate_data.warp_charge_component = warp_charge_component\n\tend,\n\tspecific_proc_func = {\n\t\ton_combat_ability = function (params, template_data, template_context)\n\t\t\tlocal percent = params.warp_charge_percent\n\t\t\tlocal template = template_context.template\n\t\t\tlocal max_stacks = template.warpfire_max_stacks\n\t\t\tlocal num_stacks = math.ceil(percent * max_stacks)\n\t\t\tlocal num_warpfire_stacks = math.clamp(num_stacks, 1, max_stacks)\n\n\t\t\ttemplate_data.stacks = num_warpfire_stacks\n\t\tend,\n\t\ton_hit = function (params, template_data, template_context)\n\t\t\tlocal damage_type = params.damage_type\n\n\t\t\tif damage_type ~= damage_types.psyker_biomancer_discharge then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\t\t\tlocal unit_hit = params.attacked_unit\n\t\t\tlocal buff_extension = ScriptUnit.has_extension(unit_hit, \"buff_system\")\n\t\t\tlocal num_warpfire_stacks = template_data.stacks or 1\n\n\t\t\tif buff_extension and HEALTH_ALIVE[unit_hit] and not MinionState.is_sleeping_deamonhost(unit_hit) and num_warpfire_stacks > 0 then\n\t\t\t\tbuff_extension:add_internally_controlled_buff_with_stacks(\"warp_fire\", num_warpfire_stacks, t, \"owner_unit\", template_context.unit)\n\t\t\tend\n\t\tend,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 21,
+   "talent": "psyker_overcharge_weakspot_kill_bonuses",
+   "type": "ability_modifier",
+   "x": 1475.0,
+   "y": 1685.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_overcharge_weakspot_kill_bonuses",
+   "parents": [
+    17
+   ],
+   "children": [
+    63
+   ],
+   "exclusiveGroup": "stance_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "1 - Precognition",
+   "name_source": "loc",
+   "en_desc": "Weakspot kills generate 1 additional Stack while \"loc_talent_psyker_combat_ability_overcharge_stance\" overcharging.\n• Can proc multiple times per attack when Cleaving.\n\nFor each second spent in \"loc_talent_psyker_combat_ability_overcharge_stance\", you now also gain:\n• +1% Finesse Damage, up to +30% Max, which lingers for 10 seconds after leaving \"loc_talent_psyker_combat_ability_overcharge_stance\".",
+   "display_name_key": "loc_ability_psyker_overcharge_weakspot",
+   "description_key": "loc_ability_psyker_overcharge_weakspot_description",
+   "format_values": {
+    "talent_name": "\"loc_talent_psyker_combat_ability_overcharge_stance\"",
+    "second": "1",
+    "finesse_damage_per_stack": "+1%",
+    "max_finesse_damage": "+30%",
+    "duration": "10"
+   },
+   "special_rule": "psyker_overchage_stance_weakspot_kills",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 22,
+   "talent": "psyker_overcharge_increased_movement_speed",
+   "type": "ability_modifier",
+   "x": 1475.0,
+   "y": 1775.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_overcharge_increased_movement_speed",
+   "parents": [
+    17
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "2 - Warp Speed",
+   "name_source": "loc",
+   "en_desc": "While \"loc_talent_psyker_combat_ability_overcharge_stance\" overcharging:\n• +psyker_overcharge_increased_movement_speed_buff.conditional_stat_buffs.movement_speed Movement Speed.\n\n• Doesn't linger after overcharging phase.",
+   "display_name_key": "loc_ability_psyker_overcharge_movement_speed",
+   "description_key": "loc_ability_psyker_overcharge_movement_speed_description",
+   "format_values": {
+    "talent_name": "\"loc_talent_psyker_combat_ability_overcharge_stance\"",
+    "movement_speed": "+psyker_overcharge_increased_movement_speed_buff.conditional_stat_buffs.movement_speed"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_overcharge_increased_movement_speed"
+   ],
+   "lua_snippet": "templates.psyker_overcharge_increased_movement_speed = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tconditional_stat_buffs = {\n\t\t[stat_buffs.movement_speed] = 0.2,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal buff_extension = ScriptUnit.extension(template_context.unit, \"buff_system\")\n\n\t\ttemplate_data.buff_extension = buff_extension\n\tend,\n\tupdate_func = function (template_data, template_context)\n\t\ttemplate_data.active = template_data.buff_extension:has_keyword(keywords.psyker_overcharge)\n\tend,\n\tconditional_stat_buffs_func = function (template_data, template_context)\n\t\treturn template_data.active\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 23,
+   "talent": "psyker_throwing_knives_cast_speed",
+   "type": "tactical_modifier",
+   "x": 1417.5,
+   "y": 877.5,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_throwing_knives_reduced_cooldown",
+   "parents": [
+    10
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "2 - Quick Shards",
+   "name_source": "loc",
+   "en_desc": "• +30% \"loc_ability_psyker_blitz_throwing_knives\" charge replenish speed.\n\n• Reduces projectile recharge time from 3 to 2.1 seconds per projectile.",
+   "display_name_key": "loc_talent_psyker_throwing_knives_reduced_cooldown",
+   "description_key": "loc_talent_psyker_throwing_knives_cast_speed_description",
+   "format_values": {
+    "talent_name": "\"loc_ability_psyker_blitz_throwing_knives\"",
+    "speed": "+5%",
+    "recharge": "30%",
+    "stacks": "5",
+    "duration": "8"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_reduced_throwing_knife_cooldown",
+    "psyker_throwing_knife_stacking_speed_buff"
+   ],
+   "lua_snippet": "templates.psyker_reduced_throwing_knife_cooldown = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.grenade_ability_resource_regen_modifier] = 0.3,\n\t},\n}\n\ntemplates.psyker_throwing_knife_stacking_speed_buff = {\n\tclass_name = \"buff\",\n\tduration = 8,\n\tmax_stacks = 5,\n\tpredicted = false,\n\trefresh_duration_on_stack = true,\n\tstat_buffs = {\n\t\t[stat_buffs.psyker_throwing_knife_speed_modifier] = 0.05,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 24,
+   "talent": "psyker_aura_crit_chance_aura",
+   "type": "aura",
+   "x": 1250.0,
+   "y": 1010.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_aura_gunslinger_aura",
+   "parents": [
+    62
+   ],
+   "children": [
+    26
+   ],
+   "exclusiveGroup": "aura",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Prescience",
+   "name_source": "loc",
+   "en_desc": "• +5% Critical Hit Chance for you and Allies in Coherency.\n\n• Applies to all attacks that can Crit.\n• Does not stack with the same Aura from another Psyker.",
+   "display_name_key": "loc_ability_psyker_gunslinger_aura",
+   "description_key": "loc_ability_psyker_gunslinger_aura_description",
+   "format_values": {
+    "critical_strike_chance": "+5%",
+    "max_stacks": "1"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_aura_crit_chance_aura"
+   ],
+   "lua_snippet": "templates.psyker_aura_crit_chance_aura = {\n\tclass_name = \"buff\",\n\tcoherency_id = \"psyker_coherency_aura\",\n\tcoherency_priority = 2,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/psyker/psyker_aura_gunslinger_aura\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_aura\",\n\thud_priority = 5,\n\tmax_stacks = 1,\n\tpredicted = false,\n\tbuff_category = buff_categories.aura,\n\tstat_buffs = {\n\t\t[stat_buffs.critical_strike_chance] = 0.05,\n\t},\n\tstart_func = _penance_start_func(\"psyker_crit_hits_aura_tracking_buff\"),\n\trelated_talents = {\n\t\t\"psyker_aura_crit_chance_aura\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 25,
+   "talent": "psyker_spread_warpfire_on_kill",
+   "type": "default",
+   "x": 965.0,
+   "y": 1535.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_2_tier_5_name_2",
+   "parents": [
+    27,
+    66,
+    75
+   ],
+   "children": [
+    31,
+    75
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Wildfire",
+   "name_source": "loc",
+   "en_desc": "When an Enemy dies while affected by your Soulblaze, nearby Enemies each gain up to 4 Stacks of Soulblaze. They cannot gain more Stacks than the dying Enemy had.\n\n• The amount of Soulblaze Stacks that spread depends on the amount of Soulblaze Stacks on the dying enemy:\n_______________________________\nStacks:      1|         2|        3|         4|        >4\nSpreads:  0|         2|        3|         4|          4\n_______________________________\n• Targets do not receive Soulblaze Stacks caused by the Talent if they already have 4 Stacks or more on them.\n• Daemonhosts are not valid targets.",
+   "display_name_key": "loc_talent_psyker_warpfire_spread",
+   "description_key": "loc_talent_psyker_warpfire_spread_desc",
+   "format_values": {
+    "stacks": "4"
+   },
+   "special_rule": "psyker_spread_warpfire_on_kill",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 26,
+   "talent": "psyker_2_tier_3_name_2",
+   "type": "ability_modifier",
+   "x": 1055.0,
+   "y": 1145.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_2_tier_3_name_2",
+   "parents": [
+    13,
+    15,
+    24
+   ],
+   "children": [
+    32,
+    76,
+    77
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Killing an elite enemy restores combat ability cooldown to allies in coherency",
+   "name_source": "dev_name",
+   "en_desc": "",
+   "display_name_key": "loc_talent_psyker_elite_kills_give_combat_ability_cd_coherency",
+   "description_key": "loc_talent_psyker_cooldown_on_elite_kills_desc",
+   "format_values": {
+    "cooldown": "50%",
+    "time": "3"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_aura_cooldown_reduction_on_elite_kill"
+   ],
+   "lua_snippet": "templates.psyker_aura_cooldown_reduction_on_elite_kill = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_minion_death] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\n\t\ttemplate_data.coherency_extension = ScriptUnit.has_extension(unit, \"coherency_system\")\n\tend,\n\tproc_func = function (params, template_data, template_context, t)\n\t\tlocal valid = params.tags.elite or params.tags.special\n\n\t\tif not valid then\n\t\t\treturn\n\t\tend\n\n\t\tif not template_context.is_server then\n\t\t\treturn\n\t\tend\n\n\t\tlocal attacking_unit = params.attacking_unit\n\n\t\tif attacking_unit == template_context.unit then\n\t\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"psyker_cooldown_buff\", t)\n\n\t\t\treturn\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 27,
+   "talent": "psyker_venting_improvements",
+   "type": "default",
+   "x": 875.0,
+   "y": 1445.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_2_tier_4_name_3",
+   "parents": [
+    66,
+    74,
+    76
+   ],
+   "children": [
+    25,
+    75
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Venting no longer slows your movement speed.",
+   "name_source": "dev_name",
+   "en_desc": "",
+   "display_name_key": "loc_talent_psyker_venting_doesnt_slow",
+   "description_key": "loc_talent_psyker_improved_venting_desc",
+   "format_values": {
+    "movement_speed": "+5%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_venting_improvements"
+   ],
+   "lua_snippet": "templates.psyker_venting_improvements = {\n\tclass_name = \"buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/psyker/psyker_2_tier_4_name_3\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.vent_warp_charge_decrease_movement_reduction] = talent_settings_2.defensive_3.vent_warp_charge_decrease_movement_reduction,\n\t\t[stat_buffs.reload_decrease_movement_reduction] = talent_settings_2.defensive_3.reload_decrease_movement_reduction,\n\t\t[stat_buffs.movement_speed] = talent_settings_2.defensive_3.movement_speed,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal unit_data_extension = unit and ScriptUnit.has_extension(unit, \"unit_data_system\")\n\n\t\ttemplate_data.weapon_action_component = unit_data_extension and unit_data_extension:read_component(\"weapon_action\")\n\tend,\n\tcheck_active_func = function (template_data, template_context)\n\t\tlocal weapon_action_component = template_data.weapon_action_component\n\t\tlocal weapon_template = WeaponTemplate.current_weapon_template(weapon_action_component)\n\t\tlocal _, current_action_settings = Action.current_action(weapon_action_component, weapon_template)\n\t\tlocal current_action_kind = current_action_settings and current_action_settings.kind\n\t\tlocal is_venting = current_action_kind == \"vent_warp_charge\"\n\n\t\treturn is_venting\n\tend,\n\trelated_talents = {\n\t\t\"psyker_venting_improvements\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 28,
+   "talent": "psyker_kills_stack_other_weapon_damage",
+   "type": "default",
+   "x": 1325.0,
+   "y": 1355.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_1_tier_2_name_2",
+   "parents": [
+    32
+   ],
+   "children": [
+    33,
+    67
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Malefic Momentum",
+   "name_source": "loc",
+   "en_desc": "• +5% Damage to Warp Attacks for 10 seconds after a non-Warp based Kill.\n• Stacks 5 times.\n\n• +5% Damage to non-Warp Attacks for 10 seconds after a Warp based Kill.\n• Stacks 5 times.",
+   "display_name_key": "loc_talent_psyker_kills_stack_other_weapon_damage",
+   "description_key": "loc_talent_psyker_kills_stack_other_weapon_damage_both_description",
+   "format_values": {
+    "warp_damage": "+5%",
+    "non_warp_damage": "+5%",
+    "stacks": "5",
+    "duration": "10",
+    "ranged_damage": "5%",
+    "ranged_stacks": "4",
+    "melee_damage": "5%",
+    "melee_stacks": "4"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_kills_stack_other_weapon_damage",
+    "psyker_cycle_stacking_warp_damage",
+    "psyker_cycle_stacking_non_warp_damage",
+    "psyker_cycle_stacking_ranged_damage_stacks",
+    "psyker_cycle_stacking_melee_damage_stacks"
+   ],
+   "lua_snippet": "templates.psyker_kills_stack_other_weapon_damage = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_kill] = 1,\n\t},\n\tproc_func = function (params, template_data, template_context, t)\n\t\tlocal damage_type = params.damage_type\n\n\t\tif not warp_damage_types[damage_type] then\n\t\t\tlocal buff_name = \"psyker_cycle_stacking_warp_damage\"\n\n\t\t\ttemplate_context.buff_extension:add_internally_controlled_buff(buff_name, t)\n\t\tend\n\n\t\tif warp_damage_types[damage_type] then\n\t\t\tlocal buff_name = \"psyker_cycle_stacking_non_warp_damage\"\n\n\t\t\ttemplate_context.buff_extension:add_internally_controlled_buff(buff_name, t)\n\t\tend\n\tend,\n}\n\ntemplates.psyker_cycle_stacking_warp_damage = {\n\tclass_name = \"buff\",\n\tduration = 10,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/psyker/psyker_1_tier_2_name_2\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 5,\n\tmax_stacks = 5,\n\tpredicted = false,\n\trefresh_duration_on_stack = true,\n\tstat_buffs = {\n\t\t[stat_buffs.warp_damage] = 0.05,\n\t},\n\trelated_talents = {\n\t\t\"psyker_kills_stack_other_weapon_damage\",\n\t},\n}\n\ntemplates.psyker_cycle_stacking_non_warp_damage = {\n\tclass_name = \"buff\",\n\tduration = 10,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/psyker/psyker_1_tier_2_name_2\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 5,\n\tmax_stacks = 5,\n\tpredicted = false,\n\trefresh_duration_on_stack = true,\n\tstat_buffs = {\n\t\t[stat_buffs.damage] = 0.05,\n\t\t[stat_buffs.warp_damage] = -0.05,\n\t},\n\trelated_talents = {\n\t\t\"psyker_kills_stack_other_weapon_damage\",\n\t},\n}\n\ntemplates.psyker_cycle_stacking_ranged_damage_stacks = {\n\tclass_name = \"proc_buff\",\n\tmax_stacks = 4,\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.ranged_damage] = 0.05,\n\t},\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal attack_type = params.attack_type\n\n\t\tif attack_type == attack_types.ranged then\n\t\t\ttemplate_data.finish = true\n\t\tend\n\tend,\n\tconditional_exit_func = function (template_data, template_context)\n\t\treturn template_data.finish\n\tend,\n}\n\ntemplates.psyker_cycle_stacking_melee_damage_stacks = {\n\tclass_name = \"proc_buff\",\n\tmax_stacks = 4,\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.melee_damage] = 0.05,\n\t},\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal attack_type = params.attack_type\n\n\t\tif attack_type == attack_types.melee then\n\t\t\ttemplate_data.finish = true\n\t\tend\n\tend,\n\tconditional_exit_func = function (template_data, template_context)\n\t\treturn template_data.finish\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 29,
+   "talent": "psyker_overcharge_reduced_warp_charge",
+   "type": "ability_modifier",
+   "x": 1475.0,
+   "y": 1865.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_overcharge_reduced_warp_charge",
+   "parents": [
+    17
+   ],
+   "children": [
+    63
+   ],
+   "exclusiveGroup": "stance_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "3 - Reality Anchor",
+   "name_source": "loc",
+   "en_desc": "While \"loc_talent_psyker_combat_ability_overcharge_stance\" overcharging:\n• -psyker_overcharge_reduced_warp_charge.conditional_stat_buffs.warp_charge_amount Peril Generated,\n• +psyker_overcharge_reduced_warp_charge.conditional_stat_buffs.vent_warp_charge_speed Active Quelling.\n\n• Doesn't linger after overcharging phase.",
+   "display_name_key": "loc_ability_psyker_overcharge_reduced_warp_charge",
+   "description_key": "loc_ability_psyker_overcharge_reduced_warp_charge_vent_speed_description",
+   "format_values": {
+    "talent_name": "\"loc_talent_psyker_combat_ability_overcharge_stance\"",
+    "warp_charge": "-psyker_overcharge_reduced_warp_charge.conditional_stat_buffs.warp_charge_amount",
+    "venting": "+psyker_overcharge_reduced_warp_charge.conditional_stat_buffs.vent_warp_charge_speed"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_overcharge_reduced_warp_charge"
+   ],
+   "lua_snippet": "templates.psyker_overcharge_reduced_warp_charge = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tconditional_stat_buffs = {\n\t\t[stat_buffs.warp_charge_amount] = 0.8,\n\t\t[stat_buffs.vent_warp_charge_speed] = 0.7,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal buff_extension = ScriptUnit.extension(template_context.unit, \"buff_system\")\n\n\t\ttemplate_data.buff_extension = buff_extension\n\tend,\n\tupdate_func = function (template_data, template_context)\n\t\ttemplate_data.active = template_data.buff_extension:has_keyword(keywords.psyker_overcharge)\n\tend,\n\tconditional_stat_buffs_func = function (template_data, template_context)\n\t\treturn template_data.active\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 30,
+   "talent": "psyker_chain_lightning_improved_target_buff",
+   "type": "tactical_modifier",
+   "x": 1177.5,
+   "y": 787.5,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_chain_lightning_improved_target_buff",
+   "parents": [
+    12
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "2 - Enfeeble",
+   "name_source": "loc",
+   "en_desc": "• {damage:%s} Damage Taken from all sources for enemies under your \"loc_ability_psyker_chain_lightning\"'s Electrocution.",
+   "display_name_key": "loc_talent_psyker_chain_lightning_improved_target_buff",
+   "description_key": "loc_talent_psyker_chain_lightning_improved_target_buff_alt_description",
+   "format_values": {
+    "talent_name": "\"loc_ability_psyker_chain_lightning\""
+   },
+   "special_rule": "psyker_chain_lightning_improved_target_buff",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_protectorate_spread_chain_lightning_interval_improved"
+   ],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 31,
+   "talent": "psyker_warp_charge_reduces_toughness_damage_taken",
+   "type": "default",
+   "x": 1055.0,
+   "y": 1655.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_2_tier_4_name_2",
+   "parents": [
+    25,
+    64,
+    67,
+    75,
+    77
+   ],
+   "children": [
+    16,
+    17,
+    39
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "One with the Warp",
+   "name_source": "loc",
+   "en_desc": "• +10% to +33% Toughness Damage Reduction based on your current Peril.\n\n• Always grants a minimum of +10% Toughness Damage Reduction regardless of current Peril amount and scales linearly:\n_______________________________\nPeril:       0|   20|  40|   50|   60|   80| 100\nTDR(%): 10| ~15| ~19| ~22| ~24| ~28|   33\n_______________________________",
+   "display_name_key": "loc_talent_psyker_toughness_damage_reduction_from_warp_charge",
+   "description_key": "loc_talent_psyker_toughness_damage_reduction_from_warp_charge_desc",
+   "format_values": {
+    "min_damage": "+10%",
+    "max_damage": "+33%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_warp_charge_reduces_toughness_damage_taken"
+   ],
+   "lua_snippet": "templates.psyker_warp_charge_reduces_toughness_damage_taken = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tlerped_stat_buffs = {\n\t\t[stat_buffs.toughness_damage_taken_multiplier] = {\n\t\t\tmin = talent_settings_2.defensive_2.min_toughness_damage_multiplier,\n\t\t\tmax = talent_settings_2.defensive_2.max_toughness_damage_multiplier,\n\t\t},\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\t\tlocal warp_charge_component = unit_data_extension:read_component(\"warp_charge\")\n\n\t\ttemplate_data.warp_charge_component = warp_charge_component\n\tend,\n\tlerp_t_func = function (t, start_time, duration, template_data, template_context)\n\t\tlocal current_percent = template_data.warp_charge_component.current_percentage\n\n\t\treturn current_percent\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 32,
+   "talent": "psyker_improved_dodge",
+   "type": "default",
+   "x": 1235.0,
+   "y": 1265.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_1_tier_4_name_3",
+   "parents": [
+    26
+   ],
+   "children": [
+    28,
+    33,
+    65
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Anticipation",
+   "name_source": "loc",
+   "en_desc": "• +1 Effective Dodges.\n\n• +50% Dodge duration.\n• Increases from 0.2 to 0.3 seconds.",
+   "display_name_key": "loc_talent_psyker_improved_dodge",
+   "description_key": "loc_talent_psyker_improved_dodge_description",
+   "format_values": {
+    "dodge_linger_time": "+50%",
+    "extra_consecutive_dodges": "1"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_improved_dodge"
+   ],
+   "lua_snippet": "templates.psyker_improved_dodge = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.dodge_linger_time_modifier] = 0.5,\n\t\t[stat_buffs.extra_consecutive_dodges] = 1,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 33,
+   "talent": "psyker_dodge_after_crits",
+   "type": "default",
+   "x": 1235.0,
+   "y": 1445.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_1_tier_4_name_1",
+   "parents": [
+    28,
+    32,
+    65
+   ],
+   "children": [
+    64,
+    67
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Empathic Evasion",
+   "name_source": "loc",
+   "en_desc": "• A Critical Hit makes you count as Dodging against Ranged Attacks for 1 second.",
+   "display_name_key": "loc_talent_psyker_dodge_after_crits",
+   "description_key": "loc_talent_psyker_dodge_after_crits_description",
+   "format_values": {
+    "duration": "1"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_dodge_after_crits"
+   ],
+   "lua_snippet": "templates.psyker_dodge_after_crits = {\n\tactive_duration = 1,\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/psyker/psyker_1_tier_4_name_1\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 3,\n\tpredicted = true,\n\tproc_events = {\n\t\t[proc_events.on_critical_strike] = 1,\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tcheck_proc_func = function (params, template_data, template_context)\n\t\tif params.damage_type then\n\t\t\ttemplate_data.valid = template_data.crit\n\t\t\ttemplate_data.crit = false\n\t\telse\n\t\t\ttemplate_data.crit = true\n\t\tend\n\n\t\tlocal valid = template_data.valid\n\n\t\ttemplate_data.valid = false\n\n\t\treturn valid\n\tend,\n\tproc_keywords = {\n\t\tkeywords.count_as_dodge_vs_ranged,\n\t},\n\trelated_talents = {\n\t\t\"psyker_dodge_after_crits\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 34,
+   "talent": "psyker_increased_vent_speed",
+   "type": "default",
+   "x": 935.0,
+   "y": 2255.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_3_tier_1_name_3",
+   "parents": [
+    35
+   ],
+   "children": [
+    47,
+    73,
+    78
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Solidity",
+   "name_source": "loc",
+   "en_desc": "• +30% Quell Speed.\n\n• Applies only to Active Quelling, Passive Quelling is unaffected.",
+   "display_name_key": "loc_talent_psyker_increased_vent_speed",
+   "description_key": "loc_talent_psyker_increased_vent_speed_description",
+   "format_values": {
+    "vent_speed": "30%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_increased_vent_speed"
+   ],
+   "lua_snippet": "templates.psyker_increased_vent_speed = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.vent_warp_charge_speed] = talent_settings_3.mixed_3.vent_warp_charge_speed,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 35,
+   "talent": "psyker_damage_based_on_warp_charge",
+   "type": "default",
+   "x": 1055.0,
+   "y": 2135.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_damage_based_on_warp_charge",
+   "parents": [
+    61
+   ],
+   "children": [
+    34,
+    70,
+    81
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Warp Rider",
+   "name_source": "loc",
+   "en_desc": "• Deal up to +20% Damage, based on your current Peril:\n_______________________________\nPeril(%):         0| 20| 40| 50| 60|  80| 100\nDamage(%):  0|    4|   8|  10|  12|  16|   20\n_______________________________",
+   "display_name_key": "loc_talent_psyker_damage_based_on_warp_charge",
+   "description_key": "loc_talent_psyker_damage_based_on_warp_charge_desc",
+   "format_values": {
+    "max_damage": "+20%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_warp_charge_increase_force_weapon_damage"
+   ],
+   "lua_snippet": "templates.psyker_warp_charge_increase_force_weapon_damage = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tlerped_stat_buffs = {\n\t\t[stat_buffs.damage] = {\n\t\t\tmin = talent_settings_2.offensive_1_1.damage_min,\n\t\t\tmax = talent_settings_2.offensive_1_1.damage,\n\t\t},\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\n\t\ttemplate_data.warp_charge_component = unit_data_extension:read_component(\"warp_charge\")\n\tend,\n\tlerp_t_func = function (t, start_time, duration, template_data, template_context)\n\t\tlocal current_percent = template_data.warp_charge_component.current_percentage\n\n\t\treturn current_percent\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 36,
+   "talent": "psyker_guaranteed_crit_on_multiple_weakspot_hits",
+   "type": "default",
+   "x": 1175.0,
+   "y": 2015.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_1_tier_2_name_1",
+   "parents": [
+    61
+   ],
+   "children": [
+    71,
+    79
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "True Aim",
+   "name_source": "loc",
+   "en_desc": "• Landing weakspot_crit_stacks Weakspot Hits grants your next Ranged Attack a guaranteed Critical.\n\n• Weakspot Stacks last until consumed.\n• Can only trigger once per Attack.\n• Shooting air consumes the guaranteed Crit.",
+   "display_name_key": "loc_talent_psyker_weakspot_grants_crit",
+   "description_key": "loc_talent_psyker_weakspot_grants_crit_once_description",
+   "format_values": {
+    "weakspot_hits": "weakspot_crit_stacks"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_guaranteed_crit_on_multiple_weakspot_hits",
+    "psyker_guaranteed_ranged_shot_on_stacked"
+   ],
+   "lua_snippet": "templates.psyker_guaranteed_crit_on_multiple_weakspot_hits = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_weakspot_hit,\n\tproc_func = function (params, template_data, template_context, t)\n\t\tlocal no_damage = params and params.damage <= 0\n\n\t\tif no_damage then\n\t\t\treturn\n\t\tend\n\n\t\tif params.attack_instigator_unit and params.attack_instigator_unit ~= params.attacking_unit then\n\t\t\tif params.attack_instigator_unit == template_data.attack_instigator_unit then\n\t\t\t\treturn\n\t\t\telse\n\t\t\t\ttemplate_data.attack_instigator_unit = params.attack_instigator_unit\n\t\t\tend\n\t\telseif params.target_index and params.target_index > 1 then\n\t\t\treturn\n\t\tend\n\n\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"psyker_guaranteed_ranged_shot_on_stacked\", t)\n\tend,\n}\n\ntemplates.psyker_guaranteed_ranged_shot_on_stacked = {\n\talways_show_in_hud = true,\n\tclass_name = \"proc_buff\",\n\thud_always_show_stacks = true,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/psyker/psyker_1_tier_2_name_1\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\tpredicted = false,\n\tmax_stacks = weakspot_crit_stacks,\n\tproc_events = {\n\t\t[proc_events.on_critical_strike] = 1,\n\t},\n\tconditional_keywords = {\n\t\tkeywords.guaranteed_ranged_critical_strike,\n\t},\n\ton_stack_added_func = function (template_data, template_context)\n\t\ttemplate_data.active = template_context.stack_count >= weakspot_crit_stacks\n\tend,\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal attack_type = params.attack_type\n\t\tlocal is_ranged_attack = attack_type == AttackSettings.attack_types.ranged\n\n\t\tif is_ranged_attack and template_data.active then\n\t\t\ttemplate_data.finish = true\n\t\tend\n\tend,\n\tconditional_exit_func = function (template_data, template_context)\n\t\treturn template_data.finish\n\tend,\n\tconditional_keywords_func = function (template_data, template_context)\n\t\treturn template_data.active\n\tend,\n\trelated_talents = {\n\t\t\"psyker_guaranteed_crit_on_multiple_weakspot_hits\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 37,
+   "talent": "psyker_coherency_aura_size_increase",
+   "type": "default",
+   "x": 1295.0,
+   "y": 2255.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_1_tier_3_name_1",
+   "parents": [
+    70
+   ],
+   "children": [
+    46
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Puppet Master",
+   "name_source": "loc",
+   "en_desc": "• +75% Radius for your Coherency Aura.",
+   "display_name_key": "loc_talent_psyker_coherency_size_increase",
+   "description_key": "loc_talent_psyker_coherency_size_increase_description",
+   "format_values": {
+    "radius_modifier": "75%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_coherency_aura_size_increase"
+   ],
+   "lua_snippet": "templates.psyker_coherency_aura_size_increase = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tkeywords = {},\n\tstat_buffs = {\n\t\t[stat_buffs.coherency_radius_modifier] = talent_settings.coherency_aura_size_increase.radius,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 38,
+   "talent": "psyker_block_costs_warp_charge",
+   "type": "default",
+   "x": 1175.0,
+   "y": 2135.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_2_tier_4_name_1",
+   "parents": [
+    61
+   ],
+   "children": [
+    79
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Kinetic Deflection",
+   "name_source": "loc",
+   "en_desc": "• While below 97% Peril, Blocking an attack causes you to gain Peril instead of losing Stamina.\n\n• Gained Peril is 25% of the blocked attack's Stamina cost.",
+   "display_name_key": "loc_talent_psyker_block_costs_warp_charge",
+   "description_key": "loc_talent_psyker_block_costs_warp_charge_desc",
+   "format_values": {
+    "warp_charge_block_cost": "25%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_block_costs_warp_charge"
+   ],
+   "lua_snippet": "templates.psyker_block_costs_warp_charge = {\n\talways_show_in_hud = true,\n\tclass_name = \"buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/psyker/psyker_2_tier_4_name_1\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 3,\n\tpredicted = false,\n\tconditional_keywords = {\n\t\tkeywords.block_gives_warp_charge,\n\t},\n\tconditional_stat_buffs = {\n\t\t[stat_buffs.warp_charge_block_cost] = talent_settings_2.defensive_1.warp_charge_cost_multiplier,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\t\tlocal warp_charge_component = unit_data_extension:read_component(\"warp_charge\")\n\n\t\ttemplate_data.warp_charge_component = warp_charge_component\n\tend,\n\tvisual_stack_count = function (template_data, template_context)\n\t\tif ConditionalFunctions.is_blocking(template_data, template_context) then\n\t\t\treturn 1\n\t\tend\n\n\t\treturn 0\n\tend,\n\tconditional_stat_buffs_func = function (template_data, template_context)\n\t\tlocal current_percent = template_data.warp_charge_component.current_percentage\n\t\tlocal is_too_high = current_percent >= 0.97\n\n\t\treturn not is_too_high\n\tend,\n\tduration_func = function (template_data, template_context)\n\t\tlocal current_percent = template_data.warp_charge_component.current_percentage\n\t\tlocal duration = 1 - math.clamp01(current_percent / 0.97)\n\n\t\treturn duration\n\tend,\n\trelated_talents = {\n\t\t\"psyker_block_costs_warp_charge\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 39,
+   "talent": "psyker_combat_ability_force_field",
+   "type": "ability",
+   "x": 1029.0,
+   "y": 1749.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_ability_warp_barrier",
+   "parents": [
+    31
+   ],
+   "children": [
+    40,
+    42,
+    61
+   ],
+   "exclusiveGroup": "combat",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Telekine Shield",
+   "name_source": "loc",
+   "en_desc": "Spawns a \"loc_talent_psyker_combat_ability_shield\" that blocking incoming enemy ranged attacks while allowing you and your allies to fire through it.\n• Lasts 17.5 seconds.\n• Base Cooldown: PlayerAbilities.psyker_force_field.resource_cost_per_charge seconds.\n\n• Shield Health: 20.\n• Blocks:\n   • Ranged hit scan attacks,\n   • Projectiles (Bomber grenades),\n   • Trapper's nets,\n   • Flamethrower direct hits.\n• Does Not Block:\n   • Ground fire patches,\n   • Toxic gas clouds,\n   • Poxburster explosions.\n\n• Hold the ability button to preview placement. Cancel by blocking.",
+   "display_name_key": "loc_talent_psyker_combat_ability_shield",
+   "description_key": "loc_talent_psyker_combat_ability_shield_description",
+   "format_values": {
+    "duration": "17.5",
+    "talent_name": "\"loc_talent_psyker_combat_ability_shield\"",
+    "cooldown": "PlayerAbilities.psyker_force_field.resource_cost_per_charge"
+   },
+   "special_rule": null,
+   "player_ability": "psyker_force_field",
+   "ability_info": {
+    "ability_group": "\"psyker_shield\"",
+    "stat_buff": "\"ability_extra_charges\"",
+    "max_charges": 1,
+    "resource_cost_per_charge": 40
+   },
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 40,
+   "talent": "psyker_shield_extra_charge",
+   "type": "ability_modifier",
+   "x": 905.0,
+   "y": 1775.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_shield_extra_charge",
+   "parents": [
+    39
+   ],
+   "children": [
+    43
+   ],
+   "exclusiveGroup": "force_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "1 - Bolstered Shield",
+   "name_source": "loc",
+   "en_desc": "",
+   "display_name_key": "loc_talent_psyker_force_field_charges",
+   "description_key": "loc_talent_psyker_force_field_charges_description",
+   "format_values": {
+    "max_charges": "psyker_force_field.max_charges + psyker_combat_ability_extra_charge.stat_buffs.ability_extra_charges",
+    "cooldown": "psyker_force_field_improved.resource_cost_per_charge",
+    "talent_name": "\"loc_talent_psyker_combat_ability_shield\""
+   },
+   "special_rule": null,
+   "player_ability": "psyker_force_field_improved",
+   "ability_info": {
+    "ability_group": "\"psyker_shield\"",
+    "stat_buff": "\"ability_extra_charges\"",
+    "max_charges": 1,
+    "resource_cost_per_charge": 40
+   },
+   "buff_templates": [
+    "psyker_combat_ability_extra_charge"
+   ],
+   "lua_snippet": "templates.psyker_combat_ability_extra_charge = {\n\tclass_name = \"buff\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.ability_extra_charges] = 1,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 41,
+   "talent": "psyker_boost_allies_in_sphere",
+   "type": "ability_modifier",
+   "x": 1145.0,
+   "y": 1865.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_3_tier_4_name_1",
+   "parents": [
+    42
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "4 - Sanctuary",
+   "name_source": "loc",
+   "en_desc": "• 10% Toughness per second replenishes for Allies inside your \"loc_talent_psyker_combat_ability_shield\".\n\n• +50% Toughness Damage Reduction for 5 seconds for allies inside your \"loc_talent_psyker_combat_ability_shield\" when it dissipates.\n\n• This effects Stack if multiple spheres overlap.",
+   "display_name_key": "loc_talent_psyker_force_field_grants_toughness",
+   "description_key": "loc_talent_psyker_force_field_grants_toughness_desc",
+   "format_values": {
+    "talent_name": "\"loc_talent_psyker_combat_ability_shield\"",
+    "toughness_damage_reduction": "+50%",
+    "toughness": "10%",
+    "duration": "5"
+   },
+   "special_rule": "psyker_boost_allies_in_sphere",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 42,
+   "talent": "psyker_sphere_shield",
+   "type": "ability_modifier",
+   "x": 1205.0,
+   "y": 1775.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_sphere_shield",
+   "parents": [
+    39
+   ],
+   "children": [
+    41
+   ],
+   "exclusiveGroup": "force_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "3 - Telekine Dome",
+   "name_source": "loc",
+   "en_desc": "\"loc_talent_psyker_combat_ability_shield\" now forms a spherical shield.\n• Lasts 25 seconds.\n\n• Sphere radius: 6 meters.\n• Protects from enemy attacks from all angles.\n\n• Cooldown is increased to 60 seconds.",
+   "display_name_key": "loc_talent_psyker_force_field_dome",
+   "description_key": "loc_talent_psyker_force_field_dome_increased_cd_desc",
+   "format_values": {
+    "talent_name": "\"loc_talent_psyker_combat_ability_shield\"",
+    "duration": "25",
+    "cooldown": "60"
+   },
+   "special_rule": "psyker_sphere_shield",
+   "player_ability": "psyker_force_field_dome",
+   "ability_info": {
+    "ability_group": "\"psyker_shield\"",
+    "stat_buff": "\"ability_extra_charges\"",
+    "max_charges": 1,
+    "resource_cost_per_charge": 60
+   },
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 43,
+   "talent": "psyker_shield_stun_passive",
+   "type": "ability_modifier",
+   "x": 965.0,
+   "y": 1865.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_3_tier_2_name_3",
+   "parents": [
+    40
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "2 - Enervating Threshold",
+   "name_source": "loc",
+   "en_desc": "\"loc_talent_psyker_combat_ability_shield\" has a 20% chance to Electrocute enemies that pass through it. Specialists and Monstrosities have a 100% chance to get Electrocuted but also damage the \"loc_talent_psyker_combat_ability_shield\".\n\n• Deals 250 Base Damage.\n• Can Stagger all enemies except Monstrosities and enemies with active Void shield.\n• The Electrocution is always applied to Specialists and Monstrosities on contact.\n• Very low armor Damage.\n\n• BUG\nSpecialists and Monstrosities only deal 1 Damage to the shield upon contact, instead of the intended 8.",
+   "display_name_key": "loc_talent_psyker_force_field_stun_increased",
+   "description_key": "loc_talent_psyker_force_field_stun_increased_new_description",
+   "format_values": {
+    "proc_chance": "20%",
+    "special_proc_chance": "100%",
+    "ability": "\"loc_talent_psyker_combat_ability_shield\""
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_shield_stun_passive"
+   ],
+   "lua_snippet": "templates.psyker_shield_stun_passive = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_unit_touch_force_field] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\treturn\n\tend,\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal force_field_owner_unit = params.force_field_owner_unit\n\n\t\tif force_field_owner_unit ~= template_context.unit then\n\t\t\treturn\n\t\tend\n\n\t\tlocal unit = params.passing_unit\n\t\tlocal breed = Breed.unit_breed_or_nil(unit)\n\t\tlocal breed_tags = breed and breed.tags\n\t\tlocal is_monster = breed_tags and breed_tags.monster\n\t\tlocal is_special = breed_tags and breed_tags.special\n\t\tlocal special_chance = talent_settings_3.offensive_3.special_proc_chance\n\t\tlocal chance = talent_settings_3.offensive_3.proc_chance\n\t\tlocal random = math.random()\n\t\tlocal do_stun = (is_special or is_monster) and random <= special_chance or random <= chance\n\n\t\tif do_stun then\n\t\t\tlocal force_field_extension = ScriptUnit.extension(params.force_field_unit, \"force_field_system\")\n\t\t\tlocal force_field_health_extension = ScriptUnit.extension(params.force_field_unit, \"health_system\")\n\t\t\tlocal direction = Quaternion.forward(Unit.local_rotation(unit, 1))\n\t\t\tlocal reflected_direction = force_field_extension:reflected_direction(unit, direction)\n\n\t\t\tif is_special then\n\t\t\t\tforce_field_health_extension:add_damage(8, nil, nil, nil, nil, nil, nil, nil)\n\t\t\tend\n\n\t\t\tlocal damage_profile = DamageProfileTemplates.psyker_shield_stagger\n\n\t\t\tAttack.execute(unit, damage_profile, \"power_level\", DEFAULT_POWER_LEVEL, \"attack_direction\", reflected_direction, \"attacking_unit\", force_field_owner_unit, \"attack_type\", attack_types.push, \"damage_type\", damage_types.electrocution)\n\n\t\t\tlocal buff_extension = ScriptUnit.has_extension(unit, \"buff_system\")\n\n\t\t\tif buff_extension then\n\t\t\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\n\t\t\t\tbuff_extension:add_internally_controlled_buff(\"psyker_stun_effect\", t, \"owner_unit\", template_context.unit)\n\t\t\tend\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 44,
+   "talent": "base_toughness_node_buff_medium_5",
+   "type": "stat",
+   "x": 1054.0,
+   "y": 664.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/frames/talents/nodes/circular_small_frame",
+   "parents": [
+    5,
+    6,
+    7
+   ],
+   "children": [
+    9,
+    10,
+    12
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Toughness Boost Medium",
+   "name_source": "loc",
+   "en_desc": "• {toughness:%s} Toughness.",
+   "display_name_key": "loc_talent_toughness_boost_medium",
+   "description_key": "loc_talent_toughness_boost_medium_desc",
+   "format_values": {},
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "player_toughness_node_buff_medium_5"
+   ],
+   "lua_snippet": null,
+   "suggested_pairs": [
+    [
+     "always_on",
+     "max_stats",
+     "• {toughness:%s} Toughness.",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": 45,
+   "talent": "psyker_passive_souls_from_elite_kills",
+   "type": "keystone",
+   "x": 680.0,
+   "y": 2120.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_keystone_warp_syphon",
+   "parents": [
+    73,
+    78,
+    80
+   ],
+   "children": [
+    48,
+    49,
+    59
+   ],
+   "exclusiveGroup": "keystone",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Warp Siphon",
+   "name_source": "loc",
+   "en_desc": "Killing an Elite or Specialist Enemy gains you a Warp Charge for soul_duration seconds.\n• +4% Base Damage per Stack.\n• Stack base_max_souls times.\n\nYour next Combat Ability spends all available Warp Charges to reduce the cooldown of that Combat Ability by 7.5% per Warp Charge.",
+   "display_name_key": "loc_talent_psyker_souls",
+   "description_key": "loc_talent_psyker_souls_new_desc",
+   "format_values": {
+    "duration": "soul_duration",
+    "stack": "base_max_souls",
+    "cooldown_reduction": "7.5%",
+    "damage": "+4%"
+   },
+   "special_rule": "psyker_restore_cooldown_per_soul",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_souls_increase_damage",
+    "psyker_passive_souls_from_elite_kills",
+    "psyker_souls"
+   ],
+   "lua_snippet": "templates.psyker_souls_increase_damage = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tlerped_stat_buffs = {\n\t\t[stat_buffs.damage] = {\n\t\t\tmin = 0,\n\t\t\tmax = talent_settings_2.passive_1.damage,\n\t\t},\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\t\tlocal talent_resource_component = unit_data_extension:read_component(\"talent_resource\")\n\n\t\ttemplate_data.talent_resource_component = talent_resource_component\n\tend,\n\tlerp_t_func = function (t, start_time, duration, template_data, template_context)\n\t\tlocal current_souls = template_data.talent_resource_component.current_resource\n\n\t\treturn current_souls / max_souls_talent\n\tend,\n}\n\ntemplates.psyker_passive_souls_from_elite_kills = {\n\tclass_name = \"psyker_passive_buff\",\n\tpredicted = false,\n\tuse_talent_resource = true,\n\tkeywords = {},\n\tstat_buffs = {},\n\tproc_events = {\n\t\t[proc_events.on_kill] = talent_settings_2.passive_1.on_hit_proc_chance,\n\t\t[proc_events.on_combat_ability] = talent_settings_2.passive_1.on_combat_ability_proc_chance,\n\t},\n\tconditional_stat_buffs = {\n\t\ttoughness_replenish_modifier = talent_settings_2.defensive_2.toughness_replenish_modifier,\n\t},\n\tconditional_stat_buffs_func = _psyker_passive_conditional_stat_buffs,\n\tlerp_t_func = _psyker_passive_lerp_t,\n\tstart_func = _psyker_passive_start,\n\tstop_func = _psyker_passive_stop,\n\tspecific_proc_func = {\n\t\ton_kill = _psyker_passive_proc_on_kill,\n\t\ton_combat_ability = _psyker_passive_proc_on_combat_ability,\n\t},\n}\n\ntemplates.psyker_souls = {\n\tallow_proc_while_active = true,\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/psyker/psyker_keystone_warp_syphon\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_keystone\",\n\thud_priority = 1,\n\tpredicted = false,\n\trefresh_duration_on_remove_stack = true,\n\trefresh_duration_on_stack = true,\n\tproc_events = souls_proc_events,\n\tmax_stacks = base_max_souls,\n\tduration = soul_duration,\n\tproc_func = _souls_proc_func,\n\tstart_func = _start_soul_function,\n\tupdate_func = _update_soul_function,\n\trefresh_func = _add_soul_function,\n\tstop_func = _souls_stop_function,\n\tconditional_exit_func = _souls_conditional_exit_function,\n\trelated_talents = {\n\t\t\"psyker_passive_souls_from_elite_kills\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 46,
+   "talent": "psyker_new_mark_passive",
+   "type": "keystone",
+   "x": 1400.0,
+   "y": 2120.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_keystone_unnatural_talent",
+   "parents": [
+    37,
+    71,
+    79
+   ],
+   "children": [
+    53,
+    54,
+    55
+   ],
+   "exclusiveGroup": "keystone",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Disrupt Destiny",
+   "name_source": "loc",
+   "en_desc": "Every second, Enemies within 40 meters have a chance of being Marked.\n\nOn Killing a Marked Enemy:\n• 10% Toughness restored per second, up to 25% Toughness over 2.5 seconds,\n• +20% Movement Speed is granted for 2.5 seconds,\n• 1 Stack of Precision is added for {bonus_duration} seconds.\n\nEach Precision Stack grants:\n• +1% Damage,\n• +2% Critical Damage and\n• +2.5% Weakspot Damage.\n\nPrecision Bonus Stacks 15 times and when the duration ends, one Stack is removed and the duration is refreshed.\n\n• Dealing Damage to Marked enemies refreshes the Talent's duration.\n• Valid targets are: Bruisers, Ritualist, Stalkers, Scab Shooter, Ragers, Gunners, Shotgunners, Plasma Gunner, and Mauler.",
+   "display_name_key": "loc_talent_psyker_marked_enemies_passive",
+   "description_key": "loc_talent_psyker_marked_enemies_passive_updated_desc",
+   "format_values": {
+    "radius": "40",
+    "toughness": "25%",
+    "move_speed": "+20%",
+    "move_speed_duration": "2.5",
+    "base_damage": "+1%",
+    "crit_damage": "+2%",
+    "weakspot_damage": "+2.5%",
+    "bonus_duration": "5",
+    "bonus_stacks": "15"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_marked_enemies_passive",
+    "psyker_marked_enemies_passive_bonus",
+    "psyker_marked_enemies_passive_bonus_stacking"
+   ],
+   "lua_snippet": "templates.psyker_marked_enemies_passive = {\n\tchance_to_vent_proc_chance = 1,\n\tchance_to_vent_warp_charge_percent = 0.05,\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\ttarget_distance_base = 25,\n\ttarget_distance_improved = 40,\n\ttoughness_percentage = 0.25,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t\t[proc_events.on_kill] = 1,\n\t\t[proc_events.on_damage_taken] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal broadphase_system = Managers.state.extension:system(\"broadphase_system\")\n\t\tlocal broadphase = broadphase_system.broadphase\n\t\tlocal template = template_context.template\n\n\t\ttemplate_data.broadphase = broadphase\n\t\ttemplate_data.broadphase_results = {}\n\n\t\tlocal max_stacks = 15\n\t\tlocal last_stack = 0\n\t\tlocal current_stack = 0\n\t\tlocal final_time_spent = 0\n\n\t\ttemplate_data.unmodified_max_stacks = max_stacks\n\t\ttemplate_data.max_stacks = max_stacks\n\t\ttemplate_data.last_stack = last_stack\n\t\ttemplate_data.current_stack = current_stack\n\t\ttemplate_data.final_time_spent = final_time_spent\n\t\ttemplate_data.default_max_stacks = max_stacks\n\n\t\tlocal unit = template_context.unit\n\t\tlocal side_system = Managers.state.extension:system(\"side_system\")\n\t\tlocal side = side_system.side_by_unit[unit]\n\t\tlocal enemy_side_names = side:relation_side_names(\"enemy\")\n\n\t\ttemplate_data.enemy_side_names = enemy_side_names\n\t\ttemplate_data.current_target = nil\n\t\ttemplate_data.secondary_target = nil\n\t\ttemplate_data.visual_loadout_extension = ScriptUnit.extension(unit, \"visual_loadout_system\")\n\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\n\t\ttemplate_data.first_person_component = unit_data_extension:read_component(\"first_person\")\n\n\t\tlocal buff_extension = ScriptUnit.extension(unit, \"buff_system\")\n\n\t\ttemplate_data.buff_extension = buff_extension\n\t\ttemplate_data.last_seen = 0\n\t\ttemplate_data.last_los = 0\n\t\ttemplate_data.last_encountered = 0\n\t\ttemplate_data.last_seen_check = 0\n\n\t\tlocal talent_extension = ScriptUnit.extension(unit, \"talent_system\")\n\t\tlocal increased_stacks = talent_extension:has_special_rule(special_rules.psyker_mark_increased_max_stacks)\n\t\tlocal increased_duration = talent_extension:has_special_rule(special_rules.psyker_mark_increased_duration)\n\n\t\tif increased_stacks then\n-- ... (158 more lines)\n\ntemplates.psyker_marked_enemies_passive_bonus = {\n\tclass_name = \"buff\",\n\tduration = 2.5,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/psyker/psyker_keystone_unnatural_talent\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_keystone\",\n\thud_priority = 1,\n\tmax_stacks = 1,\n\tpredicted = false,\n\trefresh_duration_on_stack = true,\n\tstat_buffs = {\n\t\t[stat_buffs.movement_speed] = 0.2,\n\t},\n\tkeywords = {\n\t\t[keywords.count_as_dodge_vs_ranged] = true,\n\t},\n\tupdate_func = function (template_data, template_context, dt, t)\n\t\tlocal unit = template_context.unit\n\t\tlocal percent = templates.psyker_marked_enemies_passive.toughness_percentage * dt / 2.5\n\n\t\tToughness.replenish_percentage(unit, percent)\n\tend,\n\trelated_talents = {\n\t\t\"psyker_new_mark_passive\",\n\t},\n}\n\ntemplates.psyker_marked_enemies_passive_bonus_stacking = {\n\tclass_name = \"buff\",\n\tduration = 5,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/psyker/psyker_keystone_unnatural_talent\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_keystone\",\n\thud_priority = 1,\n\tmax_stacks = 15,\n\tpredicted = false,\n\trefresh_duration_on_remove_stack = true,\n\trefresh_duration_on_stack = true,\n\tstat_buffs = {\n\t\t[stat_buffs.damage] = 0.01,\n\t\t[stat_buffs.critical_strike_damage] = 0.02,\n\t\t[stat_buffs.weakspot_damage] = 0.025,\n\t},\n\trelated_talents = {\n\t\t\"psyker_mark_increased_max_stacks\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 47,
+   "talent": "psyker_empowered_ability",
+   "type": "keystone",
+   "x": 1040.0,
+   "y": 2360.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_keystone_empowered_psyche",
+   "parents": [
+    34,
+    70,
+    81
+   ],
+   "children": [
+    50,
+    51,
+    52
+   ],
+   "exclusiveGroup": "keystone",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Empowered Psionics",
+   "name_source": "loc",
+   "en_desc": "Kills have a empowered_chain_lightning_chance chance to Empower your next Blitz.\n\nEmpowered \"loc_talent_psyker_brain_burst_improved\":\n• +50% Damage,\n• 100% Peril Cost Reduction,\n• 50% Cast time Reduction.\n\nEmpowered \"loc_ability_psyker_chain_lightning\":\n• +200% Damage,\n• 50% faster spread between Enemies.\n\nEmpowered \"loc_ability_psyker_blitz_throwing_knives\":\n• 100% Peril Cost Reduction,\n• Damage increase from {throwing_knives_old_damage:%s} to {throwing_knives_new_damage:%s}.\n• Does not consume any charges.\n• Allows casting at 100% Peril.",
+   "display_name_key": "loc_talent_psyker_empowered_ability",
+   "description_key": "loc_talent_psyker_empowered_ability_description",
+   "format_values": {
+    "chance": "empowered_chain_lightning_chance",
+    "blitz_one": "\"loc_talent_psyker_brain_burst_improved\"",
+    "smite_cost": "100%",
+    "smite_attack_speed": "50%",
+    "smite_damage": "+50%",
+    "blitz_two": "\"loc_ability_psyker_chain_lightning\"",
+    "chain_lightning_damage": "+200%",
+    "chain_lightning_jump_time_multiplier": "50%",
+    "blitz_three": "\"loc_ability_psyker_blitz_throwing_knives\"",
+    "throwing_knives_cost": "100%",
+    "throwing_knives_charges": "0"
+   },
+   "special_rule": "psyker_empowered_grenades",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_empowered_grenades_passive",
+    "psyker_empowered_grenades_passive_visual_buff"
+   ],
+   "lua_snippet": "templates.psyker_empowered_grenades_passive = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tbase_on_kill_proc_chance = empowered_chain_lightning_chance,\n\tproc_events = {\n\t\t[proc_events.on_kill] = 1,\n\t\t[proc_events.on_chain_lightning_finish] = 1,\n\t\t[proc_events.on_chain_lightning_start] = 1,\n\t\t[proc_events.on_action_damage_target] = 1,\n\t\t[proc_events.on_shoot_projectile] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal talent_extension = ScriptUnit.extension(unit, \"talent_system\")\n\n\t\ttemplate_data.increased_stacks = talent_extension:has_special_rule(special_rules.psyker_empowered_grenades_increased_max_stacks)\n\t\ttemplate_data.toughness_on_attack = talent_extension:has_special_rule(special_rules.psyker_empowered_grenades_toughness_on_attack)\n\t\ttemplate_data.stack_on_elite_kills = talent_extension:has_special_rule(special_rules.psyker_empowered_grenades_stack_on_elite_kills)\n\t\ttemplate_data.buff_extension = ScriptUnit.extension(unit, \"buff_system\")\n\t\ttemplate_data.coherency_extension = ScriptUnit.extension(unit, \"coherency_system\")\n\t\ttemplate_data.fx_extension = ScriptUnit.extension(unit, \"fx_system\")\n\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\n\t\ttemplate_data.warp_charge_component = unit_data_extension:write_component(\"warp_charge\")\n\t\ttemplate_data.charges = 0\n\tend,\n\tspecific_proc_func = {\n\t\ton_shoot_projectile = function (params, template_data, template_context)\n\t\t\tif not params.projectile_template_name then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tlocal projectile_template = ProjectileTemplates[params.projectile_template_name]\n\n\t\t\tif not projectile_template.psyker_smite then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tlocal used = _on_empowered_ability_used(template_data, template_context)\n\n\t\t\tif not used then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tif template_data.toughness_on_attack then\n\t\t\t\tlocal coherency_extension = template_data.coherency_extension\n\t\t\t\tlocal units_in_coherence = coherency_extension:in_coherence_units()\n\n\t\t\t\tfor coherency_unit, _ in pairs(units_in_coherence) do\n\t\t\t\t\tToughness.replenish_percentage(coherency_unit, toughness_for_allies)\n\t\t\t\tend\n\t\t\tend\n\t\tend,\n\t\ton_action_damage_target = function (params, template_data, template_context)\n\t\t\tif params.damage_type ~= \"smite\" then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tlocal used = _on_empowered_ability_used(template_data, template_context)\n-- ... (45 more lines)\n\ntemplates.psyker_empowered_grenades_passive_visual_buff = {\n\talways_show_in_hud = true,\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/psyker/psyker_keystone_empowered_psyche\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_keystone\",\n\thud_priority = 1,\n\tmax_stat_stacks = 1,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_shoot_projectile] = 1,\n\t\t[proc_events.on_kill] = 1,\n\t\t[proc_events.on_action_damage_target] = 1,\n\t\t[proc_events.on_chain_lightning_start] = 1,\n\t\t[proc_events.on_chain_lightning_finish] = 1,\n\t},\n\tstat_buffs = {\n\t\t[stat_buffs.chain_lightning_damage] = talent_settings_3.passive_1.chain_lightning_damage,\n\t\t[stat_buffs.chain_lightning_jump_time_multiplier] = 0.5,\n\t\t[stat_buffs.psyker_smite_cost_multiplier] = talent_settings_3.passive_1.psyker_smite_cost_multiplier,\n\t\t[stat_buffs.smite_attack_speed] = 0.5,\n\t\t[stat_buffs.smite_damage] = 0.5,\n\t},\n\tkeywords = {\n\t\tkeywords.psyker_empowered_grenade,\n\t},\n\tvisual_stack_count = function (template_data, template_context)\n\t\treturn math.min(template_context.stack_count, template_data.max_stacks)\n\tend,\n\tmax_stacks = max_stack + 1,\n\tmax_stacks_cap = max_stack + 1,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal talent_extension = ScriptUnit.extension(unit, \"talent_system\")\n\t\tlocal increased_stacks = talent_extension:has_special_rule(special_rules.psyker_empowered_grenades_increased_max_stacks)\n\n\t\ttemplate_data.max_stacks = increased_stacks and max_stack_talent or max_stack\n\n\t\tlocal fx_extension = ScriptUnit.extension(template_context.unit, \"fx_system\")\n\n\t\ttemplate_data.fx_extension = fx_extension\n\n\t\tlocal screenspace_effect = \"content/fx/particles/screenspace/screen_psyker_protectorate_passive_add_stack\"\n\n\t\tfx_extension:spawn_exclusive_particle(screenspace_effect, Vector3(0, 0, 1))\n\tend,\n\ton_stack_added_func = function (template_data, template_context, t)\n\t\tlocal screenspace_effect = \"content/fx/particles/screenspace/screen_psyker_protectorate_passive_add_stack\"\n\n\t\ttemplate_data.fx_extension:spawn_exclusive_particle(screenspace_effect, Vector3(0, 0, 1))\n\tend,\n\tspecific_proc_func = {\n\t\ton_shoot_projectile = function (params, template_data, template_context)\n\t\t\tif not params.projectile_template_name then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tlocal projectile_template = ProjectileTemplates[params.projectile_template_name]\n\n\t\t\tif not projectile_template.psyker_smite then\n\t\t\t\treturn\n-- ... (40 more lines)",
+   "suggested_pairs": []
+  },
+  {
+   "id": 48,
+   "talent": "psyker_reduced_warp_charge_cost_and_venting_speed",
+   "type": "keystone_modifier",
+   "x": 605.0,
+   "y": 2045.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_2_tier_2_name_2",
+   "parents": [
+    45
+   ],
+   "children": [],
+   "exclusiveGroup": "soul_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "1 - Inner Tranquility",
+   "name_source": "loc",
+   "en_desc": "• -8% Peril Generation Reduction for each Warp Charge.",
+   "display_name_key": "loc_talent_psyker_reduced_warp_charge_cost_venting_speed",
+   "description_key": "loc_talent_psyker_reduced_warp_charge_cost_venting_speed_desc",
+   "format_values": {
+    "warp_charge_amount": "-8%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_reduced_warp_charge_cost_and_venting_speed"
+   ],
+   "lua_snippet": "templates.psyker_reduced_warp_charge_cost_and_venting_speed = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tlerped_stat_buffs = {\n\t\t[stat_buffs.warp_charge_amount] = {\n\t\t\tmin = 1,\n\t\t\tmax = talent_settings_2.offensive_1_2.warp_charge_capacity,\n\t\t},\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\t\tlocal talent_resource_component = unit_data_extension:read_component(\"talent_resource\")\n\n\t\ttemplate_data.talent_resource_component = talent_resource_component\n\tend,\n\tlerp_t_func = function (t, start_time, duration, template_data, template_context)\n\t\tlocal current_souls = template_data.talent_resource_component.current_resource\n\n\t\treturn current_souls / max_souls_talent\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 49,
+   "talent": "psyker_toughness_on_soul",
+   "type": "keystone_modifier",
+   "x": 605.0,
+   "y": 2225.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_2_tier_1_name_1",
+   "parents": [
+    45
+   ],
+   "children": [],
+   "exclusiveGroup": "soul_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "2 - Essence Harvest",
+   "name_source": "loc",
+   "en_desc": "• 6% Toughness is replenished per second for 5 seconds after gaining Warp Charge, up to 30% Toughness.\n\n• Can be refreshed during active duration.\n• Doesn't increase the amount of Toughness replenished.",
+   "display_name_key": "loc_talent_psyker_toughness_regen_on_soul",
+   "description_key": "loc_talent_psyker_toughness_regen_on_soul_desc",
+   "format_values": {
+    "toughness": "30%",
+    "time": "5"
+   },
+   "special_rule": "psyker_toughness_on_soul",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 50,
+   "talent": "psyker_empowered_grenades_passive_improved",
+   "type": "keystone_modifier",
+   "x": 965.0,
+   "y": 2465.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_3_tier_5_name_2",
+   "parents": [
+    47
+   ],
+   "children": [
+    56
+   ],
+   "exclusiveGroup": "emp_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "1 - Bio-Lodestone",
+   "name_source": "loc",
+   "en_desc": "• +5 chance to gain \"loc_talent_psyker_empowered_ability\" on Kill. Increases from empowered_chain_lightning_chance to {proc_chance_after:%s}.",
+   "display_name_key": "loc_talent_psyker_increase_empower_chain_lighting_chance",
+   "description_key": "loc_talent_psyker_increase_empower_chain_lighting_chance_description",
+   "format_values": {
+    "talent_name": "\"loc_talent_psyker_empowered_ability\"",
+    "proc_chance_before": "empowered_chain_lightning_chance"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_empowered_grenades_passive_improved",
+    "psyker_empowered_grenades_passive"
+   ],
+   "lua_snippet": "templates.psyker_empowered_grenades_passive = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tbase_on_kill_proc_chance = empowered_chain_lightning_chance,\n\tproc_events = {\n\t\t[proc_events.on_kill] = 1,\n\t\t[proc_events.on_chain_lightning_finish] = 1,\n\t\t[proc_events.on_chain_lightning_start] = 1,\n\t\t[proc_events.on_action_damage_target] = 1,\n\t\t[proc_events.on_shoot_projectile] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal talent_extension = ScriptUnit.extension(unit, \"talent_system\")\n\n\t\ttemplate_data.increased_stacks = talent_extension:has_special_rule(special_rules.psyker_empowered_grenades_increased_max_stacks)\n\t\ttemplate_data.toughness_on_attack = talent_extension:has_special_rule(special_rules.psyker_empowered_grenades_toughness_on_attack)\n\t\ttemplate_data.stack_on_elite_kills = talent_extension:has_special_rule(special_rules.psyker_empowered_grenades_stack_on_elite_kills)\n\t\ttemplate_data.buff_extension = ScriptUnit.extension(unit, \"buff_system\")\n\t\ttemplate_data.coherency_extension = ScriptUnit.extension(unit, \"coherency_system\")\n\t\ttemplate_data.fx_extension = ScriptUnit.extension(unit, \"fx_system\")\n\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\n\t\ttemplate_data.warp_charge_component = unit_data_extension:write_component(\"warp_charge\")\n\t\ttemplate_data.charges = 0\n\tend,\n\tspecific_proc_func = {\n\t\ton_shoot_projectile = function (params, template_data, template_context)\n\t\t\tif not params.projectile_template_name then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tlocal projectile_template = ProjectileTemplates[params.projectile_template_name]\n\n\t\t\tif not projectile_template.psyker_smite then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tlocal used = _on_empowered_ability_used(template_data, template_context)\n\n\t\t\tif not used then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tif template_data.toughness_on_attack then\n\t\t\t\tlocal coherency_extension = template_data.coherency_extension\n\t\t\t\tlocal units_in_coherence = coherency_extension:in_coherence_units()\n\n\t\t\t\tfor coherency_unit, _ in pairs(units_in_coherence) do\n\t\t\t\t\tToughness.replenish_percentage(coherency_unit, toughness_for_allies)\n\t\t\t\tend\n\t\t\tend\n\t\tend,\n\t\ton_action_damage_target = function (params, template_data, template_context)\n\t\t\tif params.damage_type ~= \"smite\" then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tlocal used = _on_empowered_ability_used(template_data, template_context)\n-- ... (45 more lines)",
+   "suggested_pairs": []
+  },
+  {
+   "id": 51,
+   "talent": "psyker_empowered_chain_lightnings_replenish_toughness_to_allies",
+   "type": "keystone_modifier",
+   "x": 1055.0,
+   "y": 2495.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_3_tier_5_name_1",
+   "parents": [
+    47
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "2 - Psychic Leeching",
+   "name_source": "loc",
+   "en_desc": "• 20% Toughness replenishes for you and Allies in Coherency on using your Blitz while \"loc_talent_psyker_empowered_ability\" is active.",
+   "display_name_key": "loc_talent_psyker_empowered_chain_lightnings_replenish_toughness_to_allies",
+   "description_key": "loc_talent_psyker_empowered_chain_lightnings_replenish_toughness_to_allies_description",
+   "format_values": {
+    "talent_name": "\"loc_talent_psyker_empowered_ability\"",
+    "toughness": "20%"
+   },
+   "special_rule": "psyker_empowered_grenades_toughness_on_attack",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 52,
+   "talent": "psyker_empowered_ability_on_elite_kills",
+   "type": "keystone_modifier",
+   "x": 1145.0,
+   "y": 2465.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_empowered_ability_on_elite_kills",
+   "parents": [
+    47
+   ],
+   "children": [
+    56
+   ],
+   "exclusiveGroup": "emp_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "3 - Overpowering Souls",
+   "name_source": "loc",
+   "en_desc": "• Guaranteed chance to gain \"loc_talent_psyker_empowered_ability\" on Elite Kills.",
+   "display_name_key": "loc_talent_psyker_empowered_ability_on_elite_kills",
+   "description_key": "loc_talent_psyker_empowered_ability_on_elite_kills_description",
+   "format_values": {
+    "talent_name": "\"loc_talent_psyker_empowered_ability\""
+   },
+   "special_rule": "psyker_empowered_grenades_stack_on_elite_kills",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 53,
+   "talent": "psyker_mark_increased_max_stacks",
+   "type": "keystone_modifier",
+   "x": 1535.0,
+   "y": 2225.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_mark_increased_max_stacks",
+   "parents": [
+    46
+   ],
+   "children": [
+    60
+   ],
+   "exclusiveGroup": "mark_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "1 - Perfectionism",
+   "name_source": "loc",
+   "en_desc": "• +10 to Maximum Precision Bonus Stacks. Increases from 15 to {stacks_after:%s}.",
+   "display_name_key": "loc_talent_psyker_mark_increased_max_stacks",
+   "description_key": "loc_talent_psyker_mark_increased_max_stacks_description",
+   "format_values": {
+    "stacks_previous": "15",
+    "talent_name": "\"loc_talent_psyker_marked_enemies_passive\""
+   },
+   "special_rule": "psyker_mark_increased_max_stacks",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_marked_enemies_passive_bonus_stacking",
+    "psyker_marked_enemies_passive_bonus_stacking_increased_stacks"
+   ],
+   "lua_snippet": "templates.psyker_marked_enemies_passive_bonus_stacking = {\n\tclass_name = \"buff\",\n\tduration = 5,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/psyker/psyker_keystone_unnatural_talent\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_keystone\",\n\thud_priority = 1,\n\tmax_stacks = 15,\n\tpredicted = false,\n\trefresh_duration_on_remove_stack = true,\n\trefresh_duration_on_stack = true,\n\tstat_buffs = {\n\t\t[stat_buffs.damage] = 0.01,\n\t\t[stat_buffs.critical_strike_damage] = 0.02,\n\t\t[stat_buffs.weakspot_damage] = 0.025,\n\t},\n\trelated_talents = {\n\t\t\"psyker_mark_increased_max_stacks\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 54,
+   "talent": "psyker_mark_kills_can_vent",
+   "type": "keystone_modifier",
+   "x": 1535.0,
+   "y": 2135.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_mark_kills_can_vent",
+   "parents": [
+    46
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "2 - Purloin Providence",
+   "name_source": "loc",
+   "en_desc": "• 100% chance to instantly Quell 5% of your Peril on killing enemies Marked \"loc_talent_psyker_marked_enemies_passive\".",
+   "display_name_key": "loc_talent_psyker_mark_kills_can_vent",
+   "description_key": "loc_talent_psyker_mark_kills_can_vent_description",
+   "format_values": {
+    "chance": "100%",
+    "warp_charge_percentage": "5%",
+    "talent_name": "\"loc_talent_psyker_marked_enemies_passive\""
+   },
+   "special_rule": "psyker_mark_kills_can_vent",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_marked_enemies_passive"
+   ],
+   "lua_snippet": "templates.psyker_marked_enemies_passive = {\n\tchance_to_vent_proc_chance = 1,\n\tchance_to_vent_warp_charge_percent = 0.05,\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\ttarget_distance_base = 25,\n\ttarget_distance_improved = 40,\n\ttoughness_percentage = 0.25,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t\t[proc_events.on_kill] = 1,\n\t\t[proc_events.on_damage_taken] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal broadphase_system = Managers.state.extension:system(\"broadphase_system\")\n\t\tlocal broadphase = broadphase_system.broadphase\n\t\tlocal template = template_context.template\n\n\t\ttemplate_data.broadphase = broadphase\n\t\ttemplate_data.broadphase_results = {}\n\n\t\tlocal max_stacks = 15\n\t\tlocal last_stack = 0\n\t\tlocal current_stack = 0\n\t\tlocal final_time_spent = 0\n\n\t\ttemplate_data.unmodified_max_stacks = max_stacks\n\t\ttemplate_data.max_stacks = max_stacks\n\t\ttemplate_data.last_stack = last_stack\n\t\ttemplate_data.current_stack = current_stack\n\t\ttemplate_data.final_time_spent = final_time_spent\n\t\ttemplate_data.default_max_stacks = max_stacks\n\n\t\tlocal unit = template_context.unit\n\t\tlocal side_system = Managers.state.extension:system(\"side_system\")\n\t\tlocal side = side_system.side_by_unit[unit]\n\t\tlocal enemy_side_names = side:relation_side_names(\"enemy\")\n\n\t\ttemplate_data.enemy_side_names = enemy_side_names\n\t\ttemplate_data.current_target = nil\n\t\ttemplate_data.secondary_target = nil\n\t\ttemplate_data.visual_loadout_extension = ScriptUnit.extension(unit, \"visual_loadout_system\")\n\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\n\t\ttemplate_data.first_person_component = unit_data_extension:read_component(\"first_person\")\n\n\t\tlocal buff_extension = ScriptUnit.extension(unit, \"buff_system\")\n\n\t\ttemplate_data.buff_extension = buff_extension\n\t\ttemplate_data.last_seen = 0\n\t\ttemplate_data.last_los = 0\n\t\ttemplate_data.last_encountered = 0\n\t\ttemplate_data.last_seen_check = 0\n\n\t\tlocal talent_extension = ScriptUnit.extension(unit, \"talent_system\")\n\t\tlocal increased_stacks = talent_extension:has_special_rule(special_rules.psyker_mark_increased_max_stacks)\n\t\tlocal increased_duration = talent_extension:has_special_rule(special_rules.psyker_mark_increased_duration)\n\n\t\tif increased_stacks then\n-- ... (158 more lines)",
+   "suggested_pairs": []
+  },
+  {
+   "id": 55,
+   "talent": "psyker_mark_increased_duration",
+   "type": "keystone_modifier",
+   "x": 1535.0,
+   "y": 2045.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_mark_increased_range",
+   "parents": [
+    46
+   ],
+   "children": [
+    60
+   ],
+   "exclusiveGroup": "mark_1",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "3 - Lingering Influence",
+   "name_source": "loc",
+   "en_desc": "• +5 seconds to the duration of Precision Stacks. Increases from 5 to {duration_after:%s} seconds.",
+   "display_name_key": "loc_talent_psyker_mark_increased_duration",
+   "description_key": "loc_talent_psyker_mark_increased_duration_description",
+   "format_values": {
+    "duration_previous": "5",
+    "talent_name": "\"loc_talent_psyker_marked_enemies_passive\""
+   },
+   "special_rule": "psyker_mark_increased_duration",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_marked_enemies_passive_bonus_stacking",
+    "psyker_marked_enemies_passive_bonus_stacking_increased_duration"
+   ],
+   "lua_snippet": "templates.psyker_marked_enemies_passive_bonus_stacking = {\n\tclass_name = \"buff\",\n\tduration = 5,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/psyker/psyker_keystone_unnatural_talent\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_keystone\",\n\thud_priority = 1,\n\tmax_stacks = 15,\n\tpredicted = false,\n\trefresh_duration_on_remove_stack = true,\n\trefresh_duration_on_stack = true,\n\tstat_buffs = {\n\t\t[stat_buffs.damage] = 0.01,\n\t\t[stat_buffs.critical_strike_damage] = 0.02,\n\t\t[stat_buffs.weakspot_damage] = 0.025,\n\t},\n\trelated_talents = {\n\t\t\"psyker_mark_increased_max_stacks\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 56,
+   "talent": "psyker_empowered_grenades_increased_max_stacks",
+   "type": "keystone_modifier",
+   "x": 1055.0,
+   "y": 2615.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_3_tier_2_name_2",
+   "parents": [
+    50,
+    52
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "4 - Charged Up",
+   "name_source": "loc",
+   "en_desc": "• You can now hold up to 3 Stacks of \"loc_talent_psyker_empowered_ability\".",
+   "display_name_key": "loc_talent_psyker_increased_empowered_chain_lightning_stacks",
+   "description_key": "loc_talent_psyker_increased_empowered_chain_lightning_stacks_description",
+   "format_values": {
+    "talent_name": "\"loc_talent_psyker_empowered_ability\"",
+    "max_stacks": "3"
+   },
+   "special_rule": "psyker_empowered_grenades_increased_max_stacks",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 57,
+   "talent": "psyker_warpfire_generate_souls",
+   "type": "keystone_modifier",
+   "x": 485.0,
+   "y": 2075.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_warpfire_generate_souls",
+   "parents": [
+    59
+   ],
+   "children": [],
+   "exclusiveGroup": "soul_2",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "4 - In Fire Reborn",
+   "name_source": "loc",
+   "en_desc": "• 10% chance to gain a Warp Charge when you or an Ally kill an enemy who is currently affected by Soulblaze.\n\n• This effect has no range limit and benefits all Psykers who have this Talent equipped.",
+   "display_name_key": "loc_talent_psyker_warpfire_generates_souls",
+   "description_key": "loc_talent_psyker_warpfire_generates_souls_desc",
+   "format_values": {
+    "chance": "10%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_soul_on_warpfire_kill"
+   ],
+   "lua_snippet": "templates.psyker_soul_on_warpfire_kill = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_minion_death] = talent_settings_2.combat_ability_2.soul_chance,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal talent_extension = ScriptUnit.has_extension(unit, \"talent_system\")\n\t\tlocal has_psyker_increased_max_souls = talent_extension:has_special_rule(special_rules.psyker_increased_max_souls)\n\n\t\ttemplate_data.buff_name = has_psyker_increased_max_souls and \"psyker_souls_increased_max_stacks\" or \"psyker_souls\"\n\t\ttemplate_data.buff_extension = ScriptUnit.extension(unit, \"buff_system\")\n\t\ttemplate_data.psyker_increased_soul_generation = talent_extension:has_special_rule(special_rules.psyker_increased_soul_generation)\n\tend,\n\tcheck_proc_func = function (params, template_data, template_context, t)\n\t\tlocal keywords_on_death_or_nil = params.keywords_on_death_or_nil\n\t\tlocal is_valid_target = keywords_on_death_or_nil and keywords_on_death_or_nil[keywords.warpfire_burning]\n\n\t\tif not is_valid_target then\n\t\t\tlocal own_unit = template_context.unit\n\t\t\tlocal attacking_unit = params.attacking_unit\n\n\t\t\tif own_unit == attacking_unit then\n\t\t\t\tlocal damage_type = params.damage_type\n\n\t\t\t\tis_valid_target = damage_type == damage_types.warpfire\n\t\t\tend\n\t\tend\n\n\t\treturn is_valid_target\n\tend,\n\tproc_func = function (params, template_data, template_context)\n\t\tlocal buff_name = template_data.buff_name\n\t\tlocal buff_extension = template_data.buff_extension\n\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\t\tlocal num_stacks = template_data.psyker_increased_soul_generation and talent_settings_2.combat_ability_1.stacks or 1\n\n\t\tbuff_extension:add_internally_controlled_buff_with_stacks(buff_name, num_stacks, t)\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 58,
+   "talent": "psyker_aura_souls_on_kill",
+   "type": "keystone_modifier",
+   "x": 485.0,
+   "y": 2195.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_2_tier_3_name_1",
+   "parents": [
+    59
+   ],
+   "children": [],
+   "exclusiveGroup": "soul_2",
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "5 - Psychic Vampire",
+   "name_source": "loc",
+   "en_desc": "• 4% chance to gain a Warp Charge whenever you or an Ally in Coherency kills an enemy.\n\n• This Talent's effect is shared with all allied Psykers in Coherency who also have it.",
+   "display_name_key": "loc_talent_psyker_souls_on_kill_coop",
+   "description_key": "loc_talent_psyker_souls_on_kill_coop_desc",
+   "format_values": {
+    "soul_chance": "4%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_aura_souls_on_kill"
+   ],
+   "lua_snippet": "templates.psyker_aura_souls_on_kill = {\n\tclass_name = \"proc_buff\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_minion_death] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal talent_extension = ScriptUnit.extension(unit, \"talent_system\")\n\t\tlocal has_psyker_increased_max_souls = talent_extension:has_special_rule(special_rules.psyker_increased_max_souls)\n\n\t\ttemplate_data.buff_name = has_psyker_increased_max_souls and \"psyker_souls_increased_max_stacks\" or \"psyker_souls\"\n\t\ttemplate_data.coherency_extension = ScriptUnit.extension(unit, \"coherency_system\")\n\tend,\n\tproc_func = function (params, template_data, template_context)\n\t\tif not template_context.is_server then\n\t\t\treturn\n\t\tend\n\n\t\tlocal unit_in_coherency = params.attacking_unit and template_data.coherency_extension:is_unit_in_coherency(params.attacking_unit)\n\n\t\tif not unit_in_coherency then\n\t\t\treturn\n\t\tend\n\n\t\tlocal proc_chance = talent_settings_2.coop_1.on_kill_proc_chance\n\n\t\tif proc_chance > math.random() then\n\t\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\t\t\tlocal buff_extension = ScriptUnit.extension(template_context.unit, \"buff_system\")\n\n\t\t\tbuff_extension:add_internally_controlled_buff(template_data.buff_name, t)\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 59,
+   "talent": "psyker_increased_max_souls",
+   "type": "keystone_modifier",
+   "x": 575.0,
+   "y": 2135.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_2_tier_5_name_1",
+   "parents": [
+    45
+   ],
+   "children": [
+    57,
+    58
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "3 - Warp Battery",
+   "name_source": "loc",
+   "en_desc": "• +2 Maximum Warp Charges. Increases from 4 to max_souls_talent.",
+   "display_name_key": "loc_talent_psyker_increased_souls",
+   "description_key": "loc_talent_psyker_increased_souls_desc",
+   "format_values": {
+    "soul_amount": "max_souls_talent"
+   },
+   "special_rule": "psyker_increased_max_souls",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 60,
+   "talent": "psyker_mark_weakspot_kills",
+   "type": "keystone_modifier",
+   "x": 1655.0,
+   "y": 2135.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_mark_weakspot_kills",
+   "parents": [
+    53,
+    55
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "4 - Cruel Fortune",
+   "name_source": "loc",
+   "en_desc": "• Weakspot Kills grant 2 additional Stacks of \"loc_talent_psyker_marked_enemies_passive\".\n\n• Procs on Melee, Ranged, Assail or Brain Rupture attacks.",
+   "display_name_key": "loc_talent_psyker_mark_weakspot_stacks",
+   "description_key": "loc_talent_psyker_mark_weakspot_stacks_description",
+   "format_values": {
+    "talent_name": "\"loc_talent_psyker_marked_enemies_passive\"",
+    "stacks": "2"
+   },
+   "special_rule": "psyker_mark_weakspot_kills",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 61,
+   "talent": "base_toughness_node_buff_medium_4",
+   "type": "stat",
+   "x": 1054.0,
+   "y": 2014.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/frames/talents/nodes/circular_small_frame",
+   "parents": [
+    16,
+    17,
+    39
+   ],
+   "children": [
+    35,
+    36,
+    38,
+    68,
+    69
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Toughness Boost Medium",
+   "name_source": "loc",
+   "en_desc": "• {toughness:%s} Toughness.",
+   "display_name_key": "loc_talent_toughness_boost_medium",
+   "description_key": "loc_talent_toughness_boost_medium_desc",
+   "format_values": {},
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "player_toughness_node_buff_medium_4"
+   ],
+   "lua_snippet": null,
+   "suggested_pairs": [
+    [
+     "always_on",
+     "max_stats",
+     "• {toughness:%s} Toughness.",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": 62,
+   "talent": "base_toughness_damage_reduction_node_buff_medium_1",
+   "type": "stat",
+   "x": 1054.0,
+   "y": 904.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/frames/talents/nodes/circular_small_frame",
+   "parents": [
+    9,
+    10,
+    12
+   ],
+   "children": [
+    13,
+    15,
+    24
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Toughness Damage Reduction Medium",
+   "name_source": "loc",
+   "en_desc": "• {toughness:%s} Toughness Damage Reduction.",
+   "display_name_key": "loc_talent_toughness_damage_reduction_medium",
+   "description_key": "loc_talent_toughness_damage_reduction_medium_desc",
+   "format_values": {},
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "player_toughness_damage_reduction_node_buff_medium_1"
+   ],
+   "lua_snippet": null,
+   "suggested_pairs": [
+    [
+     "always_on",
+     "tdr",
+     "• {toughness:%s} Toughness Damage Reduction.",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": 63,
+   "talent": "psyker_overcharge_stance_infinite_casting",
+   "type": "ability_modifier",
+   "x": 1595.0,
+   "y": 1775.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_overcharge_infinite_casting",
+   "parents": [
+    21,
+    29
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "4 - Warp Unbound",
+   "name_source": "loc",
+   "en_desc": "\"loc_talent_psyker_combat_ability_overcharge_stance\" now also prevents overloading from Perils of the Warp, during its lingering effect.\n\n• After overcharging has ended, allows Psyker to execute Peril-generating actions while at 100% Peril for 10 seconds without triggering the self-explosion.\n\n• When 10 seconds duration ends, \"loc_talent_psyker_combat_ability_overcharge_stance\" base grace period still applies, providing another 1.5 seconds of the same effect.",
+   "display_name_key": "loc_talent_psyker_overcharge_infinite_casting",
+   "description_key": "loc_talent_psyker_overcharge_infinite_casting_desc",
+   "format_values": {
+    "talent_name": "\"loc_talent_psyker_combat_ability_overcharge_stance\""
+   },
+   "special_rule": "psyker_overcharge_stance_infinite_casting",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [],
+   "lua_snippet": null,
+   "suggested_pairs": []
+  },
+  {
+   "id": 64,
+   "talent": "psyker_melee_attack_speed",
+   "type": "default",
+   "x": 1145.0,
+   "y": 1535.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_melee_attack_speed",
+   "parents": [
+    33,
+    65,
+    67
+   ],
+   "children": [
+    31,
+    67
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Lightning Speed",
+   "name_source": "loc",
+   "en_desc": "• +10% Attack Speed.",
+   "display_name_key": "loc_talent_psyker_melee_attack_speed",
+   "description_key": "loc_talent_psyker_melee_attack_speed_desc",
+   "format_values": {
+    "melee_attack_speed": "10%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_melee_attack_speed"
+   ],
+   "lua_snippet": "templates.psyker_melee_attack_speed = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.melee_attack_speed] = talent_settings.melee_attack_speed.attack_speed,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 65,
+   "talent": "psyker_cleave_from_peril",
+   "type": "default",
+   "x": 1145.0,
+   "y": 1355.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_cleave_from_peril",
+   "parents": [
+    32,
+    77
+   ],
+   "children": [
+    33,
+    64
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Warp Splitting",
+   "name_source": "loc",
+   "en_desc": "• Up to +100% Cleave, based on Peril.",
+   "display_name_key": "loc_talent_psyker_cleave_from_peril",
+   "description_key": "loc_talent_psyker_cleave_from_peril_desc",
+   "format_values": {
+    "max_cleave": "+100%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_cleave_from_peril"
+   ],
+   "lua_snippet": "templates.psyker_cleave_from_peril = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tlerped_stat_buffs = {\n\t\t[stat_buffs.max_hit_mass_attack_modifier] = {\n\t\t\tmin = talent_settings.cleave_from_peril.min,\n\t\t\tmax = talent_settings.cleave_from_peril.max,\n\t\t},\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\n\t\ttemplate_data.warp_charge_component = unit_data_extension:read_component(\"warp_charge\")\n\tend,\n\tlerp_t_func = function (t, start_time, duration, template_data, template_context)\n\t\tlocal current_percent = template_data.warp_charge_component.current_percentage\n\n\t\treturn current_percent\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 66,
+   "talent": "psyker_killing_enemy_with_warpfire_boosts",
+   "type": "default",
+   "x": 965.0,
+   "y": 1355.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_nearby_soulblaze_reduced_damage",
+   "parents": [
+    76,
+    77
+   ],
+   "children": [
+    25,
+    27
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Souldrinker",
+   "name_source": "loc",
+   "en_desc": "Killing an enemy with Soulblaze grants the following for 5 seconds:\n• +5% Critical Hit Chance,\n• 3% Toughness per second, up to 15% Toughness total.\n\n• Can be refreshed during active duration.\n• This Talent's effects have no range limit and can be procced at any distance to the dying enemy.",
+   "display_name_key": "loc_talent_psyker_nearby_soulblaze_reduced_damage",
+   "description_key": "loc_talent_psyker_killing_enemy_with_warpfire_boosts_duration_desc",
+   "format_values": {
+    "toughness": "15%",
+    "duration": "5",
+    "crit_chance": "5%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_killing_enemy_with_warpfire_boosts",
+    "psyker_killing_enemy_with_warpfire_boosts_boost_buff"
+   ],
+   "lua_snippet": "templates.psyker_killing_enemy_with_warpfire_boosts = {\n\tallow_proc_while_active = true,\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_minion_death] = 1,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\ttemplate_data.buff_name = \"psyker_killing_enemy_with_warpfire_boosts_boost_buff\"\n\tend,\n\tcheck_proc_func = function (params, template_data, template_context, t)\n\t\tlocal keywords_on_death_or_nil = params.keywords_on_death_or_nil\n\t\tlocal is_valid_target = keywords_on_death_or_nil and keywords_on_death_or_nil[keywords.warpfire_burning]\n\n\t\tif not is_valid_target then\n\t\t\tlocal own_unit = template_context.unit\n\t\t\tlocal attacking_unit = params.attacking_unit\n\n\t\t\tif own_unit == attacking_unit then\n\t\t\t\tlocal damage_type = params.damage_type\n\n\t\t\t\tis_valid_target = damage_type == damage_types.warpfire\n\t\t\tend\n\t\tend\n\n\t\treturn is_valid_target\n\tend,\n\tproc_func = function (params, template_data, template_context, t)\n\t\tlocal buff_name = template_data.buff_name\n\n\t\ttemplate_context.buff_extension:add_internally_controlled_buff(buff_name, t)\n\tend,\n}\n\ntemplates.psyker_killing_enemy_with_warpfire_boosts_boost_buff = {\n\tclass_name = \"buff\",\n\tduration = 5,\n\thud_icon = \"content/ui/textures/icons/buffs/hud/psyker/psyker_nearby_soulblaze_reduced_damage\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\tmax_stacks = 1,\n\tpredicted = false,\n\trefresh_duration_on_stack = true,\n\ttoughness_percentage = 0.15,\n\tstat_buffs = {\n\t\t[stat_buffs.critical_strike_chance] = 0.05,\n\t},\n\tupdate_func = function (template_data, template_context, dt)\n\t\tlocal toughness = template_context.template.toughness_percentage * dt / template_context.template.duration\n\n\t\tToughness.replenish_percentage(template_context.unit, toughness, false, \"psyker_crits_regen_toughness_movement_speed\")\n\tend,\n\trelated_talents = {\n\t\t\"psyker_killing_enemy_with_warpfire_boosts\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 67,
+   "talent": "psyker_melee_weaving",
+   "type": "default",
+   "x": 1325.0,
+   "y": 1535.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_blocking_soulblaze",
+   "parents": [
+    28,
+    33,
+    64
+   ],
+   "children": [
+    31,
+    64
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "By Crack of Bone",
+   "name_source": "loc",
+   "en_desc": "• 10% Peril Quelled on Melee Weakspot kills.\n\n• -80% Peril Generation for 4 seconds on Melee Weakspot kills.",
+   "display_name_key": "loc_talent_psyker_melee_weaving",
+   "description_key": "loc_talent_psyker_melee_weaving_desc",
+   "format_values": {
+    "vent": "10%",
+    "warp_generation": "80%",
+    "duration": "4"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_melee_weaving"
+   ],
+   "lua_snippet": "templates.psyker_melee_weaving = {\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/psyker/psyker_blocking_soulblaze\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\tpredicted = false,\n\tactive_duration = talent_settings.melee_weaving.duration,\n\tproc_events = {\n\t\t[proc_events.on_kill] = 1,\n\t},\n\tproc_stat_buffs = {\n\t\t[stat_buffs.warp_charge_amount] = talent_settings.melee_weaving.warp_generation,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_melee_weakspot_kills,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\t\tlocal warp_charge_component = unit_data_extension:write_component(\"warp_charge\")\n\n\t\ttemplate_data.warp_charge_component = warp_charge_component\n\t\ttemplate_data.procced = false\n\tend,\n\tproc_func = function (params, template_data, template_context, t)\n\t\ttemplate_data.procced = true\n\tend,\n\tupdate_func = function (template_data, template_context, dt, t)\n\t\tif template_data.procced then\n\t\t\tlocal warp_charge_component = template_data.warp_charge_component\n\t\t\tlocal remove_percentage = talent_settings.melee_weaving.vent_percentage\n\t\t\tlocal unit = template_context.unit\n\n\t\t\tWarpCharge.decrease_immediate(remove_percentage, warp_charge_component, unit)\n\n\t\t\ttemplate_data.procced = false\n\t\tend\n\tend,\n\trelated_talents = {\n\t\t\"psyker_melee_weaving\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 68,
+   "talent": "psyker_damage_vs_ogryns_and_monsters",
+   "type": "default",
+   "x": 935.0,
+   "y": 2135.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_damage_vs_ogryns_and_monsters",
+   "parents": [
+    61
+   ],
+   "children": [
+    78
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Vulnerable Minds",
+   "name_source": "loc",
+   "en_desc": "• +20% Damage vs Ogryns and Monstrosities.",
+   "display_name_key": "loc_talent_psyker_damage_vs_ogryns_and_monsters",
+   "description_key": "loc_talent_psyker_damage_vs_ogryns_and_monsters_desc",
+   "format_values": {
+    "damage": "+20%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_damage_vs_ogryns_and_monsters"
+   ],
+   "lua_snippet": "templates.psyker_damage_vs_ogryns_and_monsters = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.damage_vs_ogryn_and_monsters] = talent_settings.psyker_damage_vs_ogryns_and_monsters.damage_vs_ogryn_and_monsters,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 69,
+   "talent": "psyker_increased_warp_damage",
+   "type": "default",
+   "x": 935.0,
+   "y": 2015.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_focused_warp",
+   "parents": [
+    61
+   ],
+   "children": [
+    78,
+    80
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Increased Warp Damage",
+   "name_source": "dev_name",
+   "en_desc": "",
+   "display_name_key": "loc_talent_psyker_increased_warp_damage",
+   "description_key": "loc_talent_psyker_increased_warp_damage_desc",
+   "format_values": {
+    "warp_damage": "+15%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_increased_warp_damage"
+   ],
+   "lua_snippet": "templates.psyker_increased_warp_damage = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.warp_damage] = talent_settings.psyker_increased_warp_damage.warp_damage,\n\t},\n\trelated_talents = {\n\t\t\"psyker_increased_warp_damage\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 70,
+   "talent": "psyker_weapon_attacks_peril_equilibrium",
+   "type": "default",
+   "x": 1175.0,
+   "y": 2255.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_ranged_shots_soulblaze",
+   "parents": [
+    35
+   ],
+   "children": [
+    37,
+    47,
+    79
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Weapon Hits shift Peril toward 50%",
+   "name_source": "dev_name",
+   "en_desc": "",
+   "display_name_key": "loc_talent_psyker_weapon_attacks_peril_equilibrium",
+   "description_key": "loc_talent_psyker_weapon_attacks_peril_equilibrium_desc",
+   "format_values": {
+    "threshold": "75%",
+    "amount": "2%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_weapon_attacks_peril_equilibrium"
+   ],
+   "lua_snippet": "templates.psyker_weapon_attacks_peril_equilibrium = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tcheck_proc_func = function (params, template_data, template_context, t)\n\t\tif params.attacking_unit ~= template_context.unit then\n\t\t\treturn false\n\t\tend\n\n\t\tif params.damage == 0 then\n\t\t\treturn false\n\t\tend\n\n\t\tlocal damage_type = params.damage_type\n\n\t\tif warp_damage_types[damage_type] then\n\t\t\treturn false\n\t\tend\n\n\t\tlocal attack_type = params.attack_type\n\n\t\treturn attack_type == attack_types.melee or attack_type == attack_types.ranged\n\tend,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit_data_extension = ScriptUnit.extension(template_context.unit, \"unit_data_system\")\n\n\t\ttemplate_data.warp_charge_component = unit_data_extension:write_component(\"warp_charge\")\n\t\ttemplate_data.procs = 0\n\tend,\n\tproc_func = function (params, template_data, template_context, t)\n\t\ttemplate_data.procs = template_data.procs + 1\n\tend,\n\tupdate_func = function (template_data, template_context, dt, t)\n\t\tif template_data.procs <= 0 then\n\t\t\treturn\n\t\tend\n\n\t\ttemplate_data.procs = template_data.procs - 1\n\n\t\tlocal warp_charge_component = template_data.warp_charge_component\n\t\tlocal current_percentage = warp_charge_component.current_percentage\n\t\tlocal threshold = psyker_weapon_attacks_peril_equilibrium_settings.threshold\n\t\tlocal amount = psyker_weapon_attacks_peril_equilibrium_settings.warp_charge_percent\n\t\tlocal new_percentage\n\n\t\tif current_percentage < threshold then\n\t\t\tnew_percentage = math.min(current_percentage + amount, threshold)\n\t\telse\n\t\t\treturn\n\t\tend\n\n\t\tif new_percentage == current_percentage then\n\t\t\ttemplate_data.procs = 0\n\n\t\t\treturn\n\t\tend\n\n\t\twarp_charge_component.last_charge_at_t = t\n-- ... (19 more lines)",
+   "suggested_pairs": []
+  },
+  {
+   "id": 71,
+   "talent": "psyker_reload_speed_warp_charge",
+   "type": "default",
+   "x": 1295.0,
+   "y": 2015.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_soulblaze_reduces_damage_taken",
+   "parents": [
+    36
+   ],
+   "children": [
+    46
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Surety of Arms",
+   "name_source": "loc",
+   "en_desc": "• +30% Reload Speed while below 80% Peril.\n• On Reload, generate up to 15% Peril based on the Percentage of the Clip Restored.\n\n• Reloading an Empty clip generates the max amount of 15% Peril.",
+   "display_name_key": "loc_talent_psyker_reload_speed_warp",
+   "description_key": "loc_talent_psyker_reload_speed_warp_desc",
+   "format_values": {
+    "warp_charge": "15%",
+    "reload_speed": "30%",
+    "threshold": "80%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_reload_speed_warp"
+   ],
+   "lua_snippet": "templates.psyker_reload_speed_warp = {\n\talways_show_in_hud = true,\n\tclass_name = \"proc_buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/psyker/psyker_ranged_shots_soulblaze\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_reload] = 1,\n\t\t[proc_events.on_reload_start] = 1,\n\t},\n\tconditional_stat_buffs = {\n\t\t[stat_buffs.reload_speed] = talent_settings.reload_speed_warp.reload_speed,\n\t},\n\tconditional_stat_buffs_func = function (template_data, template_context)\n\t\treturn template_data.warp_charge_component.current_percentage <= talent_settings.reload_speed_warp.threshold\n\tend,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\t\tlocal warp_charge_component = unit_data_extension:write_component(\"warp_charge\")\n\n\t\ttemplate_data.warp_charge_component = warp_charge_component\n\t\ttemplate_data.inventory_slot_secondary_component = unit_data_extension:read_component(\"slot_secondary\")\n\tend,\n\tspecific_check_proc_funcs = {\n\t\t[proc_events.on_reload_start] = function (params, template_data)\n\t\t\treturn true\n\t\tend,\n\t\t[proc_events.on_reload] = function (params, template_data)\n\t\t\treturn template_data.warp_charge_component.current_percentage <= talent_settings.reload_speed_warp.threshold\n\t\tend,\n\t},\n\tspecific_proc_func = {\n\t\ton_reload_start = function (params, template_data, template_context, t)\n\t\t\tlocal inventory_slot_secondary_component = template_data.inventory_slot_secondary_component\n\t\t\tlocal current_ammo_in_clip = Ammo.current_ammo_in_clips(inventory_slot_secondary_component)\n\n\t\t\ttemplate_data.current_ammo = current_ammo_in_clip\n\t\tend,\n\t\ton_reload = function (params, template_data, template_context, t)\n\t\t\tlocal inventory_slot_secondary_component = template_data.inventory_slot_secondary_component\n\t\t\tlocal current_ammo_in_clip = Ammo.current_ammo_in_clips(inventory_slot_secondary_component)\n\t\t\tlocal ammo_refilled = current_ammo_in_clip - template_data.current_ammo\n\n\t\t\tif ammo_refilled <= 0 then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tlocal max_ammo_in_clip = Ammo.max_ammo_in_clips(inventory_slot_secondary_component)\n\t\t\tlocal refilled_percent = ammo_refilled / max_ammo_in_clip\n\t\t\tlocal warp_charge_component = template_data.warp_charge_component\n\t\t\tlocal increase_percentage = talent_settings.reload_speed_warp.warp_charge\n\t\t\tlocal unit = template_context.unit\n\t\t\tlocal charge_template = WeaponChargeTemplates.psyker_reload_speed_warp\n\n\t\t\tWarpCharge.increase_immediate(t, increase_percentage, warp_charge_component, charge_template, unit, refilled_percent, true)\n\t\tend,\n\t},\n\trelated_talents = {\n\t\t\"psyker_reload_speed_warp_charge\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 72,
+   "talent": "psyker_chain_lightning_heavy_attacks",
+   "type": "tactical_modifier",
+   "x": 937.5,
+   "y": 787.5,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_chain_lightning_heavy_attacks",
+   "parents": [
+    12
+   ],
+   "children": [],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "1 - Charged Strike",
+   "name_source": "loc",
+   "en_desc": "Your Heavy Melee Attacks Electrocute enemies, damaging them over time.\n\n• Deals up to 64 base Damage per tick at max charge.\n• The Damage window lasts up to 2 seconds.\n• The Electrocuted state persists for 2 seconds after the last Damage tick.\n\n• With Enfeeble selected, Electrocution deals Damage twice as long and reaches max charge faster.",
+   "display_name_key": "loc_talent_psyker_chain_lightning_heavy_attacks",
+   "description_key": "loc_talent_psyker_chain_lightning_damage_heavy_attacks_desc",
+   "format_values": {},
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_chain_lightning_heavy_attacks"
+   ],
+   "lua_snippet": "templates.psyker_chain_lightning_heavy_attacks = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tcheck_proc_func = CheckProcFunctions.on_heavy_hit,\n\tproc_func = function (params, template_data, template_context, t)\n\t\tlocal buff_ext = ScriptUnit.has_extension(params.attacked_unit, \"buff_system\")\n\n\t\tif buff_ext then\n\t\t\tlocal talent_extension = ScriptUnit.has_extension(template_context.unit, \"talent_system\")\n\t\t\tlocal improved_target_buff = talent_extension and talent_extension:has_special_rule(special_rules.psyker_chain_lightning_improved_target_buff)\n\t\t\tlocal buff_name = improved_target_buff and \"psyker_heavy_swings_shock_improved\" or \"psyker_heavy_swings_shock\"\n\n\t\t\tbuff_ext:add_internally_controlled_buff(buff_name, t, \"owner_unit\", template_context.unit)\n\t\tend\n\tend,\n\tspecial_rule = special_rules.psyker_chain_lightning_improved_target_buff,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 73,
+   "talent": "psyker_alternative_peril_explosion",
+   "type": "default",
+   "x": 815.0,
+   "y": 2255.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_alternative_peril_explosion",
+   "parents": [
+    34
+   ],
+   "children": [
+    45
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Crystalline Will",
+   "name_source": "loc",
+   "en_desc": "• +100% Overload Explosion Damage,\n• +25% Overload Explosion Radius.\n\n• Base Damage: [600-100].\n\n• Overloading through Perils of the Warp no longer knocks you down, but you lose 1 Health segment from Corruption Damage.\n• If the explosion kills an Elite enemy, you don't take any Corruption Damage.",
+   "display_name_key": "loc_talent_psyker_alternative_peril_explosion",
+   "description_key": "loc_talent_psyker_alternative_peril_explosion_new_desc",
+   "format_values": {
+    "overload_damage": "+100%",
+    "overload_radius": "+25%"
+   },
+   "special_rule": "psyker_no_knock_down_overload",
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_alternative_peril_explosion"
+   ],
+   "lua_snippet": "templates.psyker_alternative_peril_explosion = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.overheat_explosion_speed_modifier] = 1.65,\n\t\t[stat_buffs.overheat_explosion_damage_modifier] = talent_settings.psyker_alternative_peril_explosion.overload_damage,\n\t\t[stat_buffs.overheat_explosion_radius_modifier] = talent_settings.psyker_alternative_peril_explosion.overload_radius,\n\t},\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t\t[proc_events.on_action_finish] = 1,\n\t},\n\tspecific_proc_func = {\n\t\ton_action_finish = function (params, template_data, template_context, t)\n\t\t\tif params.action_name ~= \"action_warp_charge_explode\" or params.reason ~= \"action_complete\" then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\ttemplate_data.should_take_damage = true\n\t\t\ttemplate_data.damage_t = t + 0.05\n\t\tend,\n\t\ton_hit = function (params, template_data, template_context, t)\n\t\t\tif not params.damage_profile or params.damage_profile.name ~= \"plasma_overheat\" then\n\t\t\t\treturn\n\t\t\tend\n\n\t\t\tif CheckProcFunctions.on_elite_kill(params) then\n\t\t\t\ttemplate_data.kill = true\n\t\t\tend\n\t\tend,\n\t},\n\tupdate_func = function (template_data, template_context, dt, t)\n\t\tif not template_data.should_take_damage then\n\t\t\treturn\n\t\tend\n\n\t\tif t <= template_data.damage_t then\n\t\t\ttemplate_data.should_take_damage = false\n\n\t\t\tif not template_data.kill then\n\t\t\t\tlocal unit = template_context.unit\n\t\t\t\tlocal health_extension = ScriptUnit.extension(unit, \"health_system\")\n\t\t\t\tlocal current_wounds = health_extension:num_wounds()\n\n\t\t\t\tif current_wounds <= 1 then\n\t\t\t\t\tlocal death_damage_profile = DamageProfileTemplates.warp_charge_exploding_tick\n\t\t\t\t\tlocal death_damage_type = damage_types.warp_overload\n\n\t\t\t\t\tAttack.execute(unit, death_damage_profile, \"instakill\", true, \"damage_type\", death_damage_type)\n\t\t\t\telse\n\t\t\t\t\thealth_extension:remove_wounds(1)\n\t\t\t\tend\n\t\t\tend\n\n\t\t\ttemplate_data.kill = false\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 74,
+   "talent": "psyker_force_staff_bonus",
+   "type": "default",
+   "x": 785.0,
+   "y": 1355.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_force_staff_bonus",
+   "parents": [
+    76
+   ],
+   "children": [
+    27,
+    75
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Channeled Force",
+   "name_source": "loc",
+   "en_desc": "• +20% Damage to Force Staff's Primary Attacks after Fully Charged Force Staff Secondary Attacks.\n• Lasts 5 seconds.\n\n• +10% Damage to Force Staff's Secondary Attacks after Force Staff Primary Attack.\n• Lasts 5 seconds.\n\n• For Inferno Staff, both of this Talent's buffs only increase the Damage of the flame direct hit, Soulblaze damage is unaffected.",
+   "display_name_key": "loc_talent_psyker_force_staff_bonus",
+   "description_key": "loc_talent_psyker_force_staff_both_bonus_desc",
+   "format_values": {
+    "damage": "+20%",
+    "time": "5",
+    "secondary_damage": "+10%",
+    "secondary_time": "5"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_force_staff_bonus"
+   ],
+   "lua_snippet": "templates.psyker_force_staff_bonus = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_action_finish] = 1,\n\t},\n\tcheck_proc_func = function (params, template_data, template_context)\n\t\tlocal wielded_slot = template_data.inventory_component.wielded_slot\n\n\t\tif wielded_slot ~= \"slot_secondary\" then\n\t\t\treturn false\n\t\tend\n\n\t\tlocal action_settings = params.action_settings\n\t\tlocal name = action_settings.name\n\n\t\tif not name then\n\t\t\treturn\n\t\tend\n\n\t\treturn true\n\tend,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\t\tlocal inventory_component = unit_data_extension:read_component(\"inventory\")\n\n\t\ttemplate_data.inventory_component = inventory_component\n\t\ttemplate_data.visual_loadout_extension = ScriptUnit.extension(unit, \"visual_loadout_system\")\n\tend,\n\tproc_func = function (params, template_data, template_context, t)\n\t\tlocal action_settings = params.action_settings\n\t\tlocal name = action_settings.name\n\t\tlocal wielded_weapon_template = PlayerUnitVisualLoadout.wielded_weapon_template(template_data.visual_loadout_extension, template_data.inventory_component)\n\t\tlocal template_name = wielded_weapon_template.name\n\n\t\tif template_name == \"forcestaff_p2_m1\" then\n\t\t\tif name == \"action_charge_flame\" and params.charge_level > 0.95 then\n\t\t\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"psyker_force_staff_bonus_buff\", t)\n\t\t\telseif name == \"action_shoot_flame\" then\n\t\t\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"psyker_force_staff_secondary_bonus_buff\", t)\n\t\t\tend\n\t\telseif name == \"action_charge\" and params.charge_level > 0.95 then\n\t\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"psyker_force_staff_bonus_buff\", t)\n\t\telseif name == \"rapid_left\" then\n\t\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"psyker_force_staff_secondary_bonus_buff\", t)\n\t\tend\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 75,
+   "talent": "psyker_force_staff_quick_attack_bonus",
+   "type": "default",
+   "x": 785.0,
+   "y": 1535.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_force_staff_quick_attack_bonus",
+   "parents": [
+    25,
+    27,
+    74
+   ],
+   "children": [
+    25,
+    31
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Empyric Shock",
+   "name_source": "loc",
+   "en_desc": "• 106% Warp-Damage Taken by victims of your Force Staff’s Primary Attack.\n• Maximum 5 Stacks.\n• Lasts 10 seconds.",
+   "display_name_key": "loc_talent_psyker_force_staff_quick_attack_bonus",
+   "description_key": "loc_talent_psyker_force_staff_quick_attack_bonus_desc",
+   "format_values": {
+    "damage_taken": "106%",
+    "max_stacks": "5",
+    "duration": "10"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_force_staff_quick_attack_bonus",
+    "psyker_force_staff_quick_attack_debuff"
+   ],
+   "lua_snippet": "templates.psyker_force_staff_quick_attack_bonus = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_hit] = 1,\n\t},\n\tcheck_proc_func = function (params, template_data, template_context)\n\t\treturn params.damage_profile and params.damage_profile.force_staff_primary\n\tend,\n\tproc_func = function (params, template_data, template_context, t)\n\t\tlocal attacked_unit = params.attacked_unit\n\t\tlocal buff_extension = ScriptUnit.has_extension(attacked_unit, \"buff_system\")\n\n\t\tif buff_extension then\n\t\t\tbuff_extension:add_internally_controlled_buff(\"psyker_force_staff_quick_attack_debuff\", t)\n\t\tend\n\tend,\n}\n\ntemplates.psyker_force_staff_quick_attack_debuff = {\n\tclass_name = \"buff\",\n\tduration = 10,\n\tmax_stacks = 5,\n\tpredicted = false,\n\trefresh_duration_on_stack = true,\n\tstat_buffs = {\n\t\t[stat_buffs.warp_damage_taken_multiplier] = 1.06,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 76,
+   "talent": "psyker_damage_to_peril_conversion",
+   "type": "default",
+   "x": 875.0,
+   "y": 1265.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_damage_to_peril_conversion",
+   "parents": [
+    26
+   ],
+   "children": [
+    27,
+    66,
+    74
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Just a Dream",
+   "name_source": "loc",
+   "en_desc": "• 25% of Damage Taken is converted into Peril, while below 97% Peril.",
+   "display_name_key": "loc_talent_psyker_damage_to_peril_conversion",
+   "description_key": "loc_talent_psyker_damage_to_peril_conversion_desc",
+   "format_values": {
+    "percent": "25%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_damage_to_peril_conversion"
+   ],
+   "lua_snippet": "templates.psyker_damage_to_peril_conversion = {\n\tclass_name = \"proc_buff\",\n\tpredicted = false,\n\tproc_events = {\n\t\t[proc_events.on_damage_taken] = 1,\n\t},\n\tproc_func = function (params, template_data, template_context, t)\n\t\tif template_context.unit ~= params.attacked_unit then\n\t\t\treturn\n\t\tend\n\n\t\tlocal warp_charge_component = template_data.warp_charge_component\n\t\tlocal current_warp_charge = warp_charge_component.current_percentage\n\t\tlocal below_critical = template_data.warp_charge_component.current_percentage < 0.97\n\n\t\tif not below_critical then\n\t\t\treturn\n\t\tend\n\n\t\tlocal toughness_damage_amount = params.toughness_damage_amount or 0\n\t\tlocal damage_taken = params.damage_amount + toughness_damage_amount\n\t\tlocal peril_converted = damage_taken * 0.0025\n\t\tlocal stat_buffs = template_context.buff_extension:stat_buffs()\n\t\tlocal warp_charge_amount_multiplier = stat_buffs.warp_charge_amount or 1\n\n\t\tperil_converted = peril_converted * warp_charge_amount_multiplier\n\n\t\tlocal sum = current_warp_charge + peril_converted\n\t\tlocal new_warp_charge_percentage = math.min(sum, 0.97)\n\n\t\twarp_charge_component.last_charge_at_t = t\n\t\twarp_charge_component.current_percentage = new_warp_charge_percentage\n\n\t\tlocal percentage_change = current_warp_charge - new_warp_charge_percentage\n\n\t\tif percentage_change ~= 0 then\n\t\t\tlocal param_table = template_context.buff_extension:request_proc_event_param_table()\n\n\t\t\tif param_table then\n\t\t\t\tparam_table.percentage_change = percentage_change\n\n\t\t\t\ttemplate_context.buff_extension:add_proc_event(proc_events.on_warp_charge_changed, param_table)\n\t\t\tend\n\t\tend\n\tend,\n\tconditional_stat_buffs = {\n\t\t[stat_buffs.damage_taken_multiplier] = 1 - talent_settings.psyker_damage_to_peril_conversion.percent,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit_data_extension = ScriptUnit.has_extension(template_context.unit, \"unit_data_system\")\n\t\tlocal warp_charge_component = unit_data_extension:write_component(\"warp_charge\")\n\n\t\ttemplate_data.warp_charge_component = warp_charge_component\n\tend,\n\tconditional_stat_buffs_func = function (template_data, template_context)\n\t\tlocal below_critical = template_data.warp_charge_component.current_percentage < 0.97\n\n\t\treturn below_critical\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 77,
+   "talent": "psyker_damage_resistance_stun_immunity",
+   "type": "default",
+   "x": 1055.0,
+   "y": 1265.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_damage_resistance_stun_immunity",
+   "parents": [
+    26
+   ],
+   "children": [
+    31,
+    65,
+    66
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Immaterial Focus",
+   "name_source": "loc",
+   "en_desc": "• +10% Damage Resistance.\n\nWhile at or above 97% Peril and for 4 seconds after dropping below 97% Peril, grants Immunity to Stuns from both Melee and Ranged Attacks.",
+   "display_name_key": "loc_talent_psyker_damage_resistance_stun_immunity",
+   "description_key": "loc_talent_psyker_damage_resistance_stun_immunity_desc",
+   "format_values": {
+    "dr": "+10%",
+    "duration": "4"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_damage_resistance_stun_immunity"
+   ],
+   "lua_snippet": "templates.psyker_damage_resistance_stun_immunity = {\n\tclass_name = \"buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/psyker/psyker_damage_resistance_stun_immunity\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\thud_priority = 3,\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.damage_taken_multiplier] = talent_settings.psyker_damage_resistance_stun_immunity.dr,\n\t},\n\tconditional_keywords = {\n\t\tkeywords.stun_immune,\n\t},\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit_data_extension = ScriptUnit.has_extension(template_context.unit, \"unit_data_system\")\n\t\tlocal warp_charge_component = unit_data_extension:write_component(\"warp_charge\")\n\n\t\ttemplate_data.warp_charge_component = warp_charge_component\n\tend,\n\tconditional_keywords_func = function (template_data, template_context)\n\t\tlocal above_critical = template_data.warp_charge_component.current_percentage >= 0.97\n\n\t\tif template_data.above_critical and not above_critical then\n\t\t\tlocal t = FixedFrame.get_latest_fixed_time()\n\n\t\t\ttemplate_context.buff_extension:add_internally_controlled_buff(\"psyker_damage_resistance_stun_immunity_duration\", t)\n\t\tend\n\n\t\ttemplate_data.above_critical = above_critical\n\n\t\treturn above_critical\n\tend,\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 78,
+   "talent": "psyker_warp_glass_cannon",
+   "type": "default",
+   "x": 815.0,
+   "y": 2135.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_warp_glass_cannon",
+   "parents": [
+    34,
+    68,
+    69
+   ],
+   "children": [
+    45
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Empyric Resolve",
+   "name_source": "loc",
+   "en_desc": "• -40% Peril Generation.\n\n• -30% Toughness Replenished.\n Only affects Melee kills and Talents.",
+   "display_name_key": "loc_talent_psyker_warp_glass_cannon",
+   "description_key": "loc_talent_psyker_warp_glass_cannon_desc",
+   "format_values": {
+    "toughness_reduction": "-30%",
+    "peril_reduction": "-40%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_warp_glass_cannon"
+   ],
+   "lua_snippet": "templates.psyker_warp_glass_cannon = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.warp_charge_amount] = talent_settings.glass_cannon.warp_charge_amount,\n\t\t[stat_buffs.toughness_replenish_multiplier] = talent_settings.glass_cannon.toughness_replenish_multiplier,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 79,
+   "talent": "psyker_stat_mix",
+   "type": "default",
+   "x": 1295.0,
+   "y": 2135.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_stat_mix",
+   "parents": [
+    36,
+    38,
+    70
+   ],
+   "children": [
+    46
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Warp Ghost",
+   "name_source": "loc",
+   "en_desc": "• -80% Passive quelling.\n\n• +2 Stamina.\n\n• +25% Toughness Replenishment.\n Only affects Melee kills and Talents.",
+   "display_name_key": "loc_talent_psyker_stat_mix",
+   "description_key": "loc_talent_psyker_stat_mix_desc",
+   "format_values": {
+    "stamina": "+2",
+    "peril_reduction": "-80%",
+    "toughness_replenish": "+25%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_stat_mix"
+   ],
+   "lua_snippet": "templates.psyker_stat_mix = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.warp_charge_dissipation_multiplier] = talent_settings.psyker_stat_mix.peril_decay,\n\t\t[stat_buffs.stamina_modifier] = talent_settings.psyker_stat_mix.stamina,\n\t\t[stat_buffs.toughness_replenish_modifier] = talent_settings.psyker_stat_mix.toughness_replenish_modifier,\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 80,
+   "talent": "psyker_warp_attacks_rending",
+   "type": "default",
+   "x": 815.0,
+   "y": 2015.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_warp_attacks_rending",
+   "parents": [
+    69
+   ],
+   "children": [
+    45
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Penetration of the Soul",
+   "name_source": "loc",
+   "en_desc": "• Up to +20% Rending on Warp-Attacks, based on Peril:\n_______________________________\nPeril(%):          0| 20| 40| 50| 60| 80| 100\nRending(%):   0|    4|   8|  10|  12|  16|  20\n_______________________________",
+   "display_name_key": "loc_talent_psyker_warp_attacks_rending",
+   "description_key": "loc_talent_psyker_warp_attacks_rending_alt_desc",
+   "format_values": {
+    "rending": "+20%",
+    "threshold": "75%"
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_warp_attacks_rending"
+   ],
+   "lua_snippet": "templates.psyker_warp_attacks_rending = {\n\talways_show_in_hud = true,\n\tclass_name = \"buff\",\n\thud_icon = \"content/ui/textures/icons/buffs/hud/psyker/psyker_warp_attacks_rending\",\n\thud_icon_gradient_map = \"content/ui/textures/color_ramps/talent_default\",\n\tpredicted = false,\n\tlerped_stat_buffs = {\n\t\t[stat_buffs.warp_attacks_rending_multiplier] = {\n\t\t\tmin = 0,\n\t\t\tmax = talent_settings.warp_attacks_rending.warp_rending,\n\t\t},\n\t},\n\tlerp_t_func = function (t, start_time, duration, template_data, template_context)\n\t\tlocal current_percent = template_data.warp_charge_component.current_percentage\n\n\t\treturn current_percent\n\tend,\n\tstart_func = function (template_data, template_context)\n\t\tlocal unit = template_context.unit\n\t\tlocal unit_data_extension = ScriptUnit.extension(unit, \"unit_data_system\")\n\t\tlocal warp_charge_component = unit_data_extension:write_component(\"warp_charge\")\n\n\t\ttemplate_data.warp_charge_component = warp_charge_component\n\t\ttemplate_data.inventory_slot_secondary_component = unit_data_extension:read_component(\"slot_secondary\")\n\tend,\n\trelated_talents = {\n\t\t\"psyker_warp_attacks_rending\",\n\t},\n}",
+   "suggested_pairs": []
+  },
+  {
+   "id": 81,
+   "talent": "psyker_increased_blitz_damage",
+   "type": "default",
+   "x": 1055.0,
+   "y": 2255.0,
+   "cost": 1,
+   "max_points": 1,
+   "icon": "content/ui/textures/icons/talents/psyker/psyker_psykinetic_grip",
+   "parents": [
+    35
+   ],
+   "children": [
+    47
+   ],
+   "exclusiveGroup": null,
+   "requirements": {
+    "min_points_spent": 0,
+    "children_unlock_points": 1,
+    "all_parents_chosen": false
+   },
+   "en_name": "Increased Blitz Damage",
+   "name_source": "dev_name",
+   "en_desc": "",
+   "display_name_key": "loc_talent_psyker_increased_blitz_damage",
+   "description_key": "loc_talent_psyker_increased_blitz_damage_desc",
+   "format_values": {
+    "blitz_damage": "+20%",
+    "blitz_one": "\"loc_talent_psyker_brain_burst_improved\"",
+    "blitz_two": "\"loc_ability_psyker_chain_lightning\"",
+    "blitz_three": "\"loc_ability_psyker_blitz_throwing_knives\""
+   },
+   "special_rule": null,
+   "player_ability": null,
+   "ability_info": null,
+   "buff_templates": [
+    "psyker_increased_blitz_damage"
+   ],
+   "lua_snippet": "templates.psyker_increased_blitz_damage = {\n\tclass_name = \"buff\",\n\tpredicted = false,\n\tstat_buffs = {\n\t\t[stat_buffs.smite_damage] = talent_settings.psyker_increased_blitz_damage.damage,\n\t\t[stat_buffs.chain_lightning_damage] = talent_settings.psyker_increased_blitz_damage.damage,\n\t\t[stat_buffs.psyker_throwing_knives_damage_multiplier] = talent_settings.psyker_increased_blitz_damage.damage,\n\t},\n\trelated_talents = {\n\t\t\"psyker_increased_blitz_damage\",\n\t},\n}",
+   "suggested_pairs": []
+  }
+ ]
+}

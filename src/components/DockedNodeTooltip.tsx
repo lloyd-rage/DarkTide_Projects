@@ -1,10 +1,12 @@
 import { useState } from 'react'
-import { NODE_BY_ID, getNodeAccentColor } from '../design/taxonomy'
+import { getNodeAccentColor, type VaultTaxonomy } from '../design/taxonomy'
 import { ROOT_NODE_ID, type NodeEvaluation } from '../engine/treeRules'
-import { VAULT, type VaultNode } from '../types/vault'
+import type { VaultData, VaultNode } from '../types/vault'
 import { KeywordPill } from './KeywordPill'
 
 export interface DockedNodeTooltipProps {
+  vault: VaultData
+  taxonomy: VaultTaxonomy
   node: VaultNode | null
   evaluation: NodeEvaluation | null
   activeFilters: readonly string[]
@@ -17,26 +19,40 @@ export interface DockedNodeTooltipProps {
   onClose: () => void
 }
 
-function getAllocationStatusLabel(ev: NodeEvaluation): string | null {
+function getAllocationStatusLabel(
+  ev: NodeEvaluation,
+  node: VaultNode,
+  vault: VaultData,
+): string | null {
   switch (ev.reason) {
     case 'budget_cap':
-      return '30/30 points spent — remove a node first'
+      return `${vault.meta.pointBudget}/${vault.meta.pointBudget} points spent — remove a node first`
     case 'act_cap_locked':
-      return 'Max 2 Acts of Faith equipped'
+      return `Max ${vault.meta.maxActsOfFaith ?? 2} Acts of Faith equipped`
     case 'exclusive_locked':
       return 'Locked by mutually exclusive choice'
+    case 'incompatible_locked':
+      return `Incompatible with ${ev.incompatibleWith ?? 'allocated talent'}`
     case 'unreachable':
       return 'Allocate a connected parent node first'
     case 'removable_blocked_disconnect':
       return 'Required by downstream allocated nodes'
     case 'min_points_locked':
-      return 'Requires more points spent'
+      return `Requires ${node.requirements.min_points_spent} points spent`
     default:
       return null
   }
 }
 
+function getNodeIncompatibleKeys(n: VaultNode): readonly string[] {
+  const raw = n.requirements.incompatible_talent
+  if (!raw) return []
+  return typeof raw === 'string' ? [raw] : raw
+}
+
 export function DockedNodeTooltip({
+  vault,
+  taxonomy,
   node,
   evaluation,
   activeFilters,
@@ -55,17 +71,35 @@ export function DockedNodeTooltip({
     return null
   }
 
-  const statusNote = getAllocationStatusLabel(evaluation)
+  const statusNote = getAllocationStatusLabel(evaluation, node, vault)
   const isRoot = node.id === ROOT_NODE_ID
+  const baseStats = vault.meta.baseStats
 
-  // Direct mutually exclusive sibling names if any
+  // Direct mutually exclusive 1-of-N sibling names if any
   const exclusiveSiblings =
-    node.exclusiveGroup && node.exclusiveGroup !== 'ability_choice'
-      ? (VAULT.exclusiveGroups[node.exclusiveGroup]?.nodes ?? [])
+    node.exclusiveGroup && (vault.exclusiveGroups[node.exclusiveGroup]?.max ?? 1) === 1
+      ? (vault.exclusiveGroups[node.exclusiveGroup]?.nodes ?? [])
           .filter((id) => id !== node.id)
-          .map((id) => NODE_BY_ID[id]?.name)
+          .map((id) => taxonomy.nodeById[id]?.name)
           .filter(Boolean)
       : []
+
+  // Bidirectional `incompatible_talent` counterparts (e.g. Arbites Lone Wolf <-> Cyber-Mastiff nodes)
+  const myIncompatibleKeys = getNodeIncompatibleKeys(node)
+  const incompatibleNames = vault.nodes
+    .filter(
+      (other) =>
+        other.id !== node.id &&
+        ((Boolean(other.talent) && myIncompatibleKeys.includes(other.talent!)) ||
+          (Boolean(node.talent) && getNodeIncompatibleKeys(other).includes(node.talent!))),
+    )
+    .map((other) => other.name)
+  const incompatibleLabel =
+    incompatibleNames.length === 0
+      ? null
+      : incompatibleNames.length <= 3
+        ? incompatibleNames.join(', ')
+        : `${incompatibleNames.length} talents (e.g. ${incompatibleNames.slice(0, 2).join(', ')})`
 
   return (
     <section
@@ -78,7 +112,7 @@ export function DockedNodeTooltip({
           <div className="flex flex-wrap items-center gap-1.5">
             <h2
               className="text-sm font-bold tracking-wide"
-              style={{ color: getNodeAccentColor(node) }}
+              style={{ color: getNodeAccentColor(node, taxonomy) }}
             >
               {node.name}
             </h2>
@@ -104,6 +138,11 @@ export function DockedNodeTooltip({
             {exclusiveSiblings.length > 0 && (
               <span className="text-rose-300/90">
                 · Exclusive with {exclusiveSiblings.join(', ')}
+              </span>
+            )}
+            {incompatibleLabel && (
+              <span className="text-rose-300/90">
+                · Incompatible with {incompatibleLabel}
               </span>
             )}
             {statusNote && (
@@ -145,23 +184,35 @@ export function DockedNodeTooltip({
         </div>
       </div>
 
-      {/* Root Node Special Innate Base Kit + Stirring Rhetoric Summary */}
+      {/* Root Node Special Innate Base Kit + Optional Innate Aura Summary */}
       {isRoot && (
         <div className="mt-2.5 space-y-1.5 rounded-lg border border-slate-700/80 bg-[#0B0F18] p-2.5 text-xs text-slate-300">
-          <div className="font-semibold text-amber-200">
-            Innate Aura — {VAULT.meta.innateAura.name}
-          </div>
-          <p className="text-[11px] leading-relaxed text-slate-300">
-            {VAULT.meta.innateAura.desc}
-          </p>
+          {vault.meta.innateAura && (
+            <>
+              <div className="font-semibold text-amber-200">
+                Innate Aura — {vault.meta.innateAura.name}
+              </div>
+              <p className="text-[11px] leading-relaxed text-slate-300">
+                {vault.meta.innateAura.desc}
+              </p>
+            </>
+          )}
           <div className="flex flex-wrap gap-2 pt-1 text-[11px] text-slate-400">
-            <span>HP: {VAULT.meta.baseStats.health}</span>
-            <span>· Toughness: {VAULT.meta.baseStats.toughness}</span>
-            <span>· Stamina: {VAULT.meta.baseStats.stamina}</span>
-            <span>
-              · Faith: {VAULT.meta.baseStats.faith} ({VAULT.meta.baseStats.faithRegen}/s)
-            </span>
-            <span>· Effective Wounds: {VAULT.meta.baseStats.wounds}</span>
+            <span>HP: {baseStats.health}</span>
+            <span>· Toughness: {baseStats.toughness}</span>
+            {baseStats.stamina !== undefined && (
+              <span>· Stamina: {baseStats.stamina}</span>
+            )}
+            {baseStats.critChance !== undefined && (
+              <span>· Crit Chance: {baseStats.critChance}%</span>
+            )}
+            {baseStats.faith !== undefined && (
+              <span>
+                · Faith: {baseStats.faith}
+                {baseStats.faithRegen !== undefined ? ` (${baseStats.faithRegen}/s)` : ''}
+              </span>
+            )}
+            <span>· Wounds: {baseStats.wounds}</span>
           </div>
         </div>
       )}
@@ -186,6 +237,7 @@ export function DockedNodeTooltip({
             >
               <KeywordPill
                 keywordId={pair.trigger}
+                taxonomy={taxonomy}
                 size="xs"
                 active={activeFilters.includes(pair.trigger)}
                 onClick={onToggleFilter}
@@ -194,6 +246,7 @@ export function DockedNodeTooltip({
               <span className="text-xs font-bold text-amber-300/80">→</span>
               <KeywordPill
                 keywordId={pair.effect}
+                taxonomy={taxonomy}
                 size="xs"
                 active={activeFilters.includes(pair.effect)}
                 onClick={onToggleFilter}
@@ -207,7 +260,7 @@ export function DockedNodeTooltip({
         </div>
       )}
 
-      {/* Confirmed Patch 1.14.1 Lua Bugs, Undocumented Hidden Buffs & Engine Notes */}
+      {/* Confirmed Lua Bugs, Undocumented Hidden Buffs & Engine Notes */}
       {node.alerts.length > 0 && (
         <div className="mt-2.5 space-y-1.5">
           {node.alerts.map((alert, idx) => {
@@ -227,7 +280,7 @@ export function DockedNodeTooltip({
               >
                 <strong className="mr-1.5 uppercase">
                   {isBug
-                    ? '⚠ Lua Bug (1.14.1):'
+                    ? `⚠ Lua Bug (${vault.meta.patch}):`
                     : isHidden
                       ? '✦ Hidden Lua Buff:'
                       : 'ℹ Engine Note:'}
@@ -249,8 +302,8 @@ export function DockedNodeTooltip({
               className="text-[11px] font-semibold text-amber-300/90 hover:text-amber-200"
             >
               {showCodexDetails
-                ? '▾ Hide Patch 1.14.1 Lua Codex Truth'
-                : '▸ Show Patch 1.14.1 Lua Codex Truth'}
+                ? `▾ Hide Patch ${vault.meta.patch} Lua Codex Truth`
+                : `▸ Show Patch ${vault.meta.patch} Lua Codex Truth`}
             </button>
           )}
 
@@ -282,7 +335,8 @@ export function DockedNodeTooltip({
                 {node.synergy
                   .filter((sid) => pickedSet.has(sid))
                   .map((sid) => {
-                    const sn = NODE_BY_ID[sid]
+                    const sn = taxonomy.nodeById[sid]
+                    if (!sn) return null
                     return (
                       <button
                         key={sid}
@@ -290,7 +344,7 @@ export function DockedNodeTooltip({
                         onMouseEnter={() => onHoverNode(sid)}
                         onMouseLeave={() => onHoverNode(null)}
                         onClick={() => onSelectNode(sid)}
-                        style={{ color: getNodeAccentColor(sn) }}
+                        style={{ color: getNodeAccentColor(sn, taxonomy) }}
                         className="rounded border border-slate-700/80 bg-slate-900/90 px-1.5 py-0.5 text-[11px] font-semibold hover:border-amber-400/60"
                       >
                         {sn.name}

@@ -4,6 +4,7 @@ import {
   type KeywordDefinition,
   type MaterialFinish,
   type QuadrantId,
+  type VaultData,
   type VaultNode,
 } from '../types/vault'
 
@@ -153,38 +154,66 @@ export const FINISH_BADGE_LABELS: Record<MaterialFinish, string> = {
   candy_sparkle: 'Radar Lock · Right Arc',
 }
 
-export const KEYWORD_BY_ID: Record<string, KeywordDefinition> = Object.fromEntries(
-  VAULT.keywords.map((kw) => [kw.id, kw]),
-)
-
-export const KEYWORD_TOKENS: Record<string, KeywordVisualTokens> = Object.fromEntries(
-  VAULT.keywords.map((kw) => [kw.id, buildVisualTokens(kw)]),
-)
-
-export const KEYWORDS_BY_QUADRANT: Record<QuadrantId, KeywordDefinition[]> = {
-  active_trigger: VAULT.keywords.filter((k) => k.quadrant === 'active_trigger'),
-  reactive_trigger: VAULT.keywords.filter((k) => k.quadrant === 'reactive_trigger'),
-  active_effect: VAULT.keywords.filter((k) => k.quadrant === 'active_effect'),
-  reactive_effect: VAULT.keywords.filter((k) => k.quadrant === 'reactive_effect'),
+export interface VaultTaxonomy {
+  keywordById: Record<string, KeywordDefinition>
+  keywordTokens: Record<string, KeywordVisualTokens>
+  keywordsByQuadrant: Record<QuadrantId, KeywordDefinition[]>
+  nodeById: Record<number, VaultNode>
 }
 
-export const NODE_BY_ID: Record<number, VaultNode> = Object.fromEntries(
-  VAULT.nodes.map((n) => [n.id, n]),
-)
+export function buildVaultTaxonomy(vault: VaultData): VaultTaxonomy {
+  const keywordById: Record<string, KeywordDefinition> = Object.fromEntries(
+    vault.keywords.map((kw) => [kw.id, kw]),
+  )
+
+  const keywordTokens: Record<string, KeywordVisualTokens> = Object.fromEntries(
+    vault.keywords.map((kw) => [kw.id, buildVisualTokens(kw)]),
+  )
+
+  const keywordsByQuadrant: Record<QuadrantId, KeywordDefinition[]> = {
+    active_trigger: vault.keywords.filter((k) => k.quadrant === 'active_trigger'),
+    reactive_trigger: vault.keywords.filter((k) => k.quadrant === 'reactive_trigger'),
+    active_effect: vault.keywords.filter((k) => k.quadrant === 'active_effect'),
+    reactive_effect: vault.keywords.filter((k) => k.quadrant === 'reactive_effect'),
+  }
+
+  const nodeById: Record<number, VaultNode> = Object.fromEntries(
+    vault.nodes.map((n) => [n.id, n]),
+  )
+
+  return {
+    keywordById,
+    keywordTokens,
+    keywordsByQuadrant,
+    nodeById,
+  }
+}
+
+export const DAUNTLESS_TAXONOMY: VaultTaxonomy = buildVaultTaxonomy(VAULT)
+
+/** Legacy Phase 0A default-class re-exports (migrated to `VaultTaxonomy` in Phase 0B) */
+export const KEYWORD_BY_ID: Record<string, KeywordDefinition> = DAUNTLESS_TAXONOMY.keywordById
+export const KEYWORD_TOKENS: Record<string, KeywordVisualTokens> = DAUNTLESS_TAXONOMY.keywordTokens
+export const KEYWORDS_BY_QUADRANT: Record<QuadrantId, KeywordDefinition[]> =
+  DAUNTLESS_TAXONOMY.keywordsByQuadrant
+export const NODE_BY_ID: Record<number, VaultNode> = DAUNTLESS_TAXONOMY.nodeById
 
 /**
  * Color-matched text color for a node name in the Build List or Pill Dropdown
  * (UX_UI_SSOT §2: "rendered in color-matched text matching the node's colors").
  * Prefers the node's primary Effect token, falling back to its primary Trigger, or gold.
  */
-export function getNodeAccentColor(node: VaultNode): string {
+export function getNodeAccentColor(
+  node: VaultNode,
+  taxonomy: VaultTaxonomy = DAUNTLESS_TAXONOMY,
+): string {
   const primaryEffect = node.effects[0]
-  if (primaryEffect && KEYWORD_TOKENS[primaryEffect]) {
-    return KEYWORD_TOKENS[primaryEffect].listText
+  if (primaryEffect && taxonomy.keywordTokens[primaryEffect]) {
+    return taxonomy.keywordTokens[primaryEffect].listText
   }
   const primaryTrigger = node.triggers[0]
-  if (primaryTrigger && KEYWORD_TOKENS[primaryTrigger]) {
-    return KEYWORD_TOKENS[primaryTrigger].listText
+  if (primaryTrigger && taxonomy.keywordTokens[primaryTrigger]) {
+    return taxonomy.keywordTokens[primaryTrigger].listText
   }
   return '#e5c16c'
 }
