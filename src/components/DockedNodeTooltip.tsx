@@ -166,11 +166,18 @@ export function DockedNodeTooltip({
         </div>
       )}
 
-      {/* Explicit Bidirectional `[Trigger Pill] -> [Effect Pill]` Pairs (Click any pill to toggle in Filter Bar!) */}
+      {/* Official In-Game Tooltip Description (Shown First for Readability) */}
+      {node.desc && (
+        <p className="mt-2.5 rounded-lg border border-slate-800/70 bg-[#0A0E16]/80 px-3 py-2 text-[13px] leading-relaxed text-slate-200">
+          {node.desc}
+        </p>
+      )}
+
+      {/* Explicit Bidirectional `[Trigger Pill] -> [Effect Pill]` Pairs */}
       {node.pairs.length > 0 && (
         <div className="mt-2.5 space-y-1.5">
-          <div className="text-[10px] font-bold tracking-wider text-slate-400 uppercase">
-            Trigger → Effect Pairs (Click any pill to toggle filter)
+          <div className="text-[11px] font-bold tracking-wider text-slate-400 uppercase">
+            Trigger → Effect
           </div>
           {node.pairs.map((pair, idx) => (
             <div
@@ -192,19 +199,12 @@ export function DockedNodeTooltip({
                 onClick={onToggleFilter}
                 onHoverChange={onHoverKeyword}
               />
-              <span className="text-[11px] leading-snug text-slate-200">
+              <span className="text-xs leading-snug text-slate-200">
                 {pair.condition}
               </span>
             </div>
           ))}
         </div>
-      )}
-
-      {/* Official In-Game Tooltip Description */}
-      {node.desc && (
-        <p className="mt-2.5 rounded-lg border border-slate-800/70 bg-[#0A0E16]/70 px-2.5 py-2 text-xs leading-relaxed text-slate-300">
-          {node.desc}
-        </p>
       )}
 
       {/* Confirmed Patch 1.14.1 Lua Bugs, Undocumented Hidden Buffs & Engine Notes */}

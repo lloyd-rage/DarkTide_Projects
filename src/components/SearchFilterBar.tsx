@@ -76,9 +76,15 @@ export function SearchFilterBar({
             // Delay slightly so clicks on dropdown pills/rows register cleanly
             setTimeout(() => setIsFocused(false), 150)
           }}
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') {
+              setIsFocused(false)
+              ;(e.currentTarget as HTMLInputElement).blur()
+            }
+          }}
           onChange={(e) => onSearchQueryChange(e.target.value)}
-          placeholder="Search keywords, triggers, effects, or talent names..."
-          className="w-full rounded-lg border border-slate-700/80 bg-[#080B11] py-1.5 pr-8 pl-8 text-xs text-slate-100 placeholder-slate-500 focus:border-amber-400/70 focus:outline-none"
+          placeholder="Search keywords, triggers, effects, or talents..."
+          className="w-full rounded-lg border border-slate-700/80 bg-[#080B11] py-2 pr-8 pl-8 text-[13px] text-slate-100 placeholder-slate-500 focus:border-amber-400/70 focus:outline-none"
         />
         {searchQuery && (
           <button
@@ -160,37 +166,31 @@ export function SearchFilterBar({
         )}
       </div>
 
-      {/* Unified Active Filter Pill Bar (ANY / OR Matching) */}
-      <div className="flex min-h-[26px] flex-wrap items-center gap-1.5">
-        <span className="mr-1 text-[10px] font-bold tracking-wider text-slate-400 uppercase">
-          Active Filters:
-        </span>
-        {activeFilters.length === 0 ? (
-          <span className="text-[11px] text-slate-500 italic">
-            None — click any keyword pill (in directory, search, or tooltip) to filter
+      {/* Active Filter Pill Bar (Only shown when 1+ filters are active) */}
+      {activeFilters.length > 0 && (
+        <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+          <span className="mr-1 text-[11px] font-bold tracking-wider text-slate-400 uppercase">
+            Filtered:
           </span>
-        ) : (
-          <>
-            {activeFilters.map((fid) => (
-              <KeywordPill
-                key={fid}
-                keywordId={fid}
-                size="xs"
-                removable
-                onClick={onToggleFilter}
-                onHoverChange={onHoverKeyword}
-              />
-            ))}
-            <button
-              type="button"
-              onClick={onClearAllFilters}
-              className="ml-auto rounded border border-slate-700 bg-slate-800/80 px-2 py-0.5 text-[11px] font-medium text-slate-300 transition hover:border-amber-400/50 hover:text-white"
-            >
-              Clear All
-            </button>
-          </>
-        )}
-      </div>
+          {activeFilters.map((fid) => (
+            <KeywordPill
+              key={fid}
+              keywordId={fid}
+              size="xs"
+              removable
+              onClick={onToggleFilter}
+              onHoverChange={onHoverKeyword}
+            />
+          ))}
+          <button
+            type="button"
+            onClick={onClearAllFilters}
+            className="ml-auto rounded border border-slate-700 bg-slate-800/80 px-2 py-0.5 text-[11px] font-medium text-slate-300 transition hover:border-amber-400/50 hover:text-white"
+          >
+            Clear
+          </button>
+        </div>
+      )}
     </div>
   )
 }

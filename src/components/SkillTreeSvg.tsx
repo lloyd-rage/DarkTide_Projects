@@ -1,4 +1,12 @@
-import { useMemo } from 'react'
+import {
+  useCallback,
+  useMemo,
+  useRef,
+  useState,
+  type MouseEvent,
+  type PointerEvent,
+  type WheelEvent,
+} from 'react'
 import { SvgMaterialDefs } from '../design/SvgMaterialDefs'
 import { buildSplitRingSegments } from '../design/splitRing'
 import { KEYWORD_BY_ID } from '../design/taxonomy'
@@ -368,6 +376,45 @@ function renderDarktideMedallion(
   )
 }
 
+const BASE_VB = { x: 305, y: 285, w: 1620, h: 2755 }
+const MIN_ZOOM = 1
+const MAX_ZOOM = 4.2
+const LOD_ZOOM_THRESHOLD = 1.85
+
+function getNodeKeyPairSummary(node: VaultNode): string | null {
+  if (node.id === ROOT_NODE_ID) return 'Innate Aura · Stirring Rhetoric'
+  if (node.pairs.length === 0) return null
+
+  const byTrigger = new Map<string, string[]>()
+  for (const pair of node.pairs) {
+    const trigLabel = KEYWORD_BY_ID[pair.trigger]?.label ?? pair.trigger
+    const effLabel = KEYWORD_BY_ID[pair.effect]?.label ?? pair.effect
+    const list = byTrigger.get(trigLabel) ?? []
+    if (!list.includes(effLabel)) list.push(effLabel)
+    byTrigger.set(trigLabel, list)
+  }
+
+  const firstEntry = byTrigger.entries().next().value as [string, string[]] | undefined
+  if (!firstEntry) return null
+  const [trig, effs] = firstEntry
+  const extraCount = byTrigger.size - 1
+  const effText = effs.slice(0, 3).join(' + ') + (effs.length > 3 ? '…' : '')
+  return `${trig} → ${effText}${extraCount > 0 ? ` (+${extraCount})` : ''}`
+}
+
+function clampPan(panX: number, panY: number, zoom: number) {
+  const vw = BASE_VB.w / zoom
+  const vh = BASE_VB.h / zoom
+  const minX = BASE_VB.x - vw * 0.15
+  const maxX = BASE_VB.x + BASE_VB.w - vw * 0.85
+  const minY = BASE_VB.y - vh * 0.1
+  const maxY = BASE_VB.y + BASE_VB.h - vh * 0.9
+  return {
+    x: Math.max(minX, Math.min(maxX, panX)),
+    y: Math.max(minY, Math.min(maxY, panY)),
+  }
+}
+
 export function SkillTreeSvg({
   pickedSet,
   evaluations,
@@ -379,12 +426,145 @@ export function SkillTreeSvg({
   onSelectNode,
   onToggleAllocateNode,
 }: SkillTreeSvgProps) {
+  const [zoom, setZoom] = useState(1)
+  const [pan, setPan] = useState({ x: BASE_VB.x, y: BASE_VB.y })
+  const [isDragging, setIsDragging] = useState(false)
+
+  const svgRef = useRef<SVGSVGElement>(null)
+  const dragStateRef = useRef<{
+    active: boolean
+    moved: boolean
+    startClientX: number
+    startClientY: number
+    startPanX: number
+    startPanY: number
+  }>({
+    active: false,
+    moved: false,
+    startClientX: 0,
+    startClientY: 0,
+    startPanX: BASE_VB.x,
+    startPanY: BASE_VB.y,
+  })
+  const suppressNextClickRef = useRef(false)
+
+  const viewW = BASE_VB.w / zoom
+  const viewH = BASE_VB.h / zoom
+
+  const applyZoomAtPoint = useCallback(
+    (nextZoomRaw: number, clientX?: number, clientY?: number) => {
+      const nextZoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, nextZoomRaw))
+      if (nextZoom <= MIN_ZOOM + 0.01) {
+        setZoom(1)
+        setPan({ x: BASE_VB.x, y: BASE_VB.y })
+        return
+      }
+
+      const svg = svgRef.current
+      if (!svg || clientX === undefined || clientY === undefined) {
+        setPan((prev) => {
+          const cx = prev.x + BASE_VB.w / zoom / 2
+          const cy = prev.y + BASE_VB.h / zoom / 2
+          const nw = BASE_VB.w / nextZoom
+          const nh = BASE_VB.h / nextZoom
+          return clampPan(cx - nw / 2, cy - nh / 2, nextZoom)
+        })
+        setZoom(nextZoom)
+        return
+      }
+
+      const rect = svg.getBoundingClientRect()
+      const rx = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width))
+      const ry = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height))
+
+      setPan((prev) => {
+        const curW = BASE_VB.w / zoom
+        const curH = BASE_VB.h / zoom
+        const worldX = prev.x + rx * curW
+        const worldY = prev.y + ry * curH
+        const nw = BASE_VB.w / nextZoom
+        const nh = BASE_VB.h / nextZoom
+        return clampPan(worldX - rx * nw, worldY - ry * nh, nextZoom)
+      })
+      setZoom(nextZoom)
+    },
+    [zoom],
+  )
+
+  const handleWheel = useCallback(
+    (e: WheelEvent<SVGSVGElement>) => {
+      e.preventDefault()
+      const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18
+      applyZoomAtPoint(zoom * factor, e.clientX, e.clientY)
+    },
+    [zoom, applyZoomAtPoint],
+  )
+
+  const handlePointerDown = useCallback(
+    (e: PointerEvent<SVGSVGElement>) => {
+      if (e.button !== 0) return
+      dragStateRef.current = {
+        active: true,
+        moved: false,
+        startClientX: e.clientX,
+        startClientY: e.clientY,
+        startPanX: pan.x,
+        startPanY: pan.y,
+      }
+      setIsDragging(false)
+    },
+    [pan.x, pan.y],
+  )
+
+  const handlePointerMove = useCallback(
+    (e: PointerEvent<SVGSVGElement>) => {
+      const ds = dragStateRef.current
+      if (!ds.active || !svgRef.current) return
+      const dx = e.clientX - ds.startClientX
+      const dy = e.clientY - ds.startClientY
+      if (!ds.moved && Math.hypot(dx, dy) > 5) {
+        ds.moved = true
+        setIsDragging(true)
+      }
+      if (!ds.moved) return
+
+      const rect = svgRef.current.getBoundingClientRect()
+      const scaleX = viewW / rect.width
+      const scaleY = viewH / rect.height
+      const scale = Math.max(scaleX, scaleY)
+      setPan(
+        clampPan(
+          ds.startPanX - dx * scale,
+          ds.startPanY - dy * scale,
+          zoom,
+        ),
+      )
+    },
+    [viewW, viewH, zoom],
+  )
+
+  const handlePointerUp = useCallback(() => {
+    if (dragStateRef.current.moved) {
+      suppressNextClickRef.current = true
+      setTimeout(() => {
+        suppressNextClickRef.current = false
+      }, 60)
+    }
+    dragStateRef.current.active = false
+    setIsDragging(false)
+  }, [])
+
+  const resetView = useCallback(() => {
+    setZoom(1)
+    setPan({ x: BASE_VB.x, y: BASE_VB.y })
+  }, [])
+
   /**
-   * 4-Tier Split Outer Ring & Highlight Priority Engine (UX_UI_SSOT §4):
-   *   1. Node Hover (Highest Priority — overrides & dims active Filter highlights; lights hovered node + all synergy partners)
+   * 4-Tier Split Outer Ring & Highlight Priority Engine:
+   *   1. Node Hover (synergy partners)
    *   2. Keyword Pill Hover (lights all nodes containing the hovered keyword)
-   *   3. Active Filter Pill(s) (ANY / OR matching — lights all nodes matching any active filter pill)
-   *   4. Idle (No Hover, No Filter — NO split outer rings on any node!)
+   *   3. Active Filter Pill(s) (glows matching nodes without dimming the rest of the tree)
+   *   4. Idle
    */
   const ringVisibilityState = useMemo(() => {
     if (hoveredNodeId !== null && hoveredNodeId !== ROOT_NODE_ID) {
@@ -420,11 +600,15 @@ export function SkillTreeSvg({
     }
   }, [hoveredNodeId, hoveredKeywordId, activeFilters])
 
-  // Precompute split dual-arc path segments once for all 102 nodes
+  // Precompute split dual-arc path segments + key Trigger->Effect summary once for all 102 nodes
   const arcsByNodeId = useMemo(() => {
     const map: Record<
       number,
-      ReturnType<typeof buildSplitRingSegments> & { ringStroke: number; ringR: number }
+      ReturnType<typeof buildSplitRingSegments> & {
+        ringStroke: number
+        ringR: number
+        summaryLine: string | null
+      }
     > = {}
     for (const node of VAULT.nodes) {
       const { ringR, ringStroke } = getNodeRadii(node)
@@ -436,234 +620,370 @@ export function SkillTreeSvg({
         node.effects,
         4.5,
       )
-      map[node.id] = { ...segs, ringStroke, ringR }
+      map[node.id] = {
+        ...segs,
+        ringStroke,
+        ringR,
+        summaryLine: getNodeKeyPairSummary(node),
+      }
     }
     return map
   }, [])
 
-  const isHighlighting = ringVisibilityState.mode !== 'idle'
+  const isHoverHighlighting =
+    ringVisibilityState.mode === 'node_hover' ||
+    ringVisibilityState.mode === 'pill_hover'
+  const isFilterMode = ringVisibilityState.mode === 'filter'
+  const isZoomedIn = zoom >= LOD_ZOOM_THRESHOLD
+
+  // Label target: hovered node takes priority over selected node
+  const labelNodeId = hoveredNodeId ?? selectedNodeId
+  const labelNode = labelNodeId !== null ? VAULT.nodes[labelNodeId] : null
 
   return (
-    <svg
-      viewBox="305 285 1620 2755"
-      preserveAspectRatio="xMidYMid meet"
-      className="h-full w-full select-none"
-      onClick={() => onSelectNode(null)}
-    >
-      <SvgMaterialDefs />
-
-      {/* Subtle branch column headers matching the 3 lower paths */}
-      <g className="pointer-events-none" opacity={isHighlighting ? 0.35 : 0.65}>
-        <text
-          x={575}
-          y={1375}
-          textAnchor="middle"
-          fill="#94a3b8"
-          fontSize="21"
-          fontWeight="700"
-          letterSpacing="3"
-        >
-          SAINTED RELIQUAE
-        </text>
-        <text
-          x={1115}
-          y={1535}
-          textAnchor="middle"
-          fill="#94a3b8"
-          fontSize="21"
-          fontWeight="700"
-          letterSpacing="3"
-        >
-          GOD EMPEROR&apos;S BEACON
-        </text>
-        <text
-          x={1655}
-          y={1375}
-          textAnchor="middle"
-          fill="#94a3b8"
-          fontSize="21"
-          fontWeight="700"
-          letterSpacing="3"
-        >
-          AUTO-CHASTISE
-        </text>
-      </g>
-
-      {/* LAYER 1: 188 Native Structural Parent->Child Edges ONLY (Zero Synergy Connector Lines!) */}
-      <g className="pointer-events-none">
-        {VAULT.edges.map(([aId, bId]) => {
-          const a = VAULT.nodes[aId]
-          const b = VAULT.nodes[bId]
-          const aPicked = aId === ROOT_NODE_ID || pickedSet.has(aId)
-          const bPicked = bId === ROOT_NODE_ID || pickedSet.has(bId)
-          const bothPicked = aPicked && bPicked
-
-          // Dim unrelated edges gently while a highlight/filter is active
-          const edgeDimmed =
-            isHighlighting &&
-            !ringVisibilityState.litIds.has(aId) &&
-            !ringVisibilityState.litIds.has(bId)
-
-          return (
-            <line
-              key={`${aId}-${bId}`}
-              x1={a.x}
-              y1={a.y}
-              x2={b.x}
-              y2={b.y}
-              stroke={bothPicked ? '#c99b3b' : '#3a3022'}
-              strokeWidth={bothPicked ? 5.2 : 3.2}
-              strokeOpacity={edgeDimmed ? 0.25 : bothPicked ? 0.85 : 0.72}
-              strokeLinecap="round"
-            />
-          )
-        })}
-      </g>
-
-      {/* LAYER 2: All 102 Skill Tree Nodes + Conditional Split Dual-Arc Outer Rings */}
-      <g>
-        {VAULT.nodes.map((node) => {
-          const ev = evaluations[node.id]
-          const isLit = ringVisibilityState.litIds.has(node.id)
-          const showOuterSplitRing =
-            node.id !== ROOT_NODE_ID && isHighlighting && isLit
-          const isSelected = selectedNodeId === node.id
-          const isPrimaryHovered = hoveredNodeId === node.id
-
-          // Opacity logic honoring strict priority & idle legibility
-          let nodeOpacity = 1
-          if (isHighlighting) {
-            nodeOpacity = isLit || node.id === ROOT_NODE_ID ? 1 : 0.22
-          } else if (!ev.allocated && !ev.canAllocate) {
-            nodeOpacity = ev.lockedByExclusive ? 0.35 : 0.62
+    <div className="relative h-full w-full overflow-hidden select-none">
+      <svg
+        ref={svgRef}
+        viewBox={`${pan.x} ${pan.y} ${viewW} ${viewH}`}
+        preserveAspectRatio="xMidYMid meet"
+        className={[
+          'h-full w-full touch-none',
+          isDragging ? 'cursor-grabbing' : zoom > 1 ? 'cursor-grab' : 'cursor-default',
+        ].join(' ')}
+        onWheel={handleWheel}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerLeave={handlePointerUp}
+        onClick={(e: MouseEvent<SVGSVGElement>) => {
+          if (suppressNextClickRef.current) return
+          if (e.target === e.currentTarget) {
+            onSelectNode(null)
           }
+        }}
+      >
+        <SvgMaterialDefs />
 
-          const { leftTriggers, rightEffects, ringStroke, ringR } =
-            arcsByNodeId[node.id]
+        {/* Subtle branch column headers matching the 3 lower paths */}
+        <g className="pointer-events-none" opacity={isHoverHighlighting ? 0.35 : 0.65}>
+          <text
+            x={575}
+            y={1375}
+            textAnchor="middle"
+            fill="#94a3b8"
+            fontSize="21"
+            fontWeight="700"
+            letterSpacing="3"
+          >
+            SAINTED RELIQUAE
+          </text>
+          <text
+            x={1115}
+            y={1535}
+            textAnchor="middle"
+            fill="#94a3b8"
+            fontSize="21"
+            fontWeight="700"
+            letterSpacing="3"
+          >
+            GOD EMPEROR&apos;S BEACON
+          </text>
+          <text
+            x={1655}
+            y={1375}
+            textAnchor="middle"
+            fill="#94a3b8"
+            fontSize="21"
+            fontWeight="700"
+            letterSpacing="3"
+          >
+            AUTO-CHASTISE
+          </text>
+        </g>
 
-          return (
-            <g
-              key={node.id}
-              opacity={nodeOpacity}
-              className="cursor-pointer transition-opacity duration-150"
-              onMouseEnter={() => onHoverNode(node.id)}
-              onMouseLeave={() => onHoverNode(null)}
-              onClick={(e) => {
-                e.stopPropagation()
-                onSelectNode(node.id)
-              }}
-              onDoubleClick={(e) => {
-                e.stopPropagation()
-                onToggleAllocateNode(node.id)
-              }}
-            >
-              {/* Selected / Pinned Tooltip indicator halo */}
-              {isSelected && (
-                <circle
-                  cx={node.x}
-                  cy={node.y}
-                  r={ringR + 9}
-                  fill="none"
-                  stroke="#fbbf24"
-                  strokeWidth="2.8"
-                  strokeDasharray="7 5"
-                />
-              )}
+        {/* LAYER 1: 188 Native Structural Parent->Child Edges */}
+        <g className="pointer-events-none">
+          {VAULT.edges.map(([aId, bId]) => {
+            const a = VAULT.nodes[aId]
+            const b = VAULT.nodes[bId]
+            const aPicked = aId === ROOT_NODE_ID || pickedSet.has(aId)
+            const bPicked = bId === ROOT_NODE_ID || pickedSet.has(bId)
+            const bothPicked = aPicked && bPicked
 
-              {/* Hovered focal node bright inner halo */}
-              {isPrimaryHovered && (
-                <circle
-                  cx={node.x}
-                  cy={node.y}
-                  r={ringR + 7}
-                  fill="none"
-                  stroke="#ffffff"
-                  strokeOpacity="0.75"
-                  strokeWidth="2.4"
-                />
-              )}
+            const edgeDimmed =
+              isHoverHighlighting &&
+              !ringVisibilityState.litIds.has(aId) &&
+              !ringVisibilityState.litIds.has(bId)
 
-              {/* Split Dual-Arc Outer Ring (Left 180° = Triggers, Right 180° = Effects) */}
-              {showOuterSplitRing && (
-                <g className="pointer-events-none">
-                  {/* Dark backing track behind split arcs for crisp contrast */}
+            return (
+              <line
+                key={`${aId}-${bId}`}
+                x1={a.x}
+                y1={a.y}
+                x2={b.x}
+                y2={b.y}
+                stroke={bothPicked ? '#c99b3b' : '#3a3022'}
+                strokeWidth={bothPicked ? 5.2 : 3.2}
+                strokeOpacity={edgeDimmed ? 0.25 : bothPicked ? 0.85 : 0.72}
+                strokeLinecap="round"
+              />
+            )
+          })}
+        </g>
+
+        {/* LAYER 2: All 102 Skill Tree Nodes + Conditional Split Dual-Arc Outer Rings */}
+        <g>
+          {VAULT.nodes.map((node) => {
+            const ev = evaluations[node.id]
+            const isLit = ringVisibilityState.litIds.has(node.id)
+            const showOuterSplitRing =
+              node.id !== ROOT_NODE_ID &&
+              (isHoverHighlighting || isFilterMode) &&
+              isLit
+            const isSelected = selectedNodeId === node.id
+            const isPrimaryHovered = hoveredNodeId === node.id
+            const isGoldFocused =
+              isSelected || isPrimaryHovered || (isFilterMode && isLit)
+
+            // Hover highlights dim non-synergy nodes; active filter keeps tree readable and glows matches
+            let nodeOpacity = 1
+            if (isHoverHighlighting) {
+              nodeOpacity = isLit || node.id === ROOT_NODE_ID ? 1 : 0.25
+            } else if (!ev.allocated && !ev.canAllocate && !(isFilterMode && isLit)) {
+              nodeOpacity = ev.lockedByExclusive ? 0.38 : 0.72
+            }
+
+            const { leftTriggers, rightEffects, ringStroke, ringR, summaryLine } =
+              arcsByNodeId[node.id]
+
+            return (
+              <g
+                key={node.id}
+                opacity={nodeOpacity}
+                filter={isGoldFocused ? 'url(#sv-filter-focus-gold)' : undefined}
+                className="cursor-pointer transition-opacity duration-150"
+                onMouseEnter={() => onHoverNode(node.id)}
+                onMouseLeave={() => onHoverNode(null)}
+                onClick={(e) => {
+                  e.stopPropagation()
+                  if (suppressNextClickRef.current) return
+                  onSelectNode(node.id)
+                }}
+                onDoubleClick={(e) => {
+                  e.stopPropagation()
+                  onToggleAllocateNode(node.id)
+                }}
+                onContextMenu={(e) => {
+                  e.preventDefault()
+                  e.stopPropagation()
+                  onToggleAllocateNode(node.id)
+                }}
+              >
+                {/* Gold Focus Halo (Selected, Sidebar/Tree Hovered, or Filter Match) */}
+                {isGoldFocused && (
                   <circle
                     cx={node.x}
                     cy={node.y}
-                    r={ringR}
+                    r={ringR + 8}
                     fill="none"
-                    stroke="#05070c"
-                    strokeWidth={ringStroke + 3}
-                    strokeOpacity="0.92"
+                    stroke="#fbbf24"
+                    strokeWidth={isSelected || isPrimaryHovered ? 3.5 : 2.6}
+                    strokeOpacity={isSelected || isPrimaryHovered ? 0.95 : 0.8}
                   />
-                  {[...leftTriggers, ...rightEffects].map((seg) => (
-                    <g key={`${node.id}-${seg.keywordId}`}>
-                      <path
-                        d={seg.d}
-                        fill="none"
-                        stroke={seg.paint}
-                        strokeWidth={ringStroke}
-                        strokeLinecap="round"
-                        filter={seg.isNeon ? 'url(#sv-filter-neon)' : undefined}
-                      />
-                      {seg.isSparkle && (
+                )}
+
+                {/* Reachable next-node subtle crisp indicator */}
+                {!ev.allocated && ev.canAllocate && !isGoldFocused && (
+                  <circle
+                    cx={node.x}
+                    cy={node.y}
+                    r={ringR - 3}
+                    fill="none"
+                    stroke="#94a3b8"
+                    strokeOpacity="0.45"
+                    strokeWidth="1.4"
+                    strokeDasharray="4 4"
+                  />
+                )}
+
+                {/* Split Dual-Arc Outer Ring (Left 180° = Triggers, Right 180° = Effects) */}
+                {showOuterSplitRing && (
+                  <g className="pointer-events-none">
+                    <circle
+                      cx={node.x}
+                      cy={node.y}
+                      r={ringR}
+                      fill="none"
+                      stroke="#05070c"
+                      strokeWidth={ringStroke + 3}
+                      strokeOpacity="0.92"
+                    />
+                    {[...leftTriggers, ...rightEffects].map((seg) => (
+                      <g key={`${node.id}-${seg.keywordId}`}>
                         <path
                           d={seg.d}
                           fill="none"
-                          stroke="url(#sv-sparkle-glints)"
-                          strokeWidth={ringStroke - 0.5}
+                          stroke={seg.paint}
+                          strokeWidth={ringStroke}
                           strokeLinecap="round"
+                          filter={seg.isNeon ? 'url(#sv-filter-neon)' : undefined}
                         />
-                      )}
-                    </g>
-                  ))}
-                </g>
-              )}
+                        {seg.isSparkle && (
+                          <path
+                            d={seg.d}
+                            fill="none"
+                            stroke="url(#sv-sparkle-glints)"
+                            strokeWidth={ringStroke - 0.5}
+                            strokeLinecap="round"
+                          />
+                        )}
+                      </g>
+                    ))}
+                  </g>
+                )}
 
-              {/* Authentic Darktide Medallion */}
-              {renderDarktideMedallion(node, ev, isSelected)}
+                {/* Authentic Darktide Medallion */}
+                {renderDarktideMedallion(node, ev, isSelected)}
+
+                {/* Zoomed-in LOD: Node Name + Key Trigger -> Effect directly beneath each node */}
+                {isZoomedIn && (
+                  <g className="pointer-events-none">
+                    <text
+                      x={node.x}
+                      y={node.y + ringR + 15}
+                      textAnchor="middle"
+                      fill="#f8fafc"
+                      fontSize="13"
+                      fontWeight="700"
+                      paintOrder="stroke"
+                      stroke="#06090f"
+                      strokeWidth="4"
+                      strokeLinejoin="round"
+                    >
+                      {node.name}
+                    </text>
+                    {summaryLine && (
+                      <text
+                        x={node.x}
+                        y={node.y + ringR + 29}
+                        textAnchor="middle"
+                        fill="#fcd34d"
+                        fontSize="10.5"
+                        fontWeight="600"
+                        paintOrder="stroke"
+                        stroke="#06090f"
+                        strokeWidth="3.5"
+                        strokeLinejoin="round"
+                      >
+                        {summaryLine}
+                      </text>
+                    )}
+                  </g>
+                )}
+              </g>
+            )
+          })}
+        </g>
+
+        {/* Readable Floating Card on Hovered or Selected Node (especially in Wide-Shot) */}
+        {labelNode && (!isZoomedIn || hoveredNodeId !== null) && (() => {
+          const { ringR, summaryLine } = arcsByNodeId[labelNode.id]
+          const invScale = Math.max(0.5, 1 / Math.sqrt(zoom))
+          const title = labelNode.faithCost
+            ? `${labelNode.name} (${labelNode.faithCost} Faith)`
+            : labelNode.name
+          const sub = summaryLine ?? ''
+          const charLen = Math.max(title.length, sub.length * 0.82)
+          const boxW = Math.max(220, charLen * 13.5 + 36) * invScale
+          const boxH = (sub ? 66 : 42) * invScale
+          const placeAbove = labelNode.y > 2720
+          const boxX = Math.max(
+            BASE_VB.x + 12,
+            Math.min(BASE_VB.x + BASE_VB.w - boxW - 12, labelNode.x - boxW / 2),
+          )
+          const boxY = placeAbove
+            ? labelNode.y - ringR - boxH - 16 * invScale
+            : labelNode.y + ringR + 16 * invScale
+
+          return (
+            <g className="pointer-events-none">
+              <rect
+                x={boxX}
+                y={boxY}
+                width={boxW}
+                height={boxH}
+                rx={10 * invScale}
+                fill="#090d16"
+                fillOpacity="0.96"
+                stroke="#fbbf24"
+                strokeOpacity="0.9"
+                strokeWidth={2.4 * invScale}
+              />
+              <text
+                x={boxX + boxW / 2}
+                y={boxY + 26 * invScale}
+                textAnchor="middle"
+                fill="#fef3c7"
+                fontSize={22 * invScale}
+                fontWeight="700"
+              >
+                {title}
+              </text>
+              {sub && (
+                <text
+                  x={boxX + boxW / 2}
+                  y={boxY + 50 * invScale}
+                  textAnchor="middle"
+                  fill="#cbd5e1"
+                  fontSize={16.5 * invScale}
+                  fontWeight="600"
+                >
+                  {sub}
+                </text>
+              )}
             </g>
           )
-        })}
-      </g>
+        })()}
+      </svg>
 
-      {/* Lightweight Floating Name Tag on Hovered Node (Not a full tooltip — full tooltip is Click-Only on Left!) */}
-      {hoveredNodeId !== null && VAULT.nodes[hoveredNodeId] && (() => {
-        const hn = VAULT.nodes[hoveredNodeId]
-        const { ringR } = getNodeRadii(hn)
-        const label = hn.faithCost ? `${hn.name} (${hn.faithCost} Faith)` : hn.name
-        const boxW = Math.max(150, label.length * 11.2 + 28)
-        const placeAbove = hn.y > 2780
-        const boxX = Math.max(320, Math.min(1910 - boxW, hn.x - boxW / 2))
-        const boxY = placeAbove ? hn.y - ringR - 48 : hn.y + ringR + 14
+      {/* Subtle Bottom-Left Interaction Hint (Desktop) */}
+      <div className="pointer-events-none absolute bottom-3 left-3 hidden rounded-lg border border-slate-800/80 bg-[#0A0E16]/85 px-2.5 py-1.5 text-[11px] text-slate-300 backdrop-blur-sm md:block">
+        Click: Inspect · Double-click / Right-click: Allocate · Scroll: Zoom
+      </div>
 
-        return (
-          <g className="pointer-events-none">
-            <rect
-              x={boxX}
-              y={boxY}
-              width={boxW}
-              height={34}
-              rx={7}
-              fill="#0c111b"
-              fillOpacity="0.95"
-              stroke="#d4aa50"
-              strokeOpacity="0.7"
-              strokeWidth="1.8"
-            />
-            <text
-              x={boxX + boxW / 2}
-              y={boxY + 22}
-              textAnchor="middle"
-              fill="#f8fafc"
-              fontSize="17"
-              fontWeight="600"
-            >
-              {label}
-            </text>
-          </g>
-        )
-      })()}
-    </svg>
+      {/* Floating Bottom-Right Zoom Controls */}
+      <div className="absolute right-3 bottom-3 flex items-center gap-1 rounded-lg border border-slate-700/80 bg-[#0B1019]/90 p-1 shadow-lg backdrop-blur-sm">
+        <button
+          type="button"
+          onClick={() => applyZoomAtPoint(zoom / 1.35)}
+          disabled={zoom <= MIN_ZOOM}
+          title="Zoom out"
+          className="inline-flex h-7 w-7 items-center justify-center rounded text-sm font-bold text-slate-200 transition hover:bg-slate-800 disabled:opacity-40"
+        >
+          −
+        </button>
+        <span className="min-w-[44px] text-center font-mono text-[11px] font-semibold text-slate-300">
+          {Math.round(zoom * 100)}%
+        </span>
+        <button
+          type="button"
+          onClick={() => applyZoomAtPoint(zoom * 1.35)}
+          disabled={zoom >= MAX_ZOOM}
+          title="Zoom in"
+          className="inline-flex h-7 w-7 items-center justify-center rounded text-sm font-bold text-slate-200 transition hover:bg-slate-800 disabled:opacity-40"
+        >
+          +
+        </button>
+        {zoom > 1 && (
+          <button
+            type="button"
+            onClick={resetView}
+            className="ml-0.5 rounded border border-slate-700 bg-slate-800/80 px-2 py-1 text-[11px] font-semibold text-amber-200 transition hover:border-amber-400/60"
+          >
+            Fit
+          </button>
+        )}
+      </div>
+    </div>
   )
 }

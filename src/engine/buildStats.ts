@@ -279,3 +279,143 @@ export function aggregateBuildSummary(pickedIds: readonly number[]): AggregatedB
 
   return { effects, triggers }
 }
+
+export interface TriggerEffectSummary {
+  keyword: KeywordDefinition
+  /** Compact stat string for this effect under this trigger, e.g. "+15%" or "Up to 4 stk" */
+  statText: string | null
+}
+
+export interface TriggerNodeItem {
+  node: VaultNode
+  conditionSummary: string
+  statSuffix: string | null
+}
+
+export interface BuildTriggerRow {
+  trigger: KeywordDefinition
+  effects: TriggerEffectSummary[]
+  nodes: TriggerNodeItem[]
+}
+
+function formatTriggerEffectStat(
+  kw: KeywordDefinition,
+  items: { value: number | null; unit: string | null }[],
+): string | null {
+  const withVal = items.filter((i) => i.value !== null && i.value > 0)
+  if (withVal.length === 0) return null
+
+  if (kw.stackMode === 'multiplicative') {
+    const pctItems = withVal.filter((i) => i.unit === '%')
+    if (pctItems.length > 0) {
+      let mult = 1
+      for (const item of pctItems) {
+        mult *= 1 - Math.min(0.95, Math.max(0, (item.value ?? 0) / 100))
+      }
+      return `${round1((1 - mult) * 100)}%`
+    }
+  }
+
+  const byUnit = new Map<string, number>()
+  for (const item of withVal) {
+    const u = item.unit ?? ''
+    byUnit.set(u, (byUnit.get(u) ?? 0) + (item.value ?? 0))
+  }
+
+  const parts: string[] = []
+  const pct = byUnit.get('%')
+  if (pct) parts.push(`+${round1(pct)}%`)
+  const stacks = byUnit.get('stacks')
+  if (stacks) {
+    const val = kw.id === 'sanctification' ? Math.min(20, stacks) : stacks
+    parts.push(`${round1(val)} stk`)
+  }
+  const flat = byUnit.get('flat')
+  if (flat) {
+    parts.push(kw.id === 'hit_cap_absorb' ? `≤${round1(flat)}` : `+${round1(flat)}`)
+  }
+  const secs = byUnit.get('s')
+  if (secs && parts.length === 0) parts.push(`${round1(secs)}s`)
+
+  return parts.length > 0 ? parts.join(' ') : null
+}
+
+/**
+ * Groups the user's selected build by Trigger (`On Melee Hit -> +5% Toughness + 15% Strength + ...`).
+ * Only includes triggers actually present in the current build.
+ */
+export function aggregateBuildByTrigger(pickedIds: readonly number[]): BuildTriggerRow[] {
+  const pickedNodes = pickedIds
+    .map((id) => NODE_BY_ID[id])
+    .filter((n): n is VaultNode => Boolean(n && n.id !== 0))
+
+  if (pickedNodes.length === 0) return []
+
+  // Order: always_on first, then active_trigger, then reactive_trigger
+  const triggerKeywords = [
+    ...VAULT.keywords.filter((k) => k.id === 'always_on'),
+    ...VAULT.keywords.filter((k) => k.quadrant === 'active_trigger' && k.id !== 'always_on'),
+    ...VAULT.keywords.filter((k) => k.quadrant === 'reactive_trigger'),
+  ]
+
+  const rows: BuildTriggerRow[] = []
+
+  for (const trig of triggerKeywords) {
+    const matchingNodes = pickedNodes.filter(
+      (n) => n.triggers.includes(trig.id) || n.pairs.some((p) => p.trigger === trig.id),
+    )
+    if (matchingNodes.length === 0) continue
+
+    const effectBuckets = new Map<
+      string,
+      { kw: KeywordDefinition; items: { value: number | null; unit: string | null }[] }
+    >()
+    const nodeItems: TriggerNodeItem[] = []
+
+    for (const node of matchingNodes) {
+      const relPairs = node.pairs.filter((p) => p.trigger === trig.id)
+      const effectIds = Array.from(new Set(relPairs.map((p) => p.effect)))
+
+      const nodeStatParts: string[] = []
+      for (const effId of effectIds) {
+        const effKw = KEYWORD_BY_ID[effId]
+        if (!effKw) continue
+        const stat = node.effectStats[effId] ?? null
+        const bucket = effectBuckets.get(effId) ?? { kw: effKw, items: [] }
+        bucket.items.push({
+          value: stat ? stat.value : null,
+          unit: stat ? stat.unit : null,
+        })
+        effectBuckets.set(effId, bucket)
+
+        if (stat && stat.value > 0) {
+          if (stat.unit === '%') nodeStatParts.push(`+${stat.value}% ${effKw.label}`)
+          else if (stat.unit === 'stacks') nodeStatParts.push(`${stat.value} stk ${effKw.label}`)
+          else if (stat.unit === 'flat') nodeStatParts.push(`+${stat.value} ${effKw.label}`)
+          else if (stat.unit === 's') nodeStatParts.push(`${stat.value}s ${effKw.label}`)
+        }
+      }
+
+      nodeItems.push({
+        node,
+        conditionSummary: relPairs.map((p) => p.condition).join(' / '),
+        statSuffix: nodeStatParts.length > 0 ? nodeStatParts.join(', ') : null,
+      })
+    }
+
+    const effects: TriggerEffectSummary[] = Array.from(effectBuckets.values()).map(
+      ({ kw, items }) => ({
+        keyword: kw,
+        statText: formatTriggerEffectStat(kw, items),
+      }),
+    )
+
+    rows.push({
+      trigger: trig,
+      effects,
+      nodes: nodeItems,
+    })
+  }
+
+  return rows
+}

@@ -32,6 +32,21 @@ export function SvgMaterialDefs() {
         </feMerge>
       </filter>
 
+      {/* Strong gold focus glow for selected, sidebar-hovered, or filtered nodes */}
+      <filter id="sv-filter-focus-gold" x="-65%" y="-65%" width="230%" height="230%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="shadow1" />
+        <feFlood floodColor="#fbbf24" floodOpacity="0.95" result="gold1" />
+        <feComposite in="gold1" in2="shadow1" operator="in" result="glow1" />
+        <feGaussianBlur in="SourceAlpha" stdDeviation="14" result="shadow2" />
+        <feFlood floodColor="#f59e0b" floodOpacity="0.65" result="gold2" />
+        <feComposite in="gold2" in2="shadow2" operator="in" result="glow2" />
+        <feMerge>
+          <feMergeNode in="glow2" />
+          <feMergeNode in="glow1" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+
       {/* Fine metallic sparkle glint overlay pattern for Candy Sparkle arcs */}
       <pattern
         id="sv-sparkle-glints"
