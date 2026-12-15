@@ -1,7 +1,8 @@
 {
   "name": "sanctuary-vault",
+  "description": "8-class Warhammer 40,000: Darktide skill tree planner with Lua-audited mechanics, synergy filtering, and multiplicative stat math.",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "compile:vault": "python scripts/compile_vault.py",
